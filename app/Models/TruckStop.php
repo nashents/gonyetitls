@@ -18,6 +18,10 @@ class TruckStop extends Model implements Auditable
     public function route(){
         return $this->belongsTo('App\Models\Route');
     }
+    // Same rows the truck stop's Contacts tab (contacts.index, category truck_stop) manages.
+    public function contacts(){
+        return $this->hasMany('App\Models\Contact')->where('category', 'truck_stop');
+    }
 
     protected $fillable=[
         'route_id',

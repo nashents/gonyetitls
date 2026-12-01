@@ -92,6 +92,14 @@ class BillJournalService
 
         $rate = $bill->exchange_rate ?? 1;
 
+        // A bill with no date can't be journalled (journal_entries.date is
+        // NOT NULL) and drops out of date-filtered reports - stamp it with
+        // the day it was raised.
+        if (empty($bill->bill_date)) {
+            $bill->bill_date = $bill->created_at?->toDateString() ?? now()->toDateString();
+            $bill->saveQuietly();
+        }
+
         $vatAccount = Account::where('name', 'Value Added Tax')->firstOrFail();
 
         return DB::transaction(function () use ($bill, $creditAccount, $vatAccount, $rate) {

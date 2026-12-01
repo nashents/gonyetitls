@@ -1783,7 +1783,7 @@ class MenuRegistrySeeder extends Seeder
             ['Offloading Points','offloading_points.index','fas fa-map-marker', null],
             ['Provinces','provinces.index','fas fa-globe-africa', null],
             ['Rehandling Jobs','works.index','fas fa-list', null],
-            ['Road Routes','routes.index','fas fa-road', null],
+            // Road Routes moved to Trips > Route Planning (see below).
             ['Teams','teams.index','fas fa-users', $any([$all(['isSuperAdmin'])])],
             ['Trip Rates','rates.index','fas fa-list', $any([$all(['inFinance']), $all(['isSuperAdmin'])])],
             ['Trip Types','trip_types.index','fas fa-road', null],
@@ -1928,6 +1928,8 @@ class MenuRegistrySeeder extends Seeder
                 $all(['isNotDriver']),
             ])
         ]);
+        // Road routes (was Trip Master > Road Routes), sits above Manage Trips.
+        $upsertSub($m, ['name'=>'Route Planning','slug'=>'route-planning','icon'=>'fas fa-road','route_name'=>'routes.index','sort_order'=>15]);
         $upsertSub($m, ['name'=>'Manage Trips','slug'=>'manage-trips','icon'=>'fas fa-list','route_name'=>'trips.index','sort_order'=>20]);
         // Road legs from the client's freight instance (Gonyeti Instance Link, role transport).
         $upsertSub($m, ['name'=>'Trip Requests','slug'=>'trip-requests','icon'=>'fas fa-inbox','route_name'=>'trip_requests.index','sort_order'=>25,

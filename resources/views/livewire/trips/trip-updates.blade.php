@@ -71,7 +71,7 @@
                             <p class="mb-1 mt-2">{{ $update->description }}</p>
                         @endif
                         <small class="text-muted">
-                            Logged by {{ $update->user?->name ?? 'Unknown User' }}
+                            Logged by {{ $update->user?->name ?? (\Illuminate\Support\Str::startsWith((string) $update->description, 'Automatic:') ? 'System (vehicle tracking)' : 'Unknown User') }}
                         </small>
                     </div>
                 </div>

@@ -51,10 +51,7 @@
 @endsection
 
 @section('extra-js')
-    <script>
-    $(document).ready( function () {
-        $('#truck_stopsTable').DataTable();
-    } );
-    </script>
+    {{-- No DataTable on #truck_stopsTable: it's grouped by route (colspan header rows,
+         which DataTables can't handle) and Livewire re-renders it; search is built in. --}}
 @endsection
 

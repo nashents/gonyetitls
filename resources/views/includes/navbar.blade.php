@@ -299,7 +299,7 @@
                                 @endif
                             </a>
 
-                           @php $useTall = (($reminders?->count() + $expired_reminders?->count() + $mileage_reminders?->count() + min(($freight_reminders ?? collect())->count(), 15) + ($document_handovers ?? collect())->count()) > 10); @endphp
+                           @php $useTall = (($reminders?->count() + $expired_reminders?->count() + $mileage_reminders?->count() + min(($freight_reminders ?? collect())->count(), 15) + ($document_handovers ?? collect())->count() + ($trip_location_alerts ?? collect())->count()) > 10); @endphp
 
                             <ul class="dropdown-menu" style="{{ $useTall ? "overflow-x:auto; height:400px;" : "" }}">
                                 <li style="margin: 10px">
@@ -307,6 +307,25 @@
                                         <li><a href="{{ route('reminders.index') }}"><i class="fa fa-plus-square-o"></i> New Reminder</a></li>
                                     </center>
                                 </li>
+
+                                @if (isset($trip_location_alerts) && $trip_location_alerts->count() > 0)
+                                    <div class="clearfix"></div>
+                                    <li role="separator" class="divider"></li>
+                                    <li><a href="{{ route('trips.index') }}"><strong style="color:gray">Trip Location Alerts (24h)</strong></a></li>
+                                    @foreach ($trip_location_alerts as $alert)
+                                        <li>
+                                            <a href="{{ route('trips.show', $alert->trip_id) }}">
+                                                <i class="fa {{ $alert->icon }}" style="color: #2471a3"></i>
+                                                {{ $alert->trip?->horse?->registration_number ?? $alert->trip?->vehicle?->registration_number ?? 'Truck' }}
+                                                at {{ $alert->type_label }} {{ $alert->point_name }}
+                                                @if ($alert->status_to)
+                                                    <span class="label label-info">&rarr; {{ $alert->status_to }}</span>
+                                                @endif
+                                                <small class="text-muted">(Trip {{ $alert->trip?->trip_number ?? $alert->trip_id }}, {{ $alert->arrived_at?->diffForHumans() }})</small>
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                @endif
 
                                 @if (isset($document_handovers) && $document_handovers->count() > 0)
                                     <div class="clearfix"></div>

@@ -49,6 +49,14 @@ return [
 
     // Live odometer → horses/trailers/vehicles.mileage, triggered by web traffic
     // (no cron). See App\Services\Fleet\FleetMileageSyncService.
+    // Trip location alerts (route points / borders / milestones) - TripGeofenceService.
+    'trip_geofence' => [
+        'enabled'          => env('TRIP_GEOFENCE_ENABLED', true),
+        'interval_minutes' => env('TRIP_GEOFENCE_MINUTES', 5),
+        // Move trips Started->Loading Point, Loaded->InTransit, ->Offloading Point on arrival.
+        'auto_status'      => env('TRIP_GEOFENCE_AUTO_STATUS', true),
+    ],
+
     'fleet_mileage_sync' => [
         'enabled'          => env('FLEET_MILEAGE_SYNC_ENABLED', true),
         'interval_minutes' => env('FLEET_MILEAGE_SYNC_MINUTES', 10),

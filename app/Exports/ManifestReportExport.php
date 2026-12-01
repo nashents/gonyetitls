@@ -31,10 +31,18 @@ use PhpOffice\PhpSpreadsheet\Style\Fill;
  * and running totals. Reuses TripsReportExport's filters/search/date range
  * (query()), logo and generated/filters line, but not its summary metrics.
  *
+ * Columns run loading date -> loading details, then offloading date ->
+ * offloading readings, each followed by its gain/loss against loading.
+ * OrderQty = truck capacity for the trip's cargo (fleet Capacities).
+ *
  * VAT comes from the trip's invoice lines (customer) and Transporter Payment
- * bill lines (transporter); allowable/chargeable loss is on meter @20.
- * Fuel: Amt = cost, Retail Amt = what the transporter is charged (deducted
- * from Net Payable, cost when no retail total).
+ * bill lines (transporter); allowable/chargeable loss is on meter @20, with
+ * the allowance cell holding the fraction (0.003) formatted as a percent
+ * (0.30%), and rates from LossRateService.
+ * Fuel: Amt = cost, Retail Amt = what the transporter is charged (cost when
+ * no retail total). Total Expenses = fuel retail + chargeable loss amount +
+ * other transporter expenses; Net Payable = transporter freight incl VAT
+ * less Total Expenses.
  */
 class ManifestReportExport extends TripsReportExport
 {
@@ -104,6 +112,11 @@ class ManifestReportExport extends TripsReportExport
             'toDestination.country',
             'customer',
             'company',
+            // Full row: the parent's 'cargo:id,name,...' drops the loss allowance/rate columns
+            'cargo',
+            'trailers.capacities',
+            'horse.capacities',
+            'vehicle.capacities',
         ]);
     }
 
@@ -160,11 +173,13 @@ class ManifestReportExport extends TripsReportExport
                     'amount' => is_numeric($amount) ? (float) $amount : 0.0,
                 ];
             });
-        $totalExpenses = round($expenses->sum('amount'), 2);
+        // Total expenses charged to the transporter = fuel (retail) + chargeable losses + any other transporter expenses
+        $totalExpenses = round($fuelAmount + (float) $chargeableLossAmount + $expenses->sum('amount'), 2);
 
         $transporterIncl = round($transporterFreight + $transporterVat, 2);
         $customerIncl = round($customerFreight + $customerVat, 2);
-        $netPayable = round($transporterIncl - $fuelAmount - $totalExpenses - (float) $chargeableLossAmount, 2);
+        // What is paid to the transporter after deducting the total expenses
+        $netPayable = round($transporterIncl - $totalExpenses, 2);
 
         $this->cumulativeTransporter += $netPayable;
         $this->cumulativeCustomer += $customerIncl;
@@ -179,7 +194,7 @@ class ManifestReportExport extends TripsReportExport
             $orders->pluck('custom_ref')->filter()->implode(', '),
             $deals->pluck('deal_number')->filter()->implode(', '),
             $deals->pluck('reference')->filter()->implode(', '),
-            $orders->map(fn ($order) => $this->orderQuantity($order))->filter()->implode(', '),
+            $this->truckCapacity($trip),
             $this->formatDate($loadedDate ?: $trip->start_date, 'M Y'),
             $trip->customer->name ?? '',
             $pod->document_number ?? '',
@@ -187,30 +202,37 @@ class ManifestReportExport extends TripsReportExport
             $trip->cargo->name ?? '',
             $trip->transporter->name ?? '',
             trim(($trip->driver->employee->name ?? '') . ' ' . ($trip->driver->employee->surname ?? '')),
+            $trip->trip_status,
+            $this->mileage($trip),
+            $this->durationDays($loadedDate, $offloadedDate),
+
+            // Loading: date, then where, then what was loaded
+            $this->formatDate($loadedDate, 'd M Y H:i'),
             $this->places($trip->trip_origins, $trip->fromDestination),
             $this->points($trip->trip_origins, 'loading_point', $trip->loading_point),
-            $this->formatDate($loadedDate, 'd M Y H:i'),
-            $this->places($trip->trip_destinations, $trip->toDestination),
-            $this->points($trip->trip_destinations, 'offloading_point', $trip->offloading_point),
-            $this->formatDate($offloadedDate, 'd M Y H:i'),
-            $this->durationDays($loadedDate, $offloadedDate),
-            $this->mileage($trip),
-            $trip->trip_status,
             $litres['loaded_litreage'],
             $litres['loaded_litreage_at_20'],
             $litres['loaded_dip_litreage'],
             $litres['loaded_dip_litreage_at_20'],
-            $litres['shoretank_litreage_at_20'],
-            $loss($litres['loaded_litreage_at_20'], $litres['shoretank_litreage_at_20']),
+
+            // Offloading: date, then where, then each reading beside its gain/loss vs loading
+            $this->formatDate($offloadedDate, 'd M Y H:i'),
+            $this->places($trip->trip_destinations, $trip->toDestination),
+            $this->points($trip->trip_destinations, 'offloading_point', $trip->offloading_point),
             $litres['offloaded_litreage'],
-            $litres['offloaded_litreage_at_20'],
             $loss($litres['loaded_litreage'], $litres['offloaded_litreage']),
+            $litres['offloaded_litreage_at_20'],
             $meterLossAt20,
             $litres['offloaded_dip_litreage'],
-            $litres['offloaded_dip_litreage_at_20'],
             $loss($litres['loaded_dip_litreage'], $litres['offloaded_dip_litreage']),
+            $litres['offloaded_dip_litreage_at_20'],
             $loss($litres['loaded_dip_litreage_at_20'], $litres['offloaded_dip_litreage_at_20']),
-            $allowablePct,
+            $litres['shoretank_litreage_at_20'],
+            // Shoretank loss = loaded @20 (meter) less the shoretank result
+            $loss($litres['loaded_litreage_at_20'], $litres['shoretank_litreage_at_20']),
+
+            // Cell holds the fraction (0.003) used in the calculations; formatted as a percent (0.30%)
+            is_null($allowablePct) ? null : round($allowablePct / 100, 6),
             $trip->chargeableLossRate(),
             $allowableLoss,
             $chargeableLoss,
@@ -224,6 +246,8 @@ class ManifestReportExport extends TripsReportExport
             $customerVat,
             $customerIncl,
             $fuels->pluck('order_number')->implode("\n"),
+            // Fuel order Reference = the order book number
+            $fuels->map(fn ($fuel) => $fuel->reference ?: '-')->implode("\n"),
             $fuels->map(fn ($fuel) => $fuel->quantity)->implode("\n"),
             $fuels->map(fn ($fuel) => $fuel->unit_price)->implode("\n"),
             $fuels->map(fn ($fuel) => $fuel->transporter_price)->implode("\n"),
@@ -241,18 +265,19 @@ class ManifestReportExport extends TripsReportExport
     public function headings(): array
     {
         return [
-            'Equipment', 'Trailer(s)', 'Order#', 'OrderRef#', 'Deal#', 'DealRef#', 'OrderQty', 'Month',
-            'Customer', 'POD#', 'Trip#', 'Cargo', 'Transporter', 'Driver', 'From', 'LoadingPoint(s)',
-            'LoadingDate', 'To', 'Offloading Point(s)', 'OffloadingDate', 'Duration', 'Mileage', 'Trip Status',
+            'Horse Reg', 'Trailer(s)', 'Order#', 'OrderRef#', 'Deal#', 'SCT Number', 'OrderQty (Truck Capacity)', 'Month',
+            'Customer', 'POD#', 'Trip#', 'Cargo', 'Transporter', 'Driver', 'Trip Status', 'Mileage', 'Duration',
+            'LoadingDate', 'From', 'LoadingPoint(s)',
             'LP Litreage @ Ambient (M)', 'LP Litreage @ 20 (M)', 'LP Litreage @ Ambient (D)', 'LP Litreage @ 20 (D)',
-            'Shoretank @ 20', 'Shoretank @ 20 loss',
-            'OP Litreage @Ambient (M)', 'OP Litreage @ 20 (M)', 'Gain/Loss @ Ambient (M)', 'Gain/Loss @ 20 (M)',
-            'OP Litreage @ Ambient (D)', 'OP Litreage @ 20 (D)', 'Gain/Loss @ Ambient (D)', 'Gain/Loss @ 20 (D)',
+            'OffloadingDate', 'To', 'Offloading Point(s)',
+            'OP Litreage @ Ambient (M)', 'Gain/Loss @ Ambient (M)', 'OP Litreage @ 20 (M)', 'Gain/Loss @ 20 (M)',
+            'OP Litreage @ Ambient (D)', 'Gain/Loss @ Ambient (D)', 'OP Litreage @ 20 (D)', 'Gain/Loss @ 20 (D)',
+            'Shoretank @ 20', 'Shoretank Loss (LP @ 20 (M) less Shoretank)',
             'Allowable Loss %', 'Chargeable Loss Rate', 'Allowable Loss', 'Chargeable Loss', 'Chargeable Loss Amt',
             'Transporter Rate', 'Transporter Freight(Excl VAT)', 'Transporter VAT', 'Transporter Freight(Incl VAT)',
             'Customer Rate', 'Customer Freight (Excl VAT)', 'Customer Freight VAT', 'Customer Freight (Incl VAT)',
-            'FuelOrder#', 'FuelOrder Qty', 'FuelOrder Rate', 'FuelOrder Retail Rate', 'FuelOrderAmt', 'FuelOrder Retail Amt',
-            'Expenses', 'Total Expenses', 'Net Payable (Transporter)',
+            'FuelOrder#', 'FuelOrder Book#', 'FuelOrder Qty', 'FuelOrder Rate', 'FuelOrder Retail Rate', 'FuelOrderAmt', 'FuelOrder Retail Amt',
+            'Other Expenses', 'Total Expenses (Fuel + Chargeable Loss + Other)', 'Net Payable (Transporter)',
             'CummulativeAmt Transporter', 'CummulativeAmt Customer', 'Invoice#',
         ];
     }
@@ -297,7 +322,13 @@ class ManifestReportExport extends TripsReportExport
                     'alignment' => ['wrapText' => true, 'vertical' => Alignment::VERTICAL_CENTER],
                     'borders' => ['allBorders' => ['borderStyle' => Border::BORDER_THIN]],
                 ]);
-                $sheet->getStyle("AB{$h}:AK{$h}")->getFill()->getStartColor()->setRGB('FFFF00');
+                // Loading block, offloading block (each reading beside its loss), loss terms, freight
+                $sheet->getStyle("R{$h}:X{$h}")->getFill()->getStartColor()->setRGB('DDEBF7');
+                $sheet->getStyle("Y{$h}:AK{$h}")->getFill()->getStartColor()->setRGB('FFFF00');
+                foreach (['AC', 'AE', 'AG', 'AI', 'AK'] as $lossColumn) {
+                    $sheet->getStyle("{$lossColumn}{$h}")->getFill()->getStartColor()->setRGB('F8CBAD');
+                }
+                $sheet->getStyle("AL{$h}:AP{$h}")->getFill()->getStartColor()->setRGB('F8CBAD');
                 $sheet->getStyle("AQ{$h}:AX{$h}")->getFill()->getStartColor()->setRGB('C5E0B4');
 
                 if ($lastRow > $h) {
@@ -305,13 +336,15 @@ class ManifestReportExport extends TripsReportExport
                         'font' => ['size' => 10],
                         'alignment' => ['wrapText' => true, 'vertical' => Alignment::VERTICAL_TOP],
                     ]);
-                    $sheet->getStyle("X{$first}:AK{$lastRow}")->getNumberFormat()->setFormatCode('#,##0.000');
-                    $sheet->getStyle("AL{$first}:AL{$lastRow}")->getNumberFormat()->setFormatCode('0.00');
-                    $sheet->getStyle("AM{$first}:AM{$lastRow}")->getNumberFormat()->setFormatCode('#,##0.0000');
+                    $sheet->getStyle("G{$first}:G{$lastRow}")->getNumberFormat()->setFormatCode('#,##0');
+                    $sheet->getStyle("U{$first}:X{$lastRow}")->getNumberFormat()->setFormatCode('#,##0.000');
+                    $sheet->getStyle("AB{$first}:AK{$lastRow}")->getNumberFormat()->setFormatCode('#,##0.000');
+                    $sheet->getStyle("AL{$first}:AL{$lastRow}")->getNumberFormat()->setFormatCode('0.00##%');
+                    $sheet->getStyle("AM{$first}:AM{$lastRow}")->getNumberFormat()->setFormatCode('#,##0.00##');
                     $sheet->getStyle("AN{$first}:AO{$lastRow}")->getNumberFormat()->setFormatCode('#,##0.000');
                     $sheet->getStyle("AP{$first}:AX{$lastRow}")->getNumberFormat()->setFormatCode('#,##0.00');
-                    $sheet->getStyle("BC{$first}:BD{$lastRow}")->getNumberFormat()->setFormatCode('#,##0.00');
-                    $sheet->getStyle("BF{$first}:BI{$lastRow}")->getNumberFormat()->setFormatCode('#,##0.00');
+                    $sheet->getStyle("BD{$first}:BE{$lastRow}")->getNumberFormat()->setFormatCode('#,##0.00');
+                    $sheet->getStyle("BG{$first}:BJ{$lastRow}")->getNumberFormat()->setFormatCode('#,##0.00');
                 }
 
                 $sheet->freezePane('A' . $first);
@@ -379,15 +412,35 @@ class ManifestReportExport extends TripsReportExport
         return is_numeric($fuel->amount) ? (float) $fuel->amount : 0.0;
     }
 
-    private function orderQuantity($order): string
+    /**
+     * Truck capacity for the trip's cargo (fleet Capacities per cargo): the
+     * trailers' capacities summed, else the horse's / rigid vehicle's. Null
+     * when no capacity is captured for that cargo.
+     */
+    private function truckCapacity($trip): ?float
     {
-        foreach (['litreage' => 'L', 'weight' => 'T', 'quantity' => ''] as $field => $unit) {
-            if (is_numeric($order->$field) && $order->$field > 0) {
-                return rtrim(rtrim(number_format((float) $order->$field, 2, '.', ''), '0'), '.') . ($unit ? " {$unit}" : '');
+        if (! $trip->cargo_id) {
+            return null;
+        }
+
+        $forCargo = fn ($capacities) => $capacities
+            ->where('cargo_id', $trip->cargo_id)
+            ->map(fn ($capacity) => (float) str_replace([',', ' '], '', (string) $capacity->capacity))
+            ->filter(fn ($value) => $value > 0);
+
+        $trailers = $trip->trailers->flatMap(fn ($trailer) => $forCargo($trailer->capacities));
+        if ($trailers->isNotEmpty()) {
+            return $trailers->sum();
+        }
+
+        foreach ([$trip->horse, $trip->vehicle] as $unit) {
+            $own = $unit ? $forCargo($unit->capacities) : collect();
+            if ($own->isNotEmpty()) {
+                return $own->sum();
             }
         }
 
-        return '';
+        return null;
     }
 
     /** Unique "Country City" of the trip's points, else the header destination. */

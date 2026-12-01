@@ -240,6 +240,7 @@
                                    <option value="Freight Job Authorization">Freight Job Authorization</option>
                                    <option value="Freight Reminders">Freight Reminders</option>
                                    <option value="Trip Authorization">Trip Authorization</option>
+                                   <option value="Trip Location Alerts">Trip Location Alerts</option>
                                </select>
                                @error('category') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -357,6 +358,7 @@
                                     <option value="Freight Job Authorization">Freight Job Authorization</option>
                                     <option value="Freight Reminders">Freight Reminders</option>
                                     <option value="Trip Authorization">Trip Authorization</option>
+                                   <option value="Trip Location Alerts">Trip Location Alerts</option>
                                 </select>
                                 @error('category') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>

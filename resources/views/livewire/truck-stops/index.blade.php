@@ -16,58 +16,64 @@
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
 
-                            <table id="truck_stopsTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
+                            {{-- Grouped by route: every route is listed, so routes with no stops stand out. --}}
+                            <div class="row" style="margin-bottom:10px">
+                                <div class="col-md-6">
+                                    @if ($missingCount)
+                                        <span class="badge bg-danger" style="font-size:13px"><i class="fa fa-exclamation-triangle"></i> {{ $missingCount }} route(s) with no truck stops</span>
+                                    @else
+                                        <span class="badge bg-success" style="font-size:13px"><i class="fa fa-check"></i> Every route has truck stops</span>
+                                    @endif
+                                    <label style="margin-left:15px; font-weight:normal">
+                                        <input type="checkbox" wire:model="onlyMissing"> Only routes missing stops
+                                    </label>
+                                </div>
+                                <div class="col-md-3 col-md-offset-3" style="float:right">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search route or stop...">
+                                </div>
+                            </div>
+                            <table id="truck_stopsTable" class="table table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Name
-                                    </th>
-                                    <th class="th-sm">Route
-                                    </th>
-                                    <th class="th-sm">Rating
-                                    </th>
-                                    <th class="th-sm">Assessment Expires
-                                    </th>
-                                    <th class="th-sm">Status
-                                    </th>
-                                    <th class="th-sm">Action
-                                    </th>
+                                    <th class="th-sm">Name</th>
+                                    <th class="th-sm">Contacts</th>
+                                    <th class="th-sm">Rating</th>
+                                    <th class="th-sm">Assessment Expires</th>
+                                    <th class="th-sm">Status</th>
+                                    <th class="th-sm">Action</th>
                                   </tr>
                                 </thead>
-                                @if ($truck_stops->count()>0)
                                 <tbody>
-                                    @foreach ($truck_stops as $truck_stop)
-                                  <tr wire:key="{{ 'ce0604-38-' . ($loop->parent?->index ?? 'r') . '-' . $loop->index . '-' . ($truck_stop->id ?? '') }}">
-                                    <td>{{ucfirst($truck_stop->name)}}</td>
-                                    <td>{{ucfirst($truck_stop->route ? $truck_stop->route->name : "")}}</td>
-                                    <td>{{$truck_stop->rating}}</td>
-                                    <td>
-                                        @if ($truck_stop->expiry_date >= now()->toDateTimeString())
-                                        <span class="badge bg-success">{{$truck_stop->expiry_date}}</span>
-                                        @else
-                                        <span class="badge bg-danger">{{$truck_stop->expiry_date}}</span>        
-                                        @endif
-                                    </td>
-                                    <td><span class="badge bg-{{$truck_stop->status == 1 ? "success" : "danger"}}">{{$truck_stop->status == 1 ? "Active" : "Inactive"}}</span></td>
-                                    <td class="w-10 line-height-35 table-dropdown">
-                                        <div class="dropdown">
-                                            <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                <i class="fa fa-bars"></i>
-                                                <span class="caret"></span>
-                                            </button>
-                                            <ul class="dropdown-menu">
-                                                <li><a href="{{ route('truck_stops.show',$truck_stop->id) }}"  ><i class="fa fa-eye color-default"></i> View</a></li>
-                                                <li><a href="#"  wire:click="edit({{$truck_stop->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#truck_stopDeleteModal{{ $truck_stop->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
-                                            </ul>
-                                        </div>
-                                        @include('truck_stops.delete')
-                                </td>
-                                  </tr>
-                                  @endforeach
+                                    @forelse ($routeGroups as $group)
+                                        <tr wire:key="route-{{ $group->id }}" style="background:{{ $group->truck_stops->isEmpty() ? '#fdecea' : '#eef3f8' }}">
+                                            <td colspan="6">
+                                                <strong><i class="fa fa-road"></i> {{ ucfirst($group->name) }}</strong>
+                                                @if ($group->truck_stops->isEmpty())
+                                                    <span class="badge bg-danger">No truck stops</span>
+                                                @else
+                                                    <span class="badge bg-info">{{ $group->truck_stops->count() }} {{ \Illuminate\Support\Str::plural('stop', $group->truck_stops->count()) }}</span>
+                                                @endif
+                                                <a href="#" wire:click.prevent="addStopFor({{ $group->id }})" class="btn btn-xs btn-success" style="float:right" title="Add a truck stop to this route"><i class="fa fa-plus"></i> Stop</a>
+                                            </td>
+                                        </tr>
+                                        @foreach ($group->truck_stops as $truck_stop)
+                                            @include('livewire.truck-stops.partials.stop-row')
+                                        @endforeach
+                                    @empty
+                                        <tr>
+                                            <td colspan="6" class="text-center text-muted" style="padding:10px">No routes found ....</td>
+                                        </tr>
+                                    @endforelse
+
+                                    @if ($unassignedStops->count())
+                                        <tr style="background:#fff4e5">
+                                            <td colspan="6"><strong><i class="fa fa-question-circle"></i> No route / route deleted</strong> <span class="badge bg-warning">{{ $unassignedStops->count() }}</span></td>
+                                        </tr>
+                                        @foreach ($unassignedStops as $truck_stop)
+                                            @include('livewire.truck-stops.partials.stop-row')
+                                        @endforeach
+                                    @endif
                                 </tbody>
-                                @else
-                                    <img style="padding-left: 35%; padding-top:7%; width:100% height:100%" src="{{asset('images/nodata.png')}}" alt="">
-                                 @endif
                               </table>
 
                             <!-- /.col-md-12 -->
@@ -292,5 +298,63 @@
 
 
 
+    {{-- Quick add contact (Contacts column "+") --}}
+    <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="stopContactModal" tabindex="-1" role="dialog" aria-labelledby="stopContactLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="stopContactLabel"><i class="fa fa-user-plus"></i> Add Contact @if ($contact_truck_stop_name) to {{ $contact_truck_stop_name }} @endif <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                </div>
+                <form wire:submit.prevent="storeContact()">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Name<span class="required" style="color: red">*</span></label>
+                                    <input type="text" class="form-control" wire:model.defer="contact_name" placeholder="Name" required>
+                                    @error('contact_name') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Surname</label>
+                                    <input type="text" class="form-control" wire:model.defer="contact_surname" placeholder="Surname">
+                                    @error('contact_surname') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="text" class="form-control" wire:model.defer="contact_phonenumber" placeholder="Phone number">
+                                    @error('contact_phonenumber') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" class="form-control" wire:model.defer="contact_email" placeholder="Email">
+                                    @error('contact_email') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Department / Role</label>
+                            <input type="text" class="form-control" wire:model.defer="contact_department" placeholder="e.g. Manager, Security">
+                            @error('contact_department') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                        </div>
+                        <small class="text-muted">Phone number or email is required.</small>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="storeContact"><i class="fa fa-save"></i>Save</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
 

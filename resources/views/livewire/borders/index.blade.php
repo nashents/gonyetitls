@@ -33,6 +33,8 @@
                                     </th>
                                     <th class="th-sm">Name
                                     </th>
+                                    <th class="th-sm" title="Coordinates used for Trip Location Alerts">Location
+                                    </th>
                                     <th class="th-sm">Action
                                     </th>
                                   </tr>
@@ -47,6 +49,14 @@
                                     <td>{{$country_a ? $country_a->name : ""}}</td>
                                     <td>{{$country_b ? $country_b->name : ""}}</td>
                                     <td>{{ucfirst($border->name)}}</td>
+                                    <td>
+                                        @if ($border->hasCoordinates())
+                                            <a href="https://www.google.com/maps?q={{ $border->lat }},{{ $border->long }}" target="_blank"><i class="fa fa-map-marker"></i> {{ $border->lat }}, {{ $border->long }}</a>
+                                            <br><small class="text-muted">Alert radius {{ number_format($border->radius_m ?: \App\Services\Trips\TripGeofenceService::DEFAULT_RADIUS['border']) }} m</small>
+                                        @else
+                                            <span class="badge bg-warning">No coordinates</span>
+                                        @endif
+                                    </td>
                                     <td class="w-10 line-height-35 table-dropdown">
                                         <div class="dropdown">
                                             <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -63,7 +73,7 @@
                                   </tr>
                                   @empty
                                   <tr>
-                                    <td colspan="4">
+                                    <td colspan="5">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
                                             No Borders Found ....
                                         </div>
@@ -156,6 +166,7 @@
                         <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Name" required />
                         @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
+                    @include('partials.map-location-fields', ['searchId' => 'autocomplete', 'defaultRadius' => \App\Services\Trips\TripGeofenceService::DEFAULT_RADIUS['border']])
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
@@ -209,6 +220,7 @@
                         <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Name" required />
                         @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
+                    @include('partials.map-location-fields', ['searchId' => 'autocomplete-edit', 'defaultRadius' => \App\Services\Trips\TripGeofenceService::DEFAULT_RADIUS['border']])
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
@@ -224,5 +236,7 @@
 
 
 
+    @push('custom-scripts')
+    @include('partials.google-places-autocomplete')
+    @endpush
 </div>
-

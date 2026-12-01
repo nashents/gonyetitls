@@ -71,6 +71,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 use App\Http\Livewire\Concerns\HandlesTripTrailerLinks;
+use App\Http\Livewire\Concerns\HandlesMissingTripRoute;
 use App\Http\Livewire\Concerns\ValidatesUniqueReference;
 use Livewire\WithFileUploads;
 // use Illuminate\Support\Facades\Session;
@@ -82,6 +83,7 @@ class Create extends Component
     use WithFileUploads;
     use ResolvesSageIntegration;
     use HandlesTripTrailerLinks;
+    use HandlesMissingTripRoute;
     use ValidatesUniqueReference;
     public $trip_id;
     public $with_quotation = False;
@@ -793,6 +795,7 @@ class Create extends Component
     {
         if (!is_null($id)) {
             $this->truck_stops = TruckStop::where('route_id', $id)->orderBy('name', 'asc')->get();
+            $this->prefillClearingAgentsFromRoute($id);
 
             $route_expenses = RouteExpense::where('route_id', $id)->get();
 
@@ -817,7 +820,8 @@ class Create extends Component
                     $this->expense_currency_id[$id] = $route_expense->currency_id;
                     $this->payment_method_id[$id] = $route_expense->payment_method_id;
                     $this->amount[$id] = $route_expense->amount;
-                    $this->expense_vendor_id[$id] = $lastTripExpense->vendor_id ?? null;
+                    // Route's preset vendor wins; else fall back to the last vendor used for this expense.
+                    $this->expense_vendor_id[$id] = $route_expense->vendor_id ?: ($lastTripExpense->vendor_id ?? null);
 
                     // Optional: handle exchange rate & converted amount if relevant
                     if ($route_expense->currency_id != ($this->company->currency_id ?? null)) {
@@ -3626,8 +3630,14 @@ class Create extends Component
         $this->autoMatchTransporterRate();
     }
 
+
     public function updatedSelectedFrom($id)
     {
+        if (!is_null($id) && !is_null($this->selectedTo)) {
+            $this->routes = Route::where('status',1)->where('from',$id)
+                                ->where('to',$this->selectedTo)->orderBy('name','asc')->get();
+        }
+
         if (!is_null($id) ) {
             if (isset($this->loading_point_id) && isset($this->offloading_point_id)) {
                 $this->calculateDistance($this->loading_point_id, $this->offloading_point_id,"loading_points");

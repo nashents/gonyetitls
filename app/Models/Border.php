@@ -28,5 +28,15 @@ class Border extends Model implements Auditable
         'name',
         'country_a',
         'country_b',
+        'location',
+        'lat',
+        'long',
+        'radius_m',
     ];
+
+    /** Has usable coordinates for trip geofence alerts. */
+    public function hasCoordinates(): bool
+    {
+        return is_numeric($this->lat) && is_numeric($this->long);
+    }
 }

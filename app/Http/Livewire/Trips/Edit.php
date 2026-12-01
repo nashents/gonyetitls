@@ -65,6 +65,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Livewire\Component;
 use App\Http\Livewire\Concerns\HandlesTripTrailerLinks;
+use App\Http\Livewire\Concerns\HandlesMissingTripRoute;
 use App\Http\Livewire\Concerns\ValidatesUniqueReference;
 use Livewire\WithFileUploads;
 
@@ -73,6 +74,7 @@ class Edit extends Component
     use CalculatesTripDistance;
     use WithFileUploads;
     use HandlesTripTrailerLinks;
+    use HandlesMissingTripRoute;
     use ResolvesSageIntegration;
     use ValidatesUniqueReference;
     use \App\Http\Livewire\Concerns\ConfirmsFuelFundingReversal;
@@ -776,6 +778,11 @@ class Edit extends Component
 
     public function updatedSelectedFrom($id)
     {
+        if (!is_null($id) && !is_null($this->selectedTo)) {
+            $this->routes = Route::where('status',1)->where('from',$id)
+                                ->where('to',$this->selectedTo)->orderBy('name','asc')->get();
+        }
+
         if (!is_null($id) ) {
             if (isset($this->loading_point_id) && isset($this->offloading_point_id)) {
                 $this->calculateDistance($this->loading_point_id, $this->offloading_point_id,"loading_points");
@@ -817,6 +824,7 @@ class Edit extends Component
     {
         if (!is_null($route)) {
             $this->truck_stops = TruckStop::where('route_id',$route)->latest()->get();
+            $this->prefillClearingAgentsFromRoute($route);
         }
     }
     public function updatedSelectedCargo($id)
@@ -2053,6 +2061,9 @@ class Edit extends Component
             $trip->trailers()->detach();
             $trip->trailers()->sync($this->selectedTrailerIds());
             $this->saveTrailerLinkIfRequested();
+        } elseif (!$this->with_trailer) {
+            // "With Trailer" unticked - the trip runs without one.
+            $trip->trailers()->detach();
         }
         // Borders and clearing agents are independent lists; blank picks are ignored
         // and deselecting everything clears the list.

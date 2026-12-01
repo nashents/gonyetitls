@@ -89,6 +89,13 @@ class Kernel extends ConsoleKernel
         ->everyTenMinutes()
         ->withoutOverlapping()
         ->onOneServer();
+
+        // Trip location alerts (also triggered by web traffic via the
+        // CheckTripGeofences middleware, for installs without a cron).
+        $schedule->command('trips:check-geofences')
+        ->everyFiveMinutes()
+        ->withoutOverlapping()
+        ->onOneServer();
     }
 
     /**

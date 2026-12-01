@@ -24,4 +24,26 @@ class RouteExpense extends Model implements Auditable
     public function payment_method(){
         return $this->belongsTo('App\Models\PaymentMethod');
     }
+    public function vendor(){
+        return $this->belongsTo('App\Models\Vendor');
+    }
+
+    /**
+     * Amount in the base (reporting) currency: native when in base / no currency,
+     * amount x exchange_rate when foreign, null when foreign with no rate.
+     */
+    public function getBaseAmountAttribute()
+    {
+        $amount = (float) $this->amount;
+
+        if (!$this->currency_id || \App\Support\BaseCurrencyRate::isBase($this->currency_id)) {
+            return $amount;
+        }
+
+        if ((float) $this->exchange_rate > 0) {
+            return round($amount * (float) $this->exchange_rate, 2);
+        }
+
+        return null;
+    }
 }

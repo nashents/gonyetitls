@@ -98,6 +98,7 @@ class NavbarComposer
                 'reminders_count' => 0,
                 'freight_reminders' => collect(),
                 'document_handovers' => collect(),
+                'trip_location_alerts' => collect(),
             ]);
             return;
         }
@@ -286,11 +287,17 @@ class NavbarComposer
             ->limit(20)
             ->get();
 
+        // Trucks that reached a loading/offloading point, border or route
+        // milestone in the last 24h (TripGeofenceService) - company-scoped.
+        $trip_location_alerts = app(\App\Services\Trips\TripGeofenceService::class)
+            ->forUser($user, $company?->id ?? $scopeCompanyId);
+
         $reminders_count = $reminders->count()
             + $expired_reminders->count()
             + $mileage_reminders->count()
             + $freight_reminders->count()
-            + $document_handovers->count();
+            + $document_handovers->count()
+            + $trip_location_alerts->count();
 
         // Pending "edit authorization" requests (locked trip/bill edits
         // awaiting a decision) - scoped per-user via the service itself
@@ -313,6 +320,7 @@ class NavbarComposer
             'mileage_reminders' => $mileage_reminders,
             'freight_reminders' => $freight_reminders,
             'document_handovers' => $document_handovers,
+            'trip_location_alerts' => $trip_location_alerts,
             'reminders_count' => $reminders_count,
             'isEditAuthorizer' => $isEditAuthorizer,
 

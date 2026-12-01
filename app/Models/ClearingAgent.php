@@ -24,6 +24,9 @@ class ClearingAgent extends Model implements Auditable
     public function borders(){
         return $this->belongsToMany('App\Models\Border');
     }
+    public function routes(){
+        return $this->belongsToMany('App\Models\Route')->withTimestamps();
+    }
 
     protected $fillable = [
         'user_id',

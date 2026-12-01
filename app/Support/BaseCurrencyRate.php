@@ -112,6 +112,29 @@ class BaseCurrencyRate
         return $currencyId && $base && (int) $currencyId === (int) $base;
     }
 
+    /** Reporting currency id of $companyId (or of the logged-in user's company). */
+    public static function baseId($companyId = null)
+    {
+        return self::baseFor($companyId);
+    }
+
+    /**
+     * Active, unexpired predefined rate (foreign -> base) from the Exchange Rates table, or null.
+     * Same lookup Trip Create uses.
+     */
+    public static function predefinedRate($currencyId)
+    {
+        if (! $currencyId) {
+            return null;
+        }
+
+        return \App\Models\ExchangeRate::where('currency_id', $currencyId)
+            ->where('status', 1)
+            ->where('expiry', '>', \Carbon\Carbon::today())
+            ->latest('id')
+            ->value('exchange_rate');
+    }
+
     private static function baseCurrencyFor(Model $model)
     {
         return self::baseFor($model->getAttribute('company_id'));

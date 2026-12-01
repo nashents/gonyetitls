@@ -6,6 +6,7 @@ use App\Models\Border;
 use App\Models\Country;
 use Livewire\Component;
 use Livewire\WithPagination;
+use App\Http\Livewire\Concerns\HandlesMapLocation;
 use Maatwebsite\Excel\Excel;
 use App\Exports\BordersExport;
 use App\Models\Destination;
@@ -15,6 +16,22 @@ use Illuminate\Support\Facades\Session;
 class Index extends Component
 {
     use WithPagination;
+    use HandlesMapLocation;
+
+    // Location + coordinates: trucks on active trips crossing this border raise a
+    // Trip Location Alert (TripGeofenceService). place_search only feeds the
+    // Places box, so a picked place never overwrites the border name.
+    protected $listeners = ["setLocationData"];
+    public $location;
+    public $lat;
+    public $long;
+    public $radius_m;
+    public $place_search;
+
+    protected function mapNameField(): string
+    {
+        return "place_search";
+    }
 
     protected $paginationTheme = 'bootstrap';
 
@@ -65,15 +82,37 @@ class Index extends Component
         $this->country_a = '';
         $this->country_b = '';
         $this->name = '';
+        $this->location = null;
+        $this->lat = null;
+        $this->long = null;
+        $this->radius_m = null;
+        $this->place_search = null;
+    }
+
+    private function validateCoordinates(): void
+    {
+        $this->validate($this->mapCoordinateRules() + ['radius_m' => 'nullable|integer|min:100|max:50000']);
+    }
+
+    private function coordinateValues(): array
+    {
+        return [
+            'location' => $this->location ?: null,
+            'lat' => is_numeric($this->lat) ? $this->lat : null,
+            'long' => is_numeric($this->long) ? $this->long : null,
+            'radius_m' => $this->radius_m ?: null,
+        ];
     }
 
     public function store(){
+        $this->validateCoordinates();
         try{
         $border = new Border;
         $border->user_id = Auth::user()->id;
         $border->name = $this->name;
         $border->country_a = $this->country_a;
         $border->country_b = $this->country_b;
+        $border->fill($this->coordinateValues());
         $border->save();
 
         $this->dispatchBrowserEvent('hide-borderModal');
@@ -101,6 +140,12 @@ class Index extends Component
     $this->country_a = $border->country_a;
     $this->country_b = $border->country_b;
     $this->border_id = $border->id;
+    $this->location = $border->location;
+    $this->lat = $border->lat;
+    $this->long = $border->long;
+    $this->radius_m = $border->radius_m;
+    $this->place_search = null;
+    $this->resetErrorBag();
     $this->dispatchBrowserEvent('show-borderEditModal');
 
     }
@@ -109,6 +154,7 @@ class Index extends Component
     public function update()
     {
         if ($this->border_id) {
+            $this->validateCoordinates();
             try{
             $border = Border::find($this->border_id);
             $border->update([
@@ -116,7 +162,7 @@ class Index extends Component
                 'name' => $this->name,
                 'country_a' => $this->country_a,
                 'country_b' => $this->country_b,
-            ]);
+            ] + $this->coordinateValues());
 
             $this->dispatchBrowserEvent('hide-borderEditModal');
             $this->resetInputFields();

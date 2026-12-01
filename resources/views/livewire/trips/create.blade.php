@@ -1694,7 +1694,7 @@
                                         @endif
                                     </div>
                                     <div class="col-md-3">
-                                        @if (!isset($with_trailer))
+                                        {{-- Always shown, so an auto-picked trailer can be dropped for a trailer-less trip --}}
                                             <div class="row">
                                                 <div class="mb-10">
                                                     <input type="checkbox" wire:model.debounce.300ms="with_trailer"   class="line-style" />
@@ -1702,7 +1702,6 @@
                                                     @error('with_trailer') <span class="text-danger error">{{ $message }}</span>@enderror
                                                 </div>
                                             </div>
-                                        @endif
                                        
                                         @if ($with_trailer == True)
                                         @include('livewire.trips.partials.trailer-lines')
@@ -1856,6 +1855,7 @@
                                             </select>
                                             @error('selectedRoute') <span class="text-danger error">{{ $message }}</span>@enderror
                                             <small>  <a href="{{ route('routes.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Route</a></small> <a href="#" wire:click.prevent="refresh('routes')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                                            @include('livewire.trips.partials.missing-route-alert')
                                         </div>
                                     </div>
                                     <div class="col-md-3">
