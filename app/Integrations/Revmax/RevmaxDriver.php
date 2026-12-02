@@ -91,7 +91,7 @@ class RevmaxDriver implements FiscalDriver
         $payload = $this->receipt($document, 'FiscalInvoice', 1);
         $payload['referenceNumber'] = '';
         $payload['receiptNotes']    = $document['reference']
-            ? "Invoice {$document['number']} — Ref {$document['reference']}"
+            ? "Invoice {$document['number']} - Ref {$document['reference']}"
             : "Invoice {$document['number']}";
 
         return $this->submit('/SubmitReceipt', $payload, $document['number']);
@@ -400,7 +400,7 @@ class RevmaxDriver implements FiscalDriver
             . (! empty($status['fiscalDayClosingErrorCode']) ? " ({$status['fiscalDayClosingErrorCode']})" : '') . '.';
 
         if (stripos((string) $status['fiscalDayStatus'], 'CloseFailed') !== false) {
-            $text .= ' Try Close Fiscal Day again; if it keeps failing, contact Axis Solutions (Revmax) support — the device certificate or ZIMRA registration may need attention.';
+            $text .= ' Try Close Fiscal Day again; if it keeps failing, contact Axis Solutions (Revmax) support - the device certificate or ZIMRA registration may need attention.';
         }
 
         return $text;
@@ -456,8 +456,8 @@ class RevmaxDriver implements FiscalDriver
         if (! is_array($body)) {
             $text  = trim((string) $response->body());
             $error = match ($response->status()) {
-                401     => 'Revmax rejected the request — check the email and password (this web service requires a login).',
-                404     => "Revmax endpoint not found ({$path}) — check the base URL.",
+                401     => 'Revmax rejected the request - check the email and password (this web service requires a login).',
+                404     => "Revmax endpoint not found ({$path}) - check the base URL.",
                 default => $text !== '' ? Str::limit($text, 300) : "Revmax request failed (HTTP {$response->status()}).",
             };
             Log::error("Revmax [{$method} {$path}] HTTP {$response->status()}: {$error}");

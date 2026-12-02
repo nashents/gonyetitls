@@ -188,7 +188,7 @@
                                                                 <small class="text-muted">(±{{ $user->last_login_accuracy }}m)</small>
                                                             </a>
                                                         @else
-                                                            {{ $user->last_login_address ?? '—' }}
+                                                            {{ $user->last_login_address ?? '-' }}
                                                     @endif
                                                 </td>
                                                 <td class="w-10 line-height-35 table-dropdown">

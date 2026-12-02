@@ -26,7 +26,7 @@ class StaleAdvanceInvoicesMail extends Mailable implements ShouldQueue
 
     public function build()
     {
-        $mail = $this->subject('Unrecognized Advance Invoices — ' . $this->invoices->count() . ' outstanding')
+        $mail = $this->subject('Unrecognized Advance Invoices - ' . $this->invoices->count() . ' outstanding')
             ->view('emails.stale_advance_invoices');
 
         if ($this->company && $this->company->noreply) {

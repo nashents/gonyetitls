@@ -36,7 +36,7 @@
         $unit = trim(optional(optional($fuel->asset->product)->brand)->name.' '.optional($fuel->asset->product)->name);
     } else {
         $unitLabel = 'Unit';
-        $unit = $fuel->type ?: '—';
+        $unit = $fuel->type ?: '-';
     }
 
     $fuelType = $fuel->container ? $fuel->container->fuel_type : $fuel->fuel_type;
@@ -81,7 +81,7 @@
           <p><strong>Truck: {{ $source_horse->identifier_label }}</strong></p>
           <p>Truck-to-truck transfer</p>
         @else
-          <p>—</p>
+          <p>-</p>
         @endif
       </section>
 
@@ -89,7 +89,7 @@
         <h3>{{ $unitLabel }} &amp; Driver</h3>
         <div class="kv">
           <div class="k">{{ $unitLabel }}</div><div class="v"><strong>{{ $unit }}</strong></div>
-          <div class="k">Driver</div><div class="v">{{ $driver ? $driver->name.' '.$driver->surname : '—' }}</div>
+          <div class="k">Driver</div><div class="v">{{ $driver ? $driver->name.' '.$driver->surname : '-' }}</div>
           @if ($fuel->odometer)
             <div class="k">Mileage</div><div class="v">{{ $fuel->odometer }}</div>
           @endif
@@ -111,8 +111,8 @@
       <tbody>
         <tr>
           <td class="order">{{ $fuel->order_number }}</td>
-          <td>{{ $fuelType ?: '—' }}</td>
-          <td class="right"><strong>{{ $fuel->quantity ? (float) $fuel->quantity.' L' : '—' }}</strong></td>
+          <td>{{ $fuelType ?: '-' }}</td>
+          <td class="right"><strong>{{ $fuel->quantity ? (float) $fuel->quantity.' L' : '-' }}</strong></td>
           <td class="center">{{ $fuel->is_full_tank ? 'Yes' : 'No' }}</td>
         </tr>
       </tbody>
@@ -145,7 +145,7 @@
     </section>
 
     <footer class="footer">
-      <div>{{ ucfirst($company->name) }} — Fuel Order {{ $fuel->order_number }}</div>
+      <div>{{ ucfirst($company->name) }} - Fuel Order {{ $fuel->order_number }}</div>
       <div>Generated: <span id="printTimestamp">{{ now()->format('Y-m-d H:i') }}</span></div>
     </footer>
   </section>

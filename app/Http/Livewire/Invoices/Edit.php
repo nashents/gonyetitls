@@ -766,7 +766,7 @@ class Edit extends Component
         $ref  = $transport_order->transport_order_number ? ('Transport Order ' . $transport_order->transport_order_number) : 'Transport Order';
         $body = $transport_order->cargo_details ?: (optional($transport_order->cargo)->name ?? '');
 
-        return trim($ref . ($body !== '' ? ' — ' . $body : ''));
+        return trim($ref . ($body !== '' ? ' - ' . $body : ''));
     }
 
     public function updatedselectedCurrentProduct($id, $key){
@@ -1307,7 +1307,7 @@ class Edit extends Component
                 ->exists();
 
             if ($lockedElsewhere) {
-                $this->addError($field, "Trip #{$trip->trip_number} is already part of another approved invoice — its freight cannot be overwritten from this invoice.");
+                $this->addError($field, "Trip #{$trip->trip_number} is already part of another approved invoice - its freight cannot be overwritten from this invoice.");
                 $safe = false;
             }
         }

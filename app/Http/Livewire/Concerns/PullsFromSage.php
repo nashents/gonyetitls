@@ -33,7 +33,7 @@ trait PullsFromSage
 
         $this->dispatchBrowserEvent('alert', [
             'type'    => 'success',
-            'message' => ucfirst($label) . ' import from Sage queued — records will appear shortly.',
+            'message' => ucfirst($label) . ' import from Sage queued - records will appear shortly.',
         ]);
     }
 }

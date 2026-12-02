@@ -203,7 +203,7 @@ class SageJobCardService
 
         $sourceDocId = $this->mappingExternalId('job_card', $ticket->id);
         if (! $sourceDocId) {
-            return $this->fail($mapping, $entity, $ticket, 'The job card is not synced to Sage yet — nothing to ' . trim($refPrefix, '-') . '.', IntegrationMapping::STATUS_REQUIRES_ATTENTION);
+            return $this->fail($mapping, $entity, $ticket, 'The job card is not synced to Sage yet - nothing to ' . trim($refPrefix, '-') . '.', IntegrationMapping::STATUS_REQUIRES_ATTENTION);
         }
 
         $mapping->last_attempted_at = now();

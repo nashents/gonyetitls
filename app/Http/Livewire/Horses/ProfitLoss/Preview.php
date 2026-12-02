@@ -197,7 +197,7 @@ class Preview extends Component
     {
         $map = [];
         foreach ($items as $it) {
-            $key = $it['account_name'] ?? '—';
+            $key = $it['account_name'] ?? '-';
             $map[$key] = ($map[$key] ?? 0) + (float)($it['amount'] ?? 0);
         }
 
@@ -311,7 +311,7 @@ class Preview extends Component
                 'date'            => $billDate,
                 'bill_number'     => $bill?->bill_number ?? '',
                 'trip_ref'        => $bill?->trip?->trip_number ?? ($bill?->trip_id ? ('Trip #'.$bill->trip_id) : ''),
-                'account_name'    => $be->account?->name ?? '—',
+                'account_name'    => $be->account?->name ?? '-',
                 'account_type_name' => $be->account?->account_type?->name ?? 'Uncategorized',
                 'item_name'       => $this->resolveBillExpenseName($be),
                 'expense_currency'=> $this->currencyLabel($bill?->currency, (float) ($be->subtotal_incl ?: $be->subtotal)),

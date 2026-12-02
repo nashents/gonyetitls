@@ -145,7 +145,7 @@
                                 'currencyName'    => $currencyName,
                                 'currencySymbol'  => $currencySymbol,
                                 'caption'         => 'Transport Order: '.($transport_order?->reference ?? "Order #{$tto->id}"),
-                                'lossCaption'     => 'Transport Order: '.($transport_order?->reference ?? "Order #{$tto->id}").' — Loss Details',
+                                'lossCaption'     => 'Transport Order: '.($transport_order?->reference ?? "Order #{$tto->id}").' - Loss Details',
                                 'trip'            => $trip,
                             ])
                         @endif

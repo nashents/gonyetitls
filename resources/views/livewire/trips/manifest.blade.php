@@ -438,8 +438,8 @@
 
       {{-- ===== Sign-off ===== --}}
       <section class="signatures">
-        <div class="sig label-only"><div class="label">Custom Stamp — Entry</div></div>
-        <div class="sig label-only"><div class="label">Custom Stamp — Exit</div></div>
+        <div class="sig label-only"><div class="label">Custom Stamp - Entry</div></div>
+        <div class="sig label-only"><div class="label">Custom Stamp - Exit</div></div>
         <div class="sig label-only"><div class="label">Report No(s)</div></div>
         <div class="sig">
           <div class="label">Driver (Name &amp; Sign)</div>

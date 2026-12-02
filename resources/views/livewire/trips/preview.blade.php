@@ -106,7 +106,7 @@
         <div class="v mono">{{$trip->trip_number}}{{$trip->trip_ref ? '/'.$trip->trip_ref : ''}}</div>
 
         <div class="k">Trip Type</div>
-        <div class="v">{{$trip->trip_type?->name ?? '—'}}</div>
+        <div class="v">{{$trip->trip_type?->name ?? '-'}}</div>
 
         @if($trip->manifest_number)
         <div class="k">Manifest #</div><div class="v mono">{{$trip->manifest_number}}</div>
@@ -125,7 +125,7 @@
         @endif
 
         <div class="k">Transporter</div>
-        <div class="v">{{$trip->transporter?->name ?? '—'}}</div>
+        <div class="v">{{$trip->transporter?->name ?? '-'}}</div>
 
         @if(isset($trip->broker))
         <div class="k">Broker</div><div class="v">{{$trip->broker->name}}</div>
@@ -205,18 +205,18 @@
           @php $to = $tto->transport_order; @endphp
           <tr>
             <td class="center">{{$loop->iteration}}</td>
-            <td class="mono">{{$to?->order_number ?? '—'}}</td>
-            <td>{{$to?->customer?->name ?? '—'}}</td>
-            <td>{{$to?->cargo?->name ?? $to?->cargo_description ?? '—'}}</td>
-            <td class="right">{{$to?->weight ? $to->weight.' T' : '—'}}</td>
-            <td class="right">{{$to?->quantity ? $to->quantity.' '.($to->measurement ?? '') : '—'}}</td>
+            <td class="mono">{{$to?->order_number ?? '-'}}</td>
+            <td>{{$to?->customer?->name ?? '-'}}</td>
+            <td>{{$to?->cargo?->name ?? $to?->cargo_description ?? '-'}}</td>
+            <td class="right">{{$to?->weight ? $to->weight.' T' : '-'}}</td>
+            <td class="right">{{$to?->quantity ? $to->quantity.' '.($to->measurement ?? '') : '-'}}</td>
             <td>
               @php $fD = $to?->fromDestination; @endphp
-              {{$fD ? optional($fD->country)->name.' '.$fD->city : '—'}}
+              {{$fD ? optional($fD->country)->name.' '.$fD->city : '-'}}
             </td>
             <td>
               @php $tD = $to?->toDestination; @endphp
-              {{$tD ? optional($tD->country)->name.' '.$tD->city : '—'}}
+              {{$tD ? optional($tD->country)->name.' '.$tD->city : '-'}}
             </td>
           </tr>
           @endforeach
@@ -238,7 +238,7 @@
               {{$trip->horse->registration_number}}
             </div>
             <div class="k">Fleet #</div>
-            <div class="v">{{$trip->horse->fleet_number ?? '—'}}</div>
+            <div class="v">{{$trip->horse->fleet_number ?? '-'}}</div>
           @elseif($trip->vehicle)
             <div class="k">Vehicle</div>
             <div class="v">
@@ -263,11 +263,11 @@
         <div class="kv">
           <div class="k">Driver Name</div>
           <div class="v">
-            {{$trip->driver?->employee?->name ?? '—'}} {{$trip->driver?->employee?->surname ?? ''}}
+            {{$trip->driver?->employee?->name ?? '-'}} {{$trip->driver?->employee?->surname ?? ''}}
           </div>
 
           <div class="k">ID Number</div>
-          <div class="v">{{$trip->driver?->employee?->idnumber ?? '—'}}</div>
+          <div class="v">{{$trip->driver?->employee?->idnumber ?? '-'}}</div>
 
           @if($trip->driver?->license_number)
           <div class="k">License #</div>
@@ -304,10 +304,10 @@
         @endphp
 
         <div class="k">Origin</div>
-        <div class="v">{{$fromDest ? optional($fromDest->country)->name.' '.$fromDest->city : '—'}}</div>
+        <div class="v">{{$fromDest ? optional($fromDest->country)->name.' '.$fromDest->city : '-'}}</div>
 
         <div class="k">Destination</div>
-        <div class="v">{{$toDest ? optional($toDest->country)->name.' '.$toDest->city : '—'}}</div>
+        <div class="v">{{$toDest ? optional($toDest->country)->name.' '.$toDest->city : '-'}}</div>
 
         @if($trip->loading_point)
         <div class="k">Loading Point</div><div class="v">{{$trip->loading_point->name}}</div>
@@ -403,9 +403,9 @@
             <td class="center">{{$loop->iteration}}</td>
             <td class="mono">{{$fuel->order_number}}</td>
             <td>{{$fuel->fillup == 1 ? 'Initial' : 'Top-up'}}</td>
-            <td>{{$fuel->container?->name ?? '—'}}</td>
-            <td>{{$fuel->container?->fuel_type ?? '—'}}</td>
-            <td class="right">{{$fuel->quantity ? $fuel->quantity.'L' : '—'}}</td>
+            <td>{{$fuel->container?->name ?? '-'}}</td>
+            <td>{{$fuel->container?->fuel_type ?? '-'}}</td>
+            <td class="right">{{$fuel->quantity ? $fuel->quantity.'L' : '-'}}</td>
           </tr>
           @endforeach
         </tbody>
@@ -433,10 +433,10 @@
           @php $wLoss = ($dn->loaded_weight > 0 && $dn->offloaded_weight > 0) ? $dn->loaded_weight - $dn->offloaded_weight : null; @endphp
           <tr>
             <td>Weight (Tons)</td>
-            <td class="right">{{$trip->weight ?? '—'}}</td>
-            <td class="right">{{$dn->loaded_weight ?? '—'}}</td>
-            <td class="right">{{$dn->offloaded_weight ?? '—'}}</td>
-            <td class="right">@isset($wLoss)<span class="{{$wLoss > 0 ? 'loss' : ''}}">{{$wLoss}}</span>@else —@endisset</td>
+            <td class="right">{{$trip->weight ?? '-'}}</td>
+            <td class="right">{{$dn->loaded_weight ?? '-'}}</td>
+            <td class="right">{{$dn->offloaded_weight ?? '-'}}</td>
+            <td class="right">@isset($wLoss)<span class="{{$wLoss > 0 ? 'loss' : ''}}">{{$wLoss}}</span>@else -@endisset</td>
           </tr>
           @endif
 
@@ -444,10 +444,10 @@
           @php $qLoss = ($dn->loaded_quantity > 0 && $dn->offloaded_quantity > 0) ? $dn->loaded_quantity - $dn->offloaded_quantity : null; @endphp
           <tr>
             <td>Quantity ({{$trip->measurement}})</td>
-            <td class="right">{{$trip->quantity ?? '—'}}</td>
-            <td class="right">{{$dn->loaded_quantity ?? '—'}}</td>
-            <td class="right">{{$dn->offloaded_quantity ?? '—'}}</td>
-            <td class="right">@isset($qLoss)<span class="{{$qLoss > 0 ? 'loss' : ''}}">{{$qLoss}}</span>@else —@endisset</td>
+            <td class="right">{{$trip->quantity ?? '-'}}</td>
+            <td class="right">{{$dn->loaded_quantity ?? '-'}}</td>
+            <td class="right">{{$dn->offloaded_quantity ?? '-'}}</td>
+            <td class="right">@isset($qLoss)<span class="{{$qLoss > 0 ? 'loss' : ''}}">{{$qLoss}}</span>@else -@endisset</td>
           </tr>
           @endif
 
@@ -455,10 +455,10 @@
           @php $lLoss = ($dn->loaded_litreage > 0 && $dn->offloaded_litreage > 0) ? $dn->loaded_litreage - $dn->offloaded_litreage : null; @endphp
           <tr>
             <td>Litreage Ambient ({{$trip->measurement}})</td>
-            <td class="right">{{$trip->litreage ?? '—'}}</td>
-            <td class="right">{{$dn->loaded_litreage ?? '—'}}</td>
-            <td class="right">{{$dn->offloaded_litreage ?? '—'}}</td>
-            <td class="right">@isset($lLoss)<span class="{{$lLoss > 0 ? 'loss' : ''}}">{{$lLoss}}</span>@else —@endisset</td>
+            <td class="right">{{$trip->litreage ?? '-'}}</td>
+            <td class="right">{{$dn->loaded_litreage ?? '-'}}</td>
+            <td class="right">{{$dn->offloaded_litreage ?? '-'}}</td>
+            <td class="right">@isset($lLoss)<span class="{{$lLoss > 0 ? 'loss' : ''}}">{{$lLoss}}</span>@else -@endisset</td>
           </tr>
           @endif
 
@@ -466,10 +466,10 @@
           @php $l20Loss = ($dn->loaded_litreage_at_20 > 0 && $dn->offloaded_litreage_at_20 > 0) ? $dn->loaded_litreage_at_20 - $dn->offloaded_litreage_at_20 : null; @endphp
           <tr>
             <td>Litreage @ 20°C ({{$trip->measurement}})</td>
-            <td class="right">{{$trip->litreage_at_20 ?? '—'}}</td>
-            <td class="right">{{$dn->loaded_litreage_at_20 ?? '—'}}</td>
-            <td class="right">{{$dn->offloaded_litreage_at_20 ?? '—'}}</td>
-            <td class="right">@isset($l20Loss)<span class="{{$l20Loss > 0 ? 'loss' : ''}}">{{$l20Loss}}</span>@else —@endisset</td>
+            <td class="right">{{$trip->litreage_at_20 ?? '-'}}</td>
+            <td class="right">{{$dn->loaded_litreage_at_20 ?? '-'}}</td>
+            <td class="right">{{$dn->offloaded_litreage_at_20 ?? '-'}}</td>
+            <td class="right">@isset($l20Loss)<span class="{{$l20Loss > 0 ? 'loss' : ''}}">{{$l20Loss}}</span>@else -@endisset</td>
           </tr>
           @endif
 
@@ -480,10 +480,10 @@
           @endphp
           <tr>
             <td>Freight ({{$trip->currency?->name}})</td>
-            <td class="right">—</td>
+            <td class="right">-</td>
             <td class="right">{{$sym}}{{number_format($dn->loaded_freight, 2)}}</td>
             <td class="right">{{$sym}}{{number_format($dn->offloaded_freight, 2)}}</td>
-            <td class="right">@isset($fLoss)<span class="{{$fLoss > 0 ? 'loss' : ''}}">{{$sym}}{{number_format($fLoss, 2)}}</span>@else —@endisset</td>
+            <td class="right">@isset($fLoss)<span class="{{$fLoss > 0 ? 'loss' : ''}}">{{$sym}}{{number_format($fLoss, 2)}}</span>@else -@endisset</td>
           </tr>
           @endif
 
@@ -513,14 +513,14 @@
             $isAllowance = $tripExpense->allowance_id && $tripExpense->allowance;
             $typeLabel   = $isAllowance ? 'Allowance' : 'Expense';
             $typeClass   = $isAllowance ? 'planned' : '';
-            $description = $isAllowance ? ($tripExpense->allowance->name ?? '—') : ($tripExpense->expense?->name ?? '—');
+            $description = $isAllowance ? ($tripExpense->allowance->name ?? '-') : ($tripExpense->expense?->name ?? '-');
           @endphp
           <tr>
             <td class="center">{{$loop->iteration}}</td>
             <td><span class="tag {{$typeClass}}">{{$typeLabel}}</span></td>
             <td>{{$description}}</td>
-            <td>{{$tripExpense->currency?->name ?? '—'}}</td>
-            <td>{{$tripExpense->payment_method?->name ?? '—'}}</td>
+            <td>{{$tripExpense->currency?->name ?? '-'}}</td>
+            <td>{{$tripExpense->payment_method?->name ?? '-'}}</td>
             <td class="right">{{$tripExpense->currency?->symbol}}{{number_format($tripExpense->amount, 2)}}</td>
           </tr>
           @endforeach
@@ -567,11 +567,11 @@
       <h3>Authorization</h3>
       <div class="kv" style="grid-template-columns: 140px 1fr 140px 1fr 140px 1fr;">
         <div class="k">Checked By</div>
-        <div class="v">{{$trip->user?->employee?->name ?? '—'}} {{$trip->user?->employee?->surname ?? ''}}</div>
+        <div class="v">{{$trip->user?->employee?->name ?? '-'}} {{$trip->user?->employee?->surname ?? ''}}</div>
 
         <div class="k">Authorized By</div>
         <div class="v">
-          {{$authorizer?->employee?->name ?? ($authorizer?->name ?? '—')}}
+          {{$authorizer?->employee?->name ?? ($authorizer?->name ?? '-')}}
           {{$authorizer?->employee?->surname ?? ''}}
         </div>
 
@@ -595,7 +595,7 @@
 
     <!-- ===== Footer ===== -->
     <footer class="footer" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:12px; color:var(--muted);">
-      <div>{{ucfirst($company->name)}} — Trip Sheet for {{$trip->trip_number}}</div>
+      <div>{{ucfirst($company->name)}} - Trip Sheet for {{$trip->trip_number}}</div>
       <div>Generated: <span id="printTimestamp" data-field="generated.at"></span></div>
     </footer>
 

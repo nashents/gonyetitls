@@ -716,7 +716,7 @@ class Index extends Component
         }
 
         if ($errors) {
-            throw ValidationException::withMessages($errors + ['fleet_readings' => 'Fix the highlighted readings — nothing was saved.']);
+            throw ValidationException::withMessages($errors + ['fleet_readings' => 'Fix the highlighted readings - nothing was saved.']);
         }
 
         DB::transaction(function () use ($units, $updates) {

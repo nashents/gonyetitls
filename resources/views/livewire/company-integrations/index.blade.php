@@ -375,7 +375,7 @@
                             @if (! empty($readiness['webhook_url']))
                                 <p class="mb-0"><strong>Webhook URL for the API key:</strong> <code>{{ $readiness['webhook_url'] }}</code>
                                     @unless (str_starts_with($readiness['webhook_url'], 'https://'))
-                                        <br><small class="text-warning">Fiscal Harmony only accepts HTTPS — set this from a server with SSL.</small>
+                                        <br><small class="text-warning">Fiscal Harmony only accepts HTTPS - set this from a server with SSL.</small>
                                     @endunless
                                 </p>
                             @endif

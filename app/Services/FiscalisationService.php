@@ -230,13 +230,13 @@ class FiscalisationService
                     'response_payload' => $outcome['raw'],
                 ]);
 
-                return $this->result('error', "{$error} — correct the document and retry.");
+                return $this->result('error', "{$error} - correct the document and retry.");
 
             case 'not_found':
                 if ($doc->isApproved()) {
                     return $this->result('warning', "{$providerName} has no record of this " . strtolower($label) . ', but it is recorded here as fiscalised.');
                 }
-                $doc->update(['success' => false, 'error_message' => "{$providerName} has no record of this document — submit it again."]);
+                $doc->update(['success' => false, 'error_message' => "{$providerName} has no record of this document - submit it again."]);
 
                 return $this->result('error', "{$providerName} has no record of this " . strtolower($label) . '. Submit it again.');
 
@@ -426,7 +426,7 @@ class FiscalisationService
         }
 
         return $missing
-            ? 'Cannot fiscalise — every line needs a tax and an HS code: ' . implode('; ', $missing) . '.'
+            ? 'Cannot fiscalise - every line needs a tax and an HS code: ' . implode('; ', $missing) . '.'
             : null;
     }
 

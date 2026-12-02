@@ -562,7 +562,7 @@
                                                             <input type="text" class="form-control" wire:model.debounce.300ms="manifest_number" placeholder="Enter Manifest Number" @if($sage_integration_active) disabled @endif>
                                                             @error('manifest_number') <span class="text-danger error">{{ $message }}</span> @enderror
                                                             @if($sage_integration_active)
-                                                                <small class="text-muted">Locked while the Sage integration is active — this number becomes the Sage Project ID and cannot be changed here.</small>
+                                                                <small class="text-muted">Locked while the Sage integration is active - this number becomes the Sage Project ID and cannot be changed here.</small>
                                                             @endif
                                                         </div>
                                                     @endif
@@ -1774,7 +1774,7 @@
                                                             <option value="">Select Option</option>
                                                             <option value="Customer">Customer</option>
                                                             <option value="Self">Self</option>
-                                                            <option value="Transporter">Transporter</option>
+                                                            @unless ($this->companyFleet)<option value="Transporter">Transporter</option>@endunless
                                                         </select>
                                                         @error('allowance_category.'.$value) <span class="text-danger error">{{ $message }}</span>@enderror
                                                     </div>
@@ -2270,7 +2270,7 @@
                                                                             <select class="form-control" wire:model="expense_funded_by.{{ $id }}">
                                                                                 <option value="0">Company</option>
                                                                                 <option value="1">Customer</option>
-                                                                                <option value="2">Transporter (record only)</option>
+                                                                                @unless ($this->companyFleet)<option value="2">Transporter (record only)</option>@endunless
                                                                             </select>
                                                                             @if (($expense_funded_by[$id] ?? '0') === '1')
                                                                                 <small class="text-muted">No supplier bill - credited to the trip customer.</small>
@@ -2287,7 +2287,7 @@
                                                                                 <option value="">Select Category</option>
                                                                                 <option value="Customer">Customer</option>
                                                                                 <option value="Self">Self</option>
-                                                                                <option value="Transporter">Transporter</option>
+                                                                                @unless ($this->companyFleet)<option value="Transporter">Transporter</option>@endunless
                                                                             </select>
                                                                             @if ((($expense_funded_by[$id] ?? '0') === '2'))
                                                                                 <small class="text-muted">Set to Transporter - Funded By is Transporter.</small>
@@ -2451,7 +2451,7 @@
                                             <option value="">Select Category</option>
                                            <option value="Customer">Customer</option>
                                            <option value="Self">Self</option>
-                                           <option value="Transporter">Transporter</option>
+                                           @unless ($this->companyFleet)<option value="Transporter">Transporter</option>@endunless
                                         </select>
                                         @error('fuel_category') <span class="text-danger error">{{ $message }}</span>@enderror
                                     </div>
@@ -2652,7 +2652,7 @@
                                             <option value="">Select Category</option>
                                             <option value="Customer">Customer</option>
                                             <option value="Self">Self</option>
-                                            <option value="Transporter">Transporter</option>
+                                            @unless ($this->companyFleet)<option value="Transporter">Transporter</option>@endunless
                                         </select>
                                         @error('fuel_category') <span class="text-danger error">{{ $message }}</span>@enderror
                                     </div>

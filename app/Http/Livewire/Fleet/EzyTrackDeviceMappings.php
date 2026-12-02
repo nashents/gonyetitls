@@ -201,7 +201,7 @@ class EzyTrackDeviceMappings extends Component
 
         $message = $matched . ' device(s) mapped successfully.';
         if (! empty($skipped)) {
-            $message .= ' ' . count($skipped) . ' row(s) skipped — check the app log for details (row numbers + reasons).';
+            $message .= ' ' . count($skipped) . ' row(s) skipped - check the app log for details (row numbers + reasons).';
             Log::warning('EzyTrackDeviceMappingsImport: rows skipped', ['skipped' => $skipped]);
         }
 

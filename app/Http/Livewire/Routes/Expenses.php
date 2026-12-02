@@ -121,7 +121,7 @@ class Expenses extends Component
     ];
 
     private function resetInputFields(){
-        // route_id is fixed for this component (set in mount) — never clear it.
+        // route_id is fixed for this component (set in mount), never clear it.
         $this->expense_id = Null;
         $this->currency_id = Null;
         $this->exchange_rate = Null;

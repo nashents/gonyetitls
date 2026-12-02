@@ -47,7 +47,7 @@
 
           <dt>Linked Job Card</dt>
           <dd class="mono" data-field="dispatch.ticket">
-            {{$dispatch->ticket ? $dispatch->ticket->ticket_number : '—'}}
+            {{$dispatch->ticket ? $dispatch->ticket->ticket_number : '-'}}
           </dd>
 
           <dt>Date</dt>
@@ -97,12 +97,12 @@
 
           <div class="k">Branch</div>
           <div class="v" data-field="dispatch.branch">
-            {{$dispatch->branch ? $dispatch->branch->name : '—'}}
+            {{$dispatch->branch ? $dispatch->branch->name : '-'}}
           </div>
 
           <div class="k">Currency</div>
           <div class="v" data-field="dispatch.currency">
-            {{$dispatch->currency ? $dispatch->currency->name : '—'}}
+            {{$dispatch->currency ? $dispatch->currency->name : '-'}}
           </div>
         </div>
       </div>
@@ -149,7 +149,7 @@
               <td class="center" data-field="item.index">{{$loop->iteration}}</td>
               <td data-field="item.product">
                 @if ($item->stock_number)<strong>{{ $item->stock_number }}</strong> @endif
-                {{$item->product ? $item->product->name : '—'}}
+                {{$item->product ? $item->product->name : '-'}}
               </td>
               <td class="right" data-field="item.qty">{{$item->qty}}</td>
               <td class="right" data-field="item.unit_cost">
@@ -183,16 +183,16 @@
 
         <div class="k">Authorized By</div>
         <div class="v" data-field="auth.authorized_by">
-          {{$dispatch->authorizedBy ? $dispatch->authorizedBy->name : '—'}} {{$dispatch->authorizedBy ? $dispatch->authorizedBy->surname : ''}}
+          {{$dispatch->authorizedBy ? $dispatch->authorizedBy->name : '-'}} {{$dispatch->authorizedBy ? $dispatch->authorizedBy->surname : ''}}
         </div>
 
         <div class="k">Authorization Date</div>
         <div class="v" data-field="auth.date">
-          {{$dispatch->authorization_date ? \Carbon\Carbon::parse($dispatch->authorization_date)->format('d M Y') : '—'}}
+          {{$dispatch->authorization_date ? \Carbon\Carbon::parse($dispatch->authorization_date)->format('d M Y') : '-'}}
         </div>
 
         <div class="k">Comments</div>
-        <div class="v" data-field="auth.comments">{{$dispatch->authorization_comments ?? '—'}}</div>
+        <div class="v" data-field="auth.comments">{{$dispatch->authorization_comments ?? '-'}}</div>
       </div>
     </section>
 

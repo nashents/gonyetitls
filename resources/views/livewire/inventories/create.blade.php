@@ -154,7 +154,7 @@
                                             </div>
                                         @elseif ($source == "Purchase" && $selectedPurchase)
                                             <div class="form-group">
-                                                <label for="country">Product(s) — from this Purchase Order<span class="required" style="color: red">*</span></label>
+                                                <label for="country">Product(s) - from this Purchase Order<span class="required" style="color: red">*</span></label>
                                                 <select wire:model.debounce.300ms="selectedPurchaseProduct.0" class="form-control" required>
                                                     <option value="">Select Product</option>
                                                     @foreach ($purchase_products as $purchase_product)
@@ -174,7 +174,7 @@
                                                 <select wire:model.debounce.300ms="selectedProduct.0" class="form-control" required>
                                                     <option value="">Select Product</option>
                                                     @foreach ($products as $product)
-                                                        <option value="{{$product->id}}" @if($product->department !== $department) disabled title="You can't use this product in {{ $department }} — it's a {{ $product->department }} product." @endif> {{ $product->product_number }} - {{ $product->name }} {{ $product->identification_number ? "(".$product->identification_number.")" : "" }} @if($product->department !== $department)&mdash; {{ ucfirst($product->department) }} product, not usable here @endif</option>
+                                                        <option value="{{$product->id}}" @if($product->department !== $department) disabled title="You can't use this product in {{ $department }} - it's a {{ $product->department }} product." @endif> {{ $product->product_number }} - {{ $product->name }} {{ $product->identification_number ? "(".$product->identification_number.")" : "" }} @if($product->department !== $department)&mdash; {{ ucfirst($product->department) }} product, not usable here @endif</option>
                                                     @endforeach
                                                 </select>
                                                  <small><a href="{{ route('inventory_products.create') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Product</a></small><a href="#" wire:click.prevent="refresh('products')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>  
@@ -293,7 +293,7 @@
                                                     </div>
                                                 @elseif ($source == "Purchase" && $selectedPurchase)
                                                     <div class="form-group">
-                                                        <label for="country">Product(s) — from this Purchase Order<span class="required" style="color: red">*</span></label>
+                                                        <label for="country">Product(s) - from this Purchase Order<span class="required" style="color: red">*</span></label>
                                                         <select wire:model.debounce.300ms="selectedPurchaseProduct.{{$value}}" class="form-control" required>
                                                             <option value="">Select Product</option>
                                                             @foreach ($purchase_products as $purchase_product)
@@ -313,7 +313,7 @@
                                                         <select wire:model.debounce.300ms="selectedProduct.{{$value}}" class="form-control" required>
                                                             <option value="">Select Product</option>
                                                             @foreach ($products as $product)
-                                                                <option value="{{$product->id}}" @if($product->department !== $department) disabled title="You can't use this product in {{ $department }} — it's a {{ $product->department }} product." @endif>{{ $product->product_number }} - {{ $product->name }} {{ $product->identification_number ? "(".$product->identification_number.")" : "" }} @if($product->department !== $department)&mdash; {{ ucfirst($product->department) }} product, not usable here @endif</option>
+                                                                <option value="{{$product->id}}" @if($product->department !== $department) disabled title="You can't use this product in {{ $department }} - it's a {{ $product->department }} product." @endif>{{ $product->product_number }} - {{ $product->name }} {{ $product->identification_number ? "(".$product->identification_number.")" : "" }} @if($product->department !== $department)&mdash; {{ ucfirst($product->department) }} product, not usable here @endif</option>
                                                             @endforeach
                                                         </select>
                                                         <small><a href="{{ route('inventory_products.create') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Product</a></small><a href="#" wire:click.prevent="refresh('products')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>  

@@ -80,7 +80,7 @@ class FanTrackerDriver implements FanTrackerDriverContract
         $hash = $this->ensureHash();
 
         if (! $hash) {
-            return $this->fail(null, 'FanTracker authentication failed — check the login/password/base_url.');
+            return $this->fail(null, 'FanTracker authentication failed - check the login/password/base_url.');
         }
 
         try {

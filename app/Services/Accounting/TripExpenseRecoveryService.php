@@ -53,6 +53,29 @@ class TripExpenseRecoveryService
         return ($company?->transporter_expense_recovery ?? 'deduct') === 'invoice' ? 'invoice' : 'deduct';
     }
 
+    /**
+     * A trip run by the company's fleet (the default transporter).
+     * Its "Transporter" category costs are the company's own (COGS), not a
+     * Transporter Recoverable - recovering them would bill the company to
+     * itself and leave the horse P&L with no COGS (AHA0661, 2026-12-01).
+     */
+    public function isCompanyFleetTrip(?Trip $trip): bool
+    {
+        if (!$trip) {
+            return false;
+        }
+
+        // Unscoped: the company filter must never turn a company cost into a recoverable.
+        $transporterId = $trip->transporter_id ?: ($trip->horse_id
+            ? \App\Models\Horse::withoutGlobalScopes()->whereKey($trip->horse_id)->value('transporter_id')
+            : null);
+        if (!$transporterId) {
+            return false;
+        }
+
+        return (bool) \App\Models\Transporter::withoutGlobalScopes()->find($transporterId)?->isCompanyFleet();
+    }
+
     /** Recorded on the trip only - the transporter's own driver paid. */
     public function isTransporterFunded(TripExpense $tripExpense): bool
     {
@@ -68,7 +91,7 @@ class TripExpenseRecoveryService
         }
 
         return match ($tripExpense->category) {
-            'Transporter' => $this->transporterRecoverable(),
+            'Transporter' => $this->isCompanyFleetTrip($tripExpense->trip) ? null : $this->transporterRecoverable(),
             'Customer' => $this->customerRecoverable(),
             default => null,
         };
@@ -82,6 +105,7 @@ class TripExpenseRecoveryService
     public function customerFundedDebitAccount(TripExpense $tripExpense): ?Account
     {
         return $tripExpense->category === 'Transporter' && !$tripExpense->fuel_id && !$tripExpense->transporter_id
+            && !$this->isCompanyFleetTrip($tripExpense->trip)
             ? $this->transporterRecoverable()
             : null;
     }
@@ -93,6 +117,10 @@ class TripExpenseRecoveryService
      */
     public function transporterDeductions(Trip $trip): Collection
     {
+        if ($this->isCompanyFleetTrip($trip)) {
+            return collect();
+        }
+
         $journal = app(TripExpenseJournalService::class);
 
         return $trip->trip_expenses()->with('expense', 'allowance', 'fuel')->get()
@@ -114,7 +142,8 @@ class TripExpenseRecoveryService
     /** A trip fuel order the transporter must pay back (not customer supplied). */
     public function isTransporterFuel(\App\Models\Fuel $fuel): bool
     {
-        if (!$fuel->trip_id || app(CustomerFuelSupplyService::class)->appliesToFuel($fuel)) {
+        if (!$fuel->trip_id || app(CustomerFuelSupplyService::class)->appliesToFuel($fuel)
+            || $this->isCompanyFleetTrip($fuel->trip)) {
             return false;
         }
 

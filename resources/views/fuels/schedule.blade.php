@@ -50,12 +50,12 @@
     $dates = $all->map(function ($fuel) {
         try { return \Carbon\Carbon::parse($fuel->date); } catch (\Throwable $e) { return null; }
     })->filter()->sort()->values();
-    $dateRange = $dates->isEmpty() ? '—' : ($dates->first()->isSameDay($dates->last())
+    $dateRange = $dates->isEmpty() ? '-' : ($dates->first()->isSameDay($dates->last())
         ? $dates->first()->format('d M Y')
         : $dates->first()->format('d M Y').' – '.$dates->last()->format('d M Y'));
     $stationName = function ($fuel) {
         if ($fuel->container) return $fuel->container->name;
-        return $fuel->source_horse ? 'Truck '.$fuel->source_horse->identifier_label.' (truck-to-truck)' : '—';
+        return $fuel->source_horse ? 'Truck '.$fuel->source_horse->identifier_label.' (truck-to-truck)' : '-';
     };
     $stationNames = $groups->map(fn ($fuels) => $stationName($fuels->first()))->values();
     $multiStation = $groups->count() > 1;
@@ -147,9 +147,9 @@
                 <td class="order">{{ $fuel->order_number }}</td>
                 <td>{{ $formatDate($fuel->date) }}</td>
                 <td>{{ $unit }}</td>
-                <td>{{ $driver ? $driver->name.' '.$driver->surname : '—' }}</td>
+                <td>{{ $driver ? $driver->name.' '.$driver->surname : '-' }}</td>
                 <td>{{ $fuel->container ? $fuel->container->fuel_type : $fuel->fuel_type }}</td>
-                <td class="right"><strong>{{ $fuel->quantity ? (float) $fuel->quantity.' L' : '—' }}</strong></td>
+                <td class="right"><strong>{{ $fuel->quantity ? (float) $fuel->quantity.' L' : '-' }}</strong></td>
                 <td class="center">{{ $fuel->is_full_tank ? 'Yes' : 'No' }}</td>
                 <td class="sign"></td>
               </tr>
@@ -197,7 +197,7 @@
       </section>
 
       <footer class="footer">
-        <div>{{ ucfirst($company->name) }} — Fuel Order Schedule</div>
+        <div>{{ ucfirst($company->name) }} - Fuel Order Schedule</div>
         <div>Generated: {{ now()->format('Y-m-d H:i') }}</div>
       </footer>
     </section>

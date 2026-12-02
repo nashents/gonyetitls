@@ -267,7 +267,7 @@ class Edit extends Component
     {
         $ids = collect($changes)->flatMap(fn ($c) => [$c['leg']->origin_id, $c['leg']->destination_id, $c['origin_id'], $c['destination_id']])->filter()->unique();
         $cities = Destination::whereIn('id', $ids)->pluck('city', 'id');
-        $name = fn ($id) => $id ? ($cities[$id] ?? '?') : '—';
+        $name = fn ($id) => $id ? ($cities[$id] ?? '?') : '-';
 
         return collect($changes)->map(fn ($c) => [
             'shipment' => $c['leg']->shipment?->shipment_number,

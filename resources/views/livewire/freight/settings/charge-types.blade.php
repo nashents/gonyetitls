@@ -87,13 +87,13 @@
                                                     <div class="col-md-4">
                                                         <div class="form-group">
                                                             <label>Clock Starts At <i class="fa fa-lock" title="Fixed by the system"></i></label>
-                                                            <input type="text" class="form-control" value="{{ $stageLabels[$builtInClock['start']] ?? $builtInClock['start'] ?? '—' }}" disabled>
+                                                            <input type="text" class="form-control" value="{{ $stageLabels[$builtInClock['start']] ?? $builtInClock['start'] ?? '-' }}" disabled>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group">
                                                             <label>Clock Stops At <i class="fa fa-lock" title="Fixed by the system"></i></label>
-                                                            <input type="text" class="form-control" value="{{ $stageLabels[$builtInClock['stop']] ?? $builtInClock['stop'] ?? '—' }}" disabled>
+                                                            <input type="text" class="form-control" value="{{ $stageLabels[$builtInClock['stop']] ?? $builtInClock['stop'] ?? '-' }}" disabled>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -154,8 +154,8 @@
                                         <tr wire:key="charge-type-{{ $type->id }}" class="{{ $type->is_active ? '' : 'text-muted' }}">
                                             <td>{{ $type->name }}</td>
                                             <td>{{ $type->description }}</td>
-                                            <td>{{ $type->revenue_account->name ?? '—' }}</td>
-                                            <td>{{ $type->expense_account->name ?? '—' }}</td>
+                                            <td>{{ $type->revenue_account->name ?? '-' }}</td>
+                                            <td>{{ $type->expense_account->name ?? '-' }}</td>
                                             <td>
                                                 @if ($type->isBuiltInFreeTime())
                                                     @php $clock = \App\Services\Freight\PortExposureService::builtInClock($type->exposure_code); @endphp
@@ -164,7 +164,7 @@
                                                 @elseif ($type->hasFreeTime())
                                                     {{ $stageLabels[$type->start_milestone] ?? $type->start_milestone }} → {{ $stageLabels[$type->stop_milestone] ?? $type->stop_milestone }}
                                                 @else
-                                                    —
+                                                    -
                                                 @endif
                                             </td>
                                             <td>{{ $type->freight_costs_count + $type->freight_charges_count }}</td>

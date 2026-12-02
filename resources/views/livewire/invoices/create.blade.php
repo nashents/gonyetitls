@@ -41,7 +41,7 @@
                                             <div class="form-group" style="margin-top:24px">
                                                 @if ($invoice_type === 'advance')
                                                     <small style="color: #806600">
-                                                        <strong>Advance Invoice:</strong> only trips that are <strong>authorized (approved)</strong> and not cancelled will be available to select — the trip does not need to be Offloaded yet. The invoiced amount posts to <strong>Customer Advances</strong> (deferred revenue) until the trip reaches Offloaded, at which point it is automatically reclassified to <strong>Sales</strong>.
+                                                        <strong>Advance Invoice:</strong> only trips that are <strong>authorized (approved)</strong> and not cancelled will be available to select - the trip does not need to be Offloaded yet. The invoiced amount posts to <strong>Customer Advances</strong> (deferred revenue) until the trip reaches Offloaded, at which point it is automatically reclassified to <strong>Sales</strong>.
                                                     </small>
                                                 @else
                                                     <small style="color: green">
@@ -988,7 +988,7 @@
                                                         @foreach ($this->transportOrders as $transport_order)
                                                             <option value="{{ $transport_order->id }}"
                                                                 @if(in_array($transport_order->id, $selectedTransportOrder ?? []) && ($selectedTransportOrder[0] ?? null) != $transport_order->id) disabled @endif>
-                                                                {{ $transport_order->transport_order_number }} {{ $transport_order->customer ? "— ".$transport_order->customer->name : "" }} {{ $transport_order->freight ? "(".number_format($transport_order->freight,2).")" : "" }}
+                                                                {{ $transport_order->transport_order_number }} {{ $transport_order->customer ? "- ".$transport_order->customer->name : "" }} {{ $transport_order->freight ? "(".number_format($transport_order->freight,2).")" : "" }}
                                                             </option>
                                                         @endforeach
                                                     </select>
@@ -1037,7 +1037,7 @@
                                                             @foreach ($this->transportOrders as $transport_order)
                                                                 <option value="{{ $transport_order->id }}"
                                                                     @if(in_array($transport_order->id, $selectedTransportOrder ?? []) && ($selectedTransportOrder[$value] ?? null) != $transport_order->id) disabled @endif>
-                                                                    {{ $transport_order->transport_order_number }} {{ $transport_order->customer ? "— ".$transport_order->customer->name : "" }} {{ $transport_order->freight ? "(".number_format($transport_order->freight,2).")" : "" }}
+                                                                    {{ $transport_order->transport_order_number }} {{ $transport_order->customer ? "- ".$transport_order->customer->name : "" }} {{ $transport_order->freight ? "(".number_format($transport_order->freight,2).")" : "" }}
                                                                 </option>
                                                             @endforeach
                                                         </select>

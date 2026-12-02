@@ -7,7 +7,7 @@
                         <div class="panel-heading">
                             <div class="panel-title">
                                 <h5>
-                                    <i class="fas fa-lock"></i> Module Access — {{ $employee->name }} {{ $employee->surname }}
+                                    <i class="fas fa-lock"></i> Module Access - {{ $employee->name }} {{ $employee->surname }}
                                 </h5>
                             </div>
                         </div>
@@ -17,9 +17,9 @@
                                 Departments:
                                 <strong>{{ $employee->departments->pluck('name')->join(', ') ?: 'None' }}</strong>.
                                 Listed below are only the modules this user can currently see in their sidebar (from their
-                                departments and roles) — modules outside their departments are already hidden and blocked by URL.
+                                departments and roles) - modules outside their departments are already hidden and blocked by URL.
                                 Tick a group or module to <strong>lock this user out of it</strong> as well.
-                                Locked items are hidden from the sidebar and their pages return "403 — no access".
+                                Locked items are hidden from the sidebar and their pages return "403 - no access".
                             </p>
 
                             @if ($groups->isEmpty())

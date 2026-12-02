@@ -8,6 +8,8 @@ use App\Models\TransportOrder;
 use App\Models\TripTransportOrder;
 use App\Services\TripCompletionCascadeService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 
 class TripDeletionService
 {
@@ -178,30 +180,24 @@ class TripDeletionService
                 $trip_expense->delete();
             }
 
-            $trip->requisitions()->delete();
-            $trip->driver_allowances()->delete();
-            $trip->fuels()->delete();
-            $trip->mileages()->delete();
-            $trip->emptyruns()->delete();
-            $trip->breakdown_assignments()->delete();
-            $trip->breakdowns()->delete();
-            $trip->recoveries()->delete();
-            $trip->trip_positions()->delete();
-            $trip->trip_destinations()->delete();
-            $trip->trip_origins()->delete();
-            $trip->trip_locations()->delete();
-            $trip->trip_documents()->delete();
-            $trip->incidents()->delete();
-            $trip->cash_flows()->delete();
-            $trip->receipts()->delete();
-            $trip->invoice_trips()->delete();
-            $trip->trip_statuses()->delete();
-            $trip->edit_authorization_requests()->delete();
-            optional($trip->delivery_note)->delete();
-            optional($trip->trip_return)->delete();
-            optional($trip->gate_pass)->delete();
-            optional($trip->cmr_detail)->delete();
-            optional($trip->commission)->delete();
+            // Older instances' schemas have drifted (e.g. receipts without
+            // trip_id), so a child table that can't link to a trip is skipped.
+            foreach ([
+                'requisitions', 'driver_allowances', 'fuels', 'mileages', 'emptyruns',
+                'breakdown_assignments', 'breakdowns', 'recoveries', 'trip_positions',
+                'trip_destinations', 'trip_origins', 'trip_locations', 'trip_documents',
+                'incidents', 'cash_flows', 'receipts', 'invoice_trips', 'trip_statuses',
+                'edit_authorization_requests',
+            ] as $relation) {
+                if ($this->linksToTrip($trip, $relation)) {
+                    $trip->$relation()->delete();
+                }
+            }
+            foreach (['delivery_note', 'trip_return', 'gate_pass', 'cmr_detail', 'commission'] as $relation) {
+                if ($this->linksToTrip($trip, $relation)) {
+                    optional($trip->$relation)->delete();
+                }
+            }
 
             $trip->trailers()->detach();
             $trip->truck_stops()->detach();
@@ -215,5 +211,24 @@ class TripDeletionService
 
             return $warnings;
         });
+    }
+
+    /** Whether the relation's table exists and has its trip foreign key column. */
+    private function linksToTrip(Trip $trip, string $relation): bool
+    {
+        $query = $trip->$relation();
+        $table = $query->getRelated()->getTable();
+        $column = $query->getForeignKeyName();
+
+        static $known = [];
+        $key = $table . '.' . $column;
+        if (!array_key_exists($key, $known)) {
+            $known[$key] = Schema::hasTable($table) && Schema::hasColumn($table, $column);
+            if (!$known[$key]) {
+                Log::warning("TripDeletionService: skipped {$relation} - {$key} does not exist on this database.");
+            }
+        }
+
+        return $known[$key];
     }
 }

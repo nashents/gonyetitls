@@ -8,7 +8,7 @@
                 <option value="">Select Category</option>
                 <option value="Customer">Customer</option>
                 <option value="Self">Self</option>
-                <option value="Transporter">Transporter</option>
+                @unless ($this->companyFleet)<option value="Transporter">Transporter</option>@endunless
             </select>
             @error('fuel_category') <span class="text-danger error">{{ $message }}</span>@enderror
         </div>

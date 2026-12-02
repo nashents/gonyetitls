@@ -31,8 +31,8 @@
                     <tbody>
                         <tr><th>Mode</th><td>{{ ucfirst($shipment->mode ?? '') }}</td></tr>
                         <tr><th>Status</th><td>{{ ucwords(str_replace('_', ' ', $shipment->status)) }}</td></tr>
-                        <tr><th>ETD</th><td>{{ optional($shipment->etd)->format('d M Y') ?? '—' }}</td></tr>
-                        <tr><th>ETA</th><td>{{ optional($shipment->eta)->format('d M Y') ?? '—' }}</td></tr>
+                        <tr><th>ETD</th><td>{{ optional($shipment->etd)->format('d M Y') ?? '-' }}</td></tr>
+                        <tr><th>ETA</th><td>{{ optional($shipment->eta)->format('d M Y') ?? '-' }}</td></tr>
                     </tbody>
                 </table>
 
@@ -54,7 +54,7 @@
                                 <tr>
                                     <td>{{ $container->container_number }}</td>
                                     <td>{{ $container->container_type }}</td>
-                                    <td>{{ \App\Models\ContainerStage::label($container->status) ?? '—' }}</td>
+                                    <td>{{ \App\Models\ContainerStage::label($container->status) ?? '-' }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

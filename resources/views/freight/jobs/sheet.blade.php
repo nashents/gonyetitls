@@ -54,7 +54,7 @@
             <dt>Job #</dt>
             <dd class="mono">{{ $job->job_number }}</dd>
             <dt>Customer Ref</dt>
-            <dd>{{ $job->customer_reference ?: '—' }}</dd>
+            <dd>{{ $job->customer_reference ?: '-' }}</dd>
             <dt>Date</dt>
             <dd>{{ $job->opened_at ? $job->opened_at->format('d M Y') : $job->created_at->format('d M Y') }}</dd>
             <dt>Status</dt>
@@ -84,15 +84,15 @@
           <h3>Job Details</h3>
           <div class="kv">
             <div class="k">Service Type</div>
-            <div class="v">{{ $job->freight_service_type?->name ?: '—' }}</div>
+            <div class="v">{{ $job->freight_service_type?->name ?: '-' }}</div>
             <div class="k">Mode</div>
-            <div class="v">{{ ucfirst($job->primary_transport_mode ?? '') ?: '—' }}</div>
+            <div class="v">{{ ucfirst($job->primary_transport_mode ?? '') ?: '-' }}</div>
             <div class="k">Import / Export</div>
-            <div class="v">{{ ucfirst(str_replace('_', ' ', $job->import_export_type ?? '')) ?: '—' }}</div>
+            <div class="v">{{ ucfirst(str_replace('_', ' ', $job->import_export_type ?? '')) ?: '-' }}</div>
             <div class="k">Incoterm</div>
-            <div class="v">{{ \App\Models\FreightJob::INCOTERMS[$job->incoterm] ?? ($job->incoterm ?: '—') }}</div>
+            <div class="v">{{ \App\Models\FreightJob::INCOTERMS[$job->incoterm] ?? ($job->incoterm ?: '-') }}</div>
             <div class="k">Currency</div>
-            <div class="v">{{ $job->currency?->name ?: '—' }}</div>
+            <div class="v">{{ $job->currency?->name ?: '-' }}</div>
           </div>
         </div>
       </section>
@@ -103,9 +103,9 @@
           <h3>Route</h3>
           <div class="kv">
             <div class="k">Origin</div>
-            <div class="v">{{ $job->fromDestination ? trim(($job->fromDestination->country->name ?? '').' '.$job->fromDestination->city) : '—' }}</div>
+            <div class="v">{{ $job->fromDestination ? trim(($job->fromDestination->country->name ?? '').' '.$job->fromDestination->city) : '-' }}</div>
             <div class="k">Destination</div>
-            <div class="v">{{ $job->toDestination ? trim(($job->toDestination->country->name ?? '').' '.$job->toDestination->city) : '—' }}</div>
+            <div class="v">{{ $job->toDestination ? trim(($job->toDestination->country->name ?? '').' '.$job->toDestination->city) : '-' }}</div>
             @if ($job->quotation)
             <div class="k">Quotation</div>
             <div class="v">{{ $job->quotation->quotation_number }}</div>
@@ -116,11 +116,11 @@
           <h3>Team</h3>
           <div class="kv">
             <div class="k">Salesperson</div>
-            <div class="v">{{ $salesperson ? $salesperson->name.' '.$salesperson->surname : '—' }}</div>
+            <div class="v">{{ $salesperson ? $salesperson->name.' '.$salesperson->surname : '-' }}</div>
             <div class="k">Operations Officer</div>
-            <div class="v">{{ $operationsOfficer ? $operationsOfficer->name.' '.$operationsOfficer->surname : '—' }}</div>
+            <div class="v">{{ $operationsOfficer ? $operationsOfficer->name.' '.$operationsOfficer->surname : '-' }}</div>
             <div class="k">Clearing Officer</div>
-            <div class="v">{{ $clearingOfficer ? $clearingOfficer->name.' '.$clearingOfficer->surname : '—' }}</div>
+            <div class="v">{{ $clearingOfficer ? $clearingOfficer->name.' '.$clearingOfficer->surname : '-' }}</div>
           </div>
         </div>
       </section>
@@ -135,21 +135,21 @@
             <h3>Shipment Details</h3>
             <div class="kv">
               <div class="k">Mode</div>
-              <div class="v">{{ ucfirst($shipment->mode ?? '') ?: '—' }}</div>
+              <div class="v">{{ ucfirst($shipment->mode ?? '') ?: '-' }}</div>
               <div class="k">Shipment Type</div>
-              <div class="v">{{ $shipment->shipment_type ?: '—' }}</div>
+              <div class="v">{{ $shipment->shipment_type ?: '-' }}</div>
               <div class="k">Loading Point</div>
-              <div class="v">{{ $shipment->loading_point?->name ?: '—' }}</div>
+              <div class="v">{{ $shipment->loading_point?->name ?: '-' }}</div>
               <div class="k">Offloading Point</div>
-              <div class="v">{{ $shipment->offloading_point?->name ?: '—' }}</div>
+              <div class="v">{{ $shipment->offloading_point?->name ?: '-' }}</div>
               <div class="k">ETD</div>
-              <div class="v">{{ $shipment->etd ? $shipment->etd->format('d M Y') : '—' }}</div>
+              <div class="v">{{ $shipment->etd ? $shipment->etd->format('d M Y') : '-' }}</div>
               <div class="k">ETA</div>
-              <div class="v">{{ $shipment->eta ? $shipment->eta->format('d M Y') : '—' }}</div>
+              <div class="v">{{ $shipment->eta ? $shipment->eta->format('d M Y') : '-' }}</div>
               <div class="k">Booking Ref</div>
-              <div class="v">{{ $shipment->booking_reference ?: '—' }}</div>
+              <div class="v">{{ $shipment->booking_reference ?: '-' }}</div>
               <div class="k">Freight Terms</div>
-              <div class="v">{{ ucfirst($shipment->freight_terms ?? '') ?: '—' }}</div>
+              <div class="v">{{ ucfirst($shipment->freight_terms ?? '') ?: '-' }}</div>
             </div>
           </div>
           @if ($shipment->containers->isNotEmpty())
@@ -159,7 +159,7 @@
               @foreach ($shipment->containers as $container)
                 <div class="k">{{ $container->container_number }}</div>
                 <div class="v">
-                  {{ $container->container_type }} — {{ \App\Models\ContainerStage::label($container->status) }}
+                  {{ $container->container_type }} - {{ \App\Models\ContainerStage::label($container->status) }}
                   @if ($container->shipping_line) / {{ $container->shipping_line->name }} @endif
                 </div>
               @endforeach
@@ -189,10 +189,10 @@
                 <tr>
                   <td class="center">{{ $loop->iteration }}</td>
                   <td>{{ $cargo->commodity }}</td>
-                  <td>{{ $cargo->hs_code ?: '—' }}</td>
+                  <td>{{ $cargo->hs_code ?: '-' }}</td>
                   <td class="right">{{ $cargo->quantity }}</td>
                   <td>{{ $cargo->uom }}</td>
-                  <td class="right">{{ $cargo->gross_weight ? number_format($cargo->gross_weight, 2) : '—' }}</td>
+                  <td class="right">{{ $cargo->gross_weight ? number_format($cargo->gross_weight, 2) : '-' }}</td>
                 </tr>
               @endforeach
             </tbody>

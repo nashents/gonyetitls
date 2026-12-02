@@ -17,7 +17,7 @@
 
                             <p class="text-muted">
                                 Settle every unpaid/partial invoice and bill in a date range against a dedicated
-                                "Opening Balance Equity" clearing account — no real cash is recorded as moving.
+                                "Opening Balance Equity" clearing account - no real cash is recorded as moving.
                                 Use this once to clean up historical books before recording real payments going forward.
                             </p>
 
@@ -59,7 +59,7 @@
 
                             @if ($preview)
                                 <hr>
-                                <h5>Preview — nothing has been written yet</h5>
+                                <h5>Preview - nothing has been written yet</h5>
                                 <p class="text-muted">Review the numbers below, then confirm to run this in the background.</p>
 
                                 @foreach (['invoices' => 'Invoices', 'bills' => 'Bills'] as $key => $label)
@@ -72,14 +72,14 @@
                                                 <tr><td>Need approval first (approved automatically before paying)</td><td>{{ $preview[$key]['needs_approval'] }}</td></tr>
                                                 <tr><td>Missing currency (will default to USD)</td><td>{{ $preview[$key]['missing_currency'] }}</td></tr>
                                                 <tr><td>Already zero/negative balance (skipped)</td><td>{{ $preview[$key]['already_settled'] }}</td></tr>
-                                                <tr><td>Unreadable balance/total (skipped — needs manual review)</td><td>{{ $preview[$key]['data_issues'] }}</td></tr>
+                                                <tr><td>Unreadable balance/total (skipped - needs manual review)</td><td>{{ $preview[$key]['data_issues'] }}</td></tr>
                                                 <tr>
                                                     <td>Totals to be settled, by currency</td>
                                                     <td>
                                                         @forelse ($preview[$key]['totals_by_currency'] as $currencyId => $total)
                                                             {{ optional(\App\Models\Currency::find($currencyId))->name ?? $currencyId }}: {{ number_format($total, 2) }}<br>
                                                         @empty
-                                                            —
+                                                            -
                                                         @endforelse
                                                     </td>
                                                 </tr>

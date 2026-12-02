@@ -97,7 +97,7 @@ trait ProfitLossLineItems
             }
         }
 
-        return $name ?: ($bill_expense->account?->name ?? '—');
+        return $name ?: ($bill_expense->account?->name ?? '-');
     }
 
     protected function currencyLabel($currency, ?float $originalAmount = null): string
@@ -179,7 +179,7 @@ trait ProfitLossLineItems
                 'date'              => $supply->date ? Carbon::parse($supply->date)->format('Y-m-d') : null,
                 'bill_number'       => $supply->supply_number,
                 'trip_ref'          => $supply->trip?->trip_number ?? '',
-                'account_name'      => $supply->account?->name ?? '—',
+                'account_name'      => $supply->account?->name ?? '-',
                 'account_type_name' => $supply->account?->account_type?->name ?? 'Uncategorized',
                 'item_name'         => trim('Customer-supplied fuel ' . ($supply->fuel?->order_number ?? '')
                                         . ($supply->customer ? ' (' . $supply->customer->name . ')' : '')),

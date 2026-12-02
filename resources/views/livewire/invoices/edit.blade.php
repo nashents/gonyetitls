@@ -174,7 +174,7 @@
                                             <input type="radio" wire:model.debounce.300ms="source" value="Transport Order"  class="line-style" disabled  />
                                             <label for="one" class="radio-label">Transport Order</label>
                                         @endif
-                                        <small style="color: green">Locked after creation — raise a credit note to change the invoice item source.</small>
+                                        <small style="color: green">Locked after creation - raise a credit note to change the invoice item source.</small>
                                         @error('source') <span class="text-danger error">{{ $message }}</span>@enderror
                                     </div>
                                     @if ($source == "Trip")
@@ -1546,7 +1546,7 @@
                                                             @foreach ($this->transportOrders as $transport_order)
                                                                 <option value="{{ $transport_order->id }}"
                                                                     @if(in_array($transport_order->id, $selectedCurrentTransportOrder ?? []) && ($selectedCurrentTransportOrder[$key] ?? null) != $transport_order->id) disabled @endif>
-                                                                    {{ $transport_order->transport_order_number }} {{ $transport_order->customer ? "— ".$transport_order->customer->name : "" }} {{ $transport_order->freight ? "(".number_format($transport_order->freight,2).")" : "" }}
+                                                                    {{ $transport_order->transport_order_number }} {{ $transport_order->customer ? "- ".$transport_order->customer->name : "" }} {{ $transport_order->freight ? "(".number_format($transport_order->freight,2).")" : "" }}
                                                                 </option>
                                                             @endforeach
                                                         </select>
@@ -1605,7 +1605,7 @@
                                                             @foreach ($this->transportOrders as $transport_order)
                                                                 <option value="{{ $transport_order->id }}"
                                                                     @if(in_array($transport_order->id, $selectedTransportOrder ?? []) && ($selectedTransportOrder[$value] ?? null) != $transport_order->id) disabled @endif>
-                                                                    {{ $transport_order->transport_order_number }} {{ $transport_order->customer ? "— ".$transport_order->customer->name : "" }} {{ $transport_order->freight ? "(".number_format($transport_order->freight,2).")" : "" }}
+                                                                    {{ $transport_order->transport_order_number }} {{ $transport_order->customer ? "- ".$transport_order->customer->name : "" }} {{ $transport_order->freight ? "(".number_format($transport_order->freight,2).")" : "" }}
                                                                 </option>
                                                             @endforeach
                                                         </select>

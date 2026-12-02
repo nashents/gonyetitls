@@ -25,7 +25,7 @@ class ResetCompanyData extends Command
         $employeesOnly = (bool) $this->option('employees-only');
         $preview = $service->preview($employeesOnly);
 
-        $this->info('=== company:reset-data — DRY RUN report ===');
+        $this->info('=== company:reset-data - DRY RUN report ===');
         foreach ($preview['groups'] as $group => $data) {
             $this->line("<fg=yellow>{$group}</> ({$data['total']} rows)");
             foreach ($data['tables'] as $table => $count) {
@@ -37,7 +37,7 @@ class ResetCompanyData extends Command
 
         if (! empty($preview['unclassified'])) {
             $this->newLine();
-            $this->warn('These tables have data but are NOT classified as either "wipe" or "keep" — left untouched. Review and tell me if any should be added to the wipe list:');
+            $this->warn('These tables have data but are NOT classified as either "wipe" or "keep" - left untouched. Review and tell me if any should be added to the wipe list:');
             foreach ($preview['unclassified'] as $table => $count) {
                 $this->line("  - {$table}: {$count} rows");
             }
@@ -63,7 +63,7 @@ class ResetCompanyData extends Command
 
         if (! $this->option('force')) {
             $this->newLine();
-            $this->comment('This was a dry run — no data was touched. Re-run with --force to actually wipe the data above.');
+            $this->comment('This was a dry run - no data was touched. Re-run with --force to actually wipe the data above.');
 
             return self::SUCCESS;
         }

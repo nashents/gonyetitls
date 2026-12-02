@@ -49,6 +49,9 @@ class Index extends Component
     use \App\Http\Livewire\Concerns\FiltersAuthStatus;
     protected $paginationTheme = 'bootstrap';
 
+    // Bulk Invoice Payments window (Invoices\BulkPayments) - refresh balances/statuses after a run.
+    protected $listeners = ['invoicesPaid' => '$refresh'];
+
     public $search;
     protected $queryString = ['search'];
     public $from;

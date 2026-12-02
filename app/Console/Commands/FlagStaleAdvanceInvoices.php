@@ -42,7 +42,7 @@ class FlagStaleAdvanceInvoices extends Command
                 ->unique();
 
             if ($recipients->isEmpty()) {
-                $this->warn("No Finance recipients found for company #{$companyId} — {$invoices->count()} stale invoice(s) unreported.");
+                $this->warn("No Finance recipients found for company #{$companyId} - {$invoices->count()} stale invoice(s) unreported.");
                 continue;
             }
 

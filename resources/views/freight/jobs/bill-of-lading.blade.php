@@ -52,13 +52,13 @@
           <h1>Bill of Lading</h1>
           <dl class="meta-grid">
             <dt>B/L Number</dt>
-            <dd class="mono">{{ $document->document_number ?? 'DRAFT — NOT YET ISSUED' }}</dd>
+            <dd class="mono">{{ $document->document_number ?? 'DRAFT - NOT YET ISSUED' }}</dd>
             <dt>Job #</dt>
             <dd class="mono">{{ $job->job_number }}</dd>
             <dt>Shipment #</dt>
-            <dd class="mono">{{ $shipment->shipment_number ?? '—' }}</dd>
+            <dd class="mono">{{ $shipment->shipment_number ?? '-' }}</dd>
             <dt>Date of Issue</dt>
-            <dd>{{ $document && $document->issue_date ? $document->issue_date->format('d M Y') : '—' }}</dd>
+            <dd>{{ $document && $document->issue_date ? $document->issue_date->format('d M Y') : '-' }}</dd>
           </dl>
         </aside>
       </header>
@@ -100,7 +100,7 @@
               @endif
             </div>
           @else
-            <div class="kv"><div class="k">Name</div><div class="v">—</div></div>
+            <div class="kv"><div class="k">Name</div><div class="v">-</div></div>
           @endif
         </div>
       </section>
@@ -124,7 +124,7 @@
           <h3>Carrier / Vessel</h3>
           <div class="kv">
             <div class="k">Shipping Line</div>
-            <div class="v">{{ $document?->shipping_line?->name ?: ($shipment->containers->first()?->shipping_line?->name ?: ($document?->carrier_vendor?->name ?: ($document->carrier_name ?? '—'))) }}</div>
+            <div class="v">{{ $document?->shipping_line?->name ?: ($shipment->containers->first()?->shipping_line?->name ?: ($document?->carrier_vendor?->name ?: ($document->carrier_name ?? '-'))) }}</div>
             @if ($shipment->containers->isNotEmpty())
               @foreach ($shipment->containers as $container)
                 <div class="k">Container / Seal</div>
@@ -137,13 +137,13 @@
           <h3>Ports &amp; Terms</h3>
           <div class="kv">
             <div class="k">Port of Loading</div>
-            <div class="v">{{ $job->fromDestination ? trim(($job->fromDestination->country->name ?? '').' '.$job->fromDestination->city) : '—' }}</div>
+            <div class="v">{{ $job->fromDestination ? trim(($job->fromDestination->country->name ?? '').' '.$job->fromDestination->city) : '-' }}</div>
             <div class="k">Port of Discharge</div>
-            <div class="v">{{ $job->toDestination ? trim(($job->toDestination->country->name ?? '').' '.$job->toDestination->city) : '—' }}</div>
+            <div class="v">{{ $job->toDestination ? trim(($job->toDestination->country->name ?? '').' '.$job->toDestination->city) : '-' }}</div>
             <div class="k">Freight Terms</div>
-            <div class="v">{{ ucfirst($shipment->freight_terms ?? '') ?: '—' }}</div>
+            <div class="v">{{ ucfirst($shipment->freight_terms ?? '') ?: '-' }}</div>
             <div class="k">Incoterm</div>
-            <div class="v">{{ \App\Models\FreightJob::INCOTERMS[$shipment->incoterm] ?? ($shipment->incoterm ?: '—') }}</div>
+            <div class="v">{{ \App\Models\FreightJob::INCOTERMS[$shipment->incoterm] ?? ($shipment->incoterm ?: '-') }}</div>
           </div>
         </div>
       </section>
@@ -169,11 +169,11 @@
               @php $totalWeight += (float) ($cargo->gross_weight ?? 0); @endphp
               <tr>
                 <td class="center">{{ $loop->iteration }}</td>
-                <td>{{ $cargo->marks_and_numbers ?: '—' }}</td>
+                <td>{{ $cargo->marks_and_numbers ?: '-' }}</td>
                 <td>{{ $cargo->commodity }}{{ $cargo->hs_code ? ' (HS: '.$cargo->hs_code.')' : '' }}</td>
                 <td class="right">{{ $cargo->quantity }}{{ $cargo->packages ? ' / '.$cargo->packages.' '.($cargo->package_type ?: 'pkgs') : '' }}</td>
                 <td>{{ $cargo->uom }}</td>
-                <td class="right">{{ $cargo->gross_weight ? number_format($cargo->gross_weight, 2) : '—' }}</td>
+                <td class="right">{{ $cargo->gross_weight ? number_format($cargo->gross_weight, 2) : '-' }}</td>
               </tr>
             @endforeach
           </tbody>
@@ -198,11 +198,11 @@
         <div class="card">
           <div class="kv">
             <div class="k">No. of Originals</div>
-            <div class="v">{{ $document->number_of_originals ?? '—' }}</div>
+            <div class="v">{{ $document->number_of_originals ?? '-' }}</div>
             <div class="k">Place of Issue</div>
-            <div class="v">{{ $document->place_of_issue ?? '—' }}</div>
+            <div class="v">{{ $document->place_of_issue ?? '-' }}</div>
             <div class="k">Freight Payable At</div>
-            <div class="v">{{ $document->freight_payable_at ?? '—' }}</div>
+            <div class="v">{{ $document->freight_payable_at ?? '-' }}</div>
           </div>
         </div>
       </div>

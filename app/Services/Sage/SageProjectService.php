@@ -324,7 +324,7 @@ class SageProjectService
             'local_id'               => $trip->id,
         ])->whereNotNull('external_id')->first();
         if ($existing && strcasecmp((string) $existing->external_id, $projectId) !== 0) {
-            return $this->validationError($trip, "Trip Number changed after the first Sage sync ('{$existing->external_id}' → '{$projectId}'). The Trip Number is immutable once synced — use a controlled amendment/cancellation instead of renumbering.");
+            return $this->validationError($trip, "Trip Number changed after the first Sage sync ('{$existing->external_id}' → '{$projectId}'). The Trip Number is immutable once synced - use a controlled amendment/cancellation instead of renumbering.");
         }
 
         return null;
@@ -352,7 +352,7 @@ class SageProjectService
         $status    = $res['data'][0]['PROJECTSTATUS'] ?? null;
 
         if ($status !== null && strcasecmp((string) $status, $completed) === 0) {
-            return $this->validationError($trip, "The Sage project '{$mapping->external_id}' is Completed — reopen it in Sage before re-syncing this trip.");
+            return $this->validationError($trip, "The Sage project '{$mapping->external_id}' is Completed - reopen it in Sage before re-syncing this trip.");
         }
 
         return null;

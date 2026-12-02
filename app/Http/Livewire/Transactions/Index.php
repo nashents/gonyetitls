@@ -704,7 +704,7 @@ class Index extends Component
         if ($report['fixed'] === 0) {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"No data issues found. Checked {$report['checked']} record(s) — everything looks correct."
+                'message'=>"No data issues found. Checked {$report['checked']} record(s) - everything looks correct."
             ]);
         } else {
             $summary = collect($report['checks'])

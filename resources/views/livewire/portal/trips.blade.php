@@ -17,8 +17,8 @@
                             <td>{{ $trip->fromDestination?->name }}</td>
                             <td>{{ $trip->toDestination?->name }}</td>
                             <td><span class="label label-info label-wide">{{ $trip->trip_status }}</span></td>
-                            <td>{{ $trip->start_date ? \Carbon\Carbon::parse($trip->start_date)->format('d M Y') : '—' }}</td>
-                            <td>{{ $trip->end_date ? \Carbon\Carbon::parse($trip->end_date)->format('d M Y') : '—' }}</td>
+                            <td>{{ $trip->start_date ? \Carbon\Carbon::parse($trip->start_date)->format('d M Y') : '-' }}</td>
+                            <td>{{ $trip->end_date ? \Carbon\Carbon::parse($trip->end_date)->format('d M Y') : '-' }}</td>
                         </tr>
                     @empty
                         <tr><td colspan="6" class="text-center">No trips found.</td></tr>

@@ -58,7 +58,7 @@
                                 @if (! $this->trackingEnabled && $this->isAdmin)
                                     <div class="alert alert-warning mt-10 mb-0">
                                         No tracking provider is active for your company yet. Set up Cartrack, EzyTrack, FanTracker and/or Pinpoint under
-                                        <a href="{{ route('company_integrations.index') }}">Integrations</a> first — until then the map and Position/In area/24h/48h columns stay blank.
+                                        <a href="{{ route('company_integrations.index') }}">Integrations</a> first - until then the map and Position/In area/24h/48h columns stay blank.
                                     </div>
                                 @endif
                             </div>
@@ -211,7 +211,7 @@
                                                         &mdash;
                                                     @endif
                                                 </td>
-                                                <td>{{ collect([$trailer1?->trailer_type?->name, $trailer2?->trailer_type?->name])->filter()->unique()->implode(' / ') ?: '—' }}</td>
+                                                <td>{{ collect([$trailer1?->trailer_type?->name, $trailer2?->trailer_type?->name])->filter()->unique()->implode(' / ') ?: '-' }}</td>
                                                 <td>
                                                     @if ($horse->transporter)
                                                         <a href="{{ route('transporters.show', $horse->transporter->id) }}" target="_blank" rel="noopener">{{ $horse->transporter->name }}</a>
@@ -305,10 +305,10 @@
                                                         &mdash;
                                                     @endif
                                                 </td>
-                                                <td>{{ $stat && $stat['in_area_since'] ? $stat['in_area_since']->format('d M H:i') : '—' }}</td>
-                                                <td>{{ $stat && $stat['in_area_since'] ? $stat['in_area_since']->diffForHumans(null, true) : '—' }}</td>
-                                                <td>{{ $stat ? $stat['distance_24h'] . ' km' : '—' }}</td>
-                                                <td>{{ $stat ? $stat['distance_48h'] . ' km' : '—' }}</td>
+                                                <td>{{ $stat && $stat['in_area_since'] ? $stat['in_area_since']->format('d M H:i') : '-' }}</td>
+                                                <td>{{ $stat && $stat['in_area_since'] ? $stat['in_area_since']->diffForHumans(null, true) : '-' }}</td>
+                                                <td>{{ $stat ? $stat['distance_24h'] . ' km' : '-' }}</td>
+                                                <td>{{ $stat ? $stat['distance_48h'] . ' km' : '-' }}</td>
                                                 <td class="wrap">
                                                     @if ($trip)
                                                         <a href="#" wire:click.prevent="$emit('openTripNotes', {{ $trip->id }})" title="View/add trip notes" class="asset-positions-notes-link">
@@ -354,9 +354,9 @@
                                                         &mdash;
                                                     @endif
                                                 </td>
-                                                <td>{{ $trip?->start_date ? \Carbon\Carbon::parse($trip->start_date)->format('d M Y') : ($trip?->created_at?->format('d M Y') ?? '—') }}</td>
-                                                <td>{{ $sinceLoad ?? '—' }}</td>
-                                                <td>{{ $toDest !== null ? $toDest . ' km' : '—' }}</td>
+                                                <td>{{ $trip?->start_date ? \Carbon\Carbon::parse($trip->start_date)->format('d M Y') : ($trip?->created_at?->format('d M Y') ?? '-') }}</td>
+                                                <td>{{ $sinceLoad ?? '-' }}</td>
+                                                <td>{{ $toDest !== null ? $toDest . ' km' : '-' }}</td>
                                             </tr>
                                         @empty
                                             <tr>

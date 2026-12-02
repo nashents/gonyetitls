@@ -117,10 +117,34 @@ class Expenses extends Component
         $this->selectedVendor = Null;
         $this->date = Null;
         $this->funded_by = Null;
+        $this->category = Null;
+        $this->payment_method_id = Null;
         $this->total_customer_expenses = 0;
         $this->total_transporter_expenses = 0;
         $this->total_expenses = 0;
 
+    }
+
+    /**
+     * Add modal: start from a clean per-row (array) state. The Edit modal
+     * shares these properties as scalars (category = "Self",
+     * trip_expense_type = "expense"), so adding after an edit - common on
+     * bulk-scheduled trips, which arrive with expense lines - hid the
+     * Expense/Funded By fields, broke the category binding and failed on
+     * "Cannot use a scalar value as an array" when an expense was picked.
+     */
+    public function openAdd(): void
+    {
+        $this->resetInputFields();
+        $this->resetErrorBag();
+        $this->trip_expense_id = null;
+        foreach (['selectedExpense', 'selectedAllowance', 'funded_by', 'category', 'payment_method_id',
+                  'selectedCurrency', 'exchange_rate', 'selectedVendor', 'amount'] as $property) {
+            $this->$property = [];
+        }
+        $this->trip_expense_type = [0 => 'expense'];
+        $this->date = [0 => $this->tripStartDate()];
+        $this->dispatchBrowserEvent('show-tripExpenseModal');
     }
 
     public function mount($trip){
@@ -164,21 +188,23 @@ class Expenses extends Component
             $lastTripExpense = TripExpense::where('expense_id', $id)->latest('id')->first();
 
             if ($key !== null) {
-                // Make sure $this->amount is an array
-                if (!is_array($this->amount)) {
-                    $this->amount = [];
+                // Per-row arrays - an earlier Edit may have left scalars here.
+                foreach (['amount', 'selectedCurrency', 'payment_method_id', 'category', 'selectedVendor'] as $property) {
+                    if (!is_array($this->$property)) {
+                        $this->$property = [];
+                    }
                 }
 
                 $this->amount[$key] = $expense->amount ?? null;
                 $this->selectedCurrency[$key] = $expense->currency_id ?? null;
                 $this->payment_method_id[$key] = $expense->payment_method_id ?? null;
-                $this->category[$key] = $lastTripExpense->category ?? null;
+                $this->category[$key] = $this->prefillCategory($lastTripExpense->category ?? null);
                 $this->selectedVendor[$key] = $lastTripExpense->vendor_id ?? null;
             } else {
                 $this->amount = $expense->amount ?? null;
                 $this->selectedCurrency = $expense->currency_id ?? null;
                 $this->payment_method_id = $expense->payment_method_id ?? null;
-                $this->category = $lastTripExpense->category ?? null;
+                $this->category = $this->prefillCategory($lastTripExpense->category ?? null);
                 $this->selectedVendor = $lastTripExpense->vendor_id ?? null;
             }
         }
@@ -615,8 +641,27 @@ class Expenses extends Component
         }
     }
 
+    /** A company-fleet trip (the default transporter) - its costs are the company's, so no Transporter category. */
+    public function getCompanyFleetProperty(): bool
+    {
+        return app(\App\Services\Accounting\TripExpenseRecoveryService::class)->isCompanyFleetTrip($this->trip);
+    }
+
+    /** The expense's last category, except Transporter on a company-fleet trip (it would post to Transporter Recoverable). */
+    private function prefillCategory(?string $category): ?string
+    {
+        return $category === 'Transporter' && $this->companyFleet ? 'Self' : $category;
+    }
+
     private function validateFunding(string $fundedBy, ?string $category, string $fundedField, string $categoryField): void
     {
+        if ($this->companyFleet && ($category === 'Transporter' || $fundedBy === '2')) {
+            $name = $this->trip->transporter?->name ?? 'This transporter';
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                ($category === 'Transporter' ? $categoryField : $fundedField) => "{$name} is your own fleet - its trip costs are the company's. Use category Self (or Customer to recharge the customer).",
+            ]);
+        }
+
         if ($fundedBy === '2' && $category !== 'Transporter') {
             throw \Illuminate\Validation\ValidationException::withMessages([$fundedField => 'Only Transporter-category expenses can be funded by the transporter.']);
         }

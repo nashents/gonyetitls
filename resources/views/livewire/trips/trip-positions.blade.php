@@ -52,10 +52,10 @@
                                                 <div class="card-body">
                                                     @if ($trip->driver)
                                                         <div class="detail-row"><span class="label">Driver Name</span><span class="value">{{ trim($trip->driver->employee?->name . ' ' . $trip->driver->employee?->surname) }}</span></div>
-                                                        <div class="detail-row"><span class="label">Passport Number</span><span class="value">{{ $trip->driver->passport_number ?: '—' }}</span></div>
+                                                        <div class="detail-row"><span class="label">Passport Number</span><span class="value">{{ $trip->driver->passport_number ?: '-' }}</span></div>
                                                         <div class="detail-heading">Driver Numbers</div>
-                                                        <div class="detail-row"><span class="label">Mobile</span><span class="value">{{ $trip->driver->employee?->phonenumber ?: '—' }}</span></div>
-                                                        <div class="detail-row"><span class="label">Reference Mobile</span><span class="value">{{ $trip->driver->reference_phonenumber ?: '—' }}</span></div>
+                                                        <div class="detail-row"><span class="label">Mobile</span><span class="value">{{ $trip->driver->employee?->phonenumber ?: '-' }}</span></div>
+                                                        <div class="detail-row"><span class="label">Reference Mobile</span><span class="value">{{ $trip->driver->reference_phonenumber ?: '-' }}</span></div>
                                                         <div class="detail-heading">Driver Ranking (distance travelled)</div>
                                                         @foreach ($driverRanking as $label => $km)
                                                             <div class="detail-row"><span class="label">{{ $label }}</span><span class="value">{{ number_format($km, 2) }}km</span></div>
@@ -94,10 +94,10 @@
                                             <div class="collapse" id="tdTrip">
                                                 <div class="card-body">
                                                     <div class="detail-row"><span class="label">Trip Number</span><span class="value"><a href="{{ route('trips.show', $trip->id) }}" target="_blank" rel="noopener">{{ $trip->trip_number }}</a></span></div>
-                                                    <div class="detail-row"><span class="label">Origin</span><span class="value">{{ $trip->loading_point?->name ?: '—' }}</span></div>
-                                                    <div class="detail-row"><span class="label">Destination</span><span class="value">{{ $trip->offloading_point?->name ?: '—' }}</span></div>
-                                                    <div class="detail-row"><span class="label">Customer</span><span class="value">{{ $trip->customer?->name ?? $trip->consignee?->name ?? '—' }}</span></div>
-                                                    <div class="detail-row"><span class="label">Commodities</span><span class="value">{{ $trip->cargo?->name ?: '—' }}</span></div>
+                                                    <div class="detail-row"><span class="label">Origin</span><span class="value">{{ $trip->loading_point?->name ?: '-' }}</span></div>
+                                                    <div class="detail-row"><span class="label">Destination</span><span class="value">{{ $trip->offloading_point?->name ?: '-' }}</span></div>
+                                                    <div class="detail-row"><span class="label">Customer</span><span class="value">{{ $trip->customer?->name ?? $trip->consignee?->name ?? '-' }}</span></div>
+                                                    <div class="detail-row"><span class="label">Commodities</span><span class="value">{{ $trip->cargo?->name ?: '-' }}</span></div>
                                                     <div class="detail-row">
                                                         <span class="label">DN</span>
                                                         <span class="value">
@@ -109,7 +109,7 @@
                                                             @endif
                                                         </span>
                                                     </div>
-                                                    <div class="detail-row"><span class="label">Ref No</span><span class="value">{{ $refNumbers ?: '—' }}</span></div>
+                                                    <div class="detail-row"><span class="label">Ref No</span><span class="value">{{ $refNumbers ?: '-' }}</span></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -122,7 +122,7 @@
                                             <div class="collapse" id="tdTruckDocs">
                                                 <div class="card-body">
                                                     @forelse ($truckDocuments as $doc)
-                                                        <div class="detail-row"><span class="label">{{ $doc->title ?: 'Document' }}</span><span class="value">{{ $doc->filename ?: '—' }}</span></div>
+                                                        <div class="detail-row"><span class="label">{{ $doc->title ?: 'Document' }}</span><span class="value">{{ $doc->filename ?: '-' }}</span></div>
                                                     @empty
                                                         <div class="empty-state">No documents.</div>
                                                     @endforelse
@@ -154,7 +154,7 @@
                                                 <div class="card-body">
                                                     @if ($gpsStatus['sat_report'])
                                                         <div class="detail-row"><span class="label">Sat. report</span><span class="value">{{ \Carbon\Carbon::parse($gpsStatus['sat_report'])->format('d/m/Y H:i') }}</span></div>
-                                                        <div class="detail-row"><span class="label">Moved at</span><span class="value">{{ $gpsStatus['moved_at'] ? \Carbon\Carbon::parse($gpsStatus['moved_at'])->format('d/m/Y H:i') : '—' }}</span></div>
+                                                        <div class="detail-row"><span class="label">Moved at</span><span class="value">{{ $gpsStatus['moved_at'] ? \Carbon\Carbon::parse($gpsStatus['moved_at'])->format('d/m/Y H:i') : '-' }}</span></div>
                                                     @else
                                                         <div class="empty-state">No GPS data logged for this truck yet.</div>
                                                     @endif
@@ -171,8 +171,8 @@
                                                 <div class="card-body">
                                                     @if ($trip->delivery_note)
                                                         <div class="detail-row"><span class="label">Status</span><span class="value">{{ $trip->delivery_note->status ? 'Completed' : 'Draft' }}</span></div>
-                                                        <div class="detail-row"><span class="label">Loaded</span><span class="value">{{ $trip->delivery_note->loaded_quantity ?: '—' }} on {{ $trip->delivery_note->loaded_date ?: '—' }}</span></div>
-                                                        <div class="detail-row"><span class="label">Offloaded</span><span class="value">{{ $trip->delivery_note->offloaded_quantity ?: '—' }} on {{ $trip->delivery_note->offloaded_date ?: '—' }}</span></div>
+                                                        <div class="detail-row"><span class="label">Loaded</span><span class="value">{{ $trip->delivery_note->loaded_quantity ?: '-' }} on {{ $trip->delivery_note->loaded_date ?: '-' }}</span></div>
+                                                        <div class="detail-row"><span class="label">Offloaded</span><span class="value">{{ $trip->delivery_note->offloaded_quantity ?: '-' }} on {{ $trip->delivery_note->offloaded_date ?: '-' }}</span></div>
                                                     @else
                                                         <div class="empty-state">No DN assigned</div>
                                                     @endif
@@ -188,7 +188,7 @@
                                             <div class="collapse" id="tdTripDocs">
                                                 <div class="card-body">
                                                     @forelse ($trip->tripDocuments as $doc)
-                                                        <div class="detail-row"><span class="label">{{ $doc->title ?: 'Document' }}</span><span class="value">{{ $doc->filename ?: $doc->document_number ?: '—' }}</span></div>
+                                                        <div class="detail-row"><span class="label">{{ $doc->title ?: 'Document' }}</span><span class="value">{{ $doc->filename ?: $doc->document_number ?: '-' }}</span></div>
                                                     @empty
                                                         <div class="empty-state">No documents.</div>
                                                     @endforelse
@@ -236,13 +236,13 @@
                                                 <tr>
                                                     <td>{{ $point->recorded_at->format('d-M-Y H:i:s') }}</td>
                                                     <td>{{ ucfirst($point->source) }}</td>
-                                                    <td>{{ $point->speed !== null ? round($point->speed) . ' km/h' : '—' }}</td>
+                                                    <td>{{ $point->speed !== null ? round($point->speed) . ' km/h' : '-' }}</td>
                                                     <td>
                                                         <a href="https://www.google.com/maps?q={{ $point->latitude }},{{ $point->longitude }}" target="_blank" rel="noopener">
                                                             {{ number_format($point->latitude, 5) }}, {{ number_format($point->longitude, 5) }}
                                                         </a>
                                                     </td>
-                                                    <td>{{ $point->odometer !== null ? number_format($point->odometer, 1) . ' km' : '—' }}</td>
+                                                    <td>{{ $point->odometer !== null ? number_format($point->odometer, 1) . ' km' : '-' }}</td>
                                                 </tr>
                                             @endforeach
                                         </tbody>

@@ -1392,7 +1392,7 @@ class Create extends Component
             $trip = $tripId ? Trip::find($tripId) : null;
 
             if ($trip && $trip->is_financially_locked) {
-                $this->addError('update_trip_freight.'.$key, "Trip #{$trip->trip_ref} is already part of an approved invoice — its freight cannot be overwritten from this invoice.");
+                $this->addError('update_trip_freight.'.$key, "Trip #{$trip->trip_ref} is already part of an approved invoice - its freight cannot be overwritten from this invoice.");
                 $safe = false;
             }
         }
@@ -1412,12 +1412,12 @@ class Create extends Component
 
 
         if (!$this->selectedTripsAreInvoiceable()) {
-            $this->addError('selectedTrip', 'One or more selected trips are not eligible — Earned invoices require an approved, Offloaded trip; Advance invoices require an approved, non-cancelled trip.');
+            $this->addError('selectedTrip', 'One or more selected trips are not eligible - Earned invoices require an approved, Offloaded trip; Advance invoices require an approved, non-cancelled trip.');
             return;
         }
 
         if (!$this->advanceInvoiceHasTripLine()) {
-            $this->addError('invoice_type', 'Advance invoices need at least one trip-linked line — add a trip, or use an Earned invoice for a purely custom charge.');
+            $this->addError('invoice_type', 'Advance invoices need at least one trip-linked line - add a trip, or use an Earned invoice for a purely custom charge.');
             return;
         }
 
@@ -2446,7 +2446,7 @@ class Create extends Component
         $ref  = $transport_order->transport_order_number ? ('Transport Order ' . $transport_order->transport_order_number) : 'Transport Order';
         $body = $transport_order->cargo_details ?: (optional($transport_order->cargo)->name ?? '');
 
-        return trim($ref . ($body !== '' ? ' — ' . $body : ''));
+        return trim($ref . ($body !== '' ? ' - ' . $body : ''));
     }
  
     public function getBookingsProperty(){

@@ -85,6 +85,7 @@ class Create extends Component
     use HandlesTripTrailerLinks;
     use HandlesMissingTripRoute;
     use ValidatesUniqueReference;
+    use \App\Http\Livewire\Concerns\CompanyFleetCategories;
     public $trip_id;
     public $with_quotation = False;
     public $selectedQuotation;
@@ -816,7 +817,7 @@ class Create extends Component
                     $lastTripExpense = TripExpense::where('expense_id', $id)->latest('id')->first();
 
                     $this->expense_id[$id] = $id;
-                    $this->category[$id] = $route_expense->category;
+                    $this->category[$id] = $this->companyFleetCategory($route_expense->category);
                     $this->expense_currency_id[$id] = $route_expense->currency_id;
                     $this->payment_method_id[$id] = $route_expense->payment_method_id;
                     $this->amount[$id] = $route_expense->amount;
@@ -1103,6 +1104,7 @@ class Create extends Component
     {
         if (!is_null($id) ) {
             $this->selectedTransporter = $id;
+            $this->normaliseCompanyFleetCategories();
          
 
             if (isset($this->selectedStatus) && ($this->selectedStatus == "Scheduled" || $this->selectedStatus == "Offloaded" || $this->selectedStatus == "Cancelled") ) {
@@ -1440,7 +1442,7 @@ class Create extends Component
         foreach($this->expenses as $expense){
                 $id = $expense->id;
                 $lastTripExpense = $lastTripExpenses->get($id);
-                $this->category[$id] = $lastTripExpense->category ?? $expense->category;
+                $this->category[$id] = $this->companyFleetCategory($lastTripExpense->category ?? $expense->category);
                 $this->expense_currency_id[$id] = $expense->currency_id;
                 $this->amount[$id] = $expense->amount;
                 $this->payment_method_id[$id] = $expense->payment_method_id;
@@ -2474,6 +2476,7 @@ class Create extends Component
 
     public function store(){
 
+        $this->assertNoTransporterCategoryOnCompanyFleet();
         // $this->validate();
         $this->assertUniqueReference('trip_ref', Trip::class, 'trip_ref', $this->trip_ref, null, 'trip reference');
         if (empty($this->selectedTransportOrder)) {

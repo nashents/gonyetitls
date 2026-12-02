@@ -70,9 +70,13 @@ class BillsExport implements
         $this->currency_id    = $filters['currency_id'];
         $this->vehicle_id     = $filters['vehicle_id'];
         $this->auth_status    = $filters['auth_status'] ?? null;
+        $this->bill_account_id      = $filters['bill_account_id'] ?? null;
+        $this->bill_account_type_id = $filters['bill_account_type_id'] ?? null;
     }
 
     public $auth_status;
+    public $bill_account_id;
+    public $bill_account_type_id;
 
 
     protected function billFilterColumn(): string
@@ -177,6 +181,8 @@ class BillsExport implements
         if ($this->asset_id !== "" && $this->asset_id !== null) {
             $q->where('asset_id', $this->asset_id);
         }
+
+        $q->chargedTo($this->bill_account_id, $this->bill_account_type_id);
 
         \App\Http\Livewire\Concerns\FiltersAuthStatus::filterByAuthStatus($q, $this->auth_status, 'bills.authorization');
 

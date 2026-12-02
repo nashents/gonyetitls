@@ -110,7 +110,7 @@
           <dd class="mono">{{$transport_order->transport_order_number}}{{$transport_order->trip_ref ? '/'.$transport_order->trip_ref : ''}}</dd>
 
           <dt>Date</dt>
-          <dd>{{$transport_order->date ? \Carbon\Carbon::parse($transport_order->date)->format('d M Y') : '—'}}</dd>
+          <dd>{{$transport_order->date ? \Carbon\Carbon::parse($transport_order->date)->format('d M Y') : '-'}}</dd>
 
           @if($transport_order->manifest_number)
           <dt>Manifest #</dt>
@@ -167,7 +167,7 @@
             <div class="v">
               @forelse($fromRoutes as $route)
                 {{$route['label']}}@if(!$loop->last)<br>@endif
-              @empty —
+              @empty -
               @endforelse
             </div>
 
@@ -175,7 +175,7 @@
             <div class="v">
               @forelse($toRoutes as $route)
                 {{$route['label']}}@if(!$loop->last)<br>@endif
-              @empty —
+              @empty -
               @endforelse
             </div>
 
@@ -204,7 +204,7 @@
             <div class="v mono">{{$transport_order->transport_order_number}}{{$transport_order->trip_ref ? '/'.$transport_order->trip_ref : ''}}</div>
 
             <div class="k">Trip Type</div>
-            <div class="v">{{$transport_order->trip_type?->name ?? '—'}}</div>
+            <div class="v">{{$transport_order->trip_type?->name ?? '-'}}</div>
 
             @if($transport_order->manifest_number)
             <div class="k">Manifest #</div><div class="v mono">{{$transport_order->manifest_number}}</div>
@@ -238,7 +238,7 @@
           <h3>Cargo</h3>
           <div class="kv">
             <div class="k">Cargo</div>
-            <div class="v">{{$transport_order->cargo?->name ?? '—'}}</div>
+            <div class="v">{{$transport_order->cargo?->name ?? '-'}}</div>
 
             @if($transport_order->weight)
             <div class="k">Weight (Gross)</div>
@@ -296,14 +296,14 @@
           @php
             $isAllowance = $trip_expense->allowance_id && $trip_expense->allowance;
             $typeLabel   = $isAllowance ? 'Allowance' : 'Expense';
-            $description = $isAllowance ? ($trip_expense->allowance->name ?? '—') : ($trip_expense->expense?->name ?? '—');
+            $description = $isAllowance ? ($trip_expense->allowance->name ?? '-') : ($trip_expense->expense?->name ?? '-');
           @endphp
           <tr>
             <td class="center">{{$loop->iteration}}</td>
             <td><span class="tag {{$isAllowance ? 'allowance' : ''}}">{{$typeLabel}}</span></td>
             <td>{{$description}}</td>
-            <td>{{$trip_expense->currency?->name ?? '—'}}</td>
-            <td>{{$trip_expense->payment_method?->name ?? '—'}}</td>
+            <td>{{$trip_expense->currency?->name ?? '-'}}</td>
+            <td>{{$trip_expense->payment_method?->name ?? '-'}}</td>
             <td class="right">{{$trip_expense->currency?->symbol}}{{number_format($trip_expense->amount, 2)}}</td>
           </tr>
           @endforeach
@@ -324,13 +324,13 @@
       <div class="kv" style="grid-template-columns: 140px 1fr 140px 1fr;">
         <div class="k">Checked By</div>
         <div class="v">
-          {{$transport_order->user?->employee?->name ?? ($transport_order->user?->name ?? '—')}}
+          {{$transport_order->user?->employee?->name ?? ($transport_order->user?->name ?? '-')}}
           {{$transport_order->user?->employee?->surname ?? ''}}
         </div>
 
         <div class="k">Authorized By</div>
         <div class="v">
-          {{$authorizer?->employee?->name ?? ($authorizer?->name ?? '—')}}
+          {{$authorizer?->employee?->name ?? ($authorizer?->name ?? '-')}}
           {{$authorizer?->employee?->surname ?? ''}}
         </div>
       </div>
@@ -346,7 +346,7 @@
 
     <!-- ===== Footer ===== -->
     <footer class="footer" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:12px; color:var(--muted);">
-      <div>{{ucfirst($company->name)}} — Transportation Order {{$transport_order->transport_order_number}}</div>
+      <div>{{ucfirst($company->name)}} - Transportation Order {{$transport_order->transport_order_number}}</div>
       <div>Generated: <span id="printTimestamp" data-field="generated.at"></span></div>
     </footer>
 

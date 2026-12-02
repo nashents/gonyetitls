@@ -57,7 +57,7 @@ class CartrackSyncService
         $snapshot = $this->normalize($node);
 
         if (! $snapshot) {
-            Log::info("Cartrack snapshot: no recognised fields for mapping #{$mapping->id} — " . json_encode($node));
+            Log::info("Cartrack snapshot: no recognised fields for mapping #{$mapping->id} - " . json_encode($node));
         }
 
         return $snapshot;

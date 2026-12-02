@@ -97,7 +97,7 @@
                                                 <td>{{ $exposure->stop_date?->format('d M Y') }}</td>
                                                 <td>{{ $exposure->chargeable_days }}</td>
                                                 <td>{{ $exposure->currency?->symbol }}{{ number_format($exposure->estimated_exposure ?? 0, 2) }}</td>
-                                                <td>{{ $exposure->actual_charge !== null ? number_format($exposure->actual_charge, 2) : '—' }}</td>
+                                                <td>{{ $exposure->actual_charge !== null ? number_format($exposure->actual_charge, 2) : '-' }}</td>
                                                 <td><span class="label label-{{ $statusBadge }} label-wide">{{ ucwords(str_replace('_', ' ', $exposure->status)) }}</span></td>
                                             </tr>
                                         @endforeach

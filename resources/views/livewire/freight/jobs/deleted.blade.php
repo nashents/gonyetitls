@@ -40,20 +40,20 @@
                                             <tr wire:key="deleted-freight-job-{{ $job->id }}">
                                                 <td>{{ $job->job_number }}</td>
                                                 <td>{{ $job->customer_label }}</td>
-                                                <td>{{ $job->freight_service_type?->name ?? '—' }}</td>
+                                                <td>{{ $job->freight_service_type?->name ?? '-' }}</td>
                                                 <td>
                                                     @if ($job->fromDestination || $job->toDestination)
-                                                        {{ $job->fromDestination ? trim(($job->fromDestination->country->name ?? '') . ' ' . $job->fromDestination->city) : '—' }}
+                                                        {{ $job->fromDestination ? trim(($job->fromDestination->country->name ?? '') . ' ' . $job->fromDestination->city) : '-' }}
                                                         &rarr;
-                                                        {{ $job->toDestination ? trim(($job->toDestination->country->name ?? '') . ' ' . $job->toDestination->city) : '—' }}
+                                                        {{ $job->toDestination ? trim(($job->toDestination->country->name ?? '') . ' ' . $job->toDestination->city) : '-' }}
                                                     @else
-                                                        {{ $job->origin ?: '—' }} &rarr; {{ $job->destination ?: '—' }}
+                                                        {{ $job->origin ?: '-' }} &rarr; {{ $job->destination ?: '-' }}
                                                     @endif
                                                 </td>
                                                 <td>{{ ucwords(str_replace('_', ' ', (string) $job->status)) }}</td>
                                                 <td><span class="badge bg-{{ ['approved' => 'success', 'rejected' => 'danger'][$job->authorization] ?? 'warning' }}">{{ $job->authorization ?: 'pending' }}</span></td>
                                                 <td>{{ $job->created_at?->format('d M Y') }}</td>
-                                                <td>{{ $job->deleted_at ? \Carbon\Carbon::parse($job->deleted_at)->format('d M Y H:i') : '—' }}</td>
+                                                <td>{{ $job->deleted_at ? \Carbon\Carbon::parse($job->deleted_at)->format('d M Y H:i') : '-' }}</td>
                                                 <td class="w-10 line-height-35 table-dropdown">
                                                     <div class="dropdown">
                                                         <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">

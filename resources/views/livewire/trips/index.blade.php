@@ -185,7 +185,7 @@
                                 @if (! $this->trackingEnabled && $this->isAdmin)
                                     <div class="alert alert-warning">
                                         No tracking provider is active for your company yet. Set up Cartrack, EzyTrack, FanTracker and/or Pinpoint under
-                                        <a href="{{ route('company_integrations.index') }}">Integrations</a> first — until then the active-trackers map stays blank.
+                                        <a href="{{ route('company_integrations.index') }}">Integrations</a> first - until then the active-trackers map stays blank.
                                     </div>
                                 @endif
                                 <div wire:ignore id="trips-index-map" style="width:100%; height:400px;" class="mb-15"></div>
@@ -731,7 +731,7 @@
                                                         @if ($offloadedDateIsActual)
                                                             <span class="badge badge-success" title="Actual offloading date, from the delivery note">Ofld</span>
                                                         @else
-                                                            <span class="badge badge-secondary" title="Estimated — no delivery note offload recorded yet">Est</span>
+                                                            <span class="badge badge-secondary" title="Estimated - no delivery note offload recorded yet">Est</span>
                                                         @endif
                                                     @endif
                                                 </td>

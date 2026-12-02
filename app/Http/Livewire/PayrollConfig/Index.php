@@ -166,7 +166,7 @@ class Index extends Component
         try {
             $entry = app(PayrollJournalService::class)->reclassifySplit($run);
             array_unshift($this->reclassResults, ['run_id' => $run->id, 'ok' => true, 'message' => "Posted {$entry->journal_number}."]);
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => "Run #{$run->id} reclassified — posted {$entry->journal_number}."]);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => "Run #{$run->id} reclassified - posted {$entry->journal_number}."]);
         } catch (\Throwable $e) {
             array_unshift($this->reclassResults, ['run_id' => $run->id, 'ok' => false, 'message' => $e->getMessage()]);
             $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => "Run #{$run->id}: {$e->getMessage()}"]);
@@ -321,7 +321,7 @@ class Index extends Component
             $this->activeTab = 'general';
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'error',
-                'message' => 'Could not save — missing required General settings: ' . implode(' ', $e->validator->errors()->all()),
+                'message' => 'Could not save - missing required General settings: ' . implode(' ', $e->validator->errors()->all()),
             ]);
             throw $e;
         }

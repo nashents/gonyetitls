@@ -502,7 +502,7 @@ class Index extends Component
                 'date'            => $billDate,
                 'bill_number'     => $bill?->bill_number ?? '',
                 'trip_ref'        => $bill?->trip?->trip_number ?? ($bill?->trip_id ? ('Trip #' . $bill->trip_id) : ''),
-                'account_name'    => $be->account?->name ?? '—',
+                'account_name'    => $be->account?->name ?? '-',
                 'account_type_name' => $be->account?->account_type?->name ?? 'Uncategorized',
                 'item_name'       => $this->resolveBillExpenseName($be),
                 'resource_type'   => $resourceType,

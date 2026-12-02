@@ -167,36 +167,36 @@
                                                 @endif
                                                 <td style="white-space:nowrap">
                                                     {{ $job->job_number }}
-                                                    <br><small class="text-muted">ETD: {{ $primaryShipment?->etd?->format('d M Y') ?? '—' }}</small>
-                                                    <br><small class="text-muted">ETA: {{ $primaryShipment?->eta?->format('d M Y') ?? '—' }}</small>
+                                                    <br><small class="text-muted">ETD: {{ $primaryShipment?->etd?->format('d M Y') ?? '-' }}</small>
+                                                    <br><small class="text-muted">ETA: {{ $primaryShipment?->eta?->format('d M Y') ?? '-' }}</small>
                                                 </td>
                                                 <td>{{ $job->customer_label }}</td>
                                                 <td>
-                                                    <strong>Type:</strong> {{ $job->freight_service_type?->name ?? '—' }}<br>
-                                                    <strong>Mode:</strong> {{ ucfirst($job->primary_transport_mode ?? '—') }}
+                                                    <strong>Type:</strong> {{ $job->freight_service_type?->name ?? '-' }}<br>
+                                                    <strong>Mode:</strong> {{ ucfirst($job->primary_transport_mode ?? '-') }}
                                                 </td>
                                                 <td>
-                                                    <strong>Master BL:</strong> {{ $masterBl?->document_number ?? '—' }}<br>
-                                                    <strong>Declaration:</strong> {{ $declaration?->declaration_number ?? '—' }}
+                                                    <strong>Master BL:</strong> {{ $masterBl?->document_number ?? '-' }}<br>
+                                                    <strong>Declaration:</strong> {{ $declaration?->declaration_number ?? '-' }}
                                                 </td>
                                                 <td>
-                                                    <strong>Consignee:</strong> {{ $consigneeName ?? '—' }}<br>
-                                                    <strong>Line:</strong> {{ $primaryContainer?->shipping_line?->name ?? '—' }}<br>
-                                                    <strong>Container Type:</strong> {{ $primaryContainer?->container_type ?? '—' }}<br>
-                                                    <strong>Container#:</strong> {{ $primaryContainer?->container_number ?? '—' }}
+                                                    <strong>Consignee:</strong> {{ $consigneeName ?? '-' }}<br>
+                                                    <strong>Line:</strong> {{ $primaryContainer?->shipping_line?->name ?? '-' }}<br>
+                                                    <strong>Container Type:</strong> {{ $primaryContainer?->container_type ?? '-' }}<br>
+                                                    <strong>Container#:</strong> {{ $primaryContainer?->container_number ?? '-' }}
                                                 </td>
                                                 <td>
                                                     @if ($job->fromDestination || $job->toDestination)
-                                                        {{ $job->fromDestination ? trim(($job->fromDestination->country->name ?? '') . ' ' . $job->fromDestination->city) : '—' }}
+                                                        {{ $job->fromDestination ? trim(($job->fromDestination->country->name ?? '') . ' ' . $job->fromDestination->city) : '-' }}
                                                         &rarr;
-                                                        {{ $job->toDestination ? trim(($job->toDestination->country->name ?? '') . ' ' . $job->toDestination->city) : '—' }}
+                                                        {{ $job->toDestination ? trim(($job->toDestination->country->name ?? '') . ' ' . $job->toDestination->city) : '-' }}
                                                     @else
                                                         {{ $job->origin }} &rarr; {{ $job->destination }}
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    <strong>Storage Days:</strong> {{ $storageExposure?->chargeable_days ?? ($primaryContainer ? 0 : '—') }}<br>
-                                                    <strong>Demurrage Days:</strong> {{ $demurrageExposure?->chargeable_days ?? ($primaryContainer ? 0 : '—') }}
+                                                    <strong>Storage Days:</strong> {{ $storageExposure?->chargeable_days ?? ($primaryContainer ? 0 : '-') }}<br>
+                                                    <strong>Demurrage Days:</strong> {{ $demurrageExposure?->chargeable_days ?? ($primaryContainer ? 0 : '-') }}
                                                 </td>
                                                 @if ($showCosting)
                                                 <td style="white-space:nowrap">

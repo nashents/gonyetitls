@@ -6,7 +6,7 @@
             that flow: the bill's <strong>authorization</strong> was left at "pending" instead of "approved", and its
             bill expense line was missing an <strong>amount</strong> (subtotal_incl / exchange_amount). Both issues
             made these bills invisible on the Horses and Transporters Profit &amp; Loss reports. This is a straight
-            bulk update — it does not go through the usual audit trail. Safe to re-run: rows already fixed are
+            bulk update - it does not go through the usual audit trail. Safe to re-run: rows already fixed are
             skipped.
         </p>
     </div>

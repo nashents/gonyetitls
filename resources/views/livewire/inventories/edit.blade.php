@@ -139,7 +139,7 @@
                              <div class="col-md-4">
                                         @if ($source == "Transfer" && $selectedTransfer)
                                             <div class="form-group">
-                                                <label for="country">Product(s) — from this Transfer</label>
+                                                <label for="country">Product(s) - from this Transfer</label>
                                                 <select wire:model.debounce.300ms="selectedTransferItem" class="form-control">
                                                     <option value="">Select Product</option>
                                                     @foreach ($transfer_items as $transfer_item)
@@ -164,7 +164,7 @@
                                                 <select wire:model.debounce.300ms="selectedProduct" class="form-control" required>
                                                     <option value="">Select Product</option>
                                                     @foreach ($products as $product)
-                                                        <option value="{{$product->id}}" @if($product->department !== $department) disabled title="You can't use this product in {{ $department }} — it's a {{ $product->department }} product." @endif> {{ $product->product_number }} - {{ $product->name }} {{ $product->identification_number ? "(".$product->identification_number.")" : "" }} @if($product->department !== $department)&mdash; {{ ucfirst($product->department) }} product, not usable here @endif</option>
+                                                        <option value="{{$product->id}}" @if($product->department !== $department) disabled title="You can't use this product in {{ $department }} - it's a {{ $product->department }} product." @endif> {{ $product->product_number }} - {{ $product->name }} {{ $product->identification_number ? "(".$product->identification_number.")" : "" }} @if($product->department !== $department)&mdash; {{ ucfirst($product->department) }} product, not usable here @endif</option>
                                                     @endforeach
                                                 </select>
                                                  <small><a href="{{ route('inventory_products.create') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Product</a></small><a href="#" wire:click.prevent="refresh('products')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>

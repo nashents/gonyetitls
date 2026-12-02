@@ -438,7 +438,7 @@ class MonthlyLoadingPointDailyReportExport implements FromArray, WithTitle, With
                     ->setFitToHeight(0);
 
                 $sheet->getHeaderFooter()
-                    ->setOddHeader('&C&B Monthly Transport Report — ' . Carbon::create($this->year, $this->month)->format('F Y'));
+                    ->setOddHeader('&C&B Monthly Transport Report - ' . Carbon::create($this->year, $this->month)->format('F Y'));
                 $sheet->getHeaderFooter()
                     ->setOddFooter('&L&D &T&R Page &P of &N');
 

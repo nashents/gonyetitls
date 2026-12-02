@@ -32,7 +32,7 @@ class Backup extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Backup queued. This can take a while for large datasets — you can leave this page and come back.',
+            'message' => 'Backup queued. This can take a while for large datasets - you can leave this page and come back.',
         ]);
     }
 

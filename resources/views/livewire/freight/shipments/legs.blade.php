@@ -17,8 +17,8 @@
                 <tr wire:key="{{ '56c716-15-' . ($loop->parent?->index ?? 'r') . '-' . $loop->index . '-' . ($leg->id ?? '') }}">
                     <td>{{ $leg->sequence }}</td>
                     <td>{{ ucfirst($leg->transport_mode ?? '') }}</td>
-                    <td>{{ $leg->carrierLabel() ?? '—' }}</td>
-                    <td>{{ $leg->origin?->city ?? '—' }} &rarr; {{ $leg->destination?->city ?? '—' }}</td>
+                    <td>{{ $leg->carrierLabel() ?? '-' }}</td>
+                    <td>{{ $leg->origin?->city ?? '-' }} &rarr; {{ $leg->destination?->city ?? '-' }}</td>
                     <td>{{ $leg->planned_departure?->format('d M Y') }} / {{ $leg->planned_arrival?->format('d M Y') }}</td>
                     <td><span class="label label-info label-wide">{{ $lifecycleStages[$leg->status] ?? ucwords(str_replace('_', ' ', $leg->status)) }}</span></td>
                     <td>
@@ -28,13 +28,13 @@
                         @php $linkedRoad = $linkOn && \App\Services\GonyetiLink\GonyetiLinkService::isRoadLeg($leg); @endphp
                         @if ($leg->trip_id)
                             <a href="{{ route('trips.show', $leg->trip_id) }}" target="_blank" class="btn btn-xs btn-primary">
-                                <i class="fa fa-truck"></i> Trip {{ $leg->trip->trip_number }} — {{ $leg->trip->trip_status }}
+                                <i class="fa fa-truck"></i> Trip {{ $leg->trip->trip_number }} - {{ $leg->trip->trip_status }}
                             </a>
                         @elseif ($linkedRoad || $leg->link_status)
                             {{-- Executed by the client's transport instance (Gonyeti Instance Link) --}}
                             @if ($leg->link_status === 'trip_created')
                                 <span class="label label-primary" title="{{ $leg->link_message }}">
-                                    <i class="fa fa-truck"></i> Transport trip {{ $leg->link_trip_number }} — {{ $leg->link_trip_status }}
+                                    <i class="fa fa-truck"></i> Transport trip {{ $leg->link_trip_number }} - {{ $leg->link_trip_status }}
                                 </span>
                             @elseif ($leg->link_status === 'requested')
                                 <span class="label label-info"><i class="fa fa-paper-plane"></i> Requested from transport</span>
@@ -74,7 +74,7 @@
                                 <strong>Carrier Reference:</strong> {{ $leg->carrier_reference }}<br>
                             @endif
                             <strong>Estimated:</strong> {{ $leg->estimated_departure?->format('d M Y H:i') }} / {{ $leg->estimated_arrival?->format('d M Y H:i') }}
-                            &mdash; <strong>Actual:</strong> {{ $leg->actual_departure?->format('d M Y H:i') ?? '—' }} / {{ $leg->actual_arrival?->format('d M Y H:i') ?? '—' }}
+                            &mdash; <strong>Actual:</strong> {{ $leg->actual_departure?->format('d M Y H:i') ?? '-' }} / {{ $leg->actual_arrival?->format('d M Y H:i') ?? '-' }}
 
                             @unless ($leg->trip_id || $leg->link_status === 'trip_created')
                                 <div class="mt-10">

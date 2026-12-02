@@ -46,7 +46,7 @@
           <dd class="mono" data-field="grn.number">{{$grn->goods_received_number}}</dd>
 
           <dt>Delivery Note #</dt>
-          <dd class="mono" data-field="grn.delivery_number">{{$grn->delivery_number ?? '—'}}</dd>
+          <dd class="mono" data-field="grn.delivery_number">{{$grn->delivery_number ?? '-'}}</dd>
 
           <dt>Date Received</dt>
           <dd data-field="grn.date">
@@ -80,13 +80,13 @@
         <h3>Vendor / Supplier</h3>
         <div class="kv">
           <div class="k">Vendor</div>
-          <div class="v" data-field="grn.vendor">{{$grn->vendor ? $grn->vendor->name : '—'}}</div>
+          <div class="v" data-field="grn.vendor">{{$grn->vendor ? $grn->vendor->name : '-'}}</div>
 
           <div class="k">Driver Name</div>
-          <div class="v" data-field="grn.driver_name">{{$grn->driver_name ?? '—'}}</div>
+          <div class="v" data-field="grn.driver_name">{{$grn->driver_name ?? '-'}}</div>
 
           <div class="k">Delivery Note #</div>
-          <div class="v" data-field="grn.delivery_number">{{$grn->delivery_number ?? '—'}}</div>
+          <div class="v" data-field="grn.delivery_number">{{$grn->delivery_number ?? '-'}}</div>
 
           <div class="k">Delivery Date</div>
           <div class="v" data-field="grn.delivery_date">{{\Carbon\Carbon::parse($grn->delivery_date)->format('d M Y')}}</div>
@@ -98,7 +98,7 @@
         <div class="kv">
           <div class="k">Received By</div>
           <div class="v" data-field="grn.employee">
-            {{$grn->employee ? $grn->employee->name : '—'}} {{$grn->employee ? $grn->employee->surname : ''}}
+            {{$grn->employee ? $grn->employee->name : '-'}} {{$grn->employee ? $grn->employee->surname : ''}}
           </div>
 
           <div class="k">Date Received</div>

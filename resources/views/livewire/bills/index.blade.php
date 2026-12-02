@@ -92,11 +92,11 @@
                                     </div>
                                     <div class="col-lg-3">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Assets</span>
-                                            <select wire:model.debounce.300ms="asset_id" class="form-control" aria-label="..." >
-                                                <option value="">Select Asset</option>
-                                                @foreach ($assets as $asset)
-                                                    <option value="{{ $asset->id }}">{{ $asset->asset_number }} </option>
+                                            <span class="input-group-addon">Account Type</span>
+                                            <select wire:model="bill_account_type_id" class="form-control" aria-label="Account type">
+                                                <option value="">All Account Types</option>
+                                                @foreach ($billAccountTypes as $billAccountType)
+                                                    <option value="{{ $billAccountType->id }}">{{ $billAccountType->name }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -105,33 +105,35 @@
                                 <div class="row">
                                     <div class="col-lg-3">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Horses</span>
-                                            <select wire:model.debounce.300ms="horse_id" class="form-control" aria-label="..." >
-                                                <option value="">Select Horse</option>
-                                                @foreach ($horses as $horse)
-                                                    <option value="{{$horse->id}}">{{ $horse->identifier_label }}</option>
+                                            <span class="input-group-addon">Fleet Type</span>
+                                            <select wire:model="fleet_type" class="form-control" aria-label="Fleet type">
+                                                <option value="">All Fleet</option>
+                                                @foreach (\App\Http\Livewire\Bills\Index::FLEET_TYPES as $fleetKey => $fleetLabel)
+                                                    <option value="{{ $fleetKey }}">{{ $fleetLabel }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
                                     </div>
                                     <div class="col-lg-3">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Trailers</span>
-                                            <select wire:model.debounce.300ms="trailer_id" class="form-control" aria-label="..." >
-                                                <option value="">Select Trailer</option>
-                                                @foreach ($trailers as $trailer)
-                                                    <option value="{{$trailer->id}}">{{ $trailer->identifier_label }}</option>
+                                            <span class="input-group-addon">{{ \App\Http\Livewire\Bills\Index::FLEET_TYPES[$fleet_type] ?? 'Unit' }}</span>
+                                            <select wire:model="fleet_unit_id" class="form-control" aria-label="Fleet unit" @if (!$fleet_type) disabled title="Select a fleet type first" @endif>
+                                                <option value="">{{ $fleet_type ? 'All '.\Illuminate\Support\Str::plural(\App\Http\Livewire\Bills\Index::FLEET_TYPES[$fleet_type]) : 'Select fleet type first' }}</option>
+                                                @foreach ($this->fleetUnits as $fleetUnit)
+                                                    <option value="{{ $fleetUnit['id'] }}">{{ $fleetUnit['label'] }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
                                     </div>
                                     <div class="col-lg-3">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Vehicles</span>
-                                            <select wire:model.debounce.300ms="vehicle_id" class="form-control" aria-label="..." >
-                                                <option value="">Select Vehicle</option>
-                                                @foreach ($vehicles as $vehicle)
-                                                    <option value="{{$vehicle->id}}">{{ $vehicle->identifier_label }}</option>
+                                            <span class="input-group-addon">Expense Account</span>
+                                            <select wire:model="bill_account_id" class="form-control" aria-label="Expense account">
+                                                <option value="">All Accounts</option>
+                                                @foreach ($billAccounts as $billAccount)
+                                                    @if (!$bill_account_type_id || (int) $billAccount->account_type_id === (int) $bill_account_type_id)
+                                                        <option value="{{ $billAccount->id }}">{{ trim($billAccount->name) }}</option>
+                                                    @endif
                                                 @endforeach
                                             </select>
                                         </div>
@@ -169,7 +171,8 @@
                             </div>
                             <div class="panel-title" style="margin-top:10px; margin-left:-1px">
                                 <a href="{{route('bills.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Bill</a>
-                                <a href="#" type="button" data-toggle="modal" data-target="#paymentDrawdownModal" class="btn btn-default btn-rounded btn-wide"><i class="fa fa-credit-card"></i>Bulk Bills Payments</a>
+                                <a href="#" type="button" data-toggle="modal" data-target="#paymentDrawdownModal" class="btn btn-default btn-rounded btn-wide"><i class="fa fa-credit-card"></i>Payment - Bill Matching</a>
+                                <a href="#" type="button" data-toggle="modal" data-target="#bulkBillPaymentsModal" class="btn btn-default btn-rounded btn-wide" title="Pay several bills from one account"><i class="fa fa-money"></i>Bulk Bill Payments</a>
                                 @if ($this->unpostedBillsCount > 0)
                                     <a href="#" wire:click.prevent="bulkPostToLedger()" wire:loading.attr="disabled" onclick="return confirm('Post {{ $this->unpostedBillsCount }} approved bill(s) to the general ledger?')" class="btn btn-default border-danger btn-rounded btn-wide" title="Post every approved, unposted bill to the ledger"><i class="fa fa-book"></i> Bulk Post to Ledger ({{ $this->unpostedBillsCount }})</a>
                                 @endif
@@ -811,7 +814,7 @@
     </div>
 
       <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="paymentDrawdownModal" tabindex="-1" role="dialog" aria-labelledby="modal4Label" data-backdrop-color="blue">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Payment - Bill Matching <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>

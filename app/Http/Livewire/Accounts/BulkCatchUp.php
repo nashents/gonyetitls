@@ -72,7 +72,7 @@ class BulkCatchUp extends Component
         if (!$this->matchesPreviewedRange()) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'error',
-                'message' => 'The range or scope has changed since the preview — please preview again before running.',
+                'message' => 'The range or scope has changed since the preview - please preview again before running.',
             ]);
             return;
         }

@@ -66,9 +66,9 @@
                                 <th>Route</th>
                                 <td>
                                     @if ($job->fromDestination || $job->toDestination)
-                                        {{ $job->fromDestination ? trim(($job->fromDestination->country->name ?? '') . ' ' . $job->fromDestination->city) : '—' }}
+                                        {{ $job->fromDestination ? trim(($job->fromDestination->country->name ?? '') . ' ' . $job->fromDestination->city) : '-' }}
                                         &rarr;
-                                        {{ $job->toDestination ? trim(($job->toDestination->country->name ?? '') . ' ' . $job->toDestination->city) : '—' }}
+                                        {{ $job->toDestination ? trim(($job->toDestination->country->name ?? '') . ' ' . $job->toDestination->city) : '-' }}
                                     @else
                                         {{ $job->origin }} &rarr; {{ $job->destination }}
                                     @endif

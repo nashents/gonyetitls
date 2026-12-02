@@ -23,14 +23,14 @@ class PayrollDepartmentCostsDetailSheet implements FromArray, ShouldAutoSize, Wi
     public function array(): array
     {
         $rows = [
-            ['Payroll Cost by Department — Employee Detail'],
+            ['Payroll Cost by Department - Employee Detail'],
             [$this->periodLabel],
             [],
             array_merge(['Currency', 'Department', 'Employee #', 'Employee', 'Payroll Run'], PayrollDepartmentCostsSummarySheet::AMOUNT_HEADINGS),
         ];
 
         foreach ($this->groups as $group) {
-            $currency = $group['currency']?->name ?? '—';
+            $currency = $group['currency']?->name ?? '-';
 
             foreach ($group['departments'] as $department) {
                 foreach ($department['employees'] as $line) {

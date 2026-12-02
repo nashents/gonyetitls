@@ -87,6 +87,25 @@ class Transporter extends Model implements Auditable
         return in_array($this->fleet_type ?: self::FLEET_ONCE_OFF, self::OPERATIONAL_FLEET_TYPES, true);
     }
 
+    /**
+     * The company's own trucks - the default transporter (fleet type own):
+     * their trip costs are the company's, never recoverable from the
+     * transporter, so the "Transporter" expense category doesn't apply.
+     * Managed fleets are deliberately left out for now (user, 2026-12-01).
+     */
+    public function isCompanyFleet(): bool
+    {
+        return (bool) $this->default || $this->fleet_type === self::FLEET_OWN;
+    }
+
+    /** Ids of company-fleet transporters (see isCompanyFleet). */
+    public static function companyFleetIds(): array
+    {
+        return static::withoutGlobalScopes()
+            ->where(fn ($q) => $q->where('default', true)->orWhere('fleet_type', self::FLEET_OWN))
+            ->pluck('id')->all();
+    }
+
     public function getFleetTypeLabelAttribute(): string
     {
         return self::FLEET_TYPES[$this->fleet_type] ?? self::FLEET_TYPES[self::FLEET_ONCE_OFF];

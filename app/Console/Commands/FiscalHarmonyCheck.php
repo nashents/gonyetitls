@@ -44,11 +44,11 @@ class FiscalHarmonyCheck extends Command
 
         $report = $readiness->run($api, (bool) $this->option('map-taxes'));
 
-        $this->info("Fiscal Harmony — {$report['url']} ({$source})");
+        $this->info("Fiscal Harmony - {$report['url']} ({$source})");
 
         $styles = ['ok' => 'line', 'warn' => 'warn', 'fail' => 'error'];
         foreach ($report['checks'] as $check) {
-            $this->{$styles[$check['status']]}("  {$check['label']}: " . strtoupper($check['status']) . " — {$check['detail']}");
+            $this->{$styles[$check['status']]}("  {$check['label']}: " . strtoupper($check['status']) . " - {$check['detail']}");
         }
 
         if ($report['fatal']) {

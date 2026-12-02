@@ -300,6 +300,17 @@ class BulkTripScheduleService
     private function addExpense(Trip $trip, array $line, $date, $company): void
     {
         $fundedBy = (string) ($line['funded_by'] ?? '0');
+        // A schedule can mix subcontracted and own-fleet trucks: on a
+        // company-fleet trip the Transporter category doesn't apply (it would
+        // post to Transporter Recoverable), and a "transporter's driver paid"
+        // line has no transporter to record against - see TripExpenseRecoveryService.
+        $companyFleet = app(\App\Services\Accounting\TripExpenseRecoveryService::class)->isCompanyFleetTrip($trip);
+        if ($companyFleet && $fundedBy === '2') {
+            return;
+        }
+        if ($companyFleet && ($line['category'] ?? null) === 'Transporter') {
+            $line['category'] = 'Self';
+        }
         $foreign = $line['currency_id'] != $company->currency_id;
         $rate = $foreign && is_numeric($line['exchange_rate'] ?? null) ? (float) $line['exchange_rate'] : null;
 

@@ -7,7 +7,7 @@ Unrecognized Advance Invoices
 @endsection
 @section('content')
 <p style="margin:0 0 16px 0;">
-    The following approved Advance invoices have been outstanding for {{ $agingDays }}+ days without their linked trip(s) reaching Offloaded status — their revenue is still parked in Customer Advances rather than Sales. Please follow up: chase the trip's delivery, or review whether the invoice needs manual attention.
+    The following approved Advance invoices have been outstanding for {{ $agingDays }}+ days without their linked trip(s) reaching Offloaded status - their revenue is still parked in Customer Advances rather than Sales. Please follow up: chase the trip's delivery, or review whether the invoice needs manual attention.
 </p>
 <table role="presentation" style="width:100%;border-collapse:collapse;font-size:13px;">
     <tr style="background:#f4f6f8;">

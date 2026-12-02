@@ -43,7 +43,7 @@ class PayrollDepartmentCostsSummarySheet implements FromArray, ShouldAutoSize, W
         $this->boldRows = [1, 4];
 
         foreach ($this->groups as $group) {
-            $currency = $group['currency']?->name ?? '—';
+            $currency = $group['currency']?->name ?? '-';
 
             foreach ($group['departments'] as $department) {
                 $rows[] = $this->row($currency, $department['department_name'], $department['totals']);

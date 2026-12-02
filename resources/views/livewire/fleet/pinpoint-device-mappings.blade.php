@@ -35,7 +35,7 @@
                                 <p class="text-muted">
                                     <strong>Run Auto-Match</strong> links any tracker whose Pinpoint plate (or name,
                                     when plate is blank) already matches a Horse/Trailer/Vehicle's registration
-                                    number — this is the same match `php artisan pinpoint:match-vehicles` runs.
+                                    number - this is the same match `php artisan pinpoint:match-vehicles` runs.
                                     Trackers that don't auto-match can be linked by hand below instead.
                                 </p>
 

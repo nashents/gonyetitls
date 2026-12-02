@@ -120,8 +120,8 @@
                                     <table class="inv-p-table">
                                         <thead><tr><th style="text-align:left">Description</th><th>HS Code</th><th>Qty</th><th>Price</th><th>Excl</th><th>VAT</th><th>Incl</th></tr></thead>
                                         <tbody>
-                                            <tr><td style="text-align:left">Long Haul Freight — Harare–Beit Bridge</td><td>8704.10</td><td>1</td><td>$1,200</td><td>$1,200</td><td>$180</td><td>$1,380</td></tr>
-                                            <tr><td style="text-align:left">Fuel Surcharge — Beit Bridge</td><td>2710.19</td><td>1</td><td>$150</td><td>$150</td><td>$22.50</td><td>$172.50</td></tr>
+                                            <tr><td style="text-align:left">Long Haul Freight - Harare–Beit Bridge</td><td>8704.10</td><td>1</td><td>$1,200</td><td>$1,200</td><td>$180</td><td>$1,380</td></tr>
+                                            <tr><td style="text-align:left">Fuel Surcharge - Beit Bridge</td><td>2710.19</td><td>1</td><td>$150</td><td>$150</td><td>$22.50</td><td>$172.50</td></tr>
                                         </tbody>
                                         <tfoot>
                                             <tr><td colspan="5"></td><td>Sub-total</td><td>$1,350</td></tr>
@@ -141,7 +141,7 @@
                                     {{ $invoice_template === 'classic' ? 'checked' : '' }} style="margin-top:2px;flex-shrink:0">
                                 <div>
                                     <label for="tpl_classic">Classic layout</label>
-                                    <small>Standard layout — fiscal QR panel, full billing section, bank details table.</small>
+                                    <small>Standard layout - fiscal QR panel, full billing section, bank details table.</small>
                                 </div>
                             </div>
                         </div>
@@ -257,8 +257,8 @@
                                     <table class="inv-p-table">
                                         <thead><tr><th style="text-align:left">Description</th><th>HS</th><th>Qty</th><th>Price</th><th>Excl</th><th>VAT</th><th>Incl</th></tr></thead>
                                         <tbody>
-                                            <tr><td style="text-align:left">Long Haul Freight — Harare–Beit Bridge</td><td>8704.10</td><td>1</td><td>$1,200</td><td>$1,200</td><td>$180</td><td>$1,380</td></tr>
-                                            <tr><td style="text-align:left">Fuel Surcharge — Beit Bridge</td><td>2710.19</td><td>1</td><td>$150</td><td>$150</td><td>$22.50</td><td>$172.50</td></tr>
+                                            <tr><td style="text-align:left">Long Haul Freight - Harare–Beit Bridge</td><td>8704.10</td><td>1</td><td>$1,200</td><td>$1,200</td><td>$180</td><td>$1,380</td></tr>
+                                            <tr><td style="text-align:left">Fuel Surcharge - Beit Bridge</td><td>2710.19</td><td>1</td><td>$150</td><td>$150</td><td>$22.50</td><td>$172.50</td></tr>
                                         </tbody>
                                         <tfoot>
                                             <tr style="border-top:.5px solid #ddd"><td colspan="5"></td><td>Sub-total</td><td>$1,350</td></tr>

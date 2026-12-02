@@ -68,7 +68,7 @@
 
                                 <br>
                                 <h5 class="to">Statement of Comprehensive Income</h5>
-                                <div><strong>{{ $selected_transporter?->name ?? '—' }}</strong></div>
+                                <div><strong>{{ $selected_transporter?->name ?? '-' }}</strong></div>
                                 <div><small>{{ $basis === 'cash' ? 'Cash Basis (trip payments by payment date, paid bills)' : 'Accrual Basis' }}</small></div>
                                 <br>
                             </div>
@@ -82,7 +82,7 @@
                                 <div class="text-gray-light">Statement For:</div>
 
                                 <h6 class="to">
-                                    Transporter: {{ $selected_transporter?->name ?? '—' }}
+                                    Transporter: {{ $selected_transporter?->name ?? '-' }}
                                     {{ $selected_transporter?->transport_number ? '('.$selected_transporter->transport_number.')' : '' }}
                                 </h6>
 
@@ -183,7 +183,7 @@
                                             @foreach($cogs_lines as $line)
                                                 <div class="col-xs-12 p-n">
                                                     <div class="col-xs-12 p-n">
-                                                        <span style="margin-left:5px">{{ $line['name'] ?? '—' }}</span>
+                                                        <span style="margin-left:5px">{{ $line['name'] ?? '-' }}</span>
                                                         <span style="float:right; padding-right:5px;">
                                                             {{ $default_currency?->name }} {{ $default_currency?->symbol }}
                                                             {{ number_format((float)($line['amount'] ?? 0), 2) }}
@@ -270,7 +270,7 @@
                                                 @php
                                                     $groupAccountLines = [];
                                                     foreach (($group['items'] ?? []) as $gi) {
-                                                        $gName = $gi['account_name'] ?? '—';
+                                                        $gName = $gi['account_name'] ?? '-';
                                                         $groupAccountLines[$gName] = ($groupAccountLines[$gName] ?? 0) + (float) ($gi['amount'] ?? 0);
                                                     }
                                                     ksort($groupAccountLines);
@@ -416,9 +416,9 @@
                                                             <td>{{ $it['date'] ?? '' }}</td>
                                                             <td>{{ $it['bill_number'] ?? '' }}</td>
                                                             <td>{{ $it['trip_ref'] ?? '' }}</td>
-                                                            <td>{{ $it['account_name'] ?? '—' }}</td>
-                                                            <td>{{ $it['item_name'] ?? '—' }}</td>
-                                                            <td>{{ $it['resource_type'] ?? '—' }} {{ !empty($it['resource_name']) ? '('.$it['resource_name'].')' : '' }}</td>
+                                                            <td>{{ $it['account_name'] ?? '-' }}</td>
+                                                            <td>{{ $it['item_name'] ?? '-' }}</td>
+                                                            <td>{{ $it['resource_type'] ?? '-' }} {{ !empty($it['resource_name']) ? '('.$it['resource_name'].')' : '' }}</td>
                                                             <td>{{ $it['expense_currency'] ?? '' }}</td>
                                                             <td class="text-right">{{ number_format((float)($it['amount'] ?? 0), 2) }}</td>
                                                         </tr>
@@ -453,9 +453,9 @@
                                                             <td>{{ $it['date'] ?? '' }}</td>
                                                             <td>{{ $it['bill_number'] ?? '' }}</td>
                                                             <td>{{ $it['trip_ref'] ?? '' }}</td>
-                                                            <td>{{ $it['account_name'] ?? '—' }}</td>
-                                                            <td>{{ $it['item_name'] ?? '—' }}</td>
-                                                            <td>{{ $it['resource_type'] ?? '—' }} {{ !empty($it['resource_name']) ? '('.$it['resource_name'].')' : '' }}</td>
+                                                            <td>{{ $it['account_name'] ?? '-' }}</td>
+                                                            <td>{{ $it['item_name'] ?? '-' }}</td>
+                                                            <td>{{ $it['resource_type'] ?? '-' }} {{ !empty($it['resource_name']) ? '('.$it['resource_name'].')' : '' }}</td>
                                                             <td>{{ $it['expense_currency'] ?? '' }}</td>
                                                             <td class="text-right">{{ number_format((float)($it['amount'] ?? 0), 2) }}</td>
                                                         </tr>

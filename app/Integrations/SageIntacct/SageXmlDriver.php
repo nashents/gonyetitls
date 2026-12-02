@@ -199,7 +199,7 @@ class SageXmlDriver implements SageDriver
         }
 
         if ($items === '') {
-            return $this->fail(null, 'No line had a RECORDNO to update — nothing sent to Sage.');
+            return $this->fail(null, 'No line had a RECORDNO to update - nothing sent to Sage.');
         }
 
         $fn = '<update_potransaction key="' . htmlspecialchars($key, ENT_XML1 | ENT_QUOTES, 'UTF-8') . '">'

@@ -57,7 +57,7 @@
                                     @forelse ($offices as $office)
                                         <tr wire:key="customs-office-{{ $office->id }}" class="{{ $office->is_active ? '' : 'text-muted' }}">
                                             <td>{{ $office->name }}</td>
-                                            <td>{{ $office->country->name ?? '—' }}</td>
+                                            <td>{{ $office->country->name ?? '-' }}</td>
                                             <td>{{ $usage[$office->name] ?? 0 }}</td>
                                             <td>
                                                 <span class="label label-{{ $office->is_active ? 'success' : 'default' }}">{{ $office->is_active ? 'Yes' : 'No' }}</span>

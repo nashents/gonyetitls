@@ -500,7 +500,7 @@
                                                         <input type="text" class="form-control" wire:model.debounce.300ms="manifest_number" placeholder="Enter Manifest Number" @if($sage_integration_active) disabled @endif>
                                                         @error('manifest_number') <span class="text-danger error">{{ $message }}</span> @enderror
                                                         @if($sage_integration_active)
-                                                            <small class="text-muted">Locked while the Sage integration is active — this number becomes the Sage Project ID and cannot be changed here.</small>
+                                                            <small class="text-muted">Locked while the Sage integration is active - this number becomes the Sage Project ID and cannot be changed here.</small>
                                                         @endif
                                                     </div>
                                                 @endif
@@ -2311,7 +2311,7 @@
                                                    <option value="">Select Category</option>
                                                   <option value="Customer">Customer</option>
                                                   <option value="Self">Self</option>
-                                                  <option value="Transporter">Transporter</option>
+                                                  @unless ($this->companyFleet)<option value="Transporter">Transporter</option>@endunless
                                                </select>
                                                @error('fuel_category') <span class="text-danger error">{{ $message }}</span>@enderror
                                            </div>

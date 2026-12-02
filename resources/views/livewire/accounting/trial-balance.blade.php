@@ -50,7 +50,7 @@
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0"><i class="fas fa-balance-scale"></i> Trial Balance</h5>
             <small class="text-muted">
-                {{ \Carbon\Carbon::parse($date_from)->format('d M Y') }} —
+                {{ \Carbon\Carbon::parse($date_from)->format('d M Y') }} -
                 {{ \Carbon\Carbon::parse($date_to)->format('d M Y') }}
             </small>
         </div>
@@ -85,14 +85,14 @@
                                     @if ($line->total_debit > 0)
                                         {{ number_format($line->total_debit, 2) }}
                                     @else
-                                        <span class="text-muted">—</span>
+                                        <span class="text-muted">-</span>
                                     @endif
                                 </td>
                                 <td class="text-right">
                                     @if ($line->total_credit > 0)
                                         {{ number_format($line->total_credit, 2) }}
                                     @else
-                                        <span class="text-muted">—</span>
+                                        <span class="text-muted">-</span>
                                     @endif
                                 </td>
                                 <td class="text-right font-weight-bold">

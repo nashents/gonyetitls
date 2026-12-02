@@ -40,6 +40,7 @@
                         </div>
 
                         @livewire('invoices.index')
+                        @livewire('invoices.bulk-payments')
 
 
                     </div>

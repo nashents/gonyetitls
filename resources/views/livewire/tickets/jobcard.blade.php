@@ -346,7 +346,7 @@
         @elseif(isset($inspection_services) && $inspection_services->isNotEmpty())
           <table class="tbl" role="table" aria-label="Inspection Checklist Template">
               <caption style="margin-top:10px;margin-bottom:10px;">
-                <strong>Use ✓ where appropriate — S = Safe, W = Warning, D = Danger</strong>
+                <strong>Use ✓ where appropriate - S = Safe, W = Warning, D = Danger</strong>
               </caption>
               <thead>
                 <tr>

@@ -2,8 +2,8 @@
     <div class="alert alert-info">
         <strong><i class="fa fa-download"></i> Full Data Backup</strong>
         <p class="mb-0 mt-5">
-            Generates every Excel report in the system — trips, invoices, payments, bills, fuel, shifts, workshop,
-            inventory, fleet, HR, contacts and master data — covering <strong>all dates</strong>, and bundles them into
+            Generates every Excel report in the system - trips, invoices, payments, bills, fuel, shifts, workshop,
+            inventory, fleet, HR, contacts and master data - covering <strong>all dates</strong>, and bundles them into
             a single zip file.
         </p>
         <p class="mb-0 mt-5">
@@ -54,7 +54,7 @@
                                 {{ $backup->exported_count }}
                                 @if ($backup->failed_exports)
                                     <span class="text-danger" title="{{ implode(', ', array_keys($backup->failed_exports)) }}">
-                                        ({{ count($backup->failed_exports) }} skipped — see README in zip)
+                                        ({{ count($backup->failed_exports) }} skipped - see README in zip)
                                     </span>
                                 @endif
                             @endif

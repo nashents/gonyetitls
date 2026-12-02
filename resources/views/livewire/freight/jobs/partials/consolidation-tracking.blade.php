@@ -15,7 +15,7 @@
             <strong>{{ $shipment->shipment_number }}</strong> is the master shipment of consolidation
             <a href="{{ route('freight.consolidations.show', $mc->id) }}" target="_blank"><strong>{{ $mc->consolidation_number }}</strong></a>
             carrying {{ $mc->house_shipments->count() }} client shipment(s):
-            {{ $mc->house_shipments->map(fn ($s) => ($s->freight_job?->job_number ?? $s->shipment_number) . ($s->freight_job?->customer ? ' (' . $s->freight_job->customer->name . ')' : ''))->implode(', ') ?: '—' }}.
+            {{ $mc->house_shipments->map(fn ($s) => ($s->freight_job?->job_number ?? $s->shipment_number) . ($s->freight_job?->customer ? ' (' . $s->freight_job->customer->name . ')' : ''))->implode(', ') ?: '-' }}.
             @if ($section === 'containers')
                 Stages recorded here show on every client job.
             @endif
@@ -66,8 +66,8 @@
                                     <td>{{ $container->container_type }}</td>
                                     <td>{{ $container->seal_number }}</td>
                                     <td>{{ $container->shipping_line?->name ?? $container->shipping_line_name }}</td>
-                                    <td><span class="label label-info label-wide">{{ \App\Models\ContainerStage::label($container->status) ?? '—' }}</span></td>
-                                    <td>{{ $last ? $last->milestone_name . ' - ' . optional($last->actual_at ?? $last->planned_at)->format('d M Y H:i') : '—' }}</td>
+                                    <td><span class="label label-info label-wide">{{ \App\Models\ContainerStage::label($container->status) ?? '-' }}</span></td>
+                                    <td>{{ $last ? $last->milestone_name . ' - ' . optional($last->actual_at ?? $last->planned_at)->format('d M Y H:i') : '-' }}</td>
                                 </tr>
                             @empty
                                 <tr><td colspan="6" class="text-center">No container recorded on the master shipment yet.</td></tr>

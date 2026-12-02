@@ -599,7 +599,7 @@
                                                     @elseif($reserved > 0)
                                                         (all {{ $reserved }} reserved by dispatches awaiting approval)
                                                     @elseif($isForeignDept)
-                                                        (no {{ ucfirst($department) }} stock — dispatch via {{ ucfirst($product->department) }} Dispatches)
+                                                        (no {{ ucfirst($department) }} stock - dispatch via {{ ucfirst($product->department) }} Dispatches)
                                                     @endif
                                                     </option>
                                                 @endforeach
@@ -772,7 +772,7 @@
                                                     @elseif($reserved > 0)
                                                         (all {{ $reserved }} reserved by dispatches awaiting approval)
                                                     @elseif($isForeignDept)
-                                                        (no {{ ucfirst($department) }} stock — dispatch via {{ ucfirst($product->department) }} Dispatches)
+                                                        (no {{ ucfirst($department) }} stock - dispatch via {{ ucfirst($product->department) }} Dispatches)
                                                     @endif
                                                  </option>
                                                 @endforeach
@@ -952,7 +952,7 @@
                                                     @elseif($reserved > 0)
                                                         (all {{ $reserved }} reserved by dispatches awaiting approval)
                                                     @elseif($isForeignDept)
-                                                        (no {{ ucfirst($department) }} stock — dispatch via {{ ucfirst($product->department) }} Dispatches)
+                                                        (no {{ ucfirst($department) }} stock - dispatch via {{ ucfirst($product->department) }} Dispatches)
                                                     @endif
                                                 </option>
                                             @endforeach
@@ -1112,7 +1112,7 @@
                                                     @elseif($reserved > 0)
                                                         (all {{ $reserved }} reserved by dispatches awaiting approval)
                                                     @elseif($isForeignDept)
-                                                        (no {{ ucfirst($department) }} stock — dispatch via {{ ucfirst($product->department) }} Dispatches)
+                                                        (no {{ ucfirst($department) }} stock - dispatch via {{ ucfirst($product->department) }} Dispatches)
                                                     @endif
                                                     </option>
                                                     @endforeach
@@ -1657,7 +1657,7 @@
                                                     @elseif($reserved > 0)
                                                         (all {{ $reserved }} reserved by dispatches awaiting approval)
                                                     @elseif($isForeignDept)
-                                                        (no {{ ucfirst($department) }} stock — dispatch via {{ ucfirst($product->department) }} Dispatches)
+                                                        (no {{ ucfirst($department) }} stock - dispatch via {{ ucfirst($product->department) }} Dispatches)
                                                     @endif
                                                     </option>
                                                 @endforeach
@@ -1758,7 +1758,7 @@
                                                     @elseif($reserved > 0)
                                                         (all {{ $reserved }} reserved by dispatches awaiting approval)
                                                     @elseif($isForeignDept)
-                                                        (no {{ ucfirst($department) }} stock — dispatch via {{ ucfirst($product->department) }} Dispatches)
+                                                        (no {{ ucfirst($department) }} stock - dispatch via {{ ucfirst($product->department) }} Dispatches)
                                                     @endif
                                                  </option>
                                                 @endforeach
@@ -1867,7 +1867,7 @@
                                                     @elseif($reserved > 0)
                                                         (all {{ $reserved }} reserved by dispatches awaiting approval)
                                                     @elseif($isForeignDept)
-                                                        (no {{ ucfirst($department) }} stock — dispatch via {{ ucfirst($product->department) }} Dispatches)
+                                                        (no {{ ucfirst($department) }} stock - dispatch via {{ ucfirst($product->department) }} Dispatches)
                                                     @endif
                                                 </option>
                                             @endforeach
@@ -2032,7 +2032,7 @@
                                                     @elseif($reserved > 0)
                                                         (all {{ $reserved }} reserved by dispatches awaiting approval)
                                                     @elseif($isForeignDept)
-                                                        (no {{ ucfirst($department) }} stock — dispatch via {{ ucfirst($product->department) }} Dispatches)
+                                                        (no {{ ucfirst($department) }} stock - dispatch via {{ ucfirst($product->department) }} Dispatches)
                                                     @endif
                                                     </option>
                                                     @endforeach

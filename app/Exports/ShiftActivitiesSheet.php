@@ -280,7 +280,7 @@ class ShiftActivitiesSheet implements FromArray, WithTitle, WithStyles, WithColu
                 );
 
                 $sheet->getHeaderFooter()
-                    ->setOddHeader('&C&B Shift Activities Monitoring — ' . $this->date->format('d F Y'));
+                    ->setOddHeader('&C&B Shift Activities Monitoring - ' . $this->date->format('d F Y'));
                 $sheet->getHeaderFooter()
                     ->setOddFooter('&LGenerated: &D &T&R Page &P of &N');
 

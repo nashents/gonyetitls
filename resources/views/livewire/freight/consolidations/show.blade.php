@@ -43,7 +43,7 @@
                             </tr>
                             <tr>
                                 <th>Master Transport Document</th>
-                                <td>{{ $consolidation->master_transport_document?->document_number ?? '—' }}</td>
+                                <td>{{ $consolidation->master_transport_document?->document_number ?? '-' }}</td>
                             </tr>
                             <tr>
                                 <th>Status</th>
@@ -132,7 +132,7 @@
                                             @error('allocation_values.' . $houseShipment->id) <span class="text-danger error">{{ $message }}</span> @enderror
                                         </td>
                                     @endif
-                                    <td class="text-right">{{ $row && !$row['excluded'] ? rtrim(rtrim(number_format($row['percent'], 2), '0'), '.') . '%' : '—' }}</td>
+                                    <td class="text-right">{{ $row && !$row['excluded'] ? rtrim(rtrim(number_format($row['percent'], 2), '0'), '.') . '%' : '-' }}</td>
                                     <td class="text-right">
                                         @if ($row && $row['excluded'])
                                             <span title="{{ $row['excluded'] }}">Not allocated <i class="fa fa-info-circle"></i></span>

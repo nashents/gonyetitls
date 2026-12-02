@@ -60,7 +60,7 @@
                                         @if (!is_null($route_expense->base_amount))
                                             {{ number_format($route_expense->base_amount, 2) }}
                                         @else
-                                            <span class="text-danger" title="Foreign currency with no conversion rate — edit to add one">No rate</span>
+                                            <span class="text-danger" title="Foreign currency with no conversion rate. Edit to add one.">No rate</span>
                                         @endif
                                     </td>
                                     <td><span class="badge bg-{{$route_expense->status == 1 ? "success" : "danger"}}">{{$route_expense->status == 1 ? "Active" : "Inactive"}}</span></td>

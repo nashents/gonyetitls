@@ -45,6 +45,9 @@ class Index extends Component
     use WithPagination;
     use \App\Http\Livewire\Concerns\FiltersAuthStatus;
     protected $paginationTheme = 'bootstrap';
+
+    // Bulk Bill Payments window (Bills\BulkPayments) - refresh balances/statuses after a run.
+    protected $listeners = ['billsPaid' => '$refresh'];
     public $search;
     protected $queryString = ['search'];
     public $from;
@@ -68,6 +71,18 @@ class Index extends Component
     public $customer_id;
     public $assets;
     public $asset_id;
+
+    // Fleet filter: pick a type, then one unit of that type. Maps onto
+    // horse_id / trailer_id / vehicle_id / asset_id (what the query + export use).
+    public $fleet_type = '';
+    public $fleet_unit_id = '';
+    public const FLEET_TYPES = ['horse' => 'Horse', 'trailer' => 'Trailer', 'vehicle' => 'Vehicle', 'asset' => 'Asset'];
+
+    // Expense account filters (Bill::scopeChargedTo).
+    public $bill_account_id = '';
+    public $bill_account_type_id = '';
+    public $billAccounts;
+    public $billAccountTypes;
     public $transporters;
     public $transporter_id;
     public $trips;
@@ -295,6 +310,7 @@ class Index extends Component
         $this->transaction_type_id = TransactionType::where('name','Withdrawal')->first()->id;
         $this->bank_accounts = BankAccount::orderBy('name','asc')->get()->sortBy('account_name');
         $this->accounts = Account::active()->where('account_type_id',1)->orderBy('name','asc')->get();
+        $this->loadBillAccounts();
         $this->transaction_category = "Bills";
         $this->tax_status = "all";
         $this->vendors = Vendor::orderBy('name','asc')->get();
@@ -664,6 +680,66 @@ class Index extends Component
         $this->resetPage();
     }
 
+    public function updatedFleetType()
+    {
+        $this->fleet_unit_id = '';
+        $this->applyFleetFilter();
+    }
+
+    public function updatedFleetUnitId()
+    {
+        $this->applyFleetFilter();
+    }
+
+    private function applyFleetFilter(): void
+    {
+        $this->horse_id = $this->trailer_id = $this->vehicle_id = $this->asset_id = '';
+        if (filled($this->fleet_unit_id) && isset(self::FLEET_TYPES[$this->fleet_type])) {
+            $this->{$this->fleet_type.'_id'} = $this->fleet_unit_id;
+        }
+        $this->resetPage();
+    }
+
+    /** Units listed in the second fleet dropdown for the chosen type. */
+    public function getFleetUnitsProperty()
+    {
+        return match ($this->fleet_type) {
+            'horse'   => $this->horses->map(fn ($h) => ['id' => $h->id, 'label' => $h->identifier_label]),
+            'trailer' => $this->trailers->map(fn ($t) => ['id' => $t->id, 'label' => $t->identifier_label]),
+            'vehicle' => $this->vehicles->map(fn ($v) => ['id' => $v->id, 'label' => $v->identifier_label]),
+            'asset'   => $this->assets->map(fn ($a) => ['id' => $a->id, 'label' => trim($a->asset_number.' '.optional($a->product)->name)]),
+            default   => collect(),
+        };
+    }
+
+    public function updatedBillAccountTypeId()
+    {
+        // Keep the account only if it belongs to the newly picked type.
+        if (filled($this->bill_account_id) && filled($this->bill_account_type_id)
+            && !$this->billAccounts->where('id', (int) $this->bill_account_id)->where('account_type_id', (int) $this->bill_account_type_id)->count()) {
+            $this->bill_account_id = '';
+        }
+        $this->resetPage();
+    }
+
+    public function updatedBillAccountId()
+    {
+        $this->resetPage();
+    }
+
+    /** Accounts actually charged on bills (line, expense type or header), for the filter dropdowns. */
+    private function loadBillAccounts(): void
+    {
+        $ids = \App\Models\BillExpense::whereNotNull('account_id')->distinct()->pluck('account_id')
+            ->merge(\App\Models\Expense::whereIn('id', \App\Models\BillExpense::whereNull('account_id')->whereNotNull('expense_id')->distinct()->pluck('expense_id'))->pluck('account_id'))
+            ->merge(Bill::whereNotNull('account_id')->distinct()->pluck('account_id'))
+            ->filter()->unique()->values();
+
+        $this->billAccounts = Account::whereIn('id', $ids)->with('account_type:id,name')
+            ->orderBy('name')->get(['id', 'name', 'account_type_id']);
+        $this->billAccountTypes = \App\Models\AccountType::whereIn('id', $this->billAccounts->pluck('account_type_id')->filter()->unique())->orderBy('name')->get(['id', 'name']);
+    }
+
 
     /** Why the selected bill can't be deleted on its own (raised from a source document), else null. */
     public $delete_block_reason;
@@ -1018,6 +1094,7 @@ class Index extends Component
         if ($this->asset_id != "") {
             $base->where('asset_id', $this->asset_id);
         }
+        $base->chargedTo($this->bill_account_id, $this->bill_account_type_id);
         $this->applyAuthStatus($base);
 
         return $base;
@@ -1038,6 +1115,8 @@ class Index extends Component
             'vehicle_id' => $this->vehicle_id,
             'trip_id' => $this->trip_id,
             'auth_status' => $this->auth_status,
+            'bill_account_id' => $this->bill_account_id,
+            'bill_account_type_id' => $this->bill_account_type_id,
         ];
 
         if ((isset($this->exchange_rate) && $this->exchange_rate > 0)  &&  ( isset($this->amount) && $this->amount > 0 )) {

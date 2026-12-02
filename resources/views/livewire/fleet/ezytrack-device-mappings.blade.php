@@ -173,8 +173,8 @@
                 <div class="modal-body">
                     <p class="text-muted">
                         Upload EzyTrack's <strong>Asset Listing</strong> export (Asset Id, Asset Type, Name, Description, Serial Number columns).
-                        Each row is matched by registration number — extracted from "Name", stripping any trailing
-                        <code>(Int Sim)</code>-style suffix — against your Horses (Asset Type "Trucks"), Trailers, or Vehicles,
+                        Each row is matched by registration number - extracted from "Name", stripping any trailing
+                        <code>(Int Sim)</code>-style suffix - against your Horses (Asset Type "Trucks"), Trailers, or Vehicles,
                         and linked to the device in the "Serial Number" column.
                     </p>
                     <div class="form-group">

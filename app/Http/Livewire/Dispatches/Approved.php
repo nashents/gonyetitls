@@ -65,7 +65,7 @@ class Approved extends Component
         $this->dispatchBrowserEvent('hide-reverseModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Dispatch reversed successfully — moved to Rejected.',
+            'message' => 'Dispatch reversed successfully - moved to Rejected.',
         ]);
     }
 

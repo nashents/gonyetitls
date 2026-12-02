@@ -400,8 +400,8 @@
                                                                 <td>{{ $it['date'] ?? '' }}</td>
                                                                 <td>{{ $it['bill_number'] ?? '' }}</td>
                                                                 <td>{{ $it['trip_ref'] ?? '' }}</td>
-                                                                <td>{{ $it['account_name'] ?? '—' }}</td>
-                                                                <td>{{ $it['item_name'] ?? '—' }}</td>
+                                                                <td>{{ $it['account_name'] ?? '-' }}</td>
+                                                                <td>{{ $it['item_name'] ?? '-' }}</td>
                                                                 <td>{{ $it['resource_type'] ?? 'Other' }}{{ !empty($it['resource_name']) ? ' - '.$it['resource_name'] : '' }}</td>
                                                                 <td>{{ $it['expense_currency'] ?? '' }}</td>
                                                                 <td class="text-right">{{ number_format((float)($it['amount'] ?? 0), 2) }}</td>
@@ -472,8 +472,8 @@
                                                                     <td>{{ $it['date'] ?? '' }}</td>
                                                                     <td>{{ $it['bill_number'] ?? '' }}</td>
                                                                     <td>{{ $it['trip_ref'] ?? '' }}</td>
-                                                                    <td>{{ $it['account_name'] ?? '—' }}</td>
-                                                                    <td>{{ $it['item_name'] ?? '—' }}</td>
+                                                                    <td>{{ $it['account_name'] ?? '-' }}</td>
+                                                                    <td>{{ $it['item_name'] ?? '-' }}</td>
                                                                     <td>{{ $it['resource_type'] ?? 'Other' }}{{ !empty($it['resource_name']) ? ' - '.$it['resource_name'] : '' }}</td>
                                                                     <td>{{ $it['expense_currency'] ?? '' }}</td>
                                                                     <td class="text-right">{{ number_format((float)($it['amount'] ?? 0), 2) }}</td>

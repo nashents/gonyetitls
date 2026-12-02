@@ -39,6 +39,7 @@
                         </div>
 
                         @livewire('bills.index')
+                        @livewire('bills.bulk-payments')
 
 
                     </div>

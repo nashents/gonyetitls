@@ -119,7 +119,7 @@
         <div class="k">Currently with</div>
         <div class="v">{{ $holder['name'] }}</div>
         <div class="k">Location</div>
-        <div class="v">{{ $holder['location'] ?: '—' }}</div>
+        <div class="v">{{ $holder['location'] ?: '-' }}</div>
         <div class="k">Status</div>
         <div class="v">
           @if($holder['in_transit'])
@@ -174,7 +174,7 @@
               <div class="sig-caption">Signature</div>
             </td>
             <td>
-              {{ $m->location ?: '—' }}
+              {{ $m->location ?: '-' }}
               @if($m->purpose)<div class="small">{{ $m->purpose }}</div>@endif
             </td>
             <td class="center">

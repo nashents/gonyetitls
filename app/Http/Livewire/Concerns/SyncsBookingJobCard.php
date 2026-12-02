@@ -51,7 +51,7 @@ trait SyncsBookingJobCard
             'message' => $synced
                 ? 'Job card synced to Sage (' . $result['external_id'] . ').'
                 : ($skipped
-                    ? 'Nothing to sync yet — the job card needs dispatched items on its ticket. Dispatch items, then re-sync.'
+                    ? 'Nothing to sync yet - the job card needs dispatched items on its ticket. Dispatch items, then re-sync.'
                     : 'Sage sync: ' . ($result['error'] ?? 'unknown error')),
         ]);
     }

@@ -15,8 +15,8 @@ class GoodsReceivedAuthorizationService
 
     /**
      * Authorize (approve/reject) a pending GRV. Approving flips the suspended
-     * inventory/tyre/asset rows it created to status=1 — the moment they actually
-     * become available stock — and posts the receipt to the GL (debit Spares
+     * inventory/tyre/asset rows it created to status=1 (the moment they actually
+     * become available stock) and posts the receipt to the GL (debit Spares
      * Inventory, credit Accounts Payable; see InventoryJournalService).
      * Rejecting only touches the GRV header; the items stay suspended
      * (status=0) rather than being deleted, and nothing is posted.
@@ -37,6 +37,13 @@ class GoodsReceivedAuthorizationService
                 throw ValidationException::withMessages([
                     'goods_received' => 'Only pending GRVs can be authorized.',
                 ]);
+            }
+
+            // An approved GRV can no longer take items, and a zero total raises no
+            // bill, so approving an empty or zero-value GRV leaves a dead record
+            // (stock released at no cost). Rejecting is still allowed.
+            if ($decision === 'approved') {
+                $this->assertApprovable($goodsReceived);
             }
 
             $goodsReceived->authorized_by_id = $userId;
@@ -64,5 +71,28 @@ class GoodsReceivedAuthorizationService
 
             return $goodsReceived;
         });
+    }
+
+    /** Same line set and total as InventoryJournalService::postReceipt(). */
+    private function assertApprovable(GoodsReceived $goodsReceived): void
+    {
+        $lines = collect()
+            ->concat($goodsReceived->inventories)
+            ->concat($goodsReceived->tyres)
+            ->concat($goodsReceived->assets);
+
+        if ($lines->isEmpty()) {
+            throw ValidationException::withMessages([
+                'goods_received' => "GRV {$goodsReceived->goods_received_number} has no items. Add items before authorizing, or reject it.",
+            ]);
+        }
+
+        $total = $lines->sum(fn ($line) => is_numeric($line->subtotal ?? null) ? (float) $line->subtotal : 0);
+
+        if ($total <= 0) {
+            throw ValidationException::withMessages([
+                'goods_received' => "GRV {$goodsReceived->goods_received_number} has a total value of 0. Enter the item costs before authorizing, or reject it.",
+            ]);
+        }
     }
 }

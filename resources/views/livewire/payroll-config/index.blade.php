@@ -162,7 +162,7 @@
                                     </div>
                                 </div>
 
-                                <h6 class="text-muted">Debit lines (expenses){{ $split_payroll_expenses_by_employee_type ? ' — Admin / Ops' : '' }}</h6>
+                                <h6 class="text-muted">Debit lines (expenses){{ $split_payroll_expenses_by_employee_type ? ' - Admin / Ops' : '' }}</h6>
                                 <div class="row mb-3">
                                     @foreach([
                                         ['gl_wages_account_admin',                    'Wages Expense Account'.($split_payroll_expenses_by_employee_type ? ' - Admin' : ''),                    'fa-money'],
@@ -174,13 +174,13 @@
                                         <div class="form-group">
                                             <label><i class="fa {{ $icon }}"></i> {{ $label }}</label>
                                             <select wire:model.defer="{{ $field }}" class="form-control">
-                                                <option value="">— none —</option>
+                                                <option value="">- none -</option>
                                                 @foreach($accountsByGroup as $groupName => $typeGroups)
                                                 <optgroup label="{{ $groupName }}">
                                                     @foreach($typeGroups as $typeName => $accounts)
-                                                    <option value="" disabled>— {{ $typeName }} —</option>
+                                                    <option value="" disabled>- {{ $typeName }} -</option>
                                                     @foreach($accounts as $account)
-                                                    <option value="{{ $account['id'] }}">{{ $account['code'] ? $account['code'].' — '.$account['name'] : $account['name'] }}</option>
+                                                    <option value="{{ $account['id'] }}">{{ $account['code'] ? $account['code'].' - '.$account['name'] : $account['name'] }}</option>
                                                     @endforeach
                                                     @endforeach
                                                 </optgroup>
@@ -205,13 +205,13 @@
                                         <div class="form-group">
                                             <label><i class="fa {{ $icon }}"></i> {{ $label }}</label>
                                             <select wire:model.defer="{{ $field }}" class="form-control">
-                                                <option value="">— none —</option>
+                                                <option value="">- none -</option>
                                                 @foreach($accountsByGroup as $groupName => $typeGroups)
                                                 <optgroup label="{{ $groupName }}">
                                                     @foreach($typeGroups as $typeName => $accounts)
-                                                    <option value="" disabled>— {{ $typeName }} —</option>
+                                                    <option value="" disabled>- {{ $typeName }} -</option>
                                                     @foreach($accounts as $account)
-                                                    <option value="{{ $account['id'] }}">{{ $account['code'] ? $account['code'].' — '.$account['name'] : $account['name'] }}</option>
+                                                    <option value="{{ $account['id'] }}">{{ $account['code'] ? $account['code'].' - '.$account['name'] : $account['name'] }}</option>
                                                     @endforeach
                                                     @endforeach
                                                 </optgroup>
@@ -239,13 +239,13 @@
                                         <div class="form-group">
                                             <label><i class="fa {{ $icon }}"></i> {{ $label }}</label>
                                             <select wire:model.defer="{{ $field }}" class="form-control">
-                                                <option value="">— none —</option>
+                                                <option value="">- none -</option>
                                                 @foreach($accountsByGroup as $groupName => $typeGroups)
                                                 <optgroup label="{{ $groupName }}">
                                                     @foreach($typeGroups as $typeName => $accounts)
-                                                    <option value="" disabled>— {{ $typeName }} —</option>
+                                                    <option value="" disabled>- {{ $typeName }} -</option>
                                                     @foreach($accounts as $account)
-                                                    <option value="{{ $account['id'] }}">{{ $account['code'] ? $account['code'].' — '.$account['name'] : $account['name'] }}</option>
+                                                    <option value="{{ $account['id'] }}">{{ $account['code'] ? $account['code'].' - '.$account['name'] : $account['name'] }}</option>
                                                     @endforeach
                                                     @endforeach
                                                 </optgroup>
@@ -281,7 +281,7 @@
                                             <td>{{ $freq['name'] }}</td>
                                             <td><code>{{ $freq['code'] }}</code></td>
                                             <td class="text-center">{{ $freq['periods_per_year'] }}</td>
-                                            <td class="text-center">{{ $freq['days_in_period'] ?? '—' }}</td>
+                                            <td class="text-center">{{ $freq['days_in_period'] ?? '-' }}</td>
                                             <td>
                                                 <span class="badge bg-{{ $freq['active'] ? 'success' : 'secondary' }} text-white">
                                                     {{ $freq['active'] ? 'Active' : 'Inactive' }}
@@ -303,7 +303,7 @@
 
                                 {{-- HISTORY TAB --}}
                                 @if($activeTab === 'history')
-                                <p class="text-muted mb-3"><i class="fa fa-info-circle"></i> Every save to this company's payroll configuration is recorded here — who changed it, when, and the before/after value of each field.</p>
+                                <p class="text-muted mb-3"><i class="fa fa-info-circle"></i> Every save to this company's payroll configuration is recorded here - who changed it, when, and the before/after value of each field.</p>
                                 <div class="table-responsive">
                                     <table class="table table-striped table-sm table-bordered">
                                         <thead>
@@ -324,12 +324,12 @@
                                                     @forelse($entry['changes'] as $field => $values)
                                                     <div>
                                                         <strong>{{ $field }}:</strong>
-                                                        <span class="text-muted">{{ is_bool($values['old'] ?? null) ? ($values['old'] ? 'Yes' : 'No') : ($values['old'] ?? '—') }}</span>
+                                                        <span class="text-muted">{{ is_bool($values['old'] ?? null) ? ($values['old'] ? 'Yes' : 'No') : ($values['old'] ?? '-') }}</span>
                                                         <i class="fa fa-long-arrow-right mx-1"></i>
-                                                        <span>{{ is_bool($values['new'] ?? null) ? ($values['new'] ? 'Yes' : 'No') : ($values['new'] ?? '—') }}</span>
+                                                        <span>{{ is_bool($values['new'] ?? null) ? ($values['new'] ? 'Yes' : 'No') : ($values['new'] ?? '-') }}</span>
                                                     </div>
                                                     @empty
-                                                    <span class="text-muted">—</span>
+                                                    <span class="text-muted">-</span>
                                                     @endforelse
                                                 </td>
                                             </tr>
@@ -343,10 +343,10 @@
 
                                 {{-- SPLIT RECLASSIFICATION TAB (admin only) --}}
                                 @if($isAdmin && $activeTab === 'reclass')
-                                <p class="text-muted mb-2"><i class="fa fa-info-circle"></i> One-time correction for payroll runs that were posted to the ledger <strong>before</strong> split-by-employee-type accounting was turned on. Posts a single balanced adjusting entry per run, moving wages and employer statutory contributions out of the single account they were posted to: the driver share into the Drivers/COGS accounts, and the rest into the Admin/Ops accounts if it isn't there already. It never touches the original entry, PAYE/NSSA/NEC/Pension payables, or net pay — only reclassifies the expense side.</p>
+                                <p class="text-muted mb-2"><i class="fa fa-info-circle"></i> One-time correction for payroll runs that were posted to the ledger <strong>before</strong> split-by-employee-type accounting was turned on. Posts a single balanced adjusting entry per run, moving wages and employer statutory contributions out of the single account they were posted to: the driver share into the Drivers/COGS accounts, and the rest into the Admin/Ops accounts if it isn't there already. It never touches the original entry, PAYE/NSSA/NEC/Pension payables, or net pay - only reclassifies the expense side.</p>
 
                                 @if(!$split_payroll_expenses_by_employee_type)
-                                <div class="alert alert-warning"><i class="fa fa-warning"></i> Split accounting is currently OFF for this company. Turn it on (Controls tab) and save before reclassifying — otherwise there is nothing to correct.</div>
+                                <div class="alert alert-warning"><i class="fa fa-warning"></i> Split accounting is currently OFF for this company. Turn it on (Controls tab) and save before reclassifying - otherwise there is nothing to correct.</div>
                                 @endif
 
                                 <div class="table-responsive">
@@ -365,7 +365,7 @@
                                             <tr wire:key="reclass-candidate-{{ $candidate['id'] }}">
                                                 <td>{{ $candidate['id'] }}</td>
                                                 <td>{{ $candidate['company_name'] }}</td>
-                                                <td class="text-nowrap">{{ $candidate['payroll_date'] ?? '—' }}</td>
+                                                <td class="text-nowrap">{{ $candidate['payroll_date'] ?? '-' }}</td>
                                                 <td>{{ $candidate['name'] }}</td>
                                                 <td>
                                                     <button

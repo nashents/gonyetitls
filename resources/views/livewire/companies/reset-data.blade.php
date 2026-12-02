@@ -1,10 +1,10 @@
 <div>
     <div class="alert alert-danger">
-        <strong><i class="fa fa-exclamation-triangle"></i> Start Afresh — Wipe Captured Data</strong>
+        <strong><i class="fa fa-exclamation-triangle"></i> Start Afresh - Wipe Captured Data</strong>
         <p class="mb-0 mt-5">
-            This permanently deletes <strong>all transactional/captured data system-wide</strong> — trips, invoices,
+            This permanently deletes <strong>all transactional/captured data system-wide</strong> - trips, invoices,
             quotations, receipts, payments, journal entries, bank statements, attendance, payroll, SHEQ records,
-            inventory movements, tickets, and similar activity — across the whole system, not just one company.
+            inventory movements, tickets, and similar activity - across the whole system, not just one company.
         </p>
         <p class="mb-0 mt-5">
             Base modules are <strong>not</strong> touched: vehicles, trailers, horses, drivers, employees, customers,
@@ -27,7 +27,7 @@
         <label>
             <input type="checkbox" wire:model="employeesOnly">
             <strong>Truncate everything except employees</strong>
-            <span class="text-muted">— return the system to its initial-deployment (seeded) state, keeping only the existing employees and their logins, so master data can be pulled fresh from Sage</span>
+            <span class="text-muted">- return the system to its initial-deployment (seeded) state, keeping only the existing employees and their logins, so master data can be pulled fresh from Sage</span>
         </label>
     </div>
 
@@ -36,7 +36,7 @@
             <strong><i class="fa fa-exclamation-triangle"></i> Keep Employees Only</strong>
             <p class="mb-0 mt-5">
                 The system goes back to how it was <strong>straight after initial deployment</strong>: on top of the
-                captured data above, <strong>all master data is wiped</strong> — fleet, customers, vendors, transporters,
+                captured data above, <strong>all master data is wiped</strong> - fleet, customers, vendors, transporters,
                 consignees, brokers, products, stores, inventory, routes and locations. Pull them again from Sage
                 (Integrations) afterwards.
             </p>

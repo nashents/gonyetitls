@@ -224,7 +224,7 @@ class FiscalHarmonyService
             $status === 401 => 'HTTP 401: wrong API key or request not signed correctly',
             $status === 403 => 'HTTP 403: invalid application name (X-Application) or rate-limit ban',
             $status === 404 => 'HTTP 404: resource unavailable',
-            $status === 429 => 'HTTP 429: rate limited — try again shortly',
+            $status === 429 => 'HTTP 429: rate limited - try again shortly',
             $status === 522 => 'HTTP 522: Fiscal Harmony is down or under maintenance',
             $status >= 500  => "HTTP {$status}: revenue authority (ZIMRA) not reachable",
             default         => "HTTP {$status}",

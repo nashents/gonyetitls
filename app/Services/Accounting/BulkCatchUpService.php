@@ -369,7 +369,7 @@ class BulkCatchUpService
         $account->account_type_group_id = $accountType->account_type_group_id;
         $account->currency_id = null;
         $account->balance = 0;
-        $account->description = 'Offsetting account for the bulk historical catch-up tool — no real cash moves through this account.';
+        $account->description = 'Offsetting account for the bulk historical catch-up tool - no real cash moves through this account.';
         $account->save();
 
         return $account;

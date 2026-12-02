@@ -58,9 +58,9 @@
             <dt>Consolidation #</dt>
             <dd class="mono">{{ $header['consolidation_number'] }}</dd>
             <dt>Master Job</dt>
-            <dd class="mono">{{ $header['master_job'] ?: '—' }}</dd>
+            <dd class="mono">{{ $header['master_job'] ?: '-' }}</dd>
             <dt>Master B/L</dt>
-            <dd class="mono">{{ $header['master_bl'] ?: '—' }}</dd>
+            <dd class="mono">{{ $header['master_bl'] ?: '-' }}</dd>
             <dt>Printed</dt>
             <dd>{{ now()->format('d M Y H:i') }}</dd>
           </dl>
@@ -74,15 +74,15 @@
           <h3>Voyage</h3>
           <div class="kv">
             <div class="k">Mode</div>
-            <div class="v">{{ $header['mode'] ?: '—' }}</div>
+            <div class="v">{{ $header['mode'] ?: '-' }}</div>
             <div class="k">Carrier</div>
-            <div class="v">{{ $header['carrier'] ?: '—' }}{{ $header['voyage'] ? ' / '.$header['voyage'] : '' }}</div>
+            <div class="v">{{ $header['carrier'] ?: '-' }}{{ $header['voyage'] ? ' / '.$header['voyage'] : '' }}</div>
             <div class="k">Port of Loading</div>
-            <div class="v">{{ $header['port_of_loading'] ?: ($header['origin'] ?: '—') }}</div>
+            <div class="v">{{ $header['port_of_loading'] ?: ($header['origin'] ?: '-') }}</div>
             <div class="k">Port of Discharge</div>
-            <div class="v">{{ $header['port_of_discharge'] ?: ($header['destination'] ?: '—') }}</div>
+            <div class="v">{{ $header['port_of_discharge'] ?: ($header['destination'] ?: '-') }}</div>
             <div class="k">ETD / ETA</div>
-            <div class="v">{{ $header['etd'] ?: '—' }} / {{ $header['eta'] ?: '—' }}</div>
+            <div class="v">{{ $header['etd'] ?: '-' }} / {{ $header['eta'] ?: '-' }}</div>
           </div>
         </div>
         <div class="card">
@@ -90,13 +90,13 @@
           <div class="kv">
             @forelse ($header['containers'] as $container)
               <div class="k">{{ $container['number'] }}</div>
-              <div class="v">{{ $container['type'] }}{{ $container['seal'] ? ' — Seal '.$container['seal'] : '' }}{{ $container['line'] ? ' / '.$container['line'] : '' }}</div>
+              <div class="v">{{ $container['type'] }}{{ $container['seal'] ? ' - Seal '.$container['seal'] : '' }}{{ $container['line'] ? ' / '.$container['line'] : '' }}</div>
             @empty
-              <div class="k">—</div>
+              <div class="k">-</div>
               <div class="v">No container recorded on the master shipment</div>
             @endforelse
             <div class="k">Final Destination</div>
-            <div class="v">{{ $header['destination'] ?: '—' }}</div>
+            <div class="v">{{ $header['destination'] ?: '-' }}</div>
           </div>
         </div>
       </section>
@@ -124,15 +124,15 @@
               <tr class="{{ $row['first_line'] && !$loop->first ? 'client-start' : '' }}">
                 <td class="center">{{ $row['first_line'] ? $row['seq'] : '' }}</td>
                 <td class="mono">{{ $row['first_line'] ? $row['house_job'] : '' }}</td>
-                <td class="mono">{{ $row['first_line'] ? ($row['hbl'] ?: '—') : '' }}</td>
-                <td>{{ $row['first_line'] ? ($row['shipper'] ?: '—') : '' }}</td>
-                <td>{{ $row['first_line'] ? ($row['consignee'] ?: '—') : '' }}</td>
-                <td>{{ $row['description'] ?: '—' }}{{ $row['dg'] ? ' (DG)' : '' }}</td>
-                <td>{{ $row['hs_code'] ?: '—' }}</td>
-                <td class="right">{{ $row['packages'] ?: '—' }} {{ $row['package_type'] }}</td>
-                <td class="right">{{ $row['gross_weight'] ? number_format($row['gross_weight'], 2) : '—' }}</td>
-                <td class="right">{{ $row['cbm'] ? number_format($row['cbm'], 3) : '—' }}</td>
-                <td>{{ $row['marks'] ?: '—' }}</td>
+                <td class="mono">{{ $row['first_line'] ? ($row['hbl'] ?: '-') : '' }}</td>
+                <td>{{ $row['first_line'] ? ($row['shipper'] ?: '-') : '' }}</td>
+                <td>{{ $row['first_line'] ? ($row['consignee'] ?: '-') : '' }}</td>
+                <td>{{ $row['description'] ?: '-' }}{{ $row['dg'] ? ' (DG)' : '' }}</td>
+                <td>{{ $row['hs_code'] ?: '-' }}</td>
+                <td class="right">{{ $row['packages'] ?: '-' }} {{ $row['package_type'] }}</td>
+                <td class="right">{{ $row['gross_weight'] ? number_format($row['gross_weight'], 2) : '-' }}</td>
+                <td class="right">{{ $row['cbm'] ? number_format($row['cbm'], 3) : '-' }}</td>
+                <td>{{ $row['marks'] ?: '-' }}</td>
               </tr>
             @empty
               <tr><td colspan="11" class="center">No clients attached to this consolidation yet.</td></tr>
@@ -140,7 +140,7 @@
           </tbody>
           <tfoot>
             <tr>
-              <td colspan="7" class="right"><strong>TOTAL — {{ $totals['clients'] }} client(s)</strong></td>
+              <td colspan="7" class="right"><strong>TOTAL - {{ $totals['clients'] }} client(s)</strong></td>
               <td class="right"><strong>{{ number_format($totals['packages']) }}</strong></td>
               <td class="right"><strong>{{ number_format($totals['gross_weight'], 2) }}</strong></td>
               <td class="right"><strong>{{ number_format($totals['cbm'], 3) }}</strong></td>

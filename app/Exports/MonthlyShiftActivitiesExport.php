@@ -138,7 +138,7 @@ class DailyAllHorsesSheet implements FromArray, WithTitle, WithStyles, WithColum
 
         // Sheet title row
         $rows[] = array_merge(
-            ['SHIFT ACTIVITIES MONITORING — ' . strtoupper($this->date->format('l, d F Y'))],
+            ['SHIFT ACTIVITIES MONITORING - ' . strtoupper($this->date->format('l, d F Y'))],
             array_fill(0, self::LEFT_COLS + 1 + self::LEFT_COLS - 1, '')
         );
         $rows[] = array_fill(0, self::LEFT_COLS + 1 + self::LEFT_COLS, '');
@@ -351,7 +351,7 @@ class DailyAllHorsesSheet implements FromArray, WithTitle, WithStyles, WithColum
                     ->setFitToHeight(0);
 
                 $sheet->getHeaderFooter()
-                    ->setOddHeader('&C&B Shift Activities — ' . $this->date->format('l, d F Y'));
+                    ->setOddHeader('&C&B Shift Activities - ' . $this->date->format('l, d F Y'));
                 $sheet->getHeaderFooter()
                     ->setOddFooter('&LGenerated: &D &T&R Page &P of &N');
 

@@ -102,7 +102,7 @@
                                     <table class="table table-sm table-borderless">
                                         <tr><th width="40%">Frequency</th><td>{{ $run->frequency?->name }}</td></tr>
                                         <tr><th>Payroll Date</th><td>{{ $run->payroll_date?->format('d M Y') }}</td></tr>
-                                        <tr><th>Payment Date</th><td>{{ $run->payment_date?->format('d M Y') ?? '—' }}</td></tr>
+                                        <tr><th>Payment Date</th><td>{{ $run->payment_date?->format('d M Y') ?? '-' }}</td></tr>
                                         <tr><th>Proration</th><td>{{ ucwords(str_replace('_',' ',$run->proration_method ?? '')) }}</td></tr>
                                     </table>
                                 </div>

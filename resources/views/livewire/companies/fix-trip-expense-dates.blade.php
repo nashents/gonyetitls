@@ -3,8 +3,8 @@
         <strong><i class="fa fa-wrench"></i> Fix Trip Expense &amp; Bill Dates</strong>
         <p class="mb-0 mt-5">
             Sets each trip expense's <strong>date</strong>, and the <strong>bill_date</strong> of any bill linked to
-            it, to the trip's <strong>start date</strong> — for every row across the system whose date doesn't
-            already match (including ones with no date set). This is a straight bulk update — it does not go
+            it, to the trip's <strong>start date</strong> - for every row across the system whose date doesn't
+            already match (including ones with no date set). This is a straight bulk update - it does not go
             through the usual audit trail. Safe to re-run: rows already matching are skipped.
         </p>
     </div>

@@ -16,21 +16,21 @@
                 <td>{{ $job->currency?->symbol }}{{ number_format($job->estimated_revenue ?? 0, 2) }}</td>
                 <td>{{ $job->currency?->symbol }}{{ number_format($job->estimated_cost ?? 0, 2) }}</td>
                 <td>{{ $job->currency?->symbol }}{{ number_format($job->estimated_margin ?? 0, 2) }}</td>
-                <td>{{ $estimatedMarginPercent !== null ? $estimatedMarginPercent.'%' : '—' }}</td>
+                <td>{{ $estimatedMarginPercent !== null ? $estimatedMarginPercent.'%' : '-' }}</td>
             </tr>
             <tr>
                 <th>Actual</th>
                 <td>{{ $job->currency?->symbol }}{{ number_format($job->actual_revenue ?? 0, 2) }}</td>
                 <td>{{ $job->currency?->symbol }}{{ number_format($job->actual_cost ?? 0, 2) }}</td>
                 <td>{{ $job->currency?->symbol }}{{ number_format($job->actual_margin ?? 0, 2) }}</td>
-                <td>{{ $actualMarginPercent !== null ? $actualMarginPercent.'%' : '—' }}</td>
+                <td>{{ $actualMarginPercent !== null ? $actualMarginPercent.'%' : '-' }}</td>
             </tr>
             <tr>
                 <th>Variance</th>
                 <td>{{ $job->currency?->symbol }}{{ number_format(($job->actual_revenue ?? 0) - ($job->estimated_revenue ?? 0), 2) }}</td>
                 <td>{{ $job->currency?->symbol }}{{ number_format(($job->actual_cost ?? 0) - ($job->estimated_cost ?? 0), 2) }}</td>
                 <td>{{ $job->currency?->symbol }}{{ number_format(($job->actual_margin ?? 0) - ($job->estimated_margin ?? 0), 2) }}</td>
-                <td>—</td>
+                <td>-</td>
             </tr>
             @if ((float) $job->consolidation_cost != 0)
                 <tr class="info">
@@ -87,7 +87,7 @@
                             <i class="fa fa-comment-o" title="{{ $cost->dispute_reason }}"></i>
                         @endif
                     </td>
-                    <td>{{ $cost->bill?->bill_number ?? '—' }}</td>
+                    <td>{{ $cost->bill?->bill_number ?? '-' }}</td>
                     <td style="white-space:nowrap">
                         @unless ($cost->statusLocked())
                             <div class="btn-group">
@@ -117,7 +117,7 @@
                     <tr>
                         <td colspan="6" style="background-color:#f9f9f9;">
                             @if (in_array($cost->verification_status, \App\Models\FreightCost::REASON_STATUSES))
-                                <p><strong>{{ $cost->statusLabel() }} reason:</strong> {{ $cost->dispute_reason ?: '—' }}</p>
+                                <p><strong>{{ $cost->statusLabel() }} reason:</strong> {{ $cost->dispute_reason ?: '-' }}</p>
                             @endif
                             @if ($cost->verified_at)
                                 <p class="mb-10"><small>Verified {{ $cost->verified_at->format('d M Y H:i') }}</small></p>
@@ -150,7 +150,7 @@
                     <td>{{ $charge->customer?->name }}</td>
                     <td>{{ $charge->currency?->symbol }}{{ number_format($charge->amount, 2) }}</td>
                     <td><span class="label label-wide" style="background-color: {{ $charge->statusColor() }}; color: #fff;">{{ $charge->statusLabel() }}</span></td>
-                    <td>{{ $charge->invoice?->invoice_number ?? '—' }}</td>
+                    <td>{{ $charge->invoice?->invoice_number ?? '-' }}</td>
                     <td style="white-space:nowrap">
                         @unless ($charge->statusLocked())
                             <div class="btn-group">

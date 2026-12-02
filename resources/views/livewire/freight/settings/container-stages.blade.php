@@ -92,7 +92,7 @@
                                                 @if ($stage->job_status)
                                                     <span class="label label-primary">{{ ucwords(str_replace('_', ' ', $stage->job_status)) }}</span>
                                                 @else
-                                                    <span class="text-muted">—</span>
+                                                    <span class="text-muted">-</span>
                                                 @endif
                                             </td>
                                             <td>
@@ -103,7 +103,7 @@
                                                     <span class="label label-danger" title="Clock stops">&#9632; Stops {{ $charge }}</span><br>
                                                 @endforeach
                                                 @if (empty($effect))
-                                                    <span class="text-muted">—</span>
+                                                    <span class="text-muted">-</span>
                                                 @endif
                                             </td>
                                             <td>

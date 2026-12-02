@@ -32,7 +32,7 @@
                     <td>
                         <strong>{{ $reminder->title }}</strong>
                         @if ($reminder->notes)<br><small class="text-muted">{{ $reminder->notes }}</small>@endif
-                        <br><small class="text-muted">Set by {{ $reminder->user ? trim($reminder->user->name . ' ' . $reminder->user->surname) : '—' }}</small>
+                        <br><small class="text-muted">Set by {{ $reminder->user ? trim($reminder->user->name . ' ' . $reminder->user->surname) : '-' }}</small>
                     </td>
                     <td style="white-space:nowrap">
                         {{ $reminder->due_at->format('d M Y H:i') }}
@@ -58,7 +58,7 @@
                     </td>
                     <td>
                         <small>
-                            <i class="fa fa-users"></i> {{ implode(', ', $recipients['staff']) ?: '—' }}
+                            <i class="fa fa-users"></i> {{ implode(', ', $recipients['staff']) ?: '-' }}
                             @if ($recipients['external'])
                                 <br><i class="fa fa-envelope-o"></i> {{ implode(', ', $recipients['external']) }}
                             @elseif ($reminder->notify_client)

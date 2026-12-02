@@ -2,7 +2,7 @@
     @php
         $sections = [
             ['title' => 'Awaiting my receipt', 'icon' => 'fa-inbox', 'rows' => $incoming, 'empty' => 'Nothing waiting for you.'],
-            ['title' => 'Sent — not yet received', 'icon' => 'fa-paper-plane', 'rows' => $outgoing, 'empty' => 'No open hand-overs from you.'],
+            ['title' => 'Sent - not yet received', 'icon' => 'fa-paper-plane', 'rows' => $outgoing, 'empty' => 'No open hand-overs from you.'],
             ['title' => 'Recent history', 'icon' => 'fa-history', 'rows' => $history, 'empty' => 'No history yet.'],
         ];
     @endphp

@@ -34,7 +34,7 @@
                             </tr>
                             <tr>
                                 <th class="w-10 text-center line-height-35">Store / Warehouse</th>
-                                <td class="w-20 line-height-35">{{ $product->store ? $product->store->name : "—" }}</td>
+                                <td class="w-20 line-height-35">{{ $product->store ? $product->store->name : "-" }}</td>
                             </tr>
                             <tr>
                                 <th class="w-10 text-center line-height-35">Brand</th>

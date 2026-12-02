@@ -176,7 +176,7 @@ class EditHistory extends Component
     protected function display(string $field, $value): string
     {
         if ($value === null || $value === '') {
-            return '—';
+            return '-';
         }
         if (is_array($value)) {
             return json_encode($value);

@@ -70,7 +70,7 @@
                             <div class="row mb-10">
                                 <div class="col-md-6">
                                     <strong>Declarant:</strong>
-                                    {{ $declaration->declarantName() ?? '—' }}
+                                    {{ $declaration->declarantName() ?? '-' }}
                                     @if (! $declaration->declarant_id && $declaration->declarant_name)
                                         <small class="text-muted">(not in system)</small>
                                     @endif
@@ -83,7 +83,7 @@
                                         <strong>Customs Procedure:</strong> {{ $declaration->customsProcedureLabel() }}<br>
                                     @endif
                                     <strong>Clearing Officer:</strong>
-                                    {{ $declaration->clearing_officer ? trim($declaration->clearing_officer->name . ' ' . $declaration->clearing_officer->surname) : '—' }}
+                                    {{ $declaration->clearing_officer ? trim($declaration->clearing_officer->name . ' ' . $declaration->clearing_officer->surname) : '-' }}
                                 </div>
                             </div>
 

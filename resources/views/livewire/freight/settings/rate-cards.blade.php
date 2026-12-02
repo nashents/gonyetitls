@@ -238,7 +238,7 @@
                                             <td>{{ $card->freight_service_type?->name ?? 'Any' }}</td>
                                             <td>{{ $modes[$card->mode] ?? ucfirst($card->mode ?? 'Any') }}</td>
                                             <td>{{ $card->origin?->city ?? 'Any' }} &rarr; {{ $card->destination?->city ?? 'Any' }}</td>
-                                            <td>{{ $card->currency?->symbol }}{{ $card->rate !== null ? number_format($card->rate, 2) : '—' }} {{ $card->rate_basis }}</td>
+                                            <td>{{ $card->currency?->symbol }}{{ $card->rate !== null ? number_format($card->rate, 2) : '-' }} {{ $card->rate_basis }}</td>
                                             <td>{{ $card->is_active ? 'Yes' : 'No' }}</td>
                                             <td>
                                                 <a href="#" wire:click.prevent="edit({{ $card->id }})" class="btn btn-xs btn-default"><i class="fa fa-edit"></i></a>

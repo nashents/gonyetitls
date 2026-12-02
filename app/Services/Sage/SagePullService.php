@@ -1131,7 +1131,7 @@ class SagePullService
         if (! $rate || (float) $rate <= 0) {
             $name = optional(Currency::find($baseId))->name ?: 'the Sage base currency';
             throw new \RuntimeException(
-                "Set the {$name} exchange rate before pulling inventory — Sage holds "
+                "Set the {$name} exchange rate before pulling inventory - Sage holds "
                 . "stock in {$name} and it must be converted to the company currency."
             );
         }

@@ -63,12 +63,18 @@ class Pending extends Component
             return;
         }
 
-        $goods_received = app(GoodsReceivedAuthorizationService::class)->authorize(
-            $goods_received,
-            $this->authorize,
-            $this->comments,
-            Auth::id()
-        );
+        try {
+            $goods_received = app(GoodsReceivedAuthorizationService::class)->authorize(
+                $goods_received,
+                $this->authorize,
+                $this->comments,
+                Auth::id()
+            );
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            // e.g. empty or zero-value GRV: show it under the decision field in the modal.
+            $this->addError('authorize', collect($e->errors())->flatten()->first());
+            return;
+        }
 
         $user = $goods_received->user;
         $email = $user?->email;

@@ -185,4 +185,43 @@ class Bill extends Model implements Auditable, EditAuthorizable
     public function transporter(){
         return $this->belongsTo('App\Models\Transporter');
     }
+    // Header expense account (bills.account_id), set on some trip/fuel bills.
+    public function account(){
+        return $this->belongsTo('App\Models\Account');
+    }
+
+    /**
+     * Bills charged to an expense account (and/or any account of an account type).
+     * A line's account is bill_expenses.account_id, else its expense type's account
+     * (most trip/fuel lines carry only expense_id). The bill header account counts too.
+     * Used by the Bills list filters and BillsExport so both match.
+     */
+    public function scopeChargedTo($query, $accountId = null, $accountTypeId = null)
+    {
+        if (!filled($accountId) && !filled($accountTypeId)) {
+            return $query;
+        }
+
+        $matchAccount = function ($q) use ($accountId, $accountTypeId) {
+            if (filled($accountId)) {
+                $q->where('accounts.id', $accountId);
+            }
+            if (filled($accountTypeId)) {
+                $q->where('accounts.account_type_id', $accountTypeId);
+            }
+        };
+
+        return $query->where(function ($q) use ($matchAccount) {
+            $q->whereHas('account', $matchAccount)
+              ->orWhereHas('bill_expenses', function ($line) use ($matchAccount) {
+                  $line->where(function ($l) use ($matchAccount) {
+                      $l->whereHas('account', $matchAccount)
+                        ->orWhere(function ($noAcct) use ($matchAccount) {
+                            $noAcct->whereNull('bill_expenses.account_id')
+                                   ->whereHas('expense.account', $matchAccount);
+                        });
+                  });
+              });
+        });
+    }
 }

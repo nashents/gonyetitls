@@ -116,7 +116,7 @@
 
             @if (($documents_awaiting_receipt ?? 0) > 0)
                 <div class="gd-alert-strip">
-                    <a class="gd-alert warning" href="{{ route('documents.custody.mine') }}"><span class="num">{{ $documents_awaiting_receipt }}</span><span class="label"><i class="fa fa-exchange"></i> Document(s) handed to you — confirm receipt</span></a>
+                    <a class="gd-alert warning" href="{{ route('documents.custody.mine') }}"><span class="num">{{ $documents_awaiting_receipt }}</span><span class="label"><i class="fa fa-exchange"></i> Document(s) handed to you - confirm receipt</span></a>
                 </div>
             @endif
 

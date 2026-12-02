@@ -76,10 +76,10 @@
                             $refNumbers = $trip->transport_orders->pluck('transport_order_number')->filter()->implode(' / ') ?: $trip->trip_ref;
                         @endphp
                         <div class="trip-notes-context-bar">
-                            <div>Vehicle: <strong>{{ $asset->registration_number ?? '—' }}</strong></div>
-                            <div>Fleet: <strong>{{ $asset->fleet_number ?? '—' }}</strong></div>
-                            <div>Trip: <strong>{{ $tripSummary ?: '—' }}</strong></div>
-                            <div>Ref: <strong>{{ $refNumbers ?: '—' }}</strong></div>
+                            <div>Vehicle: <strong>{{ $asset->registration_number ?? '-' }}</strong></div>
+                            <div>Fleet: <strong>{{ $asset->fleet_number ?? '-' }}</strong></div>
+                            <div>Trip: <strong>{{ $tripSummary ?: '-' }}</strong></div>
+                            <div>Ref: <strong>{{ $refNumbers ?: '-' }}</strong></div>
                             <div>
                                 Location:
                                 <strong>

@@ -6,7 +6,7 @@
         @if(count($recipients))
             They get a courtesy reminder ({{ count($recipients) }} address{{ count($recipients) == 1 ? '' : 'es' }}: {{ implode(', ', array_keys($recipients)) }}), without any internal link or copy list. Replies come to you.
         @else
-            <span class="text-warning"><i class="fa fa-exclamation-triangle"></i> No contact email on file for this {{ $partyLabel }} — add one under its Contacts tab.</span>
+            <span class="text-warning"><i class="fa fa-exclamation-triangle"></i> No contact email on file for this {{ $partyLabel }} - add one under its Contacts tab.</span>
         @endif
     </small>
 </div>

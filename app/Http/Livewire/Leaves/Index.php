@@ -81,7 +81,9 @@ class Index extends Component
     private function loadDefaultDepartment(): void
     {
         $department = $this->selected_employee?->defaultDepartment();
-        $this->departments = collect($department ? [$department] : []);
+        // Eloquent collection, not collect(): Livewire 2 turns a plain collection's
+        // models into arrays after the first round trip ("property id on array").
+        $this->departments = new \Illuminate\Database\Eloquent\Collection($department ? [$department] : []);
         $this->employee_departments = $this->departments;
         $this->department_id = $department?->id;
     }

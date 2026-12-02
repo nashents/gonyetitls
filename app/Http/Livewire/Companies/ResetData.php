@@ -86,7 +86,7 @@ class ResetData extends Component
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
             'message' => $this->employeesOnly
-                ? 'Reset complete. Everything except employees (and their logins) has been wiped — pull master data from Sage next.'
+                ? 'Reset complete. Everything except employees (and their logins) has been wiped - pull master data from Sage next.'
                 : 'Data reset complete. All captured transactional data has been wiped.',
         ]);
 

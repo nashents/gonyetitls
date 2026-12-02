@@ -15,7 +15,7 @@
                     <div class="alert alert-info">
                         Each client gets their own freight job with an <strong>LCL</strong> shipment, added to this consolidation.
                         Route, mode, currency, team, loading/offloading points and ETD/ETA are copied from master job
-                        <strong>{{ $masterJob?->job_number ?? '—' }}</strong>
+                        <strong>{{ $masterJob?->job_number ?? '-' }}</strong>
                         @if ($master?->containers?->isNotEmpty())
                             (container {{ $master->containers->pluck('container_number')->implode(', ') }})
                         @endif.

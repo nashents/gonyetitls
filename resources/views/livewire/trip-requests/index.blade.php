@@ -60,13 +60,13 @@
                                                 <br><small class="text-muted">{{ $req->source_company }}{{ $req->job_customer ? ' · for ' . $req->job_customer : '' }}</small>
                                             </td>
                                             <td>
-                                                {{ $req->origin_text ?: '—' }} &rarr; {{ $req->destination_text ?: '—' }}
+                                                {{ $req->origin_text ?: '-' }} &rarr; {{ $req->destination_text ?: '-' }}
                                                 @if ((!$req->origin_id || !$req->destination_id) && $req->isPending())
                                                     <br><small class="text-warning" title="No matching destination here - pick one when creating the trip"><i class="fa fa-map-marker"></i> place not matched</small>
                                                 @endif
                                             </td>
                                             <td>
-                                                {{ optional($req->planned_departure)->format('d M Y') ?? '—' }}
+                                                {{ optional($req->planned_departure)->format('d M Y') ?? '-' }}
                                                 @if ($req->planned_arrival) <br><small class="text-muted">arr {{ $req->planned_arrival->format('d M Y') }}</small> @endif
                                             </td>
                                             <td style="max-width:260px">

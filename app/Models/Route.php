@@ -56,7 +56,7 @@ class Route extends Model implements Auditable
         'fuel_exchange_rate',
     ];
 
-    // Fuel estimate is entered flat per route (fuel_quantity litres, fuel_cost total) —
+    // Fuel estimate is entered flat per route (fuel_quantity litres, fuel_cost total),
     // no consumption rate, since different trucks run the same route.
     // fuel_consumption_rate / fuel_price_per_litre columns are legacy and unused.
 
@@ -73,7 +73,7 @@ class Route extends Model implements Auditable
     // ---- Base-currency totals ----
     // Every figure below is in the base (reporting) currency: foreign costs are
     // converted at their own rate (RouteExpense::base_amount). A foreign cost with
-    // no rate can't be converted — it's left out and flagged via *_unconverted.
+    // no rate can't be converted, so it's left out and flagged via *_unconverted.
 
     public function fuelIsForeign(): bool
     {

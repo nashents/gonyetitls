@@ -70,7 +70,7 @@ class SageFuelDieselService
         // transfers have no fuelling station → nothing to raise).
         $container = $fuel->container;
         if (! $container) {
-            return $this->fail($mapping, $entity, $fuel, 'Fuel order has no fuelling station (container) — no PR - Diesel raised.', IntegrationMapping::STATUS_REQUIRES_ATTENTION);
+            return $this->fail($mapping, $entity, $fuel, 'Fuel order has no fuelling station (container) - no PR - Diesel raised.', IntegrationMapping::STATUS_REQUIRES_ATTENTION);
         }
 
         $vendorSageId = $this->resolveStationVendor($container, $fuel);
@@ -187,16 +187,16 @@ class SageFuelDieselService
         $mapping = $this->mappingFor($this->integration, $entity, $fuel);
 
         if (! $mapping->exists || ! $mapping->external_id) {
-            return $this->result(false, 'failed', null, 'This fuel order has not been synced to Sage yet — use the normal sync instead.', $entity, $fuel);
+            return $this->result(false, 'failed', null, 'This fuel order has not been synced to Sage yet - use the normal sync instead.', $entity, $fuel);
         }
 
         if (! $fuel->trip_id) {
-            return $this->result(false, 'failed', $mapping->external_id, 'This fuel order is not linked to a trip — nothing to repair.', $entity, $fuel);
+            return $this->result(false, 'failed', $mapping->external_id, 'This fuel order is not linked to a trip - nothing to repair.', $entity, $fuel);
         }
 
         [$projectId, , $isTripProject] = $this->resolveProjectAndClass($fuel);
         if (! $isTripProject || ! $projectId) {
-            return $this->result(false, 'failed', $mapping->external_id, "Could not resolve the trip's Sage project — sync the trip first.", $entity, $fuel);
+            return $this->result(false, 'failed', $mapping->external_id, "Could not resolve the trip's Sage project - sync the trip first.", $entity, $fuel);
         }
 
         $safeDocId = str_replace("'", '', $mapping->external_id);

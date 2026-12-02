@@ -144,7 +144,7 @@ class Index extends Component
             if (empty($this->company_id)) {
                 $this->dispatchBrowserEvent('alert', [
                     'type'    => 'error',
-                    'message' => 'No company context — reload the page from your company profile and try again.',
+                    'message' => 'No company context - reload the page from your company profile and try again.',
                 ]);
                 return;
             }
@@ -152,7 +152,7 @@ class Index extends Component
             if ($this->status === 'active' && ($clash = $this->otherActiveFiscal($this->integration_provider_id))) {
                 $this->dispatchBrowserEvent('alert', [
                     'type'    => 'error',
-                    'message' => "{$clash} is already the active fiscal provider. Deactivate it first — only one fiscal provider can be active.",
+                    'message' => "{$clash} is already the active fiscal provider. Deactivate it first - only one fiscal provider can be active.",
                 ]);
                 return;
             }
@@ -219,7 +219,7 @@ class Index extends Component
         if ($this->status === 'active' && ($clash = $this->otherActiveFiscal($integration->integration_provider_id, $integration->id))) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'error',
-                'message' => "{$clash} is already the active fiscal provider. Deactivate it first — only one fiscal provider can be active.",
+                'message' => "{$clash} is already the active fiscal provider. Deactivate it first - only one fiscal provider can be active.",
             ]);
             return;
         }

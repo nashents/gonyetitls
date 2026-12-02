@@ -2,7 +2,7 @@
     {{-- <blockquote class="blockquote-reverse mt-20"> --}}
         @if (Auth::user()->employee)
         @if ($trip->authorization == "approved")
-        <a href="" data-toggle="modal" data-target="#tripExpenseModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Trip Expense</a>
+        <a href="#" wire:click.prevent="openAdd" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Trip Expense</a>
         @endif
         <br>
         <br>
@@ -110,7 +110,7 @@
                 <td>
                     @php $badge = $sync_badges[$trip_expense->id] ?? null; @endphp
                     @if (! $badge)
-                        <span class="text-muted">—</span>
+                        <span class="text-muted">-</span>
                     @else
                         @php
                             $badgeClass = match($badge['status']) {
@@ -265,7 +265,7 @@
                                 <select class="form-control" wire:model="funded_by.0">
                                     <option value="0">Company</option>
                                     <option value="1">Customer (paid / supplied as part-payment)</option>
-                                    <option value="2">Transporter (their driver paid - record only)</option>
+                                    @unless ($this->companyFleet)<option value="2">Transporter (their driver paid - record only)</option>@endunless
                                 </select>
                                 @if ((string) data_get($this, 'funded_by.0') === '1')
                                     <small class="text-muted">No supplier bill - credited to {{ $trip->customer ? $trip->customer->name : 'the trip customer' }} and applied against this trip's invoice.</small>
@@ -284,7 +284,7 @@
                                 <option value="">Select Category</option>
                                 <option value="Customer">Customer</option>
                                 <option value="Self">Self</option>
-                                <option value="Transporter">Transporter</option>
+                                @unless ($this->companyFleet)<option value="Transporter">Transporter</option>@endunless
                                 </select>
                                 @if ((string) data_get($this, 'funded_by.0') === '2')
                                     <small class="text-muted">Set to Transporter - Funded By is Transporter.</small>
@@ -410,7 +410,7 @@
                                 <select class="form-control" wire:model="funded_by.{{$value}}">
                                     <option value="0">Company</option>
                                     <option value="1">Customer (paid / supplied as part-payment)</option>
-                                    <option value="2">Transporter (their driver paid - record only)</option>
+                                    @unless ($this->companyFleet)<option value="2">Transporter (their driver paid - record only)</option>@endunless
                                 </select>
                                 @if ((string) data_get($this, "funded_by.$value") === '1')
                                     <small class="text-muted">No supplier bill - credited to {{ $trip->customer ? $trip->customer->name : 'the trip customer' }} and applied against this trip's invoice.</small>
@@ -429,7 +429,7 @@
                                     <option value="">Select Category</option>
                                     <option value="Customer">Customer</option>
                                     <option value="Self">Self</option>
-                                    <option value="Transporter">Transporter</option>
+                                    @unless ($this->companyFleet)<option value="Transporter">Transporter</option>@endunless
                                 </select>
                                 @if ((string) data_get($this, "funded_by.$value") === '2')
                                     <small class="text-muted">Set to Transporter - Funded By is Transporter.</small>
@@ -593,7 +593,7 @@
                             <select class="form-control" wire:model="funded_by">
                                 <option value="0">Company</option>
                                 <option value="1">Customer (paid / supplied as part-payment)</option>
-                                <option value="2">Transporter (their driver paid - record only)</option>
+                                @unless ($this->companyFleet)<option value="2">Transporter (their driver paid - record only)</option>@endunless
                             </select>
                             @if ((string) data_get($this, 'funded_by') === '1')
                                 <small class="text-muted">No supplier bill - credited to {{ $trip->customer ? $trip->customer->name : 'the trip customer' }} and applied against this trip's invoice.</small>
@@ -612,7 +612,7 @@
                                 <option value="">Select Category</option>
                                <option value="Customer">Customer</option>
                                <option value="Self">Self</option>
-                               <option value="Transporter">Transporter</option>
+                               @unless ($this->companyFleet)<option value="Transporter">Transporter</option>@endunless
                             </select>
                             @if (is_scalar($funded_by ?? null) && (string) $funded_by === '2')
                                 <small class="text-muted">Set to Transporter - Funded By is Transporter.</small>

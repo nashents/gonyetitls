@@ -79,6 +79,7 @@ class Edit extends Component
     use ValidatesUniqueReference;
     use \App\Http\Livewire\Concerns\ConfirmsFuelFundingReversal;
     use \App\Http\Livewire\Concerns\AttachesTripFuelOrders;
+    use \App\Http\Livewire\Concerns\CompanyFleetCategories;
 
     public $trip;
     public $trip_id;
@@ -1019,6 +1020,7 @@ class Edit extends Component
     public function updatedSelectedTransporter($id)
     {
         if (!is_null($id) ) {
+            $this->normaliseCompanyFleetCategories();
             
           
             if (isset($this->selectedStatus) && ($this->selectedStatus == "Scheduled" || $this->selectedStatus == "Offloaded" || $this->selectedStatus == "Cancelled") ) {
@@ -1420,7 +1422,7 @@ class Edit extends Component
             $this->fuel_comments = $this->fuel->comments;
             $this->fuel_exchange_rate = $this->fuel->exchange_rate;
             $this->fuel_exchange_amount = $this->fuel->exchange_amount;
-            $this->fuel_category = $this->fuel->category;
+            $this->fuel_category = $this->companyFleetCategory($this->fuel->category);
             $this->fuel_supplied_by_customer = $this->fuel->supplied_by_customer ? '1' : '0';
             $this->fuel_customer_id = $this->fuel->customer_id;
             $this->fuel_type = $this->fuel->fuel_type ? ucfirst(strtolower($this->fuel->fuel_type)) : null;
@@ -2585,6 +2587,8 @@ class Edit extends Component
     }
 
     public function update(){
+
+        $this->assertNoTransporterCategoryOnCompanyFleet();
 
         // only a changed ref is checked, so legacy duplicates can still be edited
         if (trim((string) $this->trip_ref) !== trim((string) Trip::whereKey($this->trip_id)->value('trip_ref'))) {

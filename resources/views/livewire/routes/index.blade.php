@@ -212,7 +212,7 @@
                                             @if (!is_null($route->fuel_cost_base))
                                                 {{ number_format($route->fuel_cost_base, 2) }} {{ $baseCurrencyName }}
                                             @else
-                                                <span class="text-danger" title="Foreign currency with no conversion rate — edit the route to add one">No rate</span>
+                                                <span class="text-danger" title="Foreign currency with no conversion rate. Edit the route to add one.">No rate</span>
                                             @endif
                                             @if ($route->fuelIsForeign())
                                                 <br><small class="text-muted">{{ number_format((float) $route->fuel_cost, 2) }} {{ $route->fuel_currency->name ?? "" }} @if ((float) $route->fuel_exchange_rate > 0) @ {{ rtrim(rtrim(number_format((float) $route->fuel_exchange_rate, 6), '0'), '.') }} @endif</small>
@@ -229,7 +229,7 @@
                                         <strong title="Cost per Km = Total / Distance">CPK:</strong> {{ !is_null($route->cost_per_km) ? number_format($route->cost_per_km, 2) : '-' }}
                                         @if ($route->unconverted_cost_count)
                                             <br><small class="text-danger" title="These costs are in a foreign currency with no conversion rate and are left out of the total">
-                                                <i class="fa fa-exclamation-triangle"></i> {{ $route->unconverted_cost_count }} cost(s) excluded — no rate
+                                                <i class="fa fa-exclamation-triangle"></i> {{ $route->unconverted_cost_count }} cost(s) excluded: no rate
                                             </small>
                                         @endif
                                     </td>

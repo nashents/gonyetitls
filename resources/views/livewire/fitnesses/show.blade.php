@@ -83,7 +83,7 @@
                                     <td class="w-20 line-height-35">
                                         @if ($fitness->notify_contacts)
                                             @if (count($contactRecipients))
-                                                Yes — {{ implode(', ', array_keys($contactRecipients)) }}
+                                                Yes - {{ implode(', ', array_keys($contactRecipients)) }}
                                             @else
                                                 <span class="text-warning">Yes, but no contact email is on file</span>
                                             @endif

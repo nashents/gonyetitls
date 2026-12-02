@@ -74,7 +74,7 @@
                                         <tr wire:key="{{ '134622-69-' . ($loop->parent?->index ?? 'r') . '-' . $loop->index . '-' . ($m->id ?? '') }}">
                                             <td>{{ $labels[$m->entity_type] ?? ucwords(str_replace('_',' ', $m->entity_type)) }}</td>
                                             <td>{{ $m->local_reference ?: ('#'.$m->local_id) }}</td>
-                                            <td>{{ $m->external_id ?: '—' }}</td>
+                                            <td>{{ $m->external_id ?: '-' }}</td>
                                             <td><span class="badge bg-{{ $cls }}">{{ ucwords(str_replace('_',' ', $ss)) }}</span></td>
                                             <td style="max-width:340px"><small class="text-danger">{{ $m->last_error }}</small></td>
                                             <td><small>{{ optional($m->last_attempted_at)->format('d M Y H:i') }}</small></td>

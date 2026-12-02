@@ -61,7 +61,7 @@
                                     <td>{{$destination->lat}}</td>
                                     <td>{{$destination->long}}</td>
                                      <td><span class="badge bg-{{$destination->status == 1 ? "success" : "danger"}}">{{$destination->status == 1 ? "Active" : "Inactive"}}</span></td>
-                                    <td>{{ $destination->sage_location ?: '—' }}</td>
+                                    <td>{{ $destination->sage_location ?: '-' }}</td>
                                     <td class="w-10 line-height-35 table-dropdown">
                                         <div class="dropdown">
                                             <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -169,7 +169,7 @@
                     <div class="form-group">
                         <label for="sage_location">Sage Location <small class="text-muted">(Depature/Destination picklist)</small></label>
                         <select class="form-control" wire:model="sage_location">
-                            <option value="">— auto-match by name —</option>
+                            <option value="">- auto-match by name -</option>
                             @foreach ($sageLocations as $loc)
                                 <option value="{{ $loc->name }}">{{ $loc->name }}</option>
                             @endforeach
@@ -245,7 +245,7 @@
                     <div class="form-group">
                         <label for="sage_location">Sage Location <small class="text-muted">(Depature/Destination picklist)</small></label>
                         <select class="form-control" wire:model="sage_location">
-                            <option value="">— auto-match by name —</option>
+                            <option value="">- auto-match by name -</option>
                             @foreach ($sageLocations as $loc)
                                 <option value="{{ $loc->name }}">{{ $loc->name }}</option>
                             @endforeach

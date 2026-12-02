@@ -34,7 +34,7 @@
 
                                 <p class="text-muted">
                                     <strong>Run Auto-Match</strong> links any tracker whose FanTracker label already
-                                    matches a Horse/Trailer/Vehicle's registration number — this is the same match
+                                    matches a Horse/Trailer/Vehicle's registration number - this is the same match
                                     `php artisan fantracker:match-vehicles` runs. Trackers that don't auto-match
                                     (usually because they're labelled with something other than a registration
                                     number) can be linked by hand below instead.

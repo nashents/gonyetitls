@@ -7,7 +7,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Edit Freight Job — {{ $job->job_number }}</h5>
+                                <h5>Edit Freight Job - {{ $job->job_number }}</h5>
                                 <small style="color: green">Asterisk <span style="color: red">(*)</span> sign indicates all mandatory fields.</small>
                             </div>
                         </div>

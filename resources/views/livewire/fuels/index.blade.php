@@ -181,7 +181,7 @@
                             @if (Auth::user()->is_admin() && count($unresolvableFuelTripExpenses) > 0)
                                 <div class="alert alert-danger" style="font-size:12px; clear: both;">
                                     <strong><i class="fa fa-exclamation-triangle"></i> {{ count($unresolvableFuelTripExpenses) }} fuel order(s) have no price recorded anywhere</strong>
-                                    (no amount, quantity, or unit price to compute from) — the "Fix Trip Expenses" button can't fill these in on its own. Open each one and enter the real cost:
+                                    (no amount, quantity, or unit price to compute from) - the "Fix Trip Expenses" button can't fill these in on its own. Open each one and enter the real cost:
                                     <br>
                                     @foreach ($unresolvableFuelTripExpenses as $u)
                                         <a href="{{ route('fuels.edit', $u['fuel_id']) }}" target="_blank" class="mr-10">
@@ -286,7 +286,7 @@
                                                             <small><strong>Requested Qty:</strong> {{ $fuelRequest->quantity ? $fuelRequest->quantity . 'l' : '-' }}</small>
                                                         </div>
                                                     @else
-                                                        <span class="text-muted">—</span>
+                                                        <span class="text-muted">-</span>
                                                     @endif
                                                 </td>
 
@@ -316,7 +316,7 @@
                                                         @endphp
                                                         <div class="fuel-meta text-muted">
                                                             <small><strong>Trip:</strong> {{ $fuel->trip->trip_number }}{{ $fuel->trip->trip_ref ? '/' . $fuel->trip->trip_ref : '' }}
-                                                            {{ optional($from?->country)->name }} {{ $from?->city }} —
+                                                            {{ optional($from?->country)->name }} {{ $from?->city }} -
                                                             {{ optional($to?->country)->name }} {{ $to?->city }}</small>
                                                         </div>
                                                         @php $fuel_allocations = $fuel->trip_allocations()->with('trip:id,trip_number')->get(); @endphp

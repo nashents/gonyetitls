@@ -187,6 +187,18 @@ class ShiftsRehandlingDailyExport implements FromArray, WithEvents, WithColumnWi
             ->orderBy('shift_start_time')
             ->get();
 
+        // Refuel-to-refuel runs first: a refuel without an hour reading is
+        // covered by the next refuel's run (its litres are added there), so it
+        // must not also fall back to Diesel / Machine Hrs in the same window.
+        $runs = [];
+        $absorbed = [];
+        foreach ($shifts as $shift) {
+            if ($run = $this->refuelRun($shift->fuel)) {
+                $runs[$shift->id] = $run;
+                $absorbed += array_fill_keys($run['absorbed'], true);
+            }
+        }
+
         $out = [];
 
         foreach ($shifts as $shift) {
@@ -225,9 +237,11 @@ class ShiftsRehandlingDailyExport implements FromArray, WithEvents, WithColumnWi
             $out[$key]['diesel'] += $diesel;
 
             // Refuel-to-refuel: covers machine hours that were never captured as works
-            if ($run = $this->hoursSinceLastRefuel($shift->fuel)) {
-                $out[$key]['lph_litres'] += (float) $shift->fuel->quantity;
-                $out[$key]['lph_hours'] += $run;
+            if ($run = $runs[$shift->id] ?? null) {
+                $out[$key]['lph_litres'] += $run['litres'];
+                $out[$key]['lph_hours'] += $run['hours'];
+            } elseif ($shift->fuel && isset($absorbed[$shift->fuel->id])) {
+                // Litres already counted in a later refuel's run in this window
             } elseif ($diesel > 0 && $machineHours > 0) {
                 // No usable refuel hour readings: fall back to Diesel / Machine Hrs (flagged on the report)
                 $out[$key]['lph_litres'] += $diesel;
@@ -298,12 +312,17 @@ class ShiftsRehandlingDailyExport implements FromArray, WithEvents, WithColumnWi
     /**
      * Hour-meter change between this refuel and the same equipment's previous
      * (non-rejected) refuel with a reading, so hours worked outside the
-     * captured works still count. Null when either reading is missing or the
-     * meter did not move forward.
+     * captured works still count. Litres = this refuel plus any refuels in
+     * between that had no usable reading (that fuel was burnt during the same
+     * run); their ids come back as 'absorbed'. Null when either reading is
+     * missing or the meter did not move forward.
+     *
+     * @return array{hours: float, litres: float, absorbed: int[]}|null
      */
-    protected function hoursSinceLastRefuel(?Fuel $fuel): ?float
+    protected function refuelRun(?Fuel $fuel): ?array
     {
-        if (!$fuel || !is_numeric($fuel->hours) || !is_numeric($fuel->quantity) || (float) $fuel->quantity <= 0) {
+        if (!$fuel || !is_numeric($fuel->hours) || (float) $fuel->hours <= 0
+            || !is_numeric($fuel->quantity) || (float) $fuel->quantity <= 0) {
             return null;
         }
 
@@ -323,16 +342,24 @@ class ShiftsRehandlingDailyExport implements FromArray, WithEvents, WithColumnWi
             ->orderByDesc('date')
             ->orderByDesc('id')
             ->limit(20)
-            ->get(['id', 'hours'])
-            ->first(fn ($f) => is_numeric($f->hours) && (float) $f->hours > 0);
+            ->get(['id', 'hours', 'quantity']);
 
-        if (!$previous) {
-            return null;
+        $litres = (float) $fuel->quantity;
+        $absorbed = [];
+
+        foreach ($previous as $earlier) {
+            if (is_numeric($earlier->hours) && (float) $earlier->hours > 0) {
+                $run = (float) $fuel->hours - (float) $earlier->hours;
+
+                return $run > 0 ? ['hours' => $run, 'litres' => $litres, 'absorbed' => $absorbed] : null;
+            }
+
+            // No reading on that refuel: its litres were burnt during this run
+            $litres += is_numeric($earlier->quantity) ? (float) $earlier->quantity : 0.0;
+            $absorbed[] = $earlier->id;
         }
 
-        $run = (float) $fuel->hours - (float) $previous->hours;
-
-        return $run > 0 ? $run : null;
+        return null;
     }
 
     /**

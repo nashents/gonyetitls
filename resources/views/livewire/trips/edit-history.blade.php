@@ -52,7 +52,7 @@
                                     @endforeach
                                 </table>
                             @else
-                                <span class="text-muted">—</span>
+                                <span class="text-muted">-</span>
                             @endif
                         </td>
                     </tr>

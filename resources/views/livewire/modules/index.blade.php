@@ -168,7 +168,7 @@
                                                     </div>
                                                 </td>
 
-                                                <td class="text-muted">—</td>
+                                                <td class="text-muted">-</td>
 
                                                 <td class="toggle-cell">
                                                     <input type="checkbox"

@@ -36,7 +36,7 @@
                 <div class="cust-holder">{{ $holder['name'] }}</div>
                 @if($holder['location'])<small class="text-muted"><i class="fa fa-map-marker"></i> {{ $holder['location'] }}</small><br>@endif
                 @if($holder['in_transit'])
-                    <span class="badge bg-warning">In transit to {{ $holder['to'] }}@if(!empty($holder['to_location'])) ({{ $holder['to_location'] }})@endif — awaiting receipt</span>
+                    <span class="badge bg-warning">In transit to {{ $holder['to'] }}@if(!empty($holder['to_location'])) ({{ $holder['to_location'] }})@endif - awaiting receipt</span>
                 @else
                     <span class="badge bg-success">Received</span>
                 @endif
@@ -66,7 +66,7 @@
             @if($pending)
                 This hand-over is addressed to {{ $pending->toLabel() }}, so only they (or an administrator) can confirm receipt.
             @else
-                There is nothing waiting for receipt on this document — it may already have been received, rejected or cancelled. The log below shows what happened.
+                There is nothing waiting for receipt on this document - it may already have been received, rejected or cancelled. The log below shows what happened.
             @endif
         </div>
     @endif
@@ -92,7 +92,7 @@
             @elseif($canReceive)
                 @if(!$pending->to_user_id)
                     <div class="alert alert-info" style="padding:8px 12px">
-                        External recipient — capture their receipt on their behalf (e.g. upload the signed slip or have them sign below).
+                        External recipient - capture their receipt on their behalf (e.g. upload the signed slip or have them sign below).
                     </div>
                 @elseif($receiveOnBehalf)
                     <div class="alert alert-warning" style="padding:8px 12px">
@@ -119,7 +119,7 @@
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Scan of document as received <small class="text-muted">(new stamps / endorsements — becomes the latest version)</small></label>
+                            <label>Scan of document as received <small class="text-muted">(new stamps / endorsements - becomes the latest version)</small></label>
                             <input type="file" class="form-control" wire:model="receipt_scan" id="rs{{ $rand }}" accept=".pdf,image/*">
                             <div wire:loading wire:target="receipt_scan"><small>Uploading…</small></div>
                             @error('receipt_scan') <span class="text-danger">{{ $message }}</span> @enderror
@@ -131,7 +131,7 @@
                     <textarea class="form-control" rows="2" wire:model.defer="receipt_notes" placeholder="Anything missing, damaged, stamped…"></textarea>
                 </div>
                 <div class="form-group sig-wrap" wire:ignore>
-                    <label>Signature <small class="text-muted">(optional — sign with mouse or finger)</small></label>
+                    <label>Signature <small class="text-muted">(optional - sign with mouse or finger)</small></label>
                     <canvas data-custody-pad></canvas>
                     <a href="#" onclick="custodyPad.clear(this);return false;"><small>Clear signature</small></a>
                 </div>
@@ -310,7 +310,7 @@
                                     @if($m->receipt_file)<br><a href="{{ asset('myfiles/documents/'.$m->receipt_file) }}" target="_blank"><i class="fa fa-paperclip"></i> Scan</a>@endif
                                     @if($m->receipt_signature)<img class="sig" src="{{ $m->receipt_signature }}" alt="signature">@endif
                                 @else
-                                    <span class="text-muted">—</span>
+                                    <span class="text-muted">-</span>
                                 @endif
                             </td>
                             <td>{{ $m->location }}@if($m->purpose)<br><small>{{ $m->purpose }}</small>@endif</td>

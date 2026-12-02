@@ -66,7 +66,7 @@ class RaiseCustomerSupplySupplierBills extends Command
                     $rows[] = [
                         optional($supply)->supply_number,
                         $label,
-                        $bill ? (optional($bill->vendor)->name ?? '— NO VENDOR') : '',
+                        $bill ? (optional($bill->vendor)->name ?? '- NO VENDOR') : '',
                         $bill ? $bill->bill_number : '',
                         (float) optional($supply)->amount,
                         $bill ? "bill {$bill->status}" : 'no bill (non-billable)',
@@ -91,24 +91,24 @@ class RaiseCustomerSupplySupplierBills extends Command
             ->each(function ($fuel) use ($fuelJournal, $dryRun, &$rows, &$done, &$failed) {
                 $label = "Fuel order {$fuel->order_number} (never posted)";
                 if ($dryRun) {
-                    $rows[] = ['—', $label, '', '', (float) $fuel->amount, 'post supply + raise bill'];
+                    $rows[] = ['-', $label, '', '', (float) $fuel->amount, 'post supply + raise bill'];
                     return;
                 }
                 try {
                     DB::transaction(fn () => $fuelJournal->postConsumption($fuel));
                     $supply = CustomerFuelSupply::with('bill.vendor')->where('fuel_id', $fuel->id)->first();
                     $done++;
-                    $rows[] = [optional($supply)->supply_number, $label, optional(optional(optional($supply)->bill)->vendor)->name ?? '— NO VENDOR', optional(optional($supply)->bill)->bill_number, (float) $fuel->amount, 'posted'];
+                    $rows[] = [optional($supply)->supply_number, $label, optional(optional(optional($supply)->bill)->vendor)->name ?? '- NO VENDOR', optional(optional($supply)->bill)->bill_number, (float) $fuel->amount, 'posted'];
                 } catch (\Throwable $e) {
                     $failed++;
-                    $rows[] = ['—', $label, '', '', (float) $fuel->amount, 'FAILED: ' . $e->getMessage()];
+                    $rows[] = ['-', $label, '', '', (float) $fuel->amount, 'FAILED: ' . $e->getMessage()];
                 }
             });
 
         $this->table(['Supply', 'Source', 'Vendor', 'Bill', 'Amount', 'Result'], $rows);
         $this->info(($dryRun ? '[dry run] ' : '') . "Processed {$done}, skipped {$skipped}, failed {$failed}.");
 
-        $noVendor = collect($rows)->where(2, '— NO VENDOR')->count();
+        $noVendor = collect($rows)->where(2, '- NO VENDOR')->count();
         if ($noVendor) {
             $this->warn("{$noVendor} bill(s) have no vendor - link the fuel station to a vendor (or set the expense line's supplier) and re-run.");
         }

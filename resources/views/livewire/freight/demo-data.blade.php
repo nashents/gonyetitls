@@ -44,7 +44,7 @@
                                     @if ($active)
                                         <div class="alert alert-info" style="margin-bottom:10px">
                                             <i class="fa fa-flask"></i> Demo data is <strong>loaded</strong> since {{ $active->loaded_at?->format('d M Y H:i') }}
-                                            by {{ $active->user ? trim($active->user->name . ' ' . $active->user->surname) : '—' }}.
+                                            by {{ $active->user ? trim($active->user->name . ' ' . $active->user->surname) : '-' }}.
                                             <div style="margin-top:6px;font-size:12px">
                                                 {{ $active->summary['freight_jobs'] ?? 0 }} freight jobs ·
                                                 {{ $active->summary['shipping_containers'] ?? 0 }} containers ·
@@ -110,7 +110,7 @@
                                         @foreach ($history as $batch)
                                             <tr wire:key="demo-batch-{{ $batch->id }}">
                                                 <td>{{ $batch->loaded_at?->format('d M Y H:i') }}</td>
-                                                <td>{{ $batch->user ? trim($batch->user->name . ' ' . $batch->user->surname) : '—' }}</td>
+                                                <td>{{ $batch->user ? trim($batch->user->name . ' ' . $batch->user->surname) : '-' }}</td>
                                                 <td>{{ $batch->summary['freight_jobs'] ?? 0 }}</td>
                                                 <td>
                                                     @if ($batch->isLoaded())
@@ -122,12 +122,12 @@
                                                 <td>
                                                     @if ($batch->rolled_back_at)
                                                         {{ $batch->rolled_back_at->format('d M Y H:i') }}
-                                                        by {{ $batch->rolledBackBy ? trim($batch->rolledBackBy->name . ' ' . $batch->rolledBackBy->surname) : '—' }}
+                                                        by {{ $batch->rolledBackBy ? trim($batch->rolledBackBy->name . ' ' . $batch->rolledBackBy->surname) : '-' }}
                                                         @if (array_sum($batch->rollback_summary['kept'] ?? []))
                                                             <br><small class="text-muted">{{ array_sum($batch->rollback_summary['kept']) }} demo record(s) kept (in use)</small>
                                                         @endif
                                                     @else
-                                                        —
+                                                        -
                                                     @endif
                                                 </td>
                                             </tr>

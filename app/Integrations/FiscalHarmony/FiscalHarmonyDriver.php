@@ -226,7 +226,7 @@ class FiscalHarmonyDriver implements FiscalDriver
             'success' => true,
             'status'  => $device['status'],
             'data'    => [
-                'summary' => trim(($d['taxpayerName'] ?? '') . ' — device ' . ($d['deviceId'] ?? '?') . ' (' . ($d['serialNo'] ?? '?') . '). Fiscal days are opened and closed by Fiscal Harmony.'),
+                'summary' => trim(($d['taxpayerName'] ?? '') . ' - device ' . ($d['deviceId'] ?? '?') . ' (' . ($d['serialNo'] ?? '?') . '). Fiscal days are opened and closed by Fiscal Harmony.'),
                 'details' => $d,
             ],
             'error'   => null,

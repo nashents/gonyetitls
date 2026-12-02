@@ -345,8 +345,8 @@
                                                                 <td>{{ $it['date'] ?? '' }}</td>
                                                                 <td>{{ $it['bill_number'] ?? '' }}</td>
                                                                 <td>{{ $it['trip_ref'] ?? '' }}</td>
-                                                                <td>{{ $it['account_name'] ?? '—' }}</td>
-                                                                <td>{{ $it['item_name'] ?? '—' }}</td>
+                                                                <td>{{ $it['account_name'] ?? '-' }}</td>
+                                                                <td>{{ $it['item_name'] ?? '-' }}</td>
                                                                 <td>{{ $it['expense_currency'] ?? '' }}</td>
                                                                 <td class="text-right">{{ number_format((float)($it['amount'] ?? 0), 2) }}</td>
                                                             </tr>
@@ -416,8 +416,8 @@
                                                                     <td>{{ $it['date'] ?? '' }}</td>
                                                                     <td>{{ $it['bill_number'] ?? '' }}</td>
                                                                     <td>{{ $it['trip_ref'] ?? '' }}</td>
-                                                                    <td>{{ $it['account_name'] ?? '—' }}</td>
-                                                                    <td>{{ $it['item_name'] ?? '—' }}</td>
+                                                                    <td>{{ $it['account_name'] ?? '-' }}</td>
+                                                                    <td>{{ $it['item_name'] ?? '-' }}</td>
                                                                     <td>{{ $it['expense_currency'] ?? '' }}</td>
                                                                     <td class="text-right">{{ number_format((float)($it['amount'] ?? 0), 2) }}</td>
                                                                 </tr>

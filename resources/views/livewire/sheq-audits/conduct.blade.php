@@ -10,7 +10,7 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                <h4>{{$sheq_audit->audit_number}} — {{$sheq_audit->template->name ?? ''}}
+                                <h4>{{$sheq_audit->audit_number}} - {{$sheq_audit->template->name ?? ''}}
                                     <small>{{$sheq_audit->department->name ?? ''}}</small>
                                     <span class="label label-primary">Running Score: {{$sheq_audit->actualTotal()}} / {{$sheq_audit->possibleTotal()}} ({{$sheq_audit->percentageScore()}}%)</span>
                                     <span class="label label-danger">NC: {{$sheq_audit->nonConformityCount()}}</span>

@@ -160,7 +160,7 @@ Invoice Preview | Gonyeti Transport Ltd
                                             <tr>
                                                 <td class="text-center">
                                                     Long Haul Freight<br>
-                                                    Trip No. TR-20250501 — Harare to Beit Bridge
+                                                    Trip No. TR-20250501 - Harare to Beit Bridge
                                                 </td>
                                                 <td class="unit text-center">8704.10</td>
                                                 <td class="unit text-right">1</td>

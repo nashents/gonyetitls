@@ -56,11 +56,11 @@ class FiscalHarmonyReadinessService
         // /test doesn't enforce signatures, so prove signing on /taxmapping.
         $probe = $api->testSignatureEnforcement();
         if ($probe['verified'] === true) {
-            $this->check($report, 'Signing', 'ok', 'Verified — a wrong signature was rejected (401); ours passed');
+            $this->check($report, 'Signing', 'ok', 'Verified - a wrong signature was rejected (401); ours passed');
         } elseif ($probe['verified'] === false) {
             $this->check($report, 'Signing', 'fail', 'Our signature is rejected (HTTP 401). Check the API secret; submissions will fail.');
         } else {
-            $this->check($report, 'Signing', 'warn', "Inconclusive — wrong signature got HTTP {$probe['wrong']}, ours got HTTP {$probe['ours']} (expected 401 / 400)");
+            $this->check($report, 'Signing', 'warn', "Inconclusive - wrong signature got HTTP {$probe['wrong']}, ours got HTTP {$probe['ours']} (expected 401 / 400)");
         }
 
         // 2. Device + subscription
@@ -110,7 +110,7 @@ class FiscalHarmonyReadinessService
                         : 'Create failed: ' . $created['error'];
                     $status  = $created['success'] ? 'ok' : 'fail';
                 } else {
-                    $text = 'Not mapped — no device tax with this rate';
+                    $text = 'Not mapped - no device tax with this rate';
                 }
             }
 

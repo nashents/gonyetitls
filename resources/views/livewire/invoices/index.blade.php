@@ -110,6 +110,7 @@
                                 <a href="#" wire:click="showBulkDeleteInvoices()"  class="btn btn-default border-danger"><i class="fa fa-trash"></i>Bulk Delete Invoices</a>
                                 @endif
                                 <a href="#" type="button" data-toggle="modal" data-target="#paymentDrawdownModal" class="btn btn-default btn-rounded btn-wide"><i class="fa fa-credit-card"></i>Payment - Invoice Matching</a>
+                                <a href="#" type="button" data-toggle="modal" data-target="#bulkInvoicePaymentsModal" class="btn btn-default btn-rounded btn-wide" title="Record payments for several invoices into one account"><i class="fa fa-money"></i>Bulk Invoice Payments</a>
                                 @if ($this->unpostedInvoicesCount > 0)
                                     <a href="#" wire:click.prevent="bulkPostToLedger()" wire:loading.attr="disabled" onclick="return confirm('Post {{ $this->unpostedInvoicesCount }} approved invoice(s) to the general ledger?')" class="btn btn-default border-danger btn-rounded btn-wide" title="Post every approved, unposted invoice to the ledger"><i class="fa fa-book"></i> Bulk Post to Ledger ({{ $this->unpostedInvoicesCount }})</a>
                                 @endif

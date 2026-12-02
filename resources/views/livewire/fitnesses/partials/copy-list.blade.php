@@ -8,7 +8,7 @@
 @endphp
 <div class="copy-list-box" style="border:1px solid #e3e7ec;border-radius:6px;padding:10px 12px;margin-top:10px;background:#fafbfc">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-        <strong><i class="fa fa-users"></i> Copy list <small class="text-muted">— who else gets these reminder emails</small></strong>
+        <strong><i class="fa fa-users"></i> Copy list <small class="text-muted">- who else gets these reminder emails</small></strong>
         <span>
             <a href="#" wire:click.prevent="toggleAddCopy"><i class="fa fa-{{ $show_add_copy ? 'minus' : 'plus' }}-square-o"></i> Add person</a>
             &nbsp;·&nbsp;

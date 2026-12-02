@@ -621,12 +621,12 @@
                                             @endphp
                                             <tr wire:key="fleet-reading-{{ $reading_equipment }}-{{ $unit->id }}">
                                                 <td>{{ \App\Models\InspectionSchedule::labelFor($unit) }}</td>
-                                                <td class="text-right">{{ $curHrs !== null ? \App\Models\MaintenanceItem::formatNumber($curHrs) : '—' }}</td>
+                                                <td class="text-right">{{ $curHrs !== null ? \App\Models\MaintenanceItem::formatNumber($curHrs) : '-' }}</td>
                                                 <td>
                                                     <input type="number" step="any" min="0" class="form-control input-sm" wire:model.defer="fleet_readings.{{ $unit->id }}.hours" placeholder="unchanged">
                                                     @error("fleet_readings.{$unit->id}.hours") <small class="text-danger">{{ $message }}</small> @enderror
                                                 </td>
-                                                <td class="text-right">{{ $curKm !== null ? \App\Models\MaintenanceItem::formatNumber($curKm) : '—' }}</td>
+                                                <td class="text-right">{{ $curKm !== null ? \App\Models\MaintenanceItem::formatNumber($curKm) : '-' }}</td>
                                                 <td>
                                                     <input type="number" step="any" min="0" class="form-control input-sm" wire:model.defer="fleet_readings.{{ $unit->id }}.km" placeholder="unchanged">
                                                     @error("fleet_readings.{$unit->id}.km") <small class="text-danger">{{ $message }}</small> @enderror
@@ -638,7 +638,7 @@
                                     </tbody>
                                 </table>
                             </div>
-                            <small class="text-muted">Leave a cell blank to keep the current reading. Readings can only go up here — fix a lower reading under Single Unit. Saves to the same fields job cards and the tracker sync update.</small>
+                            <small class="text-muted">Leave a cell blank to keep the current reading. Readings can only go up here - fix a lower reading under Single Unit. Saves to the same fields job cards and the tracker sync update.</small>
                                 @else
                                 <div class="col-md-8">
                                     <div class="form-group">

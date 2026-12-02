@@ -145,7 +145,7 @@
                                                             <small><strong>Requested Qty:</strong> {{ $fuelRequest->quantity ? $fuelRequest->quantity . 'l' : '-' }}</small>
                                                         </div>
                                                     @else
-                                                        <span class="text-muted">—</span>
+                                                        <span class="text-muted">-</span>
                                                     @endif
                                                 </td>
 
@@ -175,7 +175,7 @@
                                                         @endphp
                                                         <div class="fuel-meta text-muted">
                                                             <small><strong>Trip:</strong> {{ $fuel->trip->trip_number }}{{ $fuel->trip->trip_ref ? '/' . $fuel->trip->trip_ref : '' }}
-                                                            {{ optional($from?->country)->name }} {{ $from?->city }} —
+                                                            {{ optional($from?->country)->name }} {{ $from?->city }} -
                                                             {{ optional($to?->country)->name }} {{ $to?->city }}</small>
                                                         </div>
                                                     @endif

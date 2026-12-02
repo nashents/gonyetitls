@@ -8,7 +8,7 @@
                         <div class="panel-heading">
                             <div class="panel-title">
                                 <h5>Shipping Lines</h5>
-                                <small style="color: green">The carriers selectable on Containers, Free Day Policies and Rate Tiers — not the full vendor list.</small>
+                                <small style="color: green">The carriers selectable on Containers, Free Day Policies and Rate Tiers - not the full vendor list.</small>
                             </div>
                         </div>
                         <div class="panel-body">
@@ -56,7 +56,7 @@
                                     @forelse ($shippingLines as $line)
                                         <tr wire:key="{{ '7c2899-54-' . ($loop->parent?->index ?? 'r') . '-' . $loop->index . '-' . ($line->id ?? '') }}">
                                             <td>{{ $line->name }}</td>
-                                            <td>{{ $line->vendor->name ?? '—' }}</td>
+                                            <td>{{ $line->vendor->name ?? '-' }}</td>
                                             <td>{{ $line->is_active ? 'Yes' : 'No' }}</td>
                                             <td>
                                                 <a href="#" wire:click.prevent="edit({{ $line->id }})" class="btn btn-xs btn-default"><i class="fa fa-edit"></i></a>
