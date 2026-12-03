@@ -17,10 +17,9 @@
                                     <label>Fueling Station<span class="required" style="color: red">*</span></label>
                                     <select wire:model="container_id" class="form-control" required>
                                         <option value="">Select Fueling Station</option>
-                                        @foreach ($containers as $container)
-                                            <option value="{{ $container->id }}">{{ $container->name }}</option>
-                                        @endforeach
+                                        @include('containers._station_options')
                                     </select>
+@include('containers._station_vendor_note')
                                     @error('container_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     @if ($this->container)
                                         <small class="text-muted">

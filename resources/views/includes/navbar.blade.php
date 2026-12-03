@@ -299,7 +299,7 @@
                                 @endif
                             </a>
 
-                           @php $useTall = (($reminders?->count() + $expired_reminders?->count() + $mileage_reminders?->count() + min(($freight_reminders ?? collect())->count(), 15) + ($document_handovers ?? collect())->count() + ($trip_location_alerts ?? collect())->count()) > 10); @endphp
+                           @php $useTall = (($reminders?->count() + $expired_reminders?->count() + $mileage_reminders?->count() + min(($freight_reminders ?? collect())->count(), 15) + ($document_handovers ?? collect())->count() + ($trip_location_alerts ?? collect())->count() + min(($maintenance_reminders ?? collect())->count(), 15)) > 10); @endphp
 
                             <ul class="dropdown-menu" style="{{ $useTall ? "overflow-x:auto; height:400px;" : "" }}">
                                 <li style="margin: 10px">
@@ -307,6 +307,24 @@
                                         <li><a href="{{ route('reminders.index') }}"><i class="fa fa-plus-square-o"></i> New Reminder</a></li>
                                     </center>
                                 </li>
+
+                                @if (isset($maintenance_reminders) && $maintenance_reminders->count() > 0)
+                                    <div class="clearfix"></div>
+                                    <li role="separator" class="divider"></li>
+                                    <li><a href="{{ route('maintenance_schedules.index') }}"><strong style="color:gray">Maintenance Due ({{ $maintenance_reminders->where('status', 'overdue')->count() }} overdue)</strong></a></li>
+                                    @foreach ($maintenance_reminders->take(15) as $mr)
+                                        <li>
+                                            <a href="{{ route('maintenance_schedules.index') }}">
+                                                <i class="fa fa-wrench" style="color: {{ $mr['status'] === 'overdue' ? '#c0392b' : '#d35400' }}"></i>
+                                                {{ $mr['unit'] }}: {{ $mr['item'] }}
+                                                <small class="text-muted">({{ $mr['status'] === 'overdue' ? 'Overdue' : 'Due soon' }}, {{ $mr['remaining'] }})</small>
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                    @if ($maintenance_reminders->count() > 15)
+                                        <li><a href="{{ route('maintenance_schedules.index') }}"><small>+ {{ $maintenance_reminders->count() - 15 }} more maintenance items &rarr;</small></a></li>
+                                    @endif
+                                @endif
 
                                 @if (isset($trip_location_alerts) && $trip_location_alerts->count() > 0)
                                     <div class="clearfix"></div>

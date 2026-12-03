@@ -5476,29 +5476,39 @@ window.addEventListener('hide-imageModal', event => {
 });
 </script>
 
-@auth
+{{-- Login location: asked once per login (flag set in LoginController::postLogin when the
+     company has Record Login Location on). The browser prompt is the user's opt-in; a refusal
+     clears the flag so nothing is asked or sent again until the next login. --}}
+@if (auth()->check() && session('login_location_pending'))
 <script>
 (function () {
-    if (! navigator.geolocation) return;
+    var send = function (body) {
+        fetch('{{ route('login.location') }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            body: JSON.stringify(body)
+        });
+    };
+
+    if (! navigator.geolocation) { send({ declined: true }); return; }
 
     navigator.geolocation.getCurrentPosition(
         function (pos) {
-            fetch('/login/location', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    lat:      pos.coords.latitude,
-                    lng:      pos.coords.longitude,
-                    accuracy: Math.round(pos.coords.accuracy)
-                })
+            send({
+                lat:      pos.coords.latitude,
+                lng:      pos.coords.longitude,
+                accuracy: Math.round(pos.coords.accuracy)
             });
         },
-        function () {},
+        function () { send({ declined: true }); },
         { enableHighAccuracy: true, timeout: 10000 }
     );
 })();
 </script>
-@endauth
+@endif
 
 
     

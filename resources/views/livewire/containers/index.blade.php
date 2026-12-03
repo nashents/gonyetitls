@@ -85,6 +85,8 @@
                                                 @endif
                                                 @if (! $container->vendor_id)
                                                 <li><a href="#" wire:click="syncToVendor({{$container->id}})" ><i class="fa fa-refresh color-warning"></i> Sync to Vendor</a></li>
+                                                @else
+                                                <li><a href="{{ route('vendor_statements.index', ['vendor' => $container->vendor_id]) }}" target="_blank"><i class="fa fa-file-text-o color-primary"></i> Statement</a></li>
                                                 @endif
                                                 <li><a href="#" data-toggle="modal" data-target="#containerDeleteModal{{ $container->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
                                             </ul>

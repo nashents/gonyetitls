@@ -245,10 +245,9 @@
                                         <label>Fueling Station</label>
                                         <select wire:model="fuelDefaults.container_id" class="form-control">
                                             <option value="">Select Station</option>
-                                            @foreach ($containers as $container)
-                                                <option value="{{ $container->id }}">{{ $container->name }}</option>
-                                            @endforeach
+                                            @include('containers._station_options')
                                         </select>
+@include('containers._station_vendor_note')
                                     </div>
                                 </div>
                                 <div class="col-md-1">
@@ -703,9 +702,7 @@
                                                 <label>Fueling Station*</label>
                                                 <select wire:model="{{ $fp }}container_id" class="form-control input-sm">
                                                     <option value=""></option>
-                                                    @foreach ($containers as $container)
-                                                        <option value="{{ $container->id }}">{{ $container->name }}</option>
-                                                    @endforeach
+                                                    @include('containers._station_options')
                                                 </select>
                                                 @error($fp.'container_id') <small style="color:red">{{ $message }}</small> @enderror
                                             @endif

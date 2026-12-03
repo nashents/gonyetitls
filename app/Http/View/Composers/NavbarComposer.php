@@ -99,6 +99,7 @@ class NavbarComposer
                 'freight_reminders' => collect(),
                 'document_handovers' => collect(),
                 'trip_location_alerts' => collect(),
+                'maintenance_reminders' => collect(),
             ]);
             return;
         }
@@ -292,12 +293,17 @@ class NavbarComposer
         $trip_location_alerts = app(\App\Services\Trips\TripGeofenceService::class)
             ->forUser($user, $company?->id ?? $scopeCompanyId);
 
+        // Maintenance Planner items Overdue / Due Soon (Workshop staff,
+        // Super Admins, "Maintenance Reminders" watchers).
+        $maintenance_reminders = app(\App\Services\Maintenance\MaintenanceReminderService::class)->forUser($user);
+
         $reminders_count = $reminders->count()
             + $expired_reminders->count()
             + $mileage_reminders->count()
             + $freight_reminders->count()
             + $document_handovers->count()
-            + $trip_location_alerts->count();
+            + $trip_location_alerts->count()
+            + $maintenance_reminders->count();
 
         // Pending "edit authorization" requests (locked trip/bill edits
         // awaiting a decision) - scoped per-user via the service itself
@@ -321,6 +327,7 @@ class NavbarComposer
             'freight_reminders' => $freight_reminders,
             'document_handovers' => $document_handovers,
             'trip_location_alerts' => $trip_location_alerts,
+            'maintenance_reminders' => $maintenance_reminders,
             'reminders_count' => $reminders_count,
             'isEditAuthorizer' => $isEditAuthorizer,
 

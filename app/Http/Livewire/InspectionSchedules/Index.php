@@ -602,43 +602,18 @@ class Index extends Component
             'done_notes' => 'nullable|string',
         ]);
 
-        $schedule->last_inspection_date = $this->done_date;
-        if (in_array('hours', $dims)) {
-            $schedule->last_inspection_hours = $this->done_reading_hours;
-        }
-        if (in_array('km', $dims)) {
-            $schedule->last_inspection_km = (int) round((float) $this->done_reading_km);
-        }
-        if (filled($this->done_notes)) {
-            $schedule->notes = trim(($schedule->notes ? $schedule->notes . "\n" : '')
-                . Carbon::parse($this->done_date)->format('d/m/Y') . ': ' . $this->done_notes);
-        }
-        $schedule->recalculateNextDue();
-        $schedule->save();
-
-        // A higher reading than the unit's meter moves the meter up (increase-only, like the tracker sync).
-        $this->raiseReadings($schedule->equipment(), $this->done_reading_hours, $this->done_reading_km);
+        // Shared with job card closing; logs the completion and moves the
+        // unit's meter up if this reading is higher (increase-only).
+        app(\App\Services\Maintenance\MaintenanceCompletionService::class)->markDone(
+            $schedule,
+            $this->done_date,
+            in_array('hours', $dims) ? $this->done_reading_hours : null,
+            in_array('km', $dims) ? $this->done_reading_km : null,
+            filled($this->done_notes) ? $this->done_notes : null
+        );
 
         $this->dispatchBrowserEvent('hide-doneModal');
         $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Schedule marked done - next due recalculated.']);
-    }
-
-    private function raiseReadings($equipment, $hours, $km): void
-    {
-        if (!$equipment || $equipment instanceof Asset) {
-            return;
-        }
-
-        $changes = [];
-        if (is_numeric($hours) && (float) $hours > (InspectionSchedule::currentReading($equipment, 'hours') ?? 0)) {
-            $changes['hours'] = (string) (float) $hours;
-        }
-        if (is_numeric($km) && (float) $km > (InspectionSchedule::currentReading($equipment, 'km') ?? 0)) {
-            $changes['mileage'] = (string) (int) round((float) $km);
-        }
-        if ($changes) {
-            $equipment->forceFill($changes)->save();
-        }
     }
 
     // ---------------------------------------------------------------

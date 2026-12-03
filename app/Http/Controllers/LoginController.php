@@ -136,6 +136,12 @@ class LoginController extends Controller
                 $user->last_login_ip = $request->ip();
                 $user->save();
 
+                // Ask the browser for the login location once, on the first page after
+                // login, when the employer has switched it on (Company Settings).
+                if ($company && ($company->record_login_location ?? true)) {
+                    Session::put('login_location_pending', true);
+                }
+
                 Session::flash('success', "Welcome to your admin dashboard {$displayName}");
                 return $this->staffHome();
 
@@ -149,6 +155,16 @@ class LoginController extends Controller
 
     public function saveLoginLocation(Request $request)
     {
+        // One capture per login: only while the flag set at login is still pending.
+        if (! Session::pull('login_location_pending')) {
+            return response()->json(['ok' => false], 409);
+        }
+
+        // User refused (or the browser could not get a fix): record nothing.
+        if ($request->boolean('declined')) {
+            return response()->json(['ok' => true]);
+        }
+
         $data = $request->validate([
             'lat'      => 'required|numeric|between:-90,90',
             'lng'      => 'required|numeric|between:-180,180',

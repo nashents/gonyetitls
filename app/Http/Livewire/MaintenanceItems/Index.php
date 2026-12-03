@@ -31,6 +31,8 @@ class Index extends Component
     public $description;
     public $status = 1;
     public $delete_id;
+    /** Job types (service_types) that cover this item: closing such a job card pre-ticks it. */
+    public $service_type_ids = [];
 
     protected function rules()
     {
@@ -48,6 +50,8 @@ class Index extends Component
             'is_monitoring' => 'boolean',
             'description' => 'nullable|string',
             'status' => 'required|in:0,1',
+            'service_type_ids' => 'array',
+            'service_type_ids.*' => 'exists:service_types,id',
         ];
     }
 
@@ -66,7 +70,7 @@ class Index extends Component
 
     public function resetInputFields()
     {
-        $this->reset(['item_id', 'name', 'category', 'description', 'delete_id', 'intervals', 'warnings']);
+        $this->reset(['item_id', 'name', 'category', 'description', 'delete_id', 'intervals', 'warnings', 'service_type_ids']);
         $this->units = ['hours'];
         $this->applies_to = ['horse', 'vehicle', 'trailer'];
         $this->is_monitoring = false;
@@ -99,6 +103,7 @@ class Index extends Component
         $this->is_monitoring = (bool) $item->is_monitoring;
         $this->description = $item->description;
         $this->status = $item->status ? 1 : 0;
+        $this->service_type_ids = $item->service_types()->pluck('service_types.id')->map(fn ($id) => (string) $id)->all();
 
         $this->dispatchBrowserEvent('show-maintenanceItemModal');
     }
@@ -145,12 +150,15 @@ class Index extends Component
                 return;
             }
 
-            MaintenanceItem::findOrFail($this->item_id)->update($data);
+            $item = MaintenanceItem::findOrFail($this->item_id);
+            $item->update($data);
             $message = 'Tracked Item Updated Successfully!!';
         } else {
-            MaintenanceItem::create($data + ['created_by' => Auth::id()]);
+            $item = MaintenanceItem::create($data + ['created_by' => Auth::id()]);
             $message = 'Tracked Item Created Successfully!!';
         }
+
+        $item->service_types()->sync(array_values(array_filter((array) $this->service_type_ids)));
 
         $this->dispatchBrowserEvent('hide-maintenanceItemModal');
         $this->resetInputFields();
@@ -203,6 +211,7 @@ class Index extends Component
         $search = trim((string) $this->search);
 
         $items = MaintenanceItem::query()
+            ->with('service_types:id,name')
             ->withCount(['schedules' => fn ($q) => $q->whereNull('deleted_at')])
             ->when($search !== '', fn ($q) => $q->where(function ($w) use ($search) {
                 $w->where('name', 'like', "%{$search}%")->orWhere('category', 'like', "%{$search}%");
@@ -211,6 +220,9 @@ class Index extends Component
             ->orderBy('id')
             ->paginate(15);
 
-        return view('livewire.maintenance-items.index', ['items' => $items]);
+        return view('livewire.maintenance-items.index', [
+            'items' => $items,
+            'serviceTypes' => \App\Models\ServiceType::where('status', 1)->orderBy('name')->get(['id', 'name']),
+        ]);
     }
 }

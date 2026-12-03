@@ -34,6 +34,19 @@ class Index extends Component
     {
         $this->vendors = Vendor::where('status', true)->orderBy('name')->get();
         $this->transporters = Transporter::orderBy('name')->get();
+
+        // Opened from Fueling Stations > Statement (?vendor=<station vendor id>):
+        // the station's account activity, billed vs paid vs owed, this year to date.
+        $vendorId = (int) request()->query('vendor');
+        if ($vendorId && ($vendor = Vendor::find($vendorId))) {
+            $this->party = VendorLedgerService::PARTY_VENDOR;
+            $this->selectedVendor = $vendor->id;
+            $this->vendor = $vendor;
+            $this->selectedType = 'Account Activity';
+            $this->from = now()->startOfYear()->toDateString();
+            $this->to = now()->toDateString();
+            $this->generateStatement();
+        }
     }
 
     // ─── Watchers ─────────────────────────────────────────────────────────────

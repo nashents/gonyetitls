@@ -49,6 +49,12 @@ return [
 
     // Live odometer → horses/trailers/vehicles.mileage, triggered by web traffic
     // (no cron). See App\Services\Fleet\FleetMileageSyncService.
+    // Maintenance Planner daily digest (MaintenanceReminderService), sent from this hour.
+    'maintenance_reminders' => [
+        'enabled'   => env('MAINTENANCE_REMINDERS_ENABLED', true),
+        'from_hour' => env('MAINTENANCE_REMINDERS_FROM_HOUR', 7),
+    ],
+
     // Trip location alerts (route points / borders / milestones) - TripGeofenceService.
     'trip_geofence' => [
         'enabled'          => env('TRIP_GEOFENCE_ENABLED', true),

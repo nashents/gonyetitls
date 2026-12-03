@@ -334,6 +334,10 @@
                     </div>
                     <form wire:submit.prevent="authorizeSelectedRows()" >
                     <div class="modal-body">
+                        <small class="text-muted" style="display:block; margin-bottom:8px">
+                            <i class="fa fa-calendar-check-o"></i> Closing also marks done the Maintenance Planner items covered by each job card's job type.
+                            Close one at a time to pick items by hand.
+                        </small>
                         <div class="form-group">
                             <label for="name">Decision<span class="required" style="color: red">*</span></label>
                             <select class="form-control" wire:model.debounce.300ms="status" required>
@@ -423,6 +427,35 @@
                            <textarea wire:model.debounce.300="comments" class="form-control" cols="30" rows="5"></textarea>
                             @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
+
+                        {{-- Maintenance Planner: tick what this job card covered (MaintenanceCompletionService) --}}
+                        @if ((string) $status === '0' && $closeSchedules->count())
+                            <div class="form-group" style="border-top:1px solid #eee; padding-top:10px">
+                                <label><i class="fa fa-calendar-check-o"></i> Maintenance Planner items done on this job card</label>
+                                <small class="text-muted" style="display:block; margin-bottom:6px">
+                                    Ticked items are marked done on the close date with this job card's hours / odometer
+                                    (or the unit's current reading). Items covered by this job type are ticked for you.
+                                </small>
+                                <table class="table table-sm table-bordered" style="margin-bottom:0">
+                                    <tbody>
+                                        @foreach ($closeSchedules as $sched)
+                                            @php $st = $sched->dueStatus(); @endphp
+                                            <tr wire:key="close-sched-{{ $sched->id }}">
+                                                <td style="width:30px"><input type="checkbox" id="close-sched-{{ $sched->id }}" wire:model.defer="done_schedule_ids" value="{{ $sched->id }}"></td>
+                                                <td>
+                                                    <label for="close-sched-{{ $sched->id }}" style="font-weight:normal; margin:0">{{ $sched->scheduleFor() }}</label>
+                                                    @if (in_array($sched->id, $matchedScheduleIds)) <span class="badge bg-info" title="Covered by this job card's job type">Job type</span> @endif
+                                                </td>
+                                                <td style="white-space:nowrap">
+                                                    <span class="badge bg-{{ ['overdue' => 'danger', 'due_soon' => 'warning', 'ok' => 'success'][$st] ?? 'secondary' }}">{{ \App\Models\InspectionSchedule::STATUS_LABELS[$st] ?? 'No Reading' }}</span>
+                                                    <small class="text-muted">{{ $sched->remainingText() }}</small>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        @endif
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
@@ -435,7 +468,7 @@
                 </div>
             </div>
         </div>
-        
+
 @section('extra-js')
     <script>
         function openTicketShow(showUrl) {

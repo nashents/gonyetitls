@@ -10,6 +10,11 @@
             <label for="one" class="radio-label">Require Tyre Serial Numbers on Dispatch</label>
             <br><small class="form-text text-muted">When on, a tyre with no serial number recorded cannot be dispatched until one is entered. When off, the serial can be left blank on dispatch and added later.</small>
         </div>
+        <div class="mb-10">
+            <input type="checkbox" wire:model.debounce.300ms="record_login_location" class="line-style" />
+            <label for="one" class="radio-label">Record Staff Login Location</label>
+            <br><small class="form-text text-muted">When on, staff are asked by their browser to share their location once each time they log in, so you can see where they logged in from. Staff can refuse the browser prompt. When off, no location is asked for or recorded.</small>
+        </div>
         <div class="mb-10 form-group">
             <label for="fleet_identifier_preference">Fleet Identifier</label>
             <select wire:model.debounce.300ms="fleet_identifier_preference" id="fleet_identifier_preference" class="form-control">

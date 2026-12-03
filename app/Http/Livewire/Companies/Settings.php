@@ -18,6 +18,7 @@ class Settings extends Component
     public $transporter_fuel_recovery;
     public $transporter_fuel_markup;
     public $require_tyre_serial_on_dispatch;
+    public $record_login_location;
     public $allowable_loss_percentage;
     public $own_fleet_chargeable_loss_rate;
     public $subcontractor_chargeable_loss_rate;
@@ -41,6 +42,7 @@ class Settings extends Component
         $this->transporter_fuel_recovery = $company->transporter_fuel_recovery ?: 'cost';
         $this->transporter_fuel_markup = $company->transporter_fuel_markup ?? 0;
         $this->require_tyre_serial_on_dispatch = (bool) ($company->require_tyre_serial_on_dispatch ?? true);
+        $this->record_login_location = (bool) ($company->record_login_location ?? true);
         $this->allowable_loss_percentage = $company->allowable_loss_percentage;
         foreach (array_keys(self::LOSS_RATE_FIELDS) as $field) {
             $this->$field = is_numeric($company->$field) ? $company->$field + 0 : null;
@@ -65,6 +67,7 @@ class Settings extends Component
         $company->transporter_fuel_recovery = $this->transporter_fuel_recovery === 'markup' ? 'markup' : 'cost';
         $company->transporter_fuel_markup = is_numeric($this->transporter_fuel_markup) ? max(0, (float) $this->transporter_fuel_markup) : 0;
         $company->require_tyre_serial_on_dispatch = (bool) $this->require_tyre_serial_on_dispatch;
+        $company->record_login_location = (bool) $this->record_login_location;
         $company->allowable_loss_percentage = is_numeric($this->allowable_loss_percentage) ? $this->allowable_loss_percentage : null;
         foreach (array_keys(self::LOSS_RATE_FIELDS) as $field) {
             $company->$field = is_numeric($this->$field) ? $this->$field : null;

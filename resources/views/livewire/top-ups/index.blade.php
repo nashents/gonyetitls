@@ -160,10 +160,9 @@
                         <label for="container_id">Fuel Supplier</label>
                        <select wire:model.debounce.300ms="container_id" class="form-control" required disabled>
                            <option value="">Select Supplier</option>
-                           @foreach ($containers as $container)
-                            <option value="{{$container->id}}">{{$container->name}}</option>
-                           @endforeach
+                           @include('containers._station_options')
                        </select>
+@include('containers._station_vendor_note')
                         @error('container_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">

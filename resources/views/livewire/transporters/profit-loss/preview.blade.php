@@ -335,6 +335,8 @@
                                             </div>
                                         </div>
 
+                                        @include('livewire.transporters.profit-loss._settlement')
+
                                         {{-- ===================== EXPENSES BY RESOURCE ===================== --}}
                                         <br><br>
                                         <hr style="width:100%;" size="3" color="black">

@@ -44,6 +44,7 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\SyncFleetMileage::class,
             \App\Http\Middleware\SendFreightReminders::class,
             \App\Http\Middleware\CheckTripGeofences::class,
+            \App\Http\Middleware\SendMaintenanceReminders::class,
             \App\Http\Middleware\RunSubscriptionBilling::class,
         ],
 

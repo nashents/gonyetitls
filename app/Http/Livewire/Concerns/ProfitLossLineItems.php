@@ -27,6 +27,126 @@ use Carbon\Carbon;
 trait ProfitLossLineItems
 {
     /**
+     * A third-party transporter's deductions on the given trips: fuel and
+     * other "Transporter" category trip expenses the company paid on its
+     * behalf. They post to Transporter Recoverable (not COGS) and come off
+     * the transporter payment bill, so the bill-based COGS query never sees
+     * them (FNBC FPT00620, 2026-12-03: 600 L fuel deducted, P&L showed none).
+     * Same figure as the payment bill: recoveryAmount() incl. any fuel
+     * markup, in the reporting currency. Empty for company-fleet trips.
+     */
+    /**
+     * Billed vs paid vs owed to a third-party transporter for the report's
+     * trips: their approved transporter payment bills (gross freight, less
+     * deductions = billed), what has been paid against them and the balance,
+     * in the reporting currency. Bills not yet posted (trip not offloaded)
+     * are counted separately as awaiting offload.
+     */
+    protected function transporterSettlement(int $transporterId, array $tripIds): array
+    {
+        $empty = ['rows' => [], 'gross' => 0.0, 'deductions' => 0.0, 'billed' => 0.0,
+                  'paid' => 0.0, 'owed' => 0.0, 'awaiting' => 0.0, 'awaiting_count' => 0];
+        if (empty($tripIds)) {
+            return $empty;
+        }
+
+        $bills = \App\Models\Bill::query()
+            ->where('transporter_id', $transporterId)
+            ->where('category', 'Trip Expense - Transporter Payment')
+            ->whereIn('trip_id', $tripIds)
+            ->with(['trip:id,trip_number,start_date', 'currency:id,name,symbol', 'bill_expenses:id,bill_id,subtotal,subtotal_incl'])
+            ->orderBy('bill_date')
+            ->orderBy('id')
+            ->get();
+
+        $result = $empty;
+        foreach ($bills as $bill) {
+            $foreign = (int) $bill->currency_id !== (int) $this->default_currency_id;
+            $rate = (float) ($bill->exchange_rate ?: 0);
+            $toBase = fn ($v) => $foreign ? ($rate > 0 ? round($v * $rate, 2) : 0.0) : round($v, 2);
+
+            if ($bill->authorization !== 'approved') {
+                $result['awaiting'] += $toBase((float) $bill->total);
+                $result['awaiting_count']++;
+                continue;
+            }
+
+            $lines = $bill->bill_expenses->map(fn ($l) => (float) ($l->subtotal_incl ?: $l->subtotal));
+            $gross = $lines->filter(fn ($v) => $v > 0)->sum();
+            $deductions = -$lines->filter(fn ($v) => $v < 0)->sum();
+            $total = (float) $bill->total;
+            $balance = max(0, (float) $bill->balance);
+
+            $row = [
+                'date'        => $bill->bill_date ? Carbon::parse($bill->bill_date)->format('Y-m-d') : null,
+                'bill_number' => $bill->bill_number,
+                'trip_ref'    => $bill->trip?->trip_number ?? ($bill->trip_id ? 'Trip #' . $bill->trip_id : ''),
+                'status'      => $bill->status,
+                'currency'    => $this->currencyLabel($bill->currency, $total),
+                'gross'       => $toBase($gross),
+                'deductions'  => $toBase($deductions),
+                'billed'      => $toBase($total),
+                'paid'        => $toBase($total - $balance),
+                'owed'        => $toBase($balance),
+            ];
+
+            $result['rows'][] = $row;
+            foreach (['gross', 'deductions', 'billed', 'paid', 'owed'] as $k) {
+                $result[$k] += $row[$k];
+            }
+        }
+
+        return $result;
+    }
+
+    protected function transporterDeductionItems(array $tripIds): array
+    {
+        if (empty($tripIds)) {
+            return [];
+        }
+
+        $recovery = app(\App\Services\Accounting\TripExpenseRecoveryService::class);
+        $items = [];
+
+        $trips = \App\Models\Trip::query()
+            ->whereIn('id', $tripIds)
+            ->with(['company', 'horse:id,registration_number,fleet_number'])
+            ->get();
+
+        foreach ($trips as $trip) {
+            foreach ($recovery->transporterDeductions($trip) as $e) {
+                $amount = round($recovery->amountIn($e, $this->default_currency_id, $trip->company), 2);
+                if (abs($amount) < 0.00001) {
+                    continue;
+                }
+
+                $fuel = $e->fuel_id ? $e->fuel : null;
+                $litres = $fuel ? (float) ($e->quantity ?: $fuel->quantity) : 0;
+                $name = $fuel
+                    ? 'Fuel' . ($litres > 0 ? ' (' . number_format($litres, 2) . ' L)' : '')
+                    : (optional($e->expense)->name ?? optional($e->allowance)->name ?? 'Expense');
+
+                $currency = \App\Models\Currency::find($e->currency_id);
+
+                $items[] = [
+                    'date'              => $trip->start_date ? Carbon::parse($trip->start_date)->format('Y-m-d') : null,
+                    'bill_number'       => $fuel?->order_number ?? '',
+                    'trip_ref'          => $trip->trip_number ?? ('Trip #' . $trip->id),
+                    'account_name'      => 'Transporter Deductions',
+                    'account_type_name' => 'Transporter Deductions',
+                    'item_name'         => $name,
+                    'resource_type'     => $trip->horse ? 'Truck' : 'Other',
+                    'resource_name'     => $trip->horse?->identifier_label ?? '',
+                    'expense_currency'  => $this->currencyLabel($currency, $recovery->recoveryAmount($e)),
+                    'amount'            => $amount,
+                ];
+            }
+        }
+
+        return $items;
+    }
+
+    /**
      * Restricts a query on `trips` (a Trip query, a join or a whereHas on the
      * trip relation) to trips in the report period.
      *
@@ -36,10 +156,24 @@ trait ProfitLossLineItems
      * fall back to trip_status_date - the date the Offloaded status was set.
      * Trips not yet offloaded have neither and drop out of the period.
      */
+    /**
+     * [from, to] as 'Y-m-d' for whereRaw('LEFT(col, 10) BETWEEN ? AND ?').
+     * Trip/bill/fuel dates are VARCHAR ("2026-12-03T09:44", "2026-12-04"),
+     * so whereBetween against "Y-m-d 00:00:00".."Y-m-d 23:59:59" compares
+     * text: "2026-12-03T09:44" sorts AFTER "2026-12-03 23:59:59" ('T' > ' ')
+     * and dropped last-day trips, and "2026-12-01" sorts BEFORE
+     * "2026-12-01 00:00:00" and dropped first-day bills (FNBC FPT00620,
+     * 2026-12-03: a 1-3 Dec report missed the trip started on the 3rd).
+     */
+    protected function periodDays(): array
+    {
+        return [Carbon::parse($this->fromDt)->toDateString(), Carbon::parse($this->toDt)->toDateString()];
+    }
+
     protected function whereTripInPeriod($query)
     {
         if ((property_exists($this, 'dateBasis') ? $this->dateBasis : 'start') !== 'offloading') {
-            return $query->whereBetween('trips.start_date', [$this->fromDt, $this->toDt]);
+            return $query->whereRaw('LEFT(trips.start_date, 10) BETWEEN ? AND ?', $this->periodDays());
         }
 
         return $query->whereRaw(
@@ -161,7 +295,7 @@ trait ProfitLossLineItems
             })
             ->where(function ($q) {
                 $q->whereHas('trip', fn ($t) => $this->whereTripInPeriod($t))
-                  ->orWhere(fn ($x) => $x->whereNull('trip_id')->whereBetween('date', [$this->fromDt, $this->toDt]));
+                  ->orWhere(fn ($x) => $x->whereNull('trip_id')->whereRaw('LEFT(date, 10) BETWEEN ? AND ?', $this->periodDays()));
             })
             ->with(['account.account_type:id,name', 'currency:id,name,symbol', 'trip:id,trip_number', 'fuel:id,order_number', 'customer:id,name'])
             ->orderBy('date')

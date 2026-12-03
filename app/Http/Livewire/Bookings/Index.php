@@ -162,8 +162,14 @@ class Index extends Component
                         $ticket->status = $this->status;
                         $ticket->closed_comments = $this->comments;
                         $ticket->update();
+
+                        // Maintenance Planner: items this job card's job type covers.
+                        if ((string) $this->status === '0') {
+                            $planner = app(\App\Services\Maintenance\MaintenanceCompletionService::class);
+                            $planner->completeFromTicket($ticket, $planner->matchingIds($ticket));
+                        }
                     }
-                  
+
             
                     $horse = $booking->horse;
                     if (isset($horse)) {
@@ -217,8 +223,14 @@ class Index extends Component
             $ticket->status = $this->status;
             $ticket->closed_comments = $this->comments;
             $ticket->update();
+
+            // Maintenance Planner: items this job card's job type covers.
+            if ((string) $this->status === '0') {
+                $planner = app(\App\Services\Maintenance\MaintenanceCompletionService::class);
+                $planner->completeFromTicket($ticket, $planner->matchingIds($ticket));
+            }
         }
-        
+
         // $inspection = $booking->inspection;
         // if (isset($inspection)) {
         //     $inspection->closed_by_id = Auth::user()->id;

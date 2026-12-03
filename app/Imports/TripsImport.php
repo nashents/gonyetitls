@@ -808,15 +808,23 @@ WithBatchInserts
     }
 
     // Fuel station by name; a missing one is created as a Once Off Buy station
+    // (linked to a vendor, created like Sync to Vendor when it has none, since
+    // fuel orders refuse a station with no vendor: RequiresVendorLinkedStation).
     protected function resolveStation($name, $currency)
     {
-        return $this->resolveOrCreate(Container::class, $name, [
+        $station = $this->resolveOrCreate(Container::class, $name, [
             'container_number' => $this->nextNumber(Container::class, 'FS'),
             'purchase_type'    => 'Once Off Buy',
             'fuel_type'        => 'Diesel',
         ], [
             'currency_id' => $currency?->id,
         ]);
+
+        if ($station && ! $station->vendor_id) {
+            app(\App\Services\StationVendorService::class)->forStation($station);
+        }
+
+        return $station;
     }
 
     // Business Settings fleet limit (same check as the Horses/Trailers imports)

@@ -235,6 +235,7 @@
                                    <option value="Fuel Top Up Authorization">Fuel Top Up Authorization</option> 
                                    <option value="Garage Booking Authorization">Garage Booking Authorization</option>
                                    <option value="Invoice Authorization">Invoice Authorization</option>
+                                   <option value="Maintenance Reminders">Maintenance Reminders</option>
                                    <option value="Purchase Order Authorization">Purchase Order Authorization</option>
                                    <option value="Requisition Authorization">Requisition Authorization</option>
                                    <option value="Freight Job Authorization">Freight Job Authorization</option>
@@ -353,6 +354,7 @@
                                     <option value="Fuel Top Up Authorization">Fuel Top Up Authorization</option> 
                                     <option value="Garage Booking Authorization">Garage Booking Authorization</option>
                                     <option value="Invoice Authorization">Invoice Authorization</option>
+                                   <option value="Maintenance Reminders">Maintenance Reminders</option>
                                     <option value="Purchase Order Authorization">Purchase Order Authorization</option>
                                     <option value="Requisition Authorization">Requisition Authorization</option>
                                     <option value="Freight Job Authorization">Freight Job Authorization</option>

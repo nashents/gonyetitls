@@ -266,11 +266,11 @@ class Preview extends Component
                         $this->whereTripInPeriod($z->whereNotNull('bills.trip_id'));
                     })->orWhere(function ($z) {
                         $z->whereNull('bills.trip_id')
-                          ->whereBetween('bills.bill_date', [$this->fromDt, $this->toDt]);
+                          ->whereRaw('LEFT(bills.bill_date, 10) BETWEEN ? AND ?', $this->periodDays());
                     });
                 });
             }, function ($x) {
-                $x->whereBetween('bills.bill_date', [$this->fromDt, $this->toDt]);
+                $x->whereRaw('LEFT(bills.bill_date, 10) BETWEEN ? AND ?', $this->periodDays());
             })
             ->with([
                 'account:id,name,account_type_id',

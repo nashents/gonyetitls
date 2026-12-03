@@ -26,6 +26,7 @@
                                         <th class="th-sm">Interval</th>
                                         <th class="th-sm">Due Soon At</th>
                                         <th class="th-sm">Applies To</th>
+                                        <th class="th-sm" title="Closing a job card of these job types marks the item done">Job Types</th>
                                         <th class="th-sm">Units Tracking</th>
                                         <th class="th-sm">Status</th>
                                         <th class="th-sm">Action</th>
@@ -41,6 +42,13 @@
                                             <td>{{ str_replace(' / ', ' or ', $item->intervalText()) }}</td>
                                             <td>{{ implode(' / ', array_map(fn ($u) => number_format($item->warningThreshold($u)) . ' ' . \App\Models\MaintenanceItem::UNIT_SUFFIX[$u], $item->units())) }} left</td>
                                             <td>{{ $item->applies_to_label }}</td>
+                                            <td>
+                                                @forelse ($item->service_types as $st)
+                                                    <span class="label label-default">{{ $st->name }}</span>
+                                                @empty
+                                                    <small class="text-muted">-</small>
+                                                @endforelse
+                                            </td>
                                             <td>{{ $item->schedules_count }}</td>
                                             <td>
                                                 @if ($item->status)
@@ -64,7 +72,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="8">
+                                            <td colspan="9">
                                                 <div style="text-align:center; color:grey; padding:5px; font-size:17px">
                                                     No Tracked Items Found .... Click <strong>Load Standard Items</strong> to start from the workshop planner list.
                                                 </div>
@@ -165,6 +173,15 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Covered by job types</label>
+                            <select class="form-control" wire:model.defer="service_type_ids" multiple size="5">
+                                @foreach ($serviceTypes as $st)
+                                    <option value="{{ $st->id }}">{{ $st->name }}</option>
+                                @endforeach
+                            </select>
+                            <small class="text-muted">Closing a job card of one of these job types ticks this item as done on that unit (you can untick it). Hold Ctrl to pick several.</small>
                         </div>
                         <div class="form-group">
                             <label>Description</label>

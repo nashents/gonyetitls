@@ -2085,9 +2085,33 @@ class Index extends Component
         }
     }
 
+    /**
+     * The Horse/Vehicle the shift's Equipment points at must be picked. A cleared
+     * select posts '' which slipped past "nullable" and hit shifts_vehicle_id_foreign.
+     */
+    protected function validateShiftEquipment(): void
+    {
+        foreach (['selectedHorse', 'selectedVehicle'] as $field) {
+            if (blank($this->{$field})) {
+                $this->{$field} = null;
+            }
+        }
+
+        $this->validate([
+            'equipment' => 'required|in:Horse,Vehicle',
+            'selectedHorse' => [Rule::requiredIf($this->equipment === 'Horse'), 'nullable', 'integer', Rule::exists('horses', 'id')],
+            'selectedVehicle' => [Rule::requiredIf($this->equipment === 'Vehicle'), 'nullable', 'integer', Rule::exists('vehicles', 'id')],
+        ], [
+            'equipment.required' => 'Choose the Equipment (Horse or Vehicle).',
+            'selectedHorse.required' => 'Select a Horse for this shift.',
+            'selectedVehicle.required' => 'Select a Vehicle for this shift.',
+        ]);
+    }
+
     public function store(){
 
         $this->validateTripRefs();
+        $this->validateShiftEquipment();
         $this->validateRehandlingCloseFields();
         $this->validateFuelAllocation();
 
@@ -2407,6 +2431,7 @@ class Index extends Component
     {
 
          $this->validateTripRefs();
+         $this->validateShiftEquipment();
          $this->validateRehandlingCloseFields(true);
          $this->validateFuelAllocation();
 

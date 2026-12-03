@@ -298,6 +298,8 @@
                                             <br>
                                             <hr style="width:100%;" size="3" color="black">
 
+                                            @include('livewire.transporters.profit-loss._settlement')
+
                                             {{-- Expenses by resource --}}
                                             <div class="col-xs-12 p-n" style="background-color:#D3D3D3">
                                                 <div class="col-xs-12 p-n">
@@ -519,6 +521,8 @@
 
                                             <br>
                                             <hr style="width:100%;" size="3" color="black">
+
+                                            @include('livewire.transporters.profit-loss._settlement')
 
                                             {{-- Expenses by resource --}}
                                             <div class="col-xs-12 p-n" style="background-color:#D3D3D3">

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Fuel extends Model implements Auditable
 {
     use HasFactory, SoftDeletes;
+    use Concerns\RequiresVendorLinkedStation;
     use \OwenIt\Auditing\Auditable;
 
     /**

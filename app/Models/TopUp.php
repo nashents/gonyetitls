@@ -11,6 +11,7 @@ class TopUp extends Model implements Auditable
 {
     use \OwenIt\Auditing\Auditable;
     use HasFactory, SoftDeletes;
+    use Concerns\RequiresVendorLinkedStation;
     protected $fillable = [
         'user_id',
         'vendor_id',

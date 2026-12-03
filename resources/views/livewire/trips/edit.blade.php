@@ -2286,10 +2286,9 @@
                                                <label for="vendors">Fueling Station<span class="required" style="color: red">*</span></label>
                                               <select wire:model.debounce.300ms="selectedContainer" class="form-control" required>
                                                   <option value="">Select Fueling Station</option>
-                                                 @foreach ($containers as $container)
-                                                     <option value="{{$container->id}}">{{$container->name}}</option>
-                                                 @endforeach
+                                                 @include('containers._station_options')
                                               </select>
+@include('containers._station_vendor_note')
                                                @error('selectedContainer') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                                <small>  <a href="{{ route('containers.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Fueling Station</a></small> <a href="#" wire:click.prevent="refresh('stations')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                                @if (!is_null($selectedContainer) && isset($selected_container) )

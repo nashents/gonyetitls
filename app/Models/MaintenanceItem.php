@@ -59,6 +59,12 @@ class MaintenanceItem extends Model implements Auditable
         return $this->hasMany(InspectionSchedule::class);
     }
 
+    /** Job types (service_types) that cover this item - a job card of one of these pre-ticks it on close. */
+    public function service_types()
+    {
+        return $this->belongsToMany(ServiceType::class, 'maintenance_item_service_type')->withTimestamps();
+    }
+
     public function scopeActive($query)
     {
         return $query->where('status', true);

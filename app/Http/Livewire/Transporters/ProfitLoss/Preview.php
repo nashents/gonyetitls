@@ -78,6 +78,10 @@ class Preview extends Component
     // Foreign Exchange, and any other account type under the Expenses group.
     public $opex_groups = [];
 
+    // Third-party only: billed vs paid vs owed on their transporter payment
+    // bills for the period's trips (ProfitLossLineItems::transporterSettlement).
+    public $settlement = [];
+
     public function mount($selectedTransporter, $from, $to, $basis = 'accrual')
     {
         $this->company = Auth::user()->employee->company;
@@ -126,13 +130,13 @@ class Preview extends Component
         $this->total_fuel_orders = Fuel::query()
             ->whereIn('horse_id', $this->fleetHorseIds)
             ->where('authorization', 'approved')
-            ->whereBetween('date', [$this->fromDt, $this->toDt])
+            ->whereRaw('LEFT(date, 10) BETWEEN ? AND ?', $this->periodDays())
             ->count();
 
         $this->total_fuel = (float) Fuel::query()
             ->whereIn('horse_id', $this->fleetHorseIds)
             ->where('authorization', 'approved')
-            ->whereBetween('date', [$this->fromDt, $this->toDt])
+            ->whereRaw('LEFT(date, 10) BETWEEN ? AND ?', $this->periodDays())
             ->sum('quantity');
 
         $matchingTrips = Trip::query()
@@ -148,7 +152,7 @@ class Preview extends Component
             ->when($this->basis === 'cash', function ($x) {
                 $x->with(['trip_payments' => fn ($p) => $p->whereBetween('payment_date', [$this->fromDt->toDateString(), $this->toDt->toDateString()])])
                   ->whereHas('trip_payments', fn ($p) => $p->whereBetween('payment_date', [$this->fromDt->toDateString(), $this->toDt->toDateString()]));
-            }, fn ($x) => $x->whereBetween('start_date', [$this->fromDt, $this->toDt]))
+            }, fn ($x) => $x->whereRaw('LEFT(start_date, 10) BETWEEN ? AND ?', $this->periodDays()))
             ->get([
                 'id', 'currency_id', 'exchange_rate',
                 'freight', 'exchange_customer_freight',
@@ -189,6 +193,18 @@ class Preview extends Component
             tripOnly: true,
             excludeAllowances: true
         );
+
+        // Third-party transporter: fuel/expenses charged back to them (posted to
+        // Transporter Recoverable, deducted from their payment) are their costs.
+        if ($this->isThirdPartyTransporter) {
+            $this->cogs_items = array_merge(
+                $this->cogs_items,
+                $this->transporterDeductionItems($matchingTrips->pluck('id')->all())
+            );
+            $this->settlement = $this->transporterSettlement($transporterId, $matchingTrips->pluck('id')->all());
+        } else {
+            $this->settlement = [];
+        }
 
         $this->opex_items = $this->fetchExpenseItemsFlat(
             $this->operating_expenses_accounts,
@@ -316,14 +332,14 @@ class Preview extends Component
                 $x->where(function ($y) {
                     $y->where(function ($z) {
                         $z->whereNotNull('bills.trip_id')
-                          ->whereBetween('trips.start_date', [$this->fromDt, $this->toDt]);
+                          ->whereRaw('LEFT(trips.start_date, 10) BETWEEN ? AND ?', $this->periodDays());
                     })->orWhere(function ($z) {
                         $z->whereNull('bills.trip_id')
-                          ->whereBetween('bills.bill_date', [$this->fromDt, $this->toDt]);
+                          ->whereRaw('LEFT(bills.bill_date, 10) BETWEEN ? AND ?', $this->periodDays());
                     });
                 });
             }, function ($x) {
-                $x->whereBetween('bills.bill_date', [$this->fromDt, $this->toDt]);
+                $x->whereRaw('LEFT(bills.bill_date, 10) BETWEEN ? AND ?', $this->periodDays());
             })
             ->when($this->basis === 'cash', fn ($x) => $x->whereIn('bills.status', ['Paid', 'Partial']))
             ->with([

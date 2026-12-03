@@ -58,6 +58,18 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        // Fuel/top-up on a station with no linked vendor (RequiresVendorLinkedStation):
+        // also toast it, since approval screens have no station field for the error.
+        \Livewire\Livewire::listen('failed-validation', function ($validator, $component) {
+            $key = \App\Models\Concerns\RequiresVendorLinkedStation::STATION_VENDOR_ERROR_KEY;
+            if ($component && $validator->errors()->has($key)) {
+                $component->dispatchBrowserEvent('alert', [
+                    'type' => 'error',
+                    'message' => $validator->errors()->first($key),
+                ]);
+            }
+        });
+
         // Editing a record must never re-stamp its author as the editor.
         \Illuminate\Support\Facades\Event::listen(
             'eloquent.updating: *',

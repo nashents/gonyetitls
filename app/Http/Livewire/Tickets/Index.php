@@ -67,7 +67,10 @@ class Index extends Component
     public $station_id;
     public $employees;
     public $employee_id;
-   
+
+    /** Maintenance Planner schedules ticked as done when closing one job card. */
+    public $done_schedule_ids = [];
+
 
 
     public function mount(){
@@ -112,6 +115,7 @@ class Index extends Component
     private function resetInputFields(){
         $this->status = '';
         $this->comments = '';
+        $this->done_schedule_ids = [];
     }
 
     public function showBulkyAuthorize(){
@@ -213,7 +217,14 @@ class Index extends Component
                     $ticket->closed_comments = $this->comments;
                     $ticket->closed_on = Carbon::now();
                     $ticket->update();
-                   
+
+                    // Maintenance Planner: bulk close marks only the items this
+                    // job card's job type covers (no per-ticket ticking here).
+                    if ((string) $this->status === '0') {
+                        $planner = app(\App\Services\Maintenance\MaintenanceCompletionService::class);
+                        $planner->completeFromTicket($ticket, $planner->matchingIds($ticket));
+                    }
+
                     $total_spares = $this->calTotals('ticket_inventories',$ticket,'subtotal', $this->default_currency->id);
                     $total_other = $this->calTotals('ticket_expenses',$ticket,'subtotal_incl', $this->default_currency->id);
                     $total = $total_spares + $total_other;
@@ -399,6 +410,10 @@ class Index extends Component
         $this->ticket_id = $id;
         $this->ticket = Ticket::find($id);
         $this->status = 0;
+        // Pre-tick the planner items this job card's job type covers.
+        $this->done_schedule_ids = $this->ticket
+            ? array_map('strval', app(\App\Services\Maintenance\MaintenanceCompletionService::class)->matchingIds($this->ticket))
+            : [];
         $this->dispatchBrowserEvent('show-closeTicketModal');
     }
 
@@ -412,6 +427,13 @@ class Index extends Component
         $ticket->status = $this->status;
         $ticket->closed_comments = $this->comments;
         $ticket->update();
+
+        // Maintenance Planner: mark the ticked items done (closing only).
+        $plannerDone = 0;
+        if ((string) $this->status === '0') {
+            $plannerDone = app(\App\Services\Maintenance\MaintenanceCompletionService::class)
+                ->completeFromTicket($ticket, (array) $this->done_schedule_ids);
+        }
 
         $total_spares = $this->calTotals('ticket_inventories',$ticket,'subtotal', $this->default_currency->id);
         $total_other = $this->calTotals('ticket_expenses',$ticket,'subtotal_incl', $this->default_currency->id);
@@ -451,6 +473,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
             'message'=>"Ticket Status Updated Successfully!!"
+                . ($plannerDone ? " {$plannerDone} Maintenance Planner item(s) marked done." : '')
         ]);
     });
     }
@@ -462,9 +485,19 @@ class Index extends Component
 
     public function render()
     {
+        // Close window: the job card unit's planner items to tick.
+        $closeSchedules = collect();
+        $matchedScheduleIds = [];
+        if ($this->ticket_id && $this->ticket instanceof Ticket) {
+            $planner = app(\App\Services\Maintenance\MaintenanceCompletionService::class);
+            $closeSchedules = $planner->schedulesForTicket($this->ticket);
+            $matchedScheduleIds = $planner->matchingIds($this->ticket, $closeSchedules);
+        }
 
         return view('livewire.tickets.index',[
-            'tickets' => $this->tickets
+            'tickets' => $this->tickets,
+            'closeSchedules' => $closeSchedules,
+            'matchedScheduleIds' => $matchedScheduleIds,
         ]);
        
    
