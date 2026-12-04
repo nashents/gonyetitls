@@ -1,25 +1,37 @@
 @php
-    $items = collect()
-        ->concat($goods_received->inventories)
-        ->concat($goods_received->tyres)
-        ->concat($goods_received->assets);
+    $dispatchRows = app(\App\Services\GoodsReceiveds\GoodsReceivedDispatchStatus::class)->forGoodsReceived($goods_received);
+    $stateBadge = [
+        'full' => ['success', 'Dispatched'],
+        'part' => ['warning', 'Part dispatched'],
+    ];
 @endphp
-@if ($items->isEmpty())
+@if ($dispatchRows->isEmpty())
     <span class="text-muted">&mdash;</span>
 @else
-    @foreach ($items as $item)
+    @foreach ($dispatchRows as $item)
+        @php $state = \App\Services\GoodsReceiveds\GoodsReceivedDispatchStatus::state($item); @endphp
         <div class="text-nowrap">
-            <small @if (method_exists($item, 'trashed') && $item->trashed()) class="text-danger" @endif>
-                <strong>{{ $item->inventory_number ?? $item->tyre_number ?? $item->asset_number }}</strong>
-                {{ optional($item->product)->name }}
-                x {{ $item->qty ?? 1 }}
-                @if (optional($item->product)->unit_of_measure)
-                    ({{ $item->product->unit_of_measure }})
+            <small @if ($item['deleted']) class="text-danger" @endif>
+                <strong>{{ $item['number'] }}</strong>
+                {{ $item['product'] }}
+                x {{ $item['qty'] }}
+                @if ($item['unit'])
+                    ({{ $item['unit'] }})
                 @endif
-                @if (method_exists($item, 'trashed') && $item->trashed())
+                @if ($item['deleted'])
                     <em>(deleted)</em>
+                @endif
+                @if (isset($stateBadge[$state]))
+                    <span class="badge bg-{{ $stateBadge[$state][0] }}">{{ $stateBadge[$state][1] }}</span>
+                @endif
+                @if ($item['pending'] > 0)
+                    <span class="badge bg-info">On pending dispatch</span>
                 @endif
             </small>
         </div>
     @endforeach
+    <button type="button" class="btn btn-xs btn-default mt-5" title="See what was dispatched, on which dispatches, and what is left"
+            wire:click="$emitTo('goods-receiveds.dispatch-status', 'showGrvDispatchStatus', {{ $goods_received->id }})">
+        <i class="fa fa-truck"></i> Dispatches
+    </button>
 @endif

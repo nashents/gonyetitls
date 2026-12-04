@@ -61,7 +61,8 @@ class AppServiceProvider extends ServiceProvider
         // Fuel/top-up on a station with no linked vendor (RequiresVendorLinkedStation):
         // also toast it, since approval screens have no station field for the error.
         \Livewire\Livewire::listen('failed-validation', function ($validator, $component) {
-            $key = \App\Models\Concerns\RequiresVendorLinkedStation::STATION_VENDOR_ERROR_KEY;
+            // Trait constants can't be read via the trait name; go through a using class.
+            $key = \App\Models\Fuel::STATION_VENDOR_ERROR_KEY;
             if ($component && $validator->errors()->has($key)) {
                 $component->dispatchBrowserEvent('alert', [
                     'type' => 'error',

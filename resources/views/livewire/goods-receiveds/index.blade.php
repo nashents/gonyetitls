@@ -523,5 +523,6 @@
 
 
 
+    @livewire('goods-receiveds.dispatch-status')
 </div>
 

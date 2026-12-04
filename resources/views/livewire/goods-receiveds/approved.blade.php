@@ -144,4 +144,5 @@
         </div>
         <!-- /.container-fluid -->
     </section>
+    @livewire('goods-receiveds.dispatch-status')
 </div>
