@@ -46,7 +46,15 @@ class InventoryJournalService
             $lines = collect()
                 ->concat($goodsReceived->inventories->map(fn ($i) => ['ref' => $i, 'inventory_id' => $i->id, 'asset_id' => null, 'tyre_id' => null]))
                 ->concat($goodsReceived->assets->map(fn ($a) => ['ref' => $a, 'inventory_id' => null, 'asset_id' => $a->id, 'tyre_id' => null]))
-                ->concat($goodsReceived->tyres->map(fn ($t) => ['ref' => $t, 'inventory_id' => null, 'asset_id' => null, 'tyre_id' => $t->id]));
+                ->concat($goodsReceived->tyres->map(fn ($t) => ['ref' => $t, 'inventory_id' => null, 'asset_id' => null, 'tyre_id' => $t->id]))
+                // Items reversed on their own are no longer part of the receipt.
+                ->reject(fn ($l) => \App\Models\GoodsReceivedItemReversal::where('goods_received_id', $goodsReceived->id)
+                    ->where(fn ($q) => $q
+                        ->where(fn ($w) => $w->where('item_type', 'inventories')->where('item_id', $l['inventory_id']))
+                        ->orWhere(fn ($w) => $w->where('item_type', 'assets')->where('item_id', $l['asset_id']))
+                        ->orWhere(fn ($w) => $w->where('item_type', 'tyres')->where('item_id', $l['tyre_id'])))
+                    ->exists())
+                ->values();
 
             $total = $lines->sum(fn ($l) => is_numeric($l['ref']->subtotal ?? null) ? (float) $l['ref']->subtotal : 0);
 

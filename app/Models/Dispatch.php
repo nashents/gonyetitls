@@ -66,7 +66,24 @@ class Dispatch extends Model implements Auditable
     protected $casts = [
         'expand'      => 'boolean',
         'reversed_at' => 'datetime',
+        'reversal_cancelled_at' => 'datetime',
     ];
+
+    public function reversal_cancelled_by(){
+        return $this->belongsTo('App\Models\User', 'reversal_cancelled_by_id');
+    }
+
+    /** Some (not all) lines reversed on an otherwise approved dispatch. */
+    public function isPartlyReversed(): bool
+    {
+        return !$this->isReversed() && $this->dispatch_items->contains(fn ($line) => $line->isReversed());
+    }
+
+    /** A fully reversed dispatch can have its reversal cancelled (stock issued again). */
+    public function canCancelReversal(): bool
+    {
+        return $this->isReversed();
+    }
 
     public function canBeReversed(): bool
     {

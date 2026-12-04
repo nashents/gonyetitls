@@ -45,7 +45,8 @@
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
-                            <div class="col-md-3" style="float: right; padding-right:0px">
+                            @include('partials.reversal-filter', ['class' => 'col-md-3', 'style' => 'padding-left:0px'])
+                             <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
                                     <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search GRVs...">
                                 </div>
@@ -97,6 +98,7 @@
                                         @if ($goods_received->authorization_comments)
                                             <br><strong>Comments:</strong> {{$goods_received->authorization_comments}}
                                         @endif
+                                        @include('livewire.goods-receiveds.partials.reversal-badge', ['goods_received' => $goods_received])
                                         </small>
                                     </td>
                                     <td class="w-10 line-height-35 table-dropdown">
@@ -107,6 +109,9 @@
                                             </button>
                                             <ul class="dropdown-menu">
                                                 <li><a href="{{route('goods_receiveds.show',$goods_received->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                                                @if (!$goods_received->reversed_at)
+                                                    <li><a href="#" wire:click.prevent="$emitTo('goods-receiveds.item-reversal', 'openGrvItemReversal', {{$goods_received->id}})" ><i class="fa fa-list color-danger"></i> Reverse items</a></li>
+                                                @endif
                                             </ul>
                                         </div>
                                 </td>
@@ -145,4 +150,5 @@
         <!-- /.container-fluid -->
     </section>
     @livewire('goods-receiveds.dispatch-status')
+    @livewire('goods-receiveds.item-reversal')
 </div>

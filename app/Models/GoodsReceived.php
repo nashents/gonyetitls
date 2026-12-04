@@ -49,6 +49,21 @@ class GoodsReceived extends Model implements Auditable
             ->where('entity_type', 'goods_receipt');
     }
 
+    /** Items taken back individually (GoodsReceivedItemReversalService). */
+    public function item_reversals(){
+        return $this->hasMany(\App\Models\GoodsReceivedItemReversal::class);
+    }
+
+    public function isReversed(): bool
+    {
+        return !is_null($this->reversed_at);
+    }
+
+    public function isPartlyReversed(): bool
+    {
+        return !$this->isReversed() && $this->item_reversals->isNotEmpty();
+    }
+
     public function isPending(): bool
     {
         return $this->authorization === 'pending';

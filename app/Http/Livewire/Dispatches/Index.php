@@ -42,6 +42,7 @@ use Maatwebsite\Excel\Validators\ValidationException ;
 
 class Index extends Component
 {
+    use \App\Http\Livewire\Concerns\FiltersReversal;
 
     use WithFileUploads;
     use WithPagination;
@@ -683,6 +684,7 @@ class Index extends Component
             'dispatch_filter' => $this->dispatch_filter,
             'search' => $this->search,
             'auth_status' => $this->auth_status,
+            'reversal_status' => $this->reversal_status,
         ];
     }
 

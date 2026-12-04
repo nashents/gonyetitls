@@ -12,6 +12,7 @@ use App\Services\Dispatches\DispatchReversalService;
 
 class Approved extends Component
 {
+    use \App\Http\Livewire\Concerns\FiltersReversal;
 
     use WithPagination;
     protected $paginationTheme = 'bootstrap';
@@ -142,6 +143,7 @@ class Approved extends Component
 
             $dispatches = $base
                 ->orderByDesc($this->dispatch_filter)
+                ->tap(fn ($q) => $this->applyReversalStatus($q))
                 ->paginate(10);
 
         return view('livewire.dispatches.approved',[

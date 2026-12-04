@@ -18,6 +18,13 @@ use Livewire\WithPagination;
 
 class Index extends Component
 {
+    use \App\Http\Livewire\Concerns\FiltersReversal;
+
+    protected function reversalPartRelation(): string
+    {
+        return 'item_reversals';
+    }
+
 
     use WithPagination;
 
@@ -423,6 +430,7 @@ class Index extends Component
         return view('livewire.goods-receiveds.index', [
             'goods_receiveds' => $query
                 ->orderBy($this->goods_received_filter, 'desc')
+                ->tap(fn ($q) => $this->applyReversalStatus($q))
                 ->paginate(10),
         ]);
     }

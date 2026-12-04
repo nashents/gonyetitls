@@ -45,6 +45,7 @@
                                         <!-- /input-group -->
                                     </div>
                                     @include('partials.auth-status-filter')
+                                    @include('partials.reversal-filter')
                                 </div>
                                 <a href="#" data-toggle="modal" data-target="#dispatchModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Dispatch</a>
                                 <a href="" data-toggle="modal" data-target="#importModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>Import</a>
@@ -98,6 +99,7 @@
                                   <tr wire:key="{{ 'af0780-96-' . ($loop->parent?->index ?? 'r') . '-' . $loop->index . '-' . ($dispatch->id ?? '') }}">
                                     <td>
                                         {{$dispatch->dispatch_number}}
+                                        @include('livewire.dispatches.partials.reversal-badges', ['dispatch' => $dispatch])
                                         @if ($dispatch->isReversed())
                                             <br>
                                             <span class="badge bg-dark">reversed</span>
@@ -232,6 +234,10 @@
                                                 <li><a href="{{route('dispatches.preview',$dispatch->id)}}"   ><i class="fas fa-file color-warning"></i> Preview</a></li>
                                                 @if ($dispatch->canBeReversed())
                                                     <li><a href="#" wire:click.prevent="reverse({{$dispatch->id}})"><i class="fas fa-undo color-danger"></i> Reverse</a></li>
+                                                    <li><a href="#" wire:click.prevent="$emitTo('dispatches.line-reversal', 'openLineReversal', {{$dispatch->id}})"><i class="fas fa-list color-danger"></i> Reverse lines</a></li>
+                                                @endif
+                                                @if ($dispatch->isReversed())
+                                                    <li><a href="#" wire:click.prevent="$emitTo('dispatches.line-reversal', 'openCancelReversal', {{$dispatch->id}})"><i class="fas fa-redo color-success"></i> Cancel reversal</a></li>
                                                 @endif
                                                 @if ($dispatch->authorization == "pending" || Auth::user()->is_admin())
                                                     {{-- <li><a href="#"  wire:click="edit({{$dispatch->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li> --}}
@@ -2819,5 +2825,6 @@
 </div><!-- Modal -->
  
    
+    @livewire('dispatches.line-reversal')
 </div>
 

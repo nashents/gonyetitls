@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 
 class Rejected extends Component
 {
+    use \App\Http\Livewire\Concerns\FiltersReversal;
     use WithPagination;
     protected $paginationTheme = 'bootstrap';
     public $search;
@@ -143,6 +144,7 @@ class Rejected extends Component
 
             $dispatches = $base
                 ->orderByDesc($this->dispatch_filter)
+                ->tap(fn ($q) => $this->applyReversalStatus($q))
                 ->paginate(10);
 
         return view('livewire.dispatches.rejected',[

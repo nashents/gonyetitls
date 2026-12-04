@@ -12,6 +12,27 @@ class DispatchItem extends Model implements Auditable
     use HasFactory, SoftDeletes;
     use \OwenIt\Auditing\Auditable;
 
+    protected $casts = [
+        'reversed_at' => 'datetime',
+    ];
+
+    public function reversed_by(){
+        return $this->belongsTo('App\Models\User', 'reversed_by_id');
+    }
+
+    /** Reversed on its own (line reversal), while the dispatch stays approved. */
+    public function isReversed(): bool
+    {
+        return !is_null($this->reversed_at);
+    }
+
+    /** Still issued: not taken back by a line reversal or a whole-dispatch reversal. */
+    public function scopeActive($query)
+    {
+        return $query->whereNull('reversed_at')
+            ->where(fn ($q) => $q->whereNull('status')->orWhere('status', '!=', 'returned'));
+    }
+
     public function dispatch(){
         return $this->belongsTo('App\Models\Dispatch');
     }

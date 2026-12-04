@@ -21,6 +21,9 @@
                 @if ($item['deleted'])
                     <em>(deleted)</em>
                 @endif
+                @if ($item['reversed'])
+                    <span class="badge bg-dark">Reversed</span>
+                @endif
                 @if (isset($stateBadge[$state]))
                     <span class="badge bg-{{ $stateBadge[$state][0] }}">{{ $stateBadge[$state][1] }}</span>
                 @endif

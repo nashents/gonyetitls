@@ -4,6 +4,7 @@ namespace App\Services\GoodsReceiveds;
 
 use App\Models\Bill;
 use App\Models\GoodsReceived;
+use App\Models\GoodsReceivedItemReversal;
 use App\Models\Payment;
 use App\Services\Accounting\BillDeletionService;
 use Illuminate\Support\Facades\DB;
@@ -134,16 +135,22 @@ class GoodsReceivedReversalService
     }
 
     /** [[column, model], ...] for every item the GRV received. */
-    protected function items(GoodsReceived $goodsReceived): array
+    public function items(GoodsReceived $goodsReceived): array
     {
+        // Items already reversed on their own (GoodsReceivedItemReversalService) are out of stock and off the bill.
+        $reversed = GoodsReceivedItemReversal::where('goods_received_id', $goodsReceived->id)
+            ->get(['item_type', 'item_id'])
+            ->groupBy('item_type')
+            ->map(fn ($rows) => $rows->pluck('item_id')->all());
+
         $items = [];
-        foreach ($goodsReceived->inventories()->get() as $inventory) {
+        foreach ($goodsReceived->inventories()->whereNotIn('id', $reversed['inventories'] ?? [])->get() as $inventory) {
             $items[] = ['inventory_id', $inventory];
         }
-        foreach ($goodsReceived->tyres()->get() as $tyre) {
+        foreach ($goodsReceived->tyres()->whereNotIn('id', $reversed['tyres'] ?? [])->get() as $tyre) {
             $items[] = ['tyre_id', $tyre];
         }
-        foreach ($goodsReceived->assets()->get() as $asset) {
+        foreach ($goodsReceived->assets()->whereNotIn('id', $reversed['assets'] ?? [])->get() as $asset) {
             $items[] = ['asset_id', $asset];
         }
 
@@ -151,12 +158,13 @@ class GoodsReceivedReversalService
     }
 
     /** "ALD00123 (approved, qty 3)" for each live dispatch holding this item. */
-    protected function liveDispatches(string $column, int $id): array
+    public function liveDispatches(string $column, int $id): array
     {
         return DB::table('dispatch_items')
             ->join('dispatches', 'dispatches.id', '=', 'dispatch_items.dispatch_id')
             ->where("dispatch_items.{$column}", $id)
             ->whereNull('dispatch_items.deleted_at')
+            ->whereNull('dispatch_items.reversed_at')
             ->whereNull('dispatches.deleted_at')
             ->whereNull('dispatches.reversed_at')
             ->where(fn ($q) => $q->whereNull('dispatches.authorization')->orWhere('dispatches.authorization', '!=', 'rejected'))
@@ -175,7 +183,7 @@ class GoodsReceivedReversalService
     }
 
     /** " Used on: transfer items, sale items." when the stock went somewhere other than a dispatch. */
-    protected function otherUsage(string $column, int $id): string
+    public function otherUsage(string $column, int $id, array $ignoreDispatchItemIds = []): string
     {
         $used = [];
         foreach (self::USAGE_TABLES as $table) {
@@ -186,6 +194,18 @@ class GoodsReceivedReversalService
             if (Schema::hasColumn($table, 'deleted_at')) {
                 $query->whereNull('deleted_at');
             }
+            // Rows dispatch approval created for lines that are about to be reversed (which removes them).
+            if ($ignoreDispatchItemIds && Schema::hasColumn($table, 'dispatch_item_id')) {
+                $query->where(fn ($q) => $q->whereNull('dispatch_item_id')->orWhereNotIn('dispatch_item_id', $ignoreDispatchItemIds));
+            }
+            // Tyre fitments made on approval of those lines (linked through their movements).
+            if ($ignoreDispatchItemIds && $table === 'tyre_assignments') {
+                $fitments = DB::table('movements')->whereIn('dispatch_item_id', $ignoreDispatchItemIds)
+                    ->whereNotNull('tyre_assignment_id')->pluck('tyre_assignment_id')->all();
+                if ($fitments) {
+                    $query->whereNotIn('id', $fitments);
+                }
+            }
             if ($query->exists()) {
                 $used[] = str_replace('_', ' ', $table);
             }
@@ -194,12 +214,12 @@ class GoodsReceivedReversalService
         return $used ? ' Used on: ' . implode(', ', $used) . '.' : '';
     }
 
-    protected function bill(GoodsReceived $goodsReceived): ?Bill
+    public function bill(GoodsReceived $goodsReceived): ?Bill
     {
         return Bill::where('goods_received_id', $goodsReceived->id)->first();
     }
 
-    protected function label($model): string
+    public function label($model): string
     {
         $number = $model->inventory_number ?? $model->tyre_number ?? $model->asset_number ?? ('#' . $model->id);
         $name = optional($model->product)->name;

@@ -118,7 +118,34 @@ class DispatchAuthorizationService
 
     private function approve(Dispatch $dispatch, int $userId, array $fitments): void
     {
-        $account = Account::where('name', 'Repairs & Maintenance')->first();
+        $account = $this->expenseAccount();
+        $bill = $this->newBill($dispatch, $userId);
+
+        foreach ($dispatch->dispatch_items as $dispatch_item) {
+            if (in_array($dispatch->department, ['inventory', 'tyre'])) {
+                $this->newBillExpense($bill, $dispatch_item, $account);
+            }
+
+            $this->issueLine($dispatch, $dispatch_item);
+        }
+
+        if ($dispatch->department == "tyre") {
+            $this->fitTyres($dispatch, $fitments);
+        }
+
+        app(InventoryJournalService::class)->postDispatchBill($bill);
+    }
+
+    /** Where a stores issue is expensed (debit side of the dispatch bill). */
+    public function expenseAccount(): ?Account
+    {
+        return Account::where('name', 'Repairs & Maintenance')->first();
+    }
+
+    /** The "Ticket Dispatch" bill header for a dispatch, total = dispatch total. */
+    public function newBill(Dispatch $dispatch, int $userId): Bill
+    {
+        $account = $this->expenseAccount();
 
         $bill = new Bill;
         $bill->user_id = $userId;
@@ -146,72 +173,81 @@ class DispatchAuthorizationService
         $bill->balance = $dispatch->total;
         $bill->save();
 
-        foreach ($dispatch->dispatch_items as $dispatch_item) {
-            if ($dispatch->dispatch_for == "inventory") {
-                $this->createTicketInventory($dispatch, $dispatch_item);
-            } elseif ($dispatch->dispatch_for == "expenses") {
-                $this->createTicketExpense($dispatch, $dispatch_item);
-            }
-
-            if (in_array($dispatch->department, ['inventory', 'tyre'])) {
-                $expense = new BillExpense;
-                $expense->bill_id = $bill->id;
-                $expense->currency_id = $bill->currency_id;
-                $expense->qty = 1;
-                $expense->amount = $dispatch_item->amount;
-                $expense->subtotal = $dispatch_item->amount;
-                $expense->subtotal_incl = $dispatch_item->amount;
-                $expense->inventory_id = $dispatch_item->inventory_id;
-                $expense->tyre_id = $dispatch_item->tyre_id;
-                $expense->asset_id = $dispatch_item->asset_id;
-                $expense->exchange_amount = $dispatch_item->exchange_amount;
-                $expense->exchange_rate = $dispatch_item->exchange_rate;
-                if ($account) {
-                    $expense->account_id = $account->id;
-                    $expense->account_type_id = optional($account->account_type)->id;
-                }
-                $expense->save();
-            }
-
-            if ($dispatch_item->inventory_id) {
-                $item = Inventory::find($dispatch_item->inventory_id);
-            } elseif ($dispatch_item->asset_id) {
-                $item = Asset::find($dispatch_item->asset_id);
-            } elseif ($dispatch_item->tyre_id) {
-                $item = Tyre::find($dispatch_item->tyre_id);
-            } else {
-                continue;
-            }
-
-            if (!$item) {
-                continue;
-            }
-
-            // Reduce the balance / contents
-            $qty = (float) $dispatch_item->qty;
-            $onHand = max(0, (float) $item->balance);
-            $item->balance = max(0, round($onHand - $qty, 4));
-            if ($item->balance <= 0) {
-                $item->status = 0;
-            }
-            $item->save();
-
-            // The batch held less than the line (other dispatches emptied it first): the rest
-            // comes off the next batches of the product, so the store total still drops by qty.
-            $short = round($qty - $onHand, 4);
-            if ($short > 0 && !$item instanceof Tyre) {
-                app(StockShortfallAllocator::class)->cover($item->getTable(), $item, $short, 'approval', $dispatch_item->id);
-            }
-        }
-
-        if ($dispatch->department == "tyre") {
-            $this->fitTyres($dispatch, $fitments);
-        }
-
-        app(InventoryJournalService::class)->postDispatchBill($bill);
+        return $bill;
     }
 
-    private function fitTyres(Dispatch $dispatch, array $fitments): void
+    /** One bill line per dispatch line (inventory / tyre dispatches). */
+    public function newBillExpense(Bill $bill, DispatchItem $dispatch_item, ?Account $account = null): BillExpense
+    {
+        $account = $account ?? $this->expenseAccount();
+
+        $expense = new BillExpense;
+        $expense->bill_id = $bill->id;
+        $expense->currency_id = $bill->currency_id;
+        $expense->qty = 1;
+        $expense->amount = $dispatch_item->amount;
+        $expense->subtotal = $dispatch_item->amount;
+        $expense->subtotal_incl = $dispatch_item->amount;
+        $expense->inventory_id = $dispatch_item->inventory_id;
+        $expense->tyre_id = $dispatch_item->tyre_id;
+        $expense->asset_id = $dispatch_item->asset_id;
+        $expense->exchange_amount = $dispatch_item->exchange_amount;
+        $expense->exchange_rate = $dispatch_item->exchange_rate;
+        if ($account) {
+            $expense->account_id = $account->id;
+            $expense->account_type_id = optional($account->account_type)->id;
+        }
+        $expense->save();
+
+        return $expense;
+    }
+
+    /**
+     * The per-line part of approval: the ticket inventory / expense row and taking
+     * the stock out (with any batch shortfall covered by other batches). Also used
+     * to re-issue lines when a reversal is cancelled (DispatchLineReversalService).
+     */
+    public function issueLine(Dispatch $dispatch, DispatchItem $dispatch_item): void
+    {
+        if ($dispatch->dispatch_for == "inventory") {
+            $this->createTicketInventory($dispatch, $dispatch_item);
+        } elseif ($dispatch->dispatch_for == "expenses") {
+            $this->createTicketExpense($dispatch, $dispatch_item);
+        }
+
+        if ($dispatch_item->inventory_id) {
+            $item = Inventory::lockForUpdate()->find($dispatch_item->inventory_id);
+        } elseif ($dispatch_item->asset_id) {
+            $item = Asset::lockForUpdate()->find($dispatch_item->asset_id);
+        } elseif ($dispatch_item->tyre_id) {
+            $item = Tyre::lockForUpdate()->find($dispatch_item->tyre_id);
+        } else {
+            return;
+        }
+
+        if (!$item) {
+            return;
+        }
+
+        // Reduce the balance / contents
+        $qty = (float) $dispatch_item->qty;
+        $onHand = max(0, (float) $item->balance);
+        $item->balance = max(0, round($onHand - $qty, 4));
+        if ($item->balance <= 0) {
+            $item->status = 0;
+        }
+        $item->save();
+
+        // The batch held less than the line (other dispatches emptied it first): the rest
+        // comes off the next batches of the product, so the store total still drops by qty.
+        $short = round($qty - $onHand, 4);
+        if ($short > 0 && !$item instanceof Tyre) {
+            app(StockShortfallAllocator::class)->cover($item->getTable(), $item, $short, 'approval', $dispatch_item->id);
+        }
+    }
+
+    /** $onlyLineIds: fit just these tyre lines (re-issuing after a cancelled reversal). */
+    public function fitTyres(Dispatch $dispatch, array $fitments, ?array $onlyLineIds = null): void
     {
         // Serials entered in the approval window for tyres that had none.
         $this->fitment->applySerials(collect($fitments)
@@ -219,7 +255,11 @@ class DispatchAuthorizationService
             ->filter(fn ($row) => $row['tyre_id'])
             ->all());
 
-        foreach ($dispatch->dispatch_items()->with('tyre')->whereNotNull('tyre_id')->get() as $item) {
+        $lines = $dispatch->dispatch_items()->with('tyre')->whereNotNull('tyre_id')
+            ->when($onlyLineIds !== null, fn ($q) => $q->whereIn('id', $onlyLineIds))
+            ->get();
+
+        foreach ($lines as $item) {
             $f = $fitments[$item->id] ?? [];
             $item->fit_type = ($f['fit_type'] ?? null) ?: null;
             $item->axle = ($f['axle'] ?? null) ?: null;

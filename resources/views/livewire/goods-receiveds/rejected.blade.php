@@ -45,7 +45,8 @@
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
-                            <div class="col-md-3" style="float: right; padding-right:0px">
+                            @include('partials.reversal-filter', ['class' => 'col-md-3', 'style' => 'padding-left:0px'])
+                             <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
                                     <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search GRVs...">
                                 </div>

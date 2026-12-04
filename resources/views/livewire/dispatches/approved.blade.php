@@ -47,6 +47,7 @@
                              </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
+                             @include('partials.reversal-filter', ['class' => 'col-md-3', 'style' => 'padding-left:0px'])
                              <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
                                     <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search dispatches...">
@@ -158,6 +159,7 @@
                                     <td> {{$dispatch->currency ? $dispatch->currency->symbol : ""}}{{number_format($dispatch->total ? $dispatch->total : 0 , 2)}}</td>
                                     <td>
                                         <span class="badge bg-{{($dispatch->authorization == 'approved') ? 'success' : (($dispatch->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($dispatch->authorization == 'approved') ? 'approved' : (($dispatch->authorization == 'rejected') ? 'rejected' : 'pending') }}</span>
+                                        @include('livewire.dispatches.partials.reversal-badges', ['dispatch' => $dispatch])
                                         @php
                                             $user = App\Models\User::find($dispatch->authorized_by_id);
                                         @endphp
@@ -186,6 +188,7 @@
                                                <li><a href="{{route('dispatches.show',$dispatch->id)}}"  ><i class="fas fa-eye color-default"></i> View</a></li>
                                                @if ($dispatch->canBeReversed())
                                                <li><a href="#" wire:click.prevent="reverse({{$dispatch->id}})"><i class="fas fa-undo color-danger"></i> Reverse</a></li>
+                                               <li><a href="#" wire:click.prevent="$emitTo('dispatches.line-reversal', 'openLineReversal', {{$dispatch->id}})"><i class="fas fa-list color-danger"></i> Reverse lines</a></li>
                                                @endif
                                             </ul>
                                         </div>
@@ -255,5 +258,6 @@
         </div>
     </div>
 
+    @livewire('dispatches.line-reversal')
 </div>
 

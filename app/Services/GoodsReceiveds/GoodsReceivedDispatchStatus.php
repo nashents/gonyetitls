@@ -99,6 +99,7 @@ class GoodsReceivedDispatchStatus
                     'unit' => optional($item->product)->unit_of_measure,
                     'serial' => $item->serial_number ?? null,
                     'deleted' => method_exists($item, 'trashed') && $item->trashed(),
+                    'reversed' => \App\Models\GoodsReceivedItemReversal::isReversed($table, $item->id),
                     'qty' => $item->qty ?? 1,
                     'received' => $received,
                     'dispatched' => $live('approved'),
@@ -145,7 +146,7 @@ class GoodsReceivedDispatchStatus
     protected function line(DispatchItem $line, float $qty, ?string $note): array
     {
         $d = $line->dispatch;
-        $status = $d->reversed_at ? 'reversed' : ($d->authorization ?: 'pending');
+        $status = ($d->reversed_at || $line->reversed_at) ? 'reversed' : ($d->authorization ?: 'pending');
 
         $issuedTo = collect([
             optional($d->horse)->registration_number ? 'Horse ' . $d->horse->registration_number : null,

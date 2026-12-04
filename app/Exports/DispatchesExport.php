@@ -183,6 +183,7 @@ WithCustomStartCell
         }
 
         FiltersAuthStatus::filterByAuthStatus($query, $filters['auth_status'] ?? null, 'dispatches.authorization');
+        \App\Http\Livewire\Concerns\FiltersReversal::filterByReversal($query, $filters['reversal_status'] ?? null, 'dispatch_items');
 
         return $query;
     }

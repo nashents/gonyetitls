@@ -11,6 +11,13 @@ use Livewire\WithPagination;
 
 class Rejected extends Component
 {
+    use \App\Http\Livewire\Concerns\FiltersReversal;
+
+    protected function reversalPartRelation(): string
+    {
+        return 'item_reversals';
+    }
+
     use WithPagination;
 
     protected $paginationTheme = 'bootstrap';
@@ -97,7 +104,8 @@ class Rejected extends Component
 
         $goods_receiveds = $base
             ->orderByDesc($this->goods_received_filter)
-            ->paginate(10);
+            ->tap(fn ($q) => $this->applyReversalStatus($q))
+                ->paginate(10);
 
         return view('livewire.goods-receiveds.rejected', [
             'goods_receiveds' => $goods_receiveds,

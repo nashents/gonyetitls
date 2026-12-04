@@ -210,8 +210,9 @@ class Tyre extends Model implements Auditable
         return $query->where('balance', '>', 0)
             ->where(fn ($q) => $q->whereNull('disposed')->orWhere('disposed', 0))
             ->whereDoesntHave('tyre_assignments', fn ($q) => $q->where('status', 1))
-            ->whereDoesntHave('dispatch_items.dispatch', fn ($d) => $d->whereNull('reversed_at')
-                ->where(fn ($a) => $a->whereNull('authorization')->orWhere('authorization', '!=', 'rejected')));
+            ->whereDoesntHave('dispatch_items', fn ($line) => $line->whereNull('reversed_at')
+                ->whereHas('dispatch', fn ($d) => $d->whereNull('reversed_at')
+                    ->where(fn ($a) => $a->whereNull('authorization')->orWhere('authorization', '!=', 'rejected'))));
     }
 
     // Why this tyre can't be fitted right now, or null when it can.
@@ -236,6 +237,7 @@ class Tyre extends Model implements Auditable
     public function lastDispatchItem()
     {
         return $this->dispatch_items()
+            ->whereNull('reversed_at')
             ->whereHas('dispatch', fn ($d) => $d->where('authorization', 'approved'))
             ->with('dispatch.horse', 'dispatch.trailer', 'dispatch.vehicle')
             ->latest('id')

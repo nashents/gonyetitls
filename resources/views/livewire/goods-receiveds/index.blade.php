@@ -47,6 +47,7 @@
                                     <!-- /input-group -->
                                 </div>
                                 @include('partials.auth-status-filter')
+                                    @include('partials.reversal-filter')
                           
                                
                                
@@ -167,6 +168,7 @@
                                             @if ($goods_received->reversed_by) by {{$goods_received->reversed_by->name}} {{$goods_received->reversed_by->surname}} @endif
                                             @if ($goods_received->reversal_comments)<br><strong>Reason:</strong> {{$goods_received->reversal_comments}}@endif
                                         @endif
+                                        @include('livewire.goods-receiveds.partials.reversal-badge', ['goods_received' => $goods_received])
                                         </small>
                                     </td>
                                     <td class="w-10 line-height-35 table-dropdown">
@@ -183,6 +185,7 @@
                                                 <li><a href="#" wire:click="showClose({{$goods_received->id}})"  ><i class="fas fa-check color-success"></i> Mark as closed</a></li>
                                                 @if ($goods_received->authorization === 'approved')
                                                     <li><a href="#" wire:click.prevent="showReverse({{$goods_received->id}})" ><i class="fa fa-undo color-danger"></i> Reverse GRV</a></li>
+                                                    <li><a href="#" wire:click.prevent="$emitTo('goods-receiveds.item-reversal', 'openGrvItemReversal', {{$goods_received->id}})" ><i class="fa fa-list color-danger"></i> Reverse items</a></li>
                                                 @endif
                                                 <li><a href="#" data-toggle="modal" data-target="#goods_receivedDeleteModal{{ $goods_received->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
                                             </ul>
@@ -524,5 +527,6 @@
 
 
     @livewire('goods-receiveds.dispatch-status')
+    @livewire('goods-receiveds.item-reversal')
 </div>
 
