@@ -105,6 +105,7 @@ class GoodsReceivedItemReversalService
                     'dispatch' => $line->dispatch->dispatch_number ?: '#' . $line->dispatch_id,
                     'qty' => (float) $line->qty,
                     'date' => $line->dispatch->date,
+                    'reg' => $this->registration($line->dispatch),
                     'ticked' => in_array($line->id, $tickedIds, true),
                 ])->values()->all(),
                 'ticked_ids' => $tickedIds,
@@ -308,7 +309,7 @@ class GoodsReceivedItemReversalService
     /** Approved, still-issued dispatch lines holding this exact item. */
     public function dispatchLines(string $column, $model)
     {
-        return DispatchItem::with('dispatch')
+        return DispatchItem::with(['dispatch.horse', 'dispatch.vehicle', 'dispatch.trailer'])
             ->where($column, $model->id)
             ->active()
             ->whereHas('dispatch', fn ($d) => $d->where('authorization', 'approved')->whereNull('reversed_at'))
@@ -318,6 +319,16 @@ class GoodsReceivedItemReversalService
                 ->where('created_at', '>=', $model->created_at))
             ->orderBy('id')
             ->get();
+    }
+
+    /** Reg# of the horse / vehicle / trailer the dispatch went to, e.g. "AEU 8909 / ATX 1234". */
+    private function registration(Dispatch $dispatch): string
+    {
+        return collect([$dispatch->horse, $dispatch->vehicle, $dispatch->trailer])
+            ->filter()
+            ->map(fn ($unit) => $unit->registration_number ?: $unit->fleet_number)
+            ->filter()
+            ->implode(' / ');
     }
 
     /** What reversing these lines puts back on this item's own batch (shortfalls go back to their donors). */

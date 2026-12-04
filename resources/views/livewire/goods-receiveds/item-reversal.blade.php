@@ -65,11 +65,13 @@
                                         ({{ number_format($valueOff, 2) }} off the supplier bill){{ $p['full'] ? ', the whole item' : ', ' . $fmt($p['received'] - $p['qty']) . ' stay received' }}.
                                         @if ($p['lines'])
                                             <div style="margin-top:6px;">Tick the dispatch lines the wrong goods come back from:</div>
-                                            <div style="column-width: 260px; margin-top:4px;">
+                                            <div style="column-width: 330px; margin-top:4px;">
                                                 @foreach ($p['lines'] as $line)
                                                     <label style="display:block; font-weight:normal; margin:0;" wire:key="grv-line-{{ $key }}-{{ $line['id'] }}">
                                                         <input type="checkbox" wire:model="lines.{{ $key }}" value="{{ $line['id'] }}">
-                                                        {{ $line['dispatch'] }} <small class="text-muted">qty {{ $fmt($line['qty']) }} @if ($line['date']) &middot; {{ $line['date'] }} @endif</small>
+                                                        {{ $line['dispatch'] }}
+                                                        @if ($line['reg'])<strong>{{ $line['reg'] }}</strong>@endif
+                                                        <small class="text-muted">qty {{ $fmt($line['qty']) }} @if ($line['date']) &middot; {{ $line['date'] }} @endif</small>
                                                     </label>
                                                 @endforeach
                                             </div>
