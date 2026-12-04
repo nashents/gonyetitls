@@ -15,7 +15,7 @@
         </th>
         <th class="th-sm">Location
         </th>
-        <th class="th-sm">Item Contents
+        <th class="th-sm">Qty / Bal
         </th>
         <th class="th-sm">Purchase Date
         </th>
@@ -70,7 +70,19 @@
                 @endif
                 
             </td>
-            <td>{{$item->weight}} {{$item->measurement}} {{$item->balance ? "Bal: ".$item->balance." ".$item->measurement : ""}}</td>
+            <td style="white-space:nowrap;">
+                @php
+                    $unitSize = is_numeric($item->weight) && (float) $item->weight > 0 ? (float) $item->weight : 1;
+                    $received = (is_numeric($item->qty ?? null) ? (float) $item->qty : 1) * $unitSize;
+                    $uom = $item->measurement ?: optional($item->product)->unit_of_measure;
+                    $num = fn ($n) => rtrim(rtrim(number_format((float) $n, 2, '.', ''), '0'), '.');
+                @endphp
+                <strong>Qty:</strong> {{ $num($received) }} {{ $uom }}
+                <br><strong>Bal:</strong> {{ $num($item->balance ?? 0) }} {{ $uom }}
+                @if ($unitSize != 1)
+                    <br><small class="text-muted">{{ $num($unitSize) }} {{ $uom }} per unit</small>
+                @endif
+            </td>
             <td>{{$item->purchase_date}}</td>
             <td>{{$item->currency ? $item->currency->name : ""}}</td>
             <td>
