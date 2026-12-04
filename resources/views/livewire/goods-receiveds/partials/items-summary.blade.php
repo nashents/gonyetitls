@@ -23,6 +23,8 @@
                 @endif
                 @if ($item['reversed'])
                     <span class="badge bg-dark">Reversed</span>
+                @elseif ($item['reversed_qty'] > 0)
+                    <span class="badge bg-dark">{{ rtrim(rtrim(number_format($item['reversed_qty'], 2, '.', ''), '0'), '.') }} reversed</span>
                 @endif
                 @if (isset($stateBadge[$state]))
                     <span class="badge bg-{{ $stateBadge[$state][0] }}">{{ $stateBadge[$state][1] }}</span>

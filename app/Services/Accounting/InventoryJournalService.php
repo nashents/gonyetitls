@@ -47,8 +47,9 @@ class InventoryJournalService
                 ->concat($goodsReceived->inventories->map(fn ($i) => ['ref' => $i, 'inventory_id' => $i->id, 'asset_id' => null, 'tyre_id' => null]))
                 ->concat($goodsReceived->assets->map(fn ($a) => ['ref' => $a, 'inventory_id' => null, 'asset_id' => $a->id, 'tyre_id' => null]))
                 ->concat($goodsReceived->tyres->map(fn ($t) => ['ref' => $t, 'inventory_id' => null, 'asset_id' => null, 'tyre_id' => $t->id]))
-                // Items reversed on their own are no longer part of the receipt.
-                ->reject(fn ($l) => \App\Models\GoodsReceivedItemReversal::where('goods_received_id', $goodsReceived->id)
+                // Items reversed whole are no longer part of the receipt (a part reversal
+                // already lowered the item's own subtotal).
+                ->reject(fn ($l) => \App\Models\GoodsReceivedItemReversal::where('goods_received_id', $goodsReceived->id)->where('full', true)
                     ->where(fn ($q) => $q
                         ->where(fn ($w) => $w->where('item_type', 'inventories')->where('item_id', $l['inventory_id']))
                         ->orWhere(fn ($w) => $w->where('item_type', 'assets')->where('item_id', $l['asset_id']))

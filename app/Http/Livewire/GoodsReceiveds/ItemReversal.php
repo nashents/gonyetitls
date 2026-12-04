@@ -11,13 +11,21 @@ use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 
 /**
- * "Reverse items" modal, placed once per GRV list page: tick the wrong items,
- * see exactly which dispatch lines hold them, and reverse those lines + items.
+ * "Reverse items" modal, placed once per GRV list page: tick the wrong items, say how
+ * many of each to reverse, tick the dispatch lines (trucks) the wrong goods come back
+ * from, and reverse just those lines + that quantity.
+ *
+ * Row keys are wire-safe ("i12" = inventory 12, "t5" = tyre, "a3" = asset); the
+ * service uses "inventory_id:12".
  */
 class ItemReversal extends Component
 {
+    private const PREFIX = ['i' => 'inventory_id', 't' => 'tyre_id', 'a' => 'asset_id'];
+
     public $goods_received_id;
-    public $selected = [];
+    public $selected = [];   // row keys
+    public $qty = [];        // row key => qty to reverse
+    public $lines = [];      // row key => [dispatch_item ids ticked]
     public $comments;
 
     protected $listeners = ['openGrvItemReversal' => 'open'];
@@ -27,8 +35,33 @@ class ItemReversal extends Component
         $this->resetErrorBag();
         $this->goods_received_id = $id;
         $this->selected = [];
+        $this->qty = [];
+        $this->lines = [];
         $this->comments = null;
         $this->dispatchBrowserEvent('show-grvItemReversalModal');
+    }
+
+    /** A newly ticked item starts as "the whole item, from every dispatch line". */
+    public function updatedSelected()
+    {
+        $grv = GoodsReceived::find($this->goods_received_id);
+        if (!$grv) {
+            return;
+        }
+        $fresh = array_diff($this->selected, array_keys($this->qty));
+        if ($fresh) {
+            $preview = app(GoodsReceivedItemReversalService::class)->preview($grv, array_map([$this, 'serviceKey'], array_values($fresh)));
+            foreach ($fresh as $rowKey) {
+                $p = $preview[$this->serviceKey($rowKey)] ?? null;
+                if ($p) {
+                    $this->qty[$rowKey] = $this->fmt($p['received']);
+                    $this->lines[$rowKey] = array_map('strval', array_column($p['lines'], 'id'));
+                }
+            }
+        }
+        // Forget unticked items.
+        $this->qty = array_intersect_key($this->qty, array_flip($this->selected));
+        $this->lines = array_intersect_key($this->lines, array_flip($this->selected));
     }
 
     public function reverse()
@@ -44,7 +77,7 @@ class ItemReversal extends Component
         $grv = GoodsReceived::findOrFail($this->goods_received_id);
 
         try {
-            app(GoodsReceivedItemReversalService::class)->reverse($grv, $this->selected, $this->comments, Auth::id());
+            app(GoodsReceivedItemReversalService::class)->reverse($grv, $this->selection(), $this->comments, Auth::id());
         } catch (ValidationException $e) {
             $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => collect($e->errors())->flatten()->implode(' ')]);
             return;
@@ -54,13 +87,42 @@ class ItemReversal extends Component
             return;
         }
 
-        $message = 'Items reversed: their dispatch lines were taken back, the items left stock and the supplier bill was reposted.';
+        $message = 'Items reversed: the ticked dispatch lines were taken back, the reversed quantity left stock and the supplier bill was reposted.';
         if ($grv->sageMapping()->exists()) {
             $message .= ' This GRV was synced to Sage: adjust the receipt in Sage by hand.';
         }
         session()->flash('success', $message);
 
         return redirect(url()->previous());
+    }
+
+    /** Service selection: "inventory_id:12" => ['qty' => .., 'lines' => [..]]. */
+    private function selection(): array
+    {
+        $out = [];
+        foreach ($this->selected as $rowKey) {
+            $out[$this->serviceKey($rowKey)] = [
+                'qty' => $this->qty[$rowKey] ?? null,
+                'lines' => array_map('intval', $this->lines[$rowKey] ?? []),
+            ];
+        }
+
+        return $out;
+    }
+
+    private function serviceKey(string $rowKey): string
+    {
+        return (self::PREFIX[$rowKey[0]] ?? 'inventory_id') . ':' . substr($rowKey, 1);
+    }
+
+    private function rowKey(string $column, int $id): string
+    {
+        return array_search($column, self::PREFIX, true) . $id;
+    }
+
+    private function fmt($n): string
+    {
+        return rtrim(rtrim(number_format((float) $n, 2, '.', ''), '0'), '.');
     }
 
     public function render()
@@ -73,15 +135,19 @@ class ItemReversal extends Component
         if ($grv) {
             $grvReversal = app(GoodsReceivedReversalService::class);
             foreach ($grvReversal->items($grv) as [$column, $model]) {
+                $received = $column === 'tyre_id' ? 1
+                    : (float) ($model->qty ?? 1) * (($column === 'inventory_id' && is_numeric($model->weight) && (float) $model->weight > 0) ? (float) $model->weight : 1);
                 $items[] = [
-                    'key' => $column . ':' . $model->id,
+                    'key' => $this->rowKey($column, $model->id),
                     'label' => $grvReversal->label($model),
                     'serial' => $model->serial_number ?? null,
-                    'qty' => $model->qty ?? 1,
+                    'received' => $received,
                     'balance' => $model->balance,
-                    'amount' => $model->subtotal,
+                    'amount' => (float) $model->subtotal,
+                    'can_split' => $column !== 'tyre_id' && $received > 1,
                 ];
             }
+
             $models = ['inventories' => \App\Models\Inventory::class, 'tyres' => \App\Models\Tyre::class, 'assets' => \App\Models\Asset::class];
             $reversed = GoodsReceivedItemReversal::with('user')->where('goods_received_id', $grv->id)->get()
                 ->map(function ($r) use ($models, $grvReversal) {
@@ -89,14 +155,21 @@ class ItemReversal extends Component
                     return [
                         'label' => $model ? $grvReversal->label($model) : "{$r->item_type} #{$r->item_id}",
                         'qty' => (float) $r->qty,
+                        'full' => (bool) $r->full,
                         'amount' => (float) $r->amount,
                         'date' => optional($r->created_at)->format('Y-m-d'),
                         'by' => $r->user ? trim($r->user->name . ' ' . $r->user->surname) : '',
                         'comments' => $r->comments,
                     ];
                 });
+
             if ($this->selected) {
-                $preview = app(GoodsReceivedItemReversalService::class)->preview($grv, $this->selected);
+                $byService = app(GoodsReceivedItemReversalService::class)->preview($grv, $this->selection());
+                foreach ($this->selected as $rowKey) {
+                    if (isset($byService[$this->serviceKey($rowKey)])) {
+                        $preview[$rowKey] = $byService[$this->serviceKey($rowKey)];
+                    }
+                }
             }
         }
 

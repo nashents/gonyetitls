@@ -46,47 +46,96 @@ class GoodsReceivedItemReversalService
     }
 
     /**
-     * What reversing each selected item involves. $keys are "inventory_id:12" style.
+     * What reversing the selection involves, per item. $selection is
+     * ["inventory_id:12" => ['qty' => 8, 'lines' => [dispatch_item ids]]]; qty null = the
+     * whole item, lines null = every dispatch line holding it. A plain list of keys
+     * means whole items with all their lines.
      *
-     * @return array<string, array{label:string, lines:array, blockers:array}>
+     * @return array<string, array> label, received, qty, full, in_stock, reserved, returns,
+     *                              available, lines[{id,dispatch,qty,date,ticked}], blockers, warnings
      */
-    public function preview(GoodsReceived $grv, array $keys): array
+    public function preview(GoodsReceived $grv, array $selection): array
     {
+        $selection = $this->normalise($selection);
         $out = [];
-        foreach ($this->resolve($grv, $keys) as $key => [$column, $model]) {
+
+        foreach ($this->resolve($grv, array_keys($selection)) as $key => [$column, $model]) {
+            $received = $this->received($column, $model);
+            $qty = $selection[$key]['qty'] === null ? $received : round((float) $selection[$key]['qty'], 4);
+            $lines = $this->dispatchLines($column, $model);
+            $tickedIds = $selection[$key]['lines'] === null
+                ? $lines->pluck('id')->all()
+                : array_values(array_intersect($lines->pluck('id')->all(), array_map('intval', $selection[$key]['lines'])));
+            $full = $qty >= $received - self::EPSILON;
+
+            $inStock = (float) $model->balance;
+            $reserved = $column === 'tyre_id' ? 0.0 : (float) $model->reserved_qty;
+            $returns = $this->returnsToBatch($column, $model, $lines->whereIn('id', $tickedIds));
+            $available = round($inStock - $reserved + $returns, 4);
+
+            $blockers = [];
+            $warnings = [];
+            if ($qty <= self::EPSILON) {
+                $blockers[] = 'Enter a quantity above 0.';
+            } elseif ($qty > $received + self::EPSILON) {
+                $blockers[] = 'Only ' . $this->fmt($received) . ' is left on this GRV line.';
+            } elseif ($full && ($strict = $this->blockers($column, $model, $tickedIds))) {
+                $blockers = $strict;
+            } elseif ($available < $qty - self::EPSILON) {
+                $blockers[] = 'Reversing ' . $this->fmt($qty) . ' needs that much back in stores. The ticked dispatch lines bring back '
+                    . $this->fmt($returns) . ', with ' . $this->fmt($inStock) . ' already in stock'
+                    . ($reserved > 0 ? ' (' . $this->fmt($reserved) . ' held by pending dispatches)' : '')
+                    . '. Tick more dispatch lines or lower the quantity.';
+            } elseif ($returns > self::EPSILON && $available - $qty > self::EPSILON) {
+                $warnings[] = $this->fmt($available - $qty) . ' of what the ticked lines bring back stays in stores. '
+                    . 'Untick lines whose goods are staying on the trucks.';
+            }
+
             $out[$key] = [
                 'label' => $this->grvReversal->label($model),
-                'lines' => $this->dispatchLines($column, $model)->map(fn ($line) => [
+                'received' => $received,
+                'qty' => $qty,
+                'full' => $full,
+                'in_stock' => $inStock,
+                'reserved' => $reserved,
+                'returns' => $returns,
+                'available' => $available,
+                'lines' => $lines->map(fn ($line) => [
                     'id' => $line->id,
                     'dispatch' => $line->dispatch->dispatch_number ?: '#' . $line->dispatch_id,
                     'qty' => (float) $line->qty,
                     'date' => $line->dispatch->date,
+                    'ticked' => in_array($line->id, $tickedIds, true),
                 ])->values()->all(),
-                'blockers' => $this->blockers($column, $model),
+                'ticked_ids' => $tickedIds,
+                'blockers' => $blockers,
+                'warnings' => $warnings,
             ];
         }
 
         return $out;
     }
 
-    public function reverse(GoodsReceived $grv, array $keys, string $comments, int $userId): GoodsReceived
+    public function reverse(GoodsReceived $grv, array $selection, string $comments, int $userId): GoodsReceived
     {
-        return DB::transaction(function () use ($grv, $keys, $comments, $userId) {
+        return DB::transaction(function () use ($grv, $selection, $comments, $userId) {
             $grv = GoodsReceived::lockForUpdate()->find($grv->id);
 
             if (!$grv || $grv->authorization !== 'approved' || $grv->reversed_at) {
                 throw ValidationException::withMessages(['goods_received' => 'Only approved GRVs that are not reversed can have items reversed.']);
             }
 
-            $items = $this->resolve($grv, $keys);
+            $selection = $this->normalise($selection);
+            $items = $this->resolve($grv, array_keys($selection));
             if (!$items) {
                 throw ValidationException::withMessages(['goods_received' => 'Select at least one item to reverse.']);
             }
 
+            $plan = $this->preview($grv, $selection);
             $blockers = [];
-            foreach ($items as [$column, $model]) {
-                foreach ($this->blockers($column, $model) as $reason) {
-                    $blockers[] = $this->grvReversal->label($model) . ': ' . $reason;
+            foreach ($plan as $p) {
+                foreach ($p['blockers'] as $b) {
+                    $blockers[] = "{$p['label']}: {$b}";
                 }
             }
             if ($blockers) {
@@ -95,54 +144,83 @@ class GoodsReceivedItemReversalService
 
             $reason = "GRV {$grv->goods_received_number} item reversal: {$comments}";
 
-            // 1. Bring the issued stock back: just these items' lines, grouped per dispatch.
+            // 1. Bring the wrong goods back: only the ticked lines, grouped per dispatch.
             $byDispatch = [];
-            foreach ($items as [$column, $model]) {
-                foreach ($this->dispatchLines($column, $model) as $line) {
-                    $byDispatch[$line->dispatch_id][] = $line->id;
+            foreach ($plan as $p) {
+                foreach ($p['ticked_ids'] as $lineId) {
+                    $byDispatch[DispatchItem::whereKey($lineId)->value('dispatch_id')][] = $lineId;
                 }
             }
             foreach ($byDispatch as $dispatchId => $lineIds) {
                 $this->lineReversal->reverseLines(Dispatch::find($dispatchId), $lineIds, $reason, $userId);
             }
 
-            // 2. Every remaining item selected: that is a whole-GRV reversal (bill deleted, GRV rejected).
-            if (count($items) === count($this->grvReversal->items($grv))) {
+            // 2. Every remaining item, in full: that is a whole-GRV reversal (bill deleted, GRV rejected).
+            $allFull = collect($plan)->every(fn ($p) => $p['full']);
+            if ($allFull && count($items) === count($this->grvReversal->items($grv))) {
                 return $this->grvReversal->reverse($grv, $comments, $userId);
             }
 
-            // 3. The items leave stock.
+            // 3. The reversed quantity leaves stock and the GRV line.
             $removed = 0.0;
-            foreach ($items as [$column, $model]) {
+            foreach ($items as $key => [$column, $model]) {
+                $p = $plan[$key];
                 $model = $model->newQuery()->lockForUpdate()->find($model->id);
                 $received = $this->received($column, $model);
+                $qty = min($p['qty'], $received);
+                $subtotal = is_numeric($model->subtotal ?? null) ? (float) $model->subtotal : 0;
+                $full = $qty >= $received - self::EPSILON;
 
-                if ($column !== 'tyre_id' && (float) $model->balance < $received - self::EPSILON) {
-                    throw ValidationException::withMessages(['goods_received' => $this->grvReversal->label($model)
-                        . ' has only ' . (float) $model->balance . " of {$received} in stock after its dispatch lines were reversed."
+                $free = (float) $model->balance - ($column === 'tyre_id' ? 0 : (float) $model->reserved_qty);
+                if ($free < $qty - self::EPSILON) {
+                    throw ValidationException::withMessages(['goods_received' => "{$p['label']} has only " . $this->fmt($free)
+                        . ' free in stores after its dispatch lines were reversed, ' . $this->fmt($qty) . ' needed.'
                         . $this->grvReversal->otherUsage($column, $model->id)]);
                 }
 
-                $amount = is_numeric($model->subtotal ?? null) ? (float) $model->subtotal : 0;
-                $removed += $amount;
-
-                $model->status = 0;
-                $model->balance = 0;
+                if ($full) {
+                    $amount = $subtotal;
+                    $model->status = 0;
+                    $model->balance = 0;
+                } else {
+                    // Price the reversed part at the line's own unit value.
+                    $amount = $received > 0 ? round($subtotal * $qty / $received, 2) : 0;
+                    $weight = ($column === 'inventory_id' && is_numeric($model->weight ?? null) && (float) $model->weight > 0) ? (float) $model->weight : 1;
+                    $model->balance = round((float) $model->balance - $qty, 4);
+                    $model->qty = round(($received - $qty) / $weight, 4);
+                    $model->subtotal = round($subtotal - $amount, 2);
+                    if ($model->balance <= self::EPSILON) {
+                        $model->balance = 0;
+                        $model->status = 0;
+                    }
+                }
                 $model->save();
+                $removed += $amount;
 
                 GoodsReceivedItemReversal::create([
                     'goods_received_id' => $grv->id,
                     'item_type' => self::TYPES[$column][0],
                     'item_id' => $model->id,
-                    'qty' => $received,
+                    'qty' => $qty,
                     'amount' => $amount,
+                    'full' => $full,
                     'user_id' => $userId,
                     'comments' => $comments,
                 ]);
 
-                // 4. Its line comes off the supplier bill.
+                // 4. Its value comes off the supplier bill line.
                 if ($bill = $this->grvReversal->bill($grv)) {
-                    BillExpense::where('bill_id', $bill->id)->where($column, $model->id)->get()->each(fn ($e) => $e->delete());
+                    foreach (BillExpense::where('bill_id', $bill->id)->where($column, $model->id)->get() as $expense) {
+                        if ($full) {
+                            $expense->delete();
+                            continue;
+                        }
+                        $left = round((float) $expense->subtotal - $amount, 2);
+                        $expense->amount = $left;
+                        $expense->subtotal = $left;
+                        $expense->save();
+                        break;
+                    }
                 }
             }
 
@@ -166,11 +244,14 @@ class GoodsReceivedItemReversalService
     }
 
     /**
-     * Why this item can't be reversed even after its approved dispatch lines are,
-     * empty when it can.
+     * Why the WHOLE item can't be reversed even after the ticked dispatch lines are,
+     * empty when it can. (A partial quantity only needs enough free stock.)
+     *
+     * @param int[]|null $tickedIds lines that will be reversed; null = all of them
      */
-    public function blockers(string $column, $model): array
+    public function blockers(string $column, $model, ?array $tickedIds = null): array
     {
+        $tickedIds = $tickedIds ?? $this->dispatchLines($column, $model)->pluck('id')->all();
         $reasons = [];
         [$table] = self::TYPES[$column];
 
@@ -199,14 +280,21 @@ class GoodsReceivedItemReversalService
 
         // Used outside dispatches (transfers, sales, issues, assignments ...). Job card rows
         // created by the dispatch lines being reversed don't count: reversing removes them.
-        $other = $this->grvReversal->otherUsage($column, $model->id, $this->dispatchLines($column, $model)->pluck('id')->all());
+        // Lines left unticked are still issued, so the whole item can't come back.
+        $unticked = $this->dispatchLines($column, $model)->whereNotIn('id', $tickedIds);
+        if ($unticked->isNotEmpty()) {
+            $reasons[] = 'Dispatch ' . $unticked->map(fn ($l) => $l->dispatch->dispatch_number)->implode(', ')
+                . ' still holds some of it. Tick those lines, or lower the quantity to reverse.';
+        }
+
+        $other = $this->grvReversal->otherUsage($column, $model->id, $tickedIds);
         if ($other) {
             $reasons[] = 'It has been used outside dispatches.' . $other;
         }
 
         // A tyre fitted after its dispatch must come off first.
         if ($column === 'tyre_id' && ($active = \App\Models\TyreAssignment::activeForTyre($model->id))) {
-            $fittedByLine = $this->dispatchLines($column, $model)->contains(
+            $fittedByLine = $this->dispatchLines($column, $model)->whereIn('id', $tickedIds)->contains(
                 fn ($line) => \App\Models\Movement::where('dispatch_item_id', $line->id)->where('tyre_assignment_id', $active->id)->exists()
             );
             if (!$fittedByLine) {
@@ -230,6 +318,45 @@ class GoodsReceivedItemReversalService
                 ->where('created_at', '>=', $model->created_at))
             ->orderBy('id')
             ->get();
+    }
+
+    /** What reversing these lines puts back on this item's own batch (shortfalls go back to their donors). */
+    private function returnsToBatch(string $column, $model, $lines): float
+    {
+        $total = 0.0;
+        foreach ($lines as $line) {
+            $qty = (float) $line->qty;
+            if ($column !== 'tyre_id' && \Illuminate\Support\Facades\Schema::hasTable('stock_shortfall_allocations')) {
+                $qty -= (float) DB::table('stock_shortfall_allocations')->where('dispatch_item_id', $line->id)->sum('qty');
+            }
+            $total += max(0, $qty);
+        }
+
+        return round($total, 4);
+    }
+
+    /** List of keys, or key => [qty, lines]: always key => ['qty' => ?float, 'lines' => ?int[]]. */
+    private function normalise(array $selection): array
+    {
+        $out = [];
+        foreach ($selection as $key => $value) {
+            if (is_int($key)) {
+                $out[(string) $value] = ['qty' => null, 'lines' => null];
+                continue;
+            }
+            $qty = $value['qty'] ?? null;
+            $out[$key] = [
+                'qty' => ($qty === null || $qty === '') ? null : (float) $qty,
+                'lines' => isset($value['lines']) && is_array($value['lines']) ? $value['lines'] : null,
+            ];
+        }
+
+        return $out;
+    }
+
+    private function fmt(float $n): string
+    {
+        return rtrim(rtrim(number_format($n, 2, '.', ''), '0'), '.');
     }
 
     /** "inventory_id:12" keys => [column, model], only items of this GRV not already reversed. */

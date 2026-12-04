@@ -100,6 +100,7 @@ class GoodsReceivedDispatchStatus
                     'serial' => $item->serial_number ?? null,
                     'deleted' => method_exists($item, 'trashed') && $item->trashed(),
                     'reversed' => \App\Models\GoodsReceivedItemReversal::isReversed($table, $item->id),
+                    'reversed_qty' => \App\Models\GoodsReceivedItemReversal::reversedQty($table, $item->id),
                     'qty' => $item->qty ?? 1,
                     'received' => $received,
                     'dispatched' => $live('approved'),

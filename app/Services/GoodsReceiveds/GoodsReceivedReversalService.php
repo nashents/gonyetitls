@@ -138,7 +138,7 @@ class GoodsReceivedReversalService
     public function items(GoodsReceived $goodsReceived): array
     {
         // Items already reversed on their own (GoodsReceivedItemReversalService) are out of stock and off the bill.
-        $reversed = GoodsReceivedItemReversal::where('goods_received_id', $goodsReceived->id)
+        $reversed = GoodsReceivedItemReversal::where('goods_received_id', $goodsReceived->id)->where('full', true)
             ->get(['item_type', 'item_id'])
             ->groupBy('item_type')
             ->map(fn ($rows) => $rows->pluck('item_id')->all());

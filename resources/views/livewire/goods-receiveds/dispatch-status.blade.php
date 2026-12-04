@@ -36,7 +36,8 @@
                                             <strong>{{ $row['number'] }}</strong> {{ $row['product'] }}
                                             @if ($row['serial'])<br><small class="text-muted">SN#: {{ $row['serial'] }}</small>@endif
                                             @if ($row['deleted'])<br><small class="text-danger"><em>(deleted)</em></small>@endif
-                                            @if ($row['reversed'])<br><span class="badge bg-dark">Reversed off this GRV</span>@endif
+                                            @if ($row['reversed'])<br><span class="badge bg-dark">Reversed off this GRV</span>
+                                            @elseif ($row['reversed_qty'] > 0)<br><span class="badge bg-dark">{{ $fmt($row['reversed_qty']) }} reversed off this GRV</span>@endif
                                         </td>
                                         <td class="text-right">{{ $fmt($row['received']) }} {{ $row['unit'] }}</td>
                                         <td class="text-right">{{ $fmt($row['dispatched']) }}</td>
