@@ -157,7 +157,14 @@ class Index extends Component
             $trip      = $breakdown?->trip;
 
             if (!$trip) {
-                return null; // No trip linked to this booking’s breakdown—nothing to do
+                return null; // No trip linked to this booking's breakdown, nothing to do
+            }
+
+            // A job card with no spares or other costs has nothing to charge to
+            // the trip. Closing it must still work, so skip the expense instead
+            // of letting addTripExpense() throw and block the close.
+            if ($total <= 0) {
+                return null;
             }
 
             return $this->addTripExpense($trip, $booking, $breakdown, $total);
