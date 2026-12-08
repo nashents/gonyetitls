@@ -28,6 +28,7 @@ class Index extends Component
 {
 
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
     use \App\Http\Livewire\Concerns\PullsFromSage;
 
     protected $paginationTheme = 'bootstrap';
@@ -145,7 +146,24 @@ class Index extends Component
             'cost_per_km'       => round($maintenanceCost / $totalKm, 4),
             'safety_incidents'  => Booking::where('is_safety_incident', true)->whereBetween('in_date', [$this->from, $this->to])->count(),
             'in_service_count'  => $horses->where('service', 1)->count(),
-        ];
+        ] + $this->horseDefectKpis();
+    }
+
+    /** Incident/Defect Reports figures for horses (0s before the migration runs). */
+    protected function horseDefectKpis(): array
+    {
+        try {
+            $horseDefects = \App\Models\Breakdown::whereNotNull('horse_id');
+
+            return [
+                'defects_outstanding' => (clone $horseDefects)->outstanding()->count(),
+                'defects_unbooked'    => (clone $horseDefects)->open()->count(),
+                // whereDate: $to is a plain date, so a datetime later today would fall outside a whereBetween
+                'defects_reported'    => (clone $horseDefects)->whereDate('date', '>=', $this->from)->whereDate('date', '<=', $this->to)->count(),
+            ];
+        } catch (\Throwable $e) {
+            return ['defects_outstanding' => 0, 'defects_unbooked' => 0, 'defects_reported' => 0];
+        }
     }
 
     public function calculateCPK($id){
@@ -269,36 +287,30 @@ class Index extends Component
 
     public function render()
     {
-        if (isset($this->search)) {
-            return view('livewire.horses.index',[
-                'horses' => Horse::with('transporter:id,name','horse_make:id,name','horse_model:id,name')
-                ->when($this->sageEnabled, fn ($q) => $q->with('sageMapping'))
-                ->when($this->trackingEnabled, fn ($q) => $q->with('cartrackMapping', 'fanTrackerMapping', 'pinpointMapping', 'ezyTrackMapping'))
-                ->where('archive',0)
-                ->where('horse_number','like', '%'.$this->search.'%')
-                ->orWhere('registration_number','like', '%'.$this->search.'%')
-                ->orWhere('fleet_number','like', '%'.$this->search.'%')
-                ->orWhereHas('horse_make', function ($query) {
-                    return $query->where('name', 'like', '%'.$this->search.'%');
-                })
-                ->orWhereHas('horse_model', function ($query) {
-                    return $query->where('name', 'like', '%'.$this->search.'%');
-                })
-                ->orWhereHas('transporter', function ($query) {
-                    return $query->where('name', 'like', '%'.$this->search.'%');
-                })
-                ->orderByIdentifier('asc')->paginate(10),
-                'kpis' => $this->kpis,
-            ]);
-        }else{
-            return view('livewire.horses.index',[
-                'horses' => Horse::with('transporter:id,name','horse_make:id,name','horse_model:id,name')
-                ->when($this->sageEnabled, fn ($q) => $q->with('sageMapping'))
-                ->when($this->trackingEnabled, fn ($q) => $q->with('cartrackMapping', 'fanTrackerMapping', 'pinpointMapping', 'ezyTrackMapping'))
-                ->where('archive',0)->orderByIdentifier('asc')->paginate(10),
-                'kpis' => $this->kpis,
-            ]);
-        }
-       
+        $search = trim((string) $this->search);
+
+        $horses = Horse::with('transporter:id,name','horse_make:id,name','horse_model:id,name')
+            ->when($this->sageEnabled, fn ($q) => $q->with('sageMapping'))
+            ->when($this->trackingEnabled, fn ($q) => $q->with('cartrackMapping', 'fanTrackerMapping', 'pinpointMapping', 'ezyTrackMapping'))
+            // Dashboard drill-down: exactly the metric's horses; otherwise active (not archived) horses
+            ->when($this->dashboardMetricActive(Horse::class),
+                fn ($q) => $this->applyDashboardMetric($q),
+                fn ($q) => $q->where('archive', 0))
+            // Grouped so a search never brings archived horses back in
+            ->when($search !== '', fn ($q) => $q->where(function ($q) use ($search) {
+                $term = '%' . $search . '%';
+                $q->where('horse_number', 'like', $term)
+                    ->orWhere('registration_number', 'like', $term)
+                    ->orWhere('fleet_number', 'like', $term)
+                    ->orWhereHas('horse_make', fn ($m) => $m->where('name', 'like', $term))
+                    ->orWhereHas('horse_model', fn ($m) => $m->where('name', 'like', $term))
+                    ->orWhereHas('transporter', fn ($t) => $t->where('name', 'like', $term));
+            }))
+            ->orderByIdentifier('asc')->paginate(10);
+
+        return view('livewire.horses.index', [
+            'horses' => $horses,
+            'kpis' => $this->kpis,
+        ]);
     }
 }

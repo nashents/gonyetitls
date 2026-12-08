@@ -26,6 +26,7 @@ class Index extends Component
     use \App\Http\Livewire\Concerns\ValidatesUniqueReference;
     use WithFileUploads;
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
     use \App\Http\Livewire\Concerns\PullsFromSage;
     public $search;
     protected $queryString = ['search'];
@@ -446,6 +447,9 @@ class Index extends Component
                 ->where('archive', 0)
                 ->with('invoices')
                 ->orderBy('name', 'asc');
+
+            // Dashboard drill-down: exactly the metric's customers (search still narrows)
+            $this->applyDashboardMetric($query);
 
             if (filled($this->search)) {
                 $search = $this->search;

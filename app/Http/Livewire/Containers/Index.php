@@ -28,6 +28,7 @@ class Index extends Component
 {
 
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
     public $searchPurchase;
     protected $paginationTheme = 'bootstrap';
     public $search;
@@ -649,37 +650,29 @@ class Index extends Component
 
         $this->vendors = Vendor::orderBy('name','asc')->get();
    
-        if (isset($this->search)) {
-            return view('livewire.containers.index',[
-                'containers' => Container::query()->with('vendor','currency')
-                ->where('container_number','like', '%'.$this->search.'%')
-                ->orwhere('name','like', '%'.$this->search.'%')
-                ->orWhere('fuel_type','like', '%'.$this->search.'%')
-                ->orWhere('purchase_type','like', '%'.$this->search.'%')
-                ->orWhereHas('currency', function ($query) {
-                    return $query->where('name', 'like', '%'.$this->search.'%');
-                })
-                ->orWhereHas('vendor', function ($query) {
-                    return $query->where('name', 'like', '%'.$this->search.'%');
-                })
-                ->orderBy('name','asc')->paginate(10),
-                'amount' => $this->amount,
-                'total_fuel' => $this->total_fuel,
-                'quantity' => $this->quantity,
-                'vendors' => $this->vendors,
-            ]);
-        }
-        else {
-           
-            return view('livewire.containers.index',[
-                'containers' => Container::query()->with('vendor','currency')->orderBy('name','asc')->paginate(10),
-                'amount' => $this->amount,
-                'total_fuel' => $this->total_fuel,
-                'vendors' => $this->vendors,
-            ]);
-          
-        }
+        $search = trim((string) $this->search);
 
-   
+        $containers = Container::query()->with('vendor','currency')
+            // Dashboard drill-down (Diesel / Petrol stock): exactly the metric's stations
+            ->when($this->dashboardMetricActive(Container::class), fn ($q) => $this->applyDashboardMetric($q))
+            // Grouped so the search can't undo the drill-down
+            ->when($search !== '', fn ($q) => $q->where(function ($q) use ($search) {
+                $term = '%' . $search . '%';
+                $q->where('container_number', 'like', $term)
+                    ->orWhere('name', 'like', $term)
+                    ->orWhere('fuel_type', 'like', $term)
+                    ->orWhere('purchase_type', 'like', $term)
+                    ->orWhereHas('currency', fn ($c) => $c->where('name', 'like', $term))
+                    ->orWhereHas('vendor', fn ($v) => $v->where('name', 'like', $term));
+            }))
+            ->orderBy('name','asc')->paginate(10);
+
+        return view('livewire.containers.index',[
+            'containers' => $containers,
+            'amount' => $this->amount,
+            'total_fuel' => $this->total_fuel,
+            'quantity' => $this->quantity,
+            'vendors' => $this->vendors,
+        ]);
     }
 }

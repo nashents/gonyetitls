@@ -32,6 +32,7 @@ class Index extends Component
 {
     use \App\Http\Livewire\Concerns\ValidatesUniqueReference;
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
     use \App\Http\Livewire\Concerns\PullsFromSage;
 
     protected $paginationTheme = 'bootstrap';
@@ -592,35 +593,33 @@ public function activate($id){
         $this->trailer_types = TrailerType::orderBy('name','asc')->get();
         $this->transporters = Transporter::orderBy('name','asc')->get();
 
-        if (isset($this->search)) {
-            return view('livewire.trailers.index',[
-                'trailers' => Trailer::with('transporter:id,name')
-                ->when($this->sageEnabled, fn ($q) => $q->with('sageMapping'))
-                ->when($this->trackingEnabled, fn ($q) => $q->with('cartrackMapping', 'fanTrackerMapping', 'pinpointMapping', 'ezyTrackMapping'))
-                ->where('archive',0)
-                ->where('trailer_number','like', '%'.$this->search.'%')
-                ->orWhere('registration_number','like', '%'.$this->search.'%')
-                ->orWhere('make','like', '%'.$this->search.'%')
-                ->orWhere('model','like', '%'.$this->search.'%')
-                ->orWhere('fleet_number','like', '%'.$this->search.'%')
-                ->orWhereHas('transporter', function ($query) {
-                    return $query->where('name', 'like', '%'.$this->search.'%');
-                })
-                ->orderByIdentifier('asc')->paginate(10),
-                'cargos' => $this->cargos,
-                'measurements' => $this->measurements,
-            ]);
-        }else{
-            return view('livewire.trailers.index',[
-                'trailers' => Trailer::with('transporter:id,name')
-                ->when($this->sageEnabled, fn ($q) => $q->with('sageMapping'))
-                ->when($this->trackingEnabled, fn ($q) => $q->with('cartrackMapping', 'fanTrackerMapping', 'pinpointMapping', 'ezyTrackMapping'))
-                ->where('archive',0)->orderByIdentifier('asc')->paginate(10),
-                'cargos' => $this->cargos,
-                'measurements' => $this->measurements,
-                'transporters' => $this->transporters,
-                'trailer_types' => $this->trailer_types,
-            ]);
-        }
+        $search = trim((string) $this->search);
+
+        $trailers = Trailer::with('transporter:id,name')
+            ->when($this->sageEnabled, fn ($q) => $q->with('sageMapping'))
+            ->when($this->trackingEnabled, fn ($q) => $q->with('cartrackMapping', 'fanTrackerMapping', 'pinpointMapping', 'ezyTrackMapping'))
+            // Dashboard drill-down: exactly the metric's trailers; otherwise active (not archived) trailers
+            ->when($this->dashboardMetricActive(Trailer::class),
+                fn ($q) => $this->applyDashboardMetric($q),
+                fn ($q) => $q->where('archive', 0))
+            // Grouped so a search never brings archived trailers back in
+            ->when($search !== '', fn ($q) => $q->where(function ($q) use ($search) {
+                $term = '%' . $search . '%';
+                $q->where('trailer_number', 'like', $term)
+                    ->orWhere('registration_number', 'like', $term)
+                    ->orWhere('make', 'like', $term)
+                    ->orWhere('model', 'like', $term)
+                    ->orWhere('fleet_number', 'like', $term)
+                    ->orWhereHas('transporter', fn ($t) => $t->where('name', 'like', $term));
+            }))
+            ->orderByIdentifier('asc')->paginate(10);
+
+        return view('livewire.trailers.index', [
+            'trailers' => $trailers,
+            'cargos' => $this->cargos,
+            'measurements' => $this->measurements,
+            'transporters' => $this->transporters,
+            'trailer_types' => $this->trailer_types,
+        ]);
     }
 }

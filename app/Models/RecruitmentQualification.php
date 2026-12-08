@@ -36,7 +36,7 @@ class RecruitmentQualification extends Model implements Auditable
     }
     public function qualification()
     {
-        return $this->belongsTo(Qualification::class);
+        return $this->belongsTo(Qualification::class)->withTrashed(); // keep showing a deleted qualification on old records
     }
 
     public function verified_by()

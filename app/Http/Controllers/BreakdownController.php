@@ -16,7 +16,8 @@ class BreakdownController extends Controller
      */
     public function index()
     {
-        //
+        // Fleet Management > Incident/Defect Reports (Livewire Breakdowns\Index)
+        return view('breakdowns.index');
     }
 
     /**
@@ -48,7 +49,8 @@ class BreakdownController extends Controller
      */
     public function show(Breakdown $breakdown)
     {
-        //
+        // e.g. the Incident# link on a booking: open the list on this report
+        return redirect()->route('breakdowns.index', ['search' => $breakdown->breakdown_number]);
     }
 
     /**

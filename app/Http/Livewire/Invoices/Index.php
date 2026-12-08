@@ -45,6 +45,7 @@ class Index extends Component
     use WithFileUploads;
 
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
 
     use \App\Http\Livewire\Concerns\FiltersAuthStatus;
     protected $paginationTheme = 'bootstrap';
@@ -1477,7 +1478,12 @@ class Index extends Component
                 $query = Invoice::query()
                 ->with(['customer:id,name','transporter:id,name', 'currency', 'sageMapping', 'journal_entry', 'journal_entries']);
 
-                if ($this->status === 'unpaid') {
+                $drillDown = $this->dashboardMetricActive(Invoice::class);
+
+                if ($drillDown) {
+                    // Dashboard drill-down: exactly the metric's invoices (search still narrows)
+                    $this->applyDashboardMetric($query);
+                } elseif ($this->status === 'unpaid') {
                     $query->where('currency_id',$cur)->where('status', '!=', 'Paid');
                 } elseif ($this->status === 'overdue') {
                     $query->where('currency_id',$cur)->where('status', '!=', 'Paid')->where('expiry', '<', $today);
@@ -1514,7 +1520,8 @@ class Index extends Component
                     ->orWhereHas('transporter', fn ($cq) => $cq->where('name', 'like', "%{$s}%"))
                     ->orWhereHas('currency', fn ($cq) => $cq->where('name', 'like', "%{$s}%"));
                 });
-            } 
+            }
+            if (!$drillDown) {
             if ($this->customer_id != "") {
                 $query->where('customer_id', $this->customer_id);
             }
@@ -1537,7 +1544,8 @@ class Index extends Component
                 });
             }
             $this->applyAuthStatus($query);
-           
+            } // end normal list filters
+
 
             return view('livewire.invoices.index', [
                 'invoices' => $query->orderByDesc($this->invoice_filter)->paginate(10),

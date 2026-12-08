@@ -47,6 +47,7 @@ class Index extends Component
 {
     use WithFileUploads;
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
 
     use \App\Http\Livewire\Concerns\FiltersAuthStatus;
     protected $paginationTheme = 'bootstrap';
@@ -912,7 +913,9 @@ class Index extends Component
     public function mount(){
            
         $this->resetPage();
-        $this->trip_filter = "created_at";
+        // Keep a trip_filter passed in the URL (e.g. the driver dashboard's YTD link);
+        // Livewire applies the query string before mount().
+        $this->trip_filter = $this->trip_filter ?: "created_at";
         $this->countries = Country::orderBy('name','asc')->get();
         $this->user = Auth::user();
         $this->employee = $this->user->employee;
@@ -1903,6 +1906,14 @@ class Index extends Component
         |--------------------------------------------------------------------------
         | Remove "filter_" and use the matching DB column
         */
+        if ($this->dashboardMetricActive(Trip::class)) {
+            // Dashboard drill-down: exactly the metric's trips (search still narrows)
+            $this->applyDashboardMetric($trips);
+            if (filled($this->search)) {
+                $applySearch($trips);
+            }
+            $trips->orderByDesc('trips.created_at')->orderByDesc('trips.id');
+        } else {
         $exactFilters = [
             'filter_transporter_id' => 'transporter_id',
             'filter_horse_id'       => 'horse_id',
@@ -1990,6 +2001,7 @@ class Index extends Component
 
             $trips->orderBy($this->trip_filter, 'desc');
         }
+        } // end normal list filters
 
         // Aggregate totals via lean DB queries against the same filtered/searched
         // trip set — NOT $trips->get(), which would hydrate every matching trip

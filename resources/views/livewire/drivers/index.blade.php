@@ -40,6 +40,7 @@
                                         <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search drivers...">
                                     </div>
                                 </div>
+                            @include('partials.dashboard-drilldown')
                                 <table  class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
                                         <th class="th-sm">Profile
@@ -161,9 +162,15 @@
                                         <td>{{$driver->class}}</td>
                                         <td>{{$driver->experience}}</td>
                                         <td>
-                                            <strong>Deparments:</strong>
-                                            @foreach ($employee->departments as $department)
-                                                {{$department->name}} @if (!$loop->last),@endif
+                                            @php
+                                                $defaultDepartment = $employee->departments->firstWhere('pivot.is_default', true) ?? $employee->departments->first();
+                                            @endphp
+                                            <strong>Department:</strong>
+                                            @if ($defaultDepartment)
+                                                <span class="label label-success" title="Default department">{{ $defaultDepartment->name }}</span>
+                                            @endif
+                                            @foreach ($employee->departments->where('id', '!=', $defaultDepartment?->id) as $otherDepartment)
+                                                <span class="label label-default" title="Additional department">{{ $otherDepartment->name }}</span>
                                             @endforeach
                                             <br>
                                             <strong>Post: </strong>{{$employee->post}} <br>

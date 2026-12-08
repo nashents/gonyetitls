@@ -231,11 +231,11 @@
                                 </div>
                                 
                                 <div class="form-group">
-                                    <label for="stops">Incident Report(s)</label>
+                                    <label for="stops">Incident/Defect Report <small class="text-muted">(open reports on the unit; changing it re-links the booking)</small></label>
                                         <select class="form-control" wire:model.debounce.300ms="breakdown_id"  size="4">
-                                            <option value="" disabled>Select Incident </option>
+                                            <option value="">No report</option>
                                             @foreach ($breakdowns as $breakdown)
-                                                <option value="{{$breakdown->id}}">{{$breakdown->location}} {{$breakdown->date}}
+                                                <option value="{{$breakdown->id}}">{{ $breakdown->breakdown_number }} | {{ $breakdown->category }} | {{$breakdown->location}} {{$breakdown->date}}
                                                     @if ($breakdown->horse)
                                                         {{ $breakdown->horse->identifier_label }}                                                        
                                                     @elseif($breakdown->vehicle)    

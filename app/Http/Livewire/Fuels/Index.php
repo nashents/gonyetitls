@@ -49,6 +49,7 @@ class Index extends Component
     use \App\Http\Livewire\Concerns\ConfirmsFuelFundingReversal;
 
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
 
     protected $paginationTheme = 'bootstrap';
 
@@ -1746,6 +1747,14 @@ class Index extends Component
                     'sageMapping',
                     'shift:id,shift_number',
                 ]);
+
+            // Dashboard drill-down: exactly the metric's fuel orders (search still narrows)
+            if ($this->dashboardMetricActive(Fuel::class)) {
+                $this->applyDashboardMetric($query);
+                FuelsExport::applyFilters($query, ['search' => $this->search]);
+
+                return $query;
+            }
 
             // Date filter: from/to if set, otherwise current month — but skip the
             // default "this month" restriction while searching so matches outside

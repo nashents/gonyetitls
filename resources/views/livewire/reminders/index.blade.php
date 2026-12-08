@@ -23,6 +23,7 @@
                                     <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search reminders...">
                                 </div>
                             </div>
+                            @include('partials.dashboard-drilldown')
                             <table  class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead >
                                     <tr>
@@ -136,7 +137,7 @@
                                             </button>
                                             <ul class="dropdown-menu">
                                                 <li><a href="{{ route('fitnesses.show',$reminder->id) }}" ><i class="fa fa-eye color-default"></i> View</a></li>
-                                                <li><a href="#" wire:click="edit({{$reminder->id}})"><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                                @if($reminder->document_id)<li><a href="#" wire:click="edit({{$reminder->id}})" title="Set from a document: update it on the document"><i class="fa fa-lock text-muted"></i> Edit on document</a></li>@else<li><a href="#" wire:click="edit({{$reminder->id}})"><i class="fa fa-edit color-success"></i> Edit</a></li>@endif
                                                 <li><a href="#" data-toggle="modal" data-target="#reminderDeleteModal{{$reminder->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
                                             </ul>
                                             @include('reminders.delete')

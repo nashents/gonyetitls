@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Session;
 class Index extends Component
 {
 
-    use WithPagination, \App\Http\Livewire\Concerns\ManagesReminderCopies;
+    use WithPagination, \App\Http\Livewire\Concerns\ManagesReminderCopies, \App\Http\Livewire\Concerns\LocksDocumentReminders;
     protected $paginationTheme = 'bootstrap';
     public $search;
     protected $queryString = ['search'];
@@ -181,7 +181,7 @@ class Index extends Component
                     : array_filter(array_merge([
                         'company_id'        => $companyId,
                         'reminder_item_id'  => $reminderItemId,
-                    ], $targets), fn ($v) => $v !== null); // type target: only one is set
+                    ], $targets), fn ($v) => $v !== null) + ['document_id' => null]; // type target: only one is set; never a document's reminder
 
                 // ----------------------------
                 // 4) Build "update" payload
@@ -276,6 +276,9 @@ class Index extends Component
     public function edit($id){
      
         $fitness = Fitness::find($id);
+        if (!$fitness || $this->documentReminderLocked($fitness)) {
+            return;
+        }
         $this->reminder_item_id = $fitness->reminder_item_id;
         $this->issued_at  = $this->dbToDateTimeLocal($fitness->issued_at);
         $this->expires_at = $this->dbToDateTimeLocal($fitness->expires_at);
@@ -302,6 +305,10 @@ class Index extends Component
 
     public function update()
     {
+        if ($this->fitness_id && $this->documentReminderLocked($this->fitness_id)) {
+            return;
+        }
+
          DB::transaction(function () {
 
             if (! $this->fitness_id) {

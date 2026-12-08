@@ -100,6 +100,7 @@ class NavbarComposer
                 'document_handovers' => collect(),
                 'trip_location_alerts' => collect(),
                 'maintenance_reminders' => collect(),
+                'recruitment_reminders' => collect(),
             ]);
             return;
         }
@@ -169,7 +170,7 @@ class NavbarComposer
 
         $validRemindersQuery = Fitness::query()
             ->where('company_id', $scopeCompanyId)
-            ->where('user_id', $user->id)
+            ->visibleTo($user, false) // bell: own, own-employee and copied only, no admin-wide asset reminders
             ->where('closed', 0)
 
             // Exclude reminders still snoozed
@@ -211,7 +212,7 @@ class NavbarComposer
 
         $expired_reminders = Fitness::query()
             ->where('company_id', $scopeCompanyId)
-            ->where('user_id', $user->id)
+            ->visibleTo($user, false) // bell: own, own-employee and copied only, no admin-wide asset reminders
             ->where('closed', 0)
             ->whereDate('expires_at', '<', $today)
             ->with(['reminder_item', 'horse', 'vehicle', 'trailer', 'employee', 'customer', 'vendor'])
@@ -297,13 +298,24 @@ class NavbarComposer
         // Super Admins, "Maintenance Reminders" watchers).
         $maintenance_reminders = app(\App\Services\Maintenance\MaintenanceReminderService::class)->forUser($user);
 
+        // Recruitment reminders (Applications > Reminders) from their first remind day until done.
+        try {
+            // Recruitment is hidden from drivers entirely (RecruitmentAccess)
+            $recruitment_reminders = \App\Support\RecruitmentAccess::blockedFor($user)
+                ? collect()
+                : app(\App\Services\Recruitment\RecruitmentReminderService::class)->forUser($user);
+        } catch (\Throwable $e) {
+            $recruitment_reminders = collect(); // e.g. migration not run yet
+        }
+
         $reminders_count = $reminders->count()
             + $expired_reminders->count()
             + $mileage_reminders->count()
             + $freight_reminders->count()
             + $document_handovers->count()
             + $trip_location_alerts->count()
-            + $maintenance_reminders->count();
+            + $maintenance_reminders->count()
+            + $recruitment_reminders->count();
 
         // Pending "edit authorization" requests (locked trip/bill edits
         // awaiting a decision) - scoped per-user via the service itself
@@ -328,6 +340,7 @@ class NavbarComposer
             'document_handovers' => $document_handovers,
             'trip_location_alerts' => $trip_location_alerts,
             'maintenance_reminders' => $maintenance_reminders,
+            'recruitment_reminders' => $recruitment_reminders,
             'reminders_count' => $reminders_count,
             'isEditAuthorizer' => $isEditAuthorizer,
 

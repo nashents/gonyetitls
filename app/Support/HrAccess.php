@@ -28,6 +28,7 @@ class HrAccess
         // Payroll — runs mix admin staff and drivers, so the whole module is out
         'payroll-runs.*',
         'payroll-config.*',
+        'hr-config.*',
         'salary-advances.*',
         'salaries.*',
         'salary_items.*',

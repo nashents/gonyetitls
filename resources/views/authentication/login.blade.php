@@ -26,12 +26,20 @@
                                 {{ csrf_field() }}
                             	<div class="form-group">
                             		<label for="exampleInputEmail1">Username</label>
-                                    <input type="text" name="username" class="form-control input-lg" id="exampleInputEmail1" placeholder="Enter Your Username" autocomplete="off" required >
+                                    <input type="text" name="username" class="form-control input-lg" id="exampleInputEmail1" placeholder="Enter Your Username" autocomplete="off" value="{{ old('username') }}" required >
                             	</div>
                             	<div class="form-group">
                             		<label for="exampleInputPassword1">Password</label>
                             		<input type="password" name="password" class="form-control input-lg" id="exampleInputPassword1" placeholder="Password" required>
                             	</div>
+                                @if (session('concurrent_login'))
+                                    <div class="checkbox">
+                                        <label>
+                                            <input type="checkbox" name="end_other_sessions" value="1">
+                                            Sign out the other session and continue here
+                                        </label>
+                                    </div>
+                                @endif
 
                                 <div class="form-group mt-20">
                                     <div class="">

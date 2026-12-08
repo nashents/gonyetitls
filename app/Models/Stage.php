@@ -8,7 +8,7 @@ use OwenIt\Auditing\Contracts\Auditable;
 
 class Stage extends Model implements Auditable
 {
-    use HasFactory;
+    use HasFactory, \Illuminate\Database\Eloquent\SoftDeletes; // tables have deleted_at; name uniqueness ignores deleted rows
     use \OwenIt\Auditing\Auditable;
 
      protected $fillable = [

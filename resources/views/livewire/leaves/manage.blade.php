@@ -64,6 +64,7 @@
                                     <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search leaves using days,type,employee,department,dates,reason...">
                                 </div>
                             </div>
+                            @include('partials.dashboard-drilldown')
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
@@ -160,7 +161,7 @@
                                   </tr>
                                   @empty
                                   <tr>
-                                    <td colspan="10">
+                                    <td colspan="11">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
                                             No Leave Applications Found ....
                                         </div>

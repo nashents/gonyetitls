@@ -33,6 +33,20 @@ class DocumentController extends Controller
     }
 
     /**
+     * Hand-over page for a trip document (POD, CD3 ...): opens the custody
+     * page of its linked custody record, creating that on first use.
+     */
+    public function tripDocumentCustody(\App\Models\TripDocument $tripDocument)
+    {
+        $document = $tripDocument->custodyDocument();
+
+        return redirect()->route('documents.custody', array_filter([
+            'document' => $document->id,
+            'action' => request('action'),
+        ]));
+    }
+
+    /**
      * Printable QR label to stick on / clip to the physical document. The QR
      * opens the custody page, which jumps to whichever action the scanner can
      * take (confirm receipt if it's addressed to them, else hand over).

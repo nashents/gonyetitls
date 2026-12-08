@@ -47,6 +47,7 @@ use App\Models\Trip;
 use App\Models\Tyre;
 use App\Models\Vehicle;
 use App\Models\Vendor;
+use App\Support\Dashboard\DashboardMetrics;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -220,6 +221,7 @@ class Index extends Component
     public $pending_leave_auth        = 0;
     public $pending_purchase_auth     = 0;
     public $pending_bookings_auth     = 0;
+    public $pending_approvals_breakdown = [];
 
     // Sparkline data (last 7 days)
     public $sparkline_revenue = [];
@@ -260,7 +262,9 @@ class Index extends Component
     private function loadAllKpis(): void
     {
         $companyId = $this->company->id ?? null;
-        $cacheKey  = "dashboard_kpis_{$companyId}_{$this->selectedCurrency}_" . now()->format('YmdH') . floor(now()->minute / 10);
+        // Per user: reminders, documents, leave and requisitions follow the user's visibility,
+        // like the lists the figures open (App\Support\Dashboard\DashboardMetrics)
+        $cacheKey  = "dashboard_kpis_v2_{$companyId}_" . Auth::id() . "_{$this->selectedCurrency}_" . now()->format('YmdH') . floor(now()->minute / 10);
 
         $kpis = Cache::remember($cacheKey, 600, function () use ($companyId) {
             return $this->computeAllKpis($companyId);
@@ -298,20 +302,16 @@ class Index extends Component
 
         $kpis = [];
 
+        // Every figure that opens a list is counted / summed from the same rows
+        // the list shows (App\Support\Dashboard\DashboardMetrics).
+        $count = fn (string $metric) => DashboardMetrics::count($metric, $cur);
+        $sum = fn (string $metric, string $expression) => (float) DashboardMetrics::query($metric, $cur)->sum(DB::raw($expression));
+
         // ── FINANCIAL ───────────────────────────────────────────────────
 
-        $kpis['revenue_today'] = (float) Invoice::where('authorization', 'approved')
-            ->where('currency_id', $cur)->whereDate('date', $today)
-            ->sum(DB::raw('COALESCE(total+0,0)'));
-
-        $kpis['revenue_mtd'] = (float) Invoice::where('authorization', 'approved')
-        ->where('currency_id', $cur)
-        ->whereBetween('date', [$monthStart, $today])
-        ->sum('total');
-
-        $kpis['revenue_ytd'] = (float) Invoice::where('authorization', 'approved')
-            ->where('currency_id', $cur)->whereBetween('date', [$yearStart, $today])
-            ->sum(DB::raw('COALESCE(total+0,0)'));
+        $kpis['revenue_today'] = $sum('revenue_today', 'COALESCE(total+0,0)');
+        $kpis['revenue_mtd'] = $sum('revenue_mtd', 'COALESCE(total+0,0)');
+        $kpis['revenue_ytd'] = $sum('revenue_ytd', 'COALESCE(total+0,0)');
 
         $kpis['revenue_prev_month'] = (float) Invoice::where('authorization', 'approved')
             ->where('currency_id', $cur)->whereBetween('date', [$prevMonthStart, $prevMonthEnd])
@@ -347,25 +347,13 @@ class Index extends Component
             ->where(fn ($q) => $q->whereNull('invoice_payments.source')->orWhereNotIn('invoice_payments.source', ['customer_fuel', 'debtor_journal']))
             ->sum(DB::raw('COALESCE(invoice_payments.amount+0,0)'));
 
-        $oi = Invoice::where('authorization', 'approved')->where('currency_id', $cur)
-            ->where('status', '!=', 'Paid')->whereNull('deleted_at')
-            ->selectRaw('COUNT(*) as cnt, SUM(COALESCE(balance+0,0)) as val')->first();
-            
-        $kpis['outstanding_invoices_count'] = (int)   ($oi->cnt ?? 0);
+        $kpis['outstanding_invoices_count'] = $count('receivables');
+        $kpis['outstanding_invoices_value'] = $sum('receivables', 'COALESCE(balance+0,0)');
 
-        $kpis['outstanding_invoices_value'] = (float) ($oi->val ?? 0);
+        $kpis['overdue_invoices_count'] = $count('invoices_overdue');
+        $kpis['overdue_invoices_value'] = $sum('invoices_overdue', 'COALESCE(balance+0,0)');
 
-        $ov = Invoice::where('authorization', 'approved')->where('currency_id', $cur)
-            ->where('status', '!=', 'Paid')->where('expiry', '<', $today)
-            ->whereNotNull('expiry')->whereNull('deleted_at')
-            ->selectRaw('COUNT(*) as cnt, SUM(COALESCE(balance+0,0)) as val')->first();
-        $kpis['overdue_invoices_count'] = (int)   ($ov->cnt ?? 0);
-        $kpis['overdue_invoices_value'] = (float) ($ov->val ?? 0);
-
-        $kpis['outstanding_bills_value'] = (float) Bill::where('authorization', 'approved')
-            ->where('to_be_paid', true)
-            ->where('currency_id', $cur)->where('status', '!=', 'Paid')->whereNull('deleted_at')
-            ->sum(DB::raw('COALESCE(balance+0,0)'));
+        $kpis['outstanding_bills_value'] = $sum('payables', 'COALESCE(balance+0,0)');
 
         $kpis['bills_due_this_week'] = (float) Bill::where('authorization', 'approved')
             ->where('currency_id', $cur)->where('status', '!=', 'Paid')
@@ -389,24 +377,14 @@ class Index extends Component
             ->sum(DB::raw('COALESCE(bill_payments.amount+0,0)'));
         $kpis['cash_position'] = $kpis['collections_mtd'] - $billsPaidMtd;
 
-        $fs = Container::selectRaw("SUM(CASE WHEN fuel_type='Diesel' THEN COALESCE(balance+0,0) ELSE 0 END) as diesel, SUM(CASE WHEN fuel_type='Petrol' THEN COALESCE(balance+0,0) ELSE 0 END) as petrol")->first();
-        $kpis['diesel_balance_litres'] = (float) ($fs->diesel ?? 0);
-        $kpis['petrol_balance_litres'] = (float) ($fs->petrol ?? 0);
+        $kpis['diesel_balance_litres'] = $sum('diesel_stock', 'COALESCE(balance+0,0)');
+        $kpis['petrol_balance_litres'] = $sum('petrol_stock', 'COALESCE(balance+0,0)');
 
         // ── TRANSPORT OPERATIONS ─────────────────────────────────────────
 
-        $kpis['trips_planned_today'] = Trip::whereNull('deleted_at')
-            ->whereDate('start_date', $today)
-            ->whereNotIn('trip_status', ['Cancelled','Offloaded','Enroute','Loaded'])
-            ->count();
-
-        $kpis['trips_in_progress'] = Trip::whereNull('deleted_at')
-            ->whereIn('trip_status', ['Enroute','Loaded','In Progress'])
-            ->count();
-
-        $kpis['trips_completed_today'] = Trip::whereNull('deleted_at')
-            ->where('trip_status', 'Offloaded')->whereDate('end_date', $today)
-            ->count();
+        $kpis['trips_planned_today'] = $count('trips_planned_today');
+        $kpis['trips_in_progress'] = $count('trips_in_progress');
+        $kpis['trips_completed_today'] = $count('trips_completed_today');
 
         $kpis['trips_cancelled_mtd'] = Trip::whereNull('deleted_at')
             ->where('trip_status', 'Cancelled')
@@ -416,17 +394,10 @@ class Index extends Component
         $kpis['trips_mtd'] = Trip::whereNull('deleted_at')
             ->whereBetween('start_date', [$monthStart, $monthEnd])->count();
 
-        $kpis['trips_overdue_count'] = Trip::whereNull('deleted_at')
-            ->whereIn('trip_status', ['Started','Loading Point','Loaded','Intransit','Onhold','Offloading Point'])
-            ->whereNotNull('end_date')->where('end_date', '<', $today)
-            ->count();
+        $kpis['trips_overdue_count'] = $count('trips_overdue');
 
-        $kpis['tonnes_today'] = (float) Trip::whereNull('deleted_at')
-            ->whereDate('start_date', $today)->sum(DB::raw('COALESCE(weight+0,0)'));
-
-        $kpis['tonnes_mtd'] = (float) Trip::whereNull('deleted_at')
-            ->whereBetween('start_date', [$monthStart, $monthEnd])
-            ->sum(DB::raw('COALESCE(weight+0,0)'));
+        $kpis['tonnes_today'] = $sum('trips_today', 'COALESCE(weight+0,0)');
+        $kpis['tonnes_mtd'] = $sum('trips_mtd', 'COALESCE(weight+0,0)');
 
         $kpis['loads_today'] = Trip::whereNull('deleted_at')
             ->whereDate('start_date', $today)->where('trip_status', '!=', 'Cancelled')->count();
@@ -441,78 +412,49 @@ class Index extends Component
             ->selectRaw('SUM((ending_mileage+0)-(starting_mileage+0)) as km')->first();
         $kpis['km_today'] = (float) ($kmT->km ?? 0);
 
-        $kmM = Trip::whereNull('deleted_at')->whereBetween('start_date', [$monthStart, $monthEnd])
-            ->whereNotNull('starting_mileage')->where('starting_mileage','!=','')
-            ->whereNotNull('ending_mileage')->where('ending_mileage','!=','')
-            ->selectRaw('SUM((ending_mileage+0)-(starting_mileage+0)) as km')->first();
-        $kpis['km_mtd'] = (float) ($kmM->km ?? 0);
+        $kpis['km_mtd'] = $sum('trips_km_mtd', '(ending_mileage+0)-(starting_mileage+0)');
 
         $ah = Horse::where('archive', false)->count();
         $kpis['avg_km_per_horse'] = $ah > 0 ? round($kpis['km_mtd'] / $ah, 0) : 0;
 
-        $kpis['transport_orders_pending'] = TransportOrder::whereNull('deleted_at')
-            ->where('authorization', 'pending')->count();
+        $kpis['transport_orders_pending'] = $count('transport_orders_pending');
         $kpis['transport_orders_mtd'] = TransportOrder::whereNull('deleted_at')
             ->whereBetween('created_at', [$monthStart.' 00:00:00', $monthEnd.' 23:59:59'])->count();
 
         // ── FLEET ────────────────────────────────────────────────────────
 
-        $totalHorses = Horse::where('archive', false)->count();
+        $totalHorses = $count('horses_all');
         $kpis['fleet_total'] = $totalHorses;
 
-        
+        // Units with an open approved job card (each unit once)
+        $kpis['fleet_in_workshop'] = $count('fleet_in_workshop');
 
-        $baseQuery = Booking::whereNull('deleted_at')
-            ->where('authorization', 'approved');
-        $kpis['fleet_in_workshop'] =
-            (clone $baseQuery)->whereNotNull('horse_id')->distinct('horse_id')->count('horse_id')
-            + (clone $baseQuery)->whereNotNull('vehicle_id')->distinct('vehicle_id')->count('vehicle_id')
-            + (clone $baseQuery)->whereNotNull('trailer_id')->distinct('trailer_id')->count('trailer_id');
-
-        $basebreakdownQuery = Breakdown::query();
-
-        $kpis['fleet_on_breakdown'] =
-            (clone $basebreakdownQuery)->whereNotNull('horse_id')->distinct('horse_id')->count('horse_id')
-            + (clone $basebreakdownQuery)->whereNotNull('vehicle_id')->distinct('vehicle_id')->count('vehicle_id')
-            + (clone $basebreakdownQuery)->whereNotNull('trailer_id')->distinct('trailer_id')->count('trailer_id');
-
+        // Open breakdown reports (resolved / cancelled ones no longer count)
+        $kpis['fleet_on_breakdown'] = $count('fleet_on_breakdown');
         $kpis['vehicles_on_breakdown_count'] = $kpis['fleet_on_breakdown'];
 
-        $kpis['fleet_active'] = Trip::whereNull('deleted_at')
-            ->whereNotIn('trip_status',['Scheduled','Cancelled','Onhold',])
-            ->whereNotNull('horse_id')->distinct('horse_id')->count('horse_id');
+        // Horses on a trip that is under way right now
+        $kpis['fleet_active'] = $count('fleet_active');
 
-        $kpis['fleet_idle'] = max(0, $totalHorses
-            - $kpis['fleet_active']
-            - $kpis['fleet_in_workshop']);
+        // Horses neither on a trip under way nor in the workshop
+        $kpis['fleet_idle'] = $count('fleet_idle');
 
         $kpis['fleet_utilization_pct'] = $totalHorses > 0
             ? round(($kpis['fleet_active'] / $totalHorses) * 100, 1) : 0;
 
-        $totalTrailers = Trailer::where('archive', false)->count();
+        $totalTrailers = $count('trailers_all');
         $kpis['trailers_total'] = $totalTrailers;
         $kpis['trailers_in_workshop'] = Trailer::where('archive', false)
-            ->whereHas('bookings', fn ($q) => $q->where('authorization','approved')
-                ->where('status',1)->whereNull('out_date'))
+            ->whereIn('id', DashboardMetrics::openBookings()->select('trailer_id')->whereNotNull('trailer_id'))
             ->count();
-        $kpis['trailers_active'] = DB::table('trailer_trip')
-            ->join('trips','trips.id','=','trailer_trip.trip_id')
-            ->whereNull('trips.deleted_at')
-            ->whereIn('trips.trip_status',['Enroute','Loaded','In Progress'])
-            ->whereNull('trailer_trip.deleted_at')
-            ->distinct('trailer_trip.trailer_id')
-            ->count('trailer_trip.trailer_id');
+        $kpis['trailers_active'] = $count('trailers_active');
         $kpis['trailer_utilization_pct'] = $totalTrailers > 0
             ? round(($kpis['trailers_active'] / $totalTrailers) * 100, 1) : 0;
 
-        $kpis['reminders_expiring_7d'] = Fitness::whereNull('deleted_at')
-            ->where('closed',0)->whereBetween('expires_at', [$today, $in7d])->count();
-        $kpis['docs_expiring_30d'] = Fitness::whereNull('deleted_at')
-            ->where('closed',0)->whereBetween('expires_at', [$today, $in30d])->count();
-        $kpis['reminders_expired'] = Fitness::whereNull('deleted_at')
-            ->where('closed',0)->where('expires_at','<',$today)->count();
-        $kpis['docs_expired'] = Document::whereNull('deleted_at')
-            ->where('expires_at','<',$today)->count();
+        $kpis['reminders_expiring_7d'] = $count('reminders_expiring_7d');
+        $kpis['docs_expiring_30d'] = $count('reminders_expiring_30d');
+        $kpis['reminders_expired'] = $count('reminders_expired');
+        $kpis['docs_expired'] = $count('documents_expired');
 
         $kpis['expiring_documents_count'] = $kpis['docs_expiring_30d'];
         $kpis['expired_documents_count']  = $kpis['docs_expired'];
@@ -520,104 +462,52 @@ class Index extends Component
 
         $kpis['vehicles_due_service'] = Service::whereNull('deleted_at')
             ->whereBetween('start_date', [$today, $in7d])->count();
-        $kpis['vehicles_overdue_service'] = Service::whereNull('deleted_at')
-            ->where('start_date','<',$today)->count();
+        // Overdue maintenance planner items (the Services table is unused)
+        $kpis['vehicles_overdue_service'] = $count('maintenance_overdue');
 
         // ── FUEL ─────────────────────────────────────────────────────────
 
-        $kpis['fuel_issued_today'] = (float) Fuel::whereNull('deleted_at')
-            ->whereDate('date',$today)->where('authorization','approved')
-            ->sum(DB::raw('COALESCE(quantity+0,0)'));
-
-        $kpis['fuel_issued_mtd'] = (float) Fuel::whereNull('deleted_at')
-            ->whereBetween('date',[$monthStart,$monthEnd])->where('authorization','approved')
-            ->sum(DB::raw('COALESCE(quantity+0,0)'));
-
-        $kpis['fuel_cost_mtd'] = (float) Fuel::whereNull('deleted_at')
-            ->whereBetween('date',[$monthStart,$monthEnd])->where('authorization','approved')
-            ->sum(DB::raw('COALESCE(amount+0,0)'));
+        $kpis['fuel_issued_today'] = $sum('fuel_today', 'COALESCE(quantity+0,0)');
+        $kpis['fuel_issued_mtd'] = $sum('fuel_mtd', 'COALESCE(quantity+0,0)');
+        $kpis['fuel_cost_mtd'] = $sum('fuel_mtd', 'COALESCE(amount+0,0)');
 
         $kpis['avg_litres_per_km'] = $kpis['km_mtd'] > 0
             ? round($kpis['fuel_issued_mtd'] / $kpis['km_mtd'], 2) : 0;
 
-        $kpis['fuel_exceptions_count'] = Fuel::whereNull('deleted_at')
-            ->whereBetween('date',[$monthStart,$monthEnd])
-            ->whereNull('trip_id')->where('authorization','approved')->count();
+        $kpis['fuel_exceptions_count'] = $count('fuel_exceptions');
 
         // ── WORKSHOP ─────────────────────────────────────────────────────
 
-        $kpis['open_job_cards'] = Booking::whereNull('deleted_at')
-            ->where('authorization','approved')->where('status',1)->whereNull('out_date')->count();
-
-        $kpis['overdue_repairs_count'] = Booking::whereNull('deleted_at')
-            ->where('authorization','approved')->where('status',1)->whereNull('out_date')
-            ->whereNotNull('estimated_out_date')->where('estimated_out_date','<',$today)->count();
-
-        $kpis['completed_job_cards_mtd'] = Booking::whereNull('deleted_at')
-            ->where('authorization','approved')->where('status',0)
-            ->whereBetween('out_date',[$monthStart,$monthEnd])->count();
-
-        $kpis['workshop_spend_mtd'] = (float) Bill::whereNull('deleted_at')
-            ->where('currency_id',$cur)->whereNotNull('ticket_id')
-            ->whereBetween('bill_date',[$monthStart,$monthEnd])
-            ->sum(DB::raw('COALESCE(total+0,0)'));
-
-        $kpis['breakdowns_mtd'] = Breakdown::whereNull('deleted_at')
-            ->whereBetween('date',[$monthStart,$monthEnd])->count();
+        $kpis['open_job_cards'] = $count('open_job_cards');
+        $kpis['overdue_repairs_count'] = $count('overdue_repairs');
+        $kpis['completed_job_cards_mtd'] = $count('completed_job_cards_mtd');
+        $kpis['workshop_spend_mtd'] = $sum('workshop_spend_mtd', 'COALESCE(total+0,0)');
+        $kpis['breakdowns_mtd'] = $count('breakdowns_mtd');
 
         $kpis['overdue_services_count'] = $kpis['overdue_repairs_count'];
 
         // ── INVENTORY ────────────────────────────────────────────────────
 
-        $kpis['inventory_total_value'] = (float) DB::table('inventories')
-            ->whereNull('deleted_at')->where('disposed',0)->where('status',1)
-            ->sum(DB::raw('COALESCE(balance+0,0) * COALESCE(total+0,0)'));
-
-        $kpis['low_stock_count'] = DB::table('products')
-        ->leftJoin('inventories', function ($join) {
-            $join->on('products.id', '=', 'inventories.product_id')
-                ->whereNull('inventories.deleted_at')
-                ->where('inventories.disposed', 0)
-                ->where('inventories.status', 1);
-        })
-        ->select(
-            'products.id',
-            'products.min',
-            DB::raw('COALESCE(SUM(COALESCE(inventories.qty + 0, 0)), 0) as balance')
-        )
-        ->groupBy('products.id', 'products.min')
-        ->havingRaw('balance > 0')
-        ->havingRaw('balance <= products.min')
-        ->count();
-
-        $kpis['pending_pos_count'] = Purchase::whereNull('deleted_at')
-            ->where('authorization','pending')->where('department','inventory')->count();
-
-        $kpis['pending_requisitions'] = Requisition::whereNull('deleted_at')
-            ->where('authorization','pending')->count();
-
+        $kpis['inventory_total_value'] = $sum('inventory_stock', 'COALESCE(balance+0,0) * COALESCE(total+0,0)');
+        $kpis['low_stock_count'] = $count('low_stock');
+        $kpis['pending_pos_count'] = $count('pending_pos');
+        $kpis['pending_requisitions'] = $count('pending_requisitions');
         // Same rules as the Tyres list location filter, so the linked list shows the same count.
         $kpis['tyres_in_store'] = Tyre::listFilter(['location' => 'in_store'])->count();
         $kpis['tyres_fitted'] = Tyre::listFilter(['location' => 'fitted'])->count();
 
         // ── HR ───────────────────────────────────────────────────────────
 
-        $kpis['active_employees'] = Employee::whereNull('deleted_at')
-            ->where('archive',false)->count();
-
-        $kpis['employees_on_leave'] = Leave::whereNull('deleted_at')
-            ->where('status','approved')->where('from','<=',$today)->where('to','>=',$today)
-            ->distinct('employee_id')->count('employee_id');
-
-        $kpis['active_drivers'] = Driver::whereNull('deleted_at')
-            ->where('archive',false)->where('status',1)->count();
+        // Staff = not drivers (drivers have their own figure), as on the Employees list
+        $kpis['active_employees'] = $count('admin_employees');
+        $kpis['employees_on_leave'] = $count('on_leave_today');
+        $kpis['active_drivers'] = $count('active_drivers');
 
         $kpis['drivers_docs_expiring'] = Fitness::whereNull('deleted_at')
             ->whereNotNull('employee_id')->whereBetween('expires_at',[$today,$in30d])
             ->where('closed',0)->count();
 
-        $kpis['pending_leave_requests'] = Leave::visibleTo()->whereNull('deleted_at')
-            ->where('status','pending')->count();
+        $kpis['pending_leave_requests'] = $count('pending_leave');
 
         $kpis['payroll_cost_mtd'] = (float) PayrollSalary::whereNull('deleted_at')
             ->whereHas('payroll', fn ($q) => $q->where('authorization','approved')
@@ -632,19 +522,27 @@ class Index extends Component
 
         // ── PENDING AUTHORIZATIONS ────────────────────────────────────────
 
-        $kpis['pending_trips_auth']        = Trip::whereNull('deleted_at')
-            ->where(function ($q) {
-                $q->where('authorization', 'pending')
-                    ->orWhereNull('authorization')
-                    ->orWhere('authorization', '');
-            })->count();
-        $kpis['pending_invoices_auth']     = Invoice::whereNull('deleted_at')->where('authorization','pending')->count();
-        $kpis['pending_bills_auth']        = Bill::whereNull('deleted_at')->where('authorization','pending')->count();
-        $kpis['pending_fuel_auth']         = Fuel::whereNull('deleted_at')->where('authorization','pending')->count();
-        $kpis['pending_requisitions_auth'] = Requisition::whereNull('deleted_at')->where('authorization','pending')->count();
-        $kpis['pending_leave_auth']        = Leave::whereNull('deleted_at')->where('status','pending')->count();
-        $kpis['pending_purchase_auth']     = Purchase::whereNull('deleted_at')->where('authorization','pending')->count();
-        $kpis['pending_bookings_auth']     = Booking::whereNull('deleted_at')->where('authorization','pending')->count();
+        $kpis['pending_trips_auth']        = $count('pending_trips');
+        $kpis['pending_invoices_auth']     = $count('pending_invoices');
+        $kpis['pending_bills_auth']        = $count('pending_bills');
+        $kpis['pending_fuel_auth']         = $count('pending_fuel');
+        $kpis['pending_requisitions_auth'] = $count('pending_requisitions_auth');
+        $kpis['pending_leave_auth']        = $count('pending_leave_auth');
+        $kpis['pending_purchase_auth']     = $count('pending_pos') + $count('pending_purchases_tyre') + $count('pending_purchases_asset');
+        $kpis['pending_bookings_auth']     = $count('pending_bookings');
+        // Per-list breakdown for the "Pending approvals" alert
+        $kpis['pending_approvals_breakdown'] = [
+            'pending_trips' => $kpis['pending_trips_auth'],
+            'pending_invoices' => $kpis['pending_invoices_auth'],
+            'pending_bills' => $kpis['pending_bills_auth'],
+            'pending_fuel' => $kpis['pending_fuel_auth'],
+            'pending_requisitions_auth' => $kpis['pending_requisitions_auth'],
+            'pending_leave_auth' => $kpis['pending_leave_auth'],
+            'pending_pos' => $count('pending_pos'),
+            'pending_purchases_tyre' => $count('pending_purchases_tyre'),
+            'pending_purchases_asset' => $count('pending_purchases_asset'),
+            'pending_bookings' => $kpis['pending_bookings_auth'],
+        ];
 
         $kpis['pending_authorizations_count'] =
             $kpis['pending_trips_auth'] + $kpis['pending_invoices_auth'] +
@@ -776,38 +674,39 @@ class Index extends Component
             ? app(\App\Services\Documents\DocumentCustodyService::class)->awaitingCount(auth()->user())
             : 0;
 
-        $this->shift_count              = Shift::count();
+        // Module cards that open a list are counted from the list's rows (DashboardMetrics)
+        $this->shift_count              = DashboardMetrics::count('shifts_ytd');
         $this->transporter_count        = Transporter::count();
         $this->agent_count              = Agent::count();
         $this->department_count         = Department::count();
-        $this->trip_count               = Trip::whereYear('start_date',$year)->whereNull('deleted_at')->count();
-        $this->horse_count              = Horse::where('archive',false)->count();
+        $this->trip_count               = DashboardMetrics::count('trips_ytd');
+        $this->horse_count              = DashboardMetrics::count('horses_all');
         $this->destinations_count       = Destination::count();
-        $this->trailer_count            = Trailer::where('archive',false)->count();
+        $this->trailer_count            = DashboardMetrics::count('trailers_all');
         $this->vendor_count             = Vendor::where('status',true)->count();
         $this->vehicle_count            = Vehicle::where('archive',false)->count();
         $this->assignment_count         = Assignment::count();
         $this->inspection_count         = Checklist::whereYear('date',$year)->count();
         $this->branch_count             = Branch::count();
-        $this->customer_count           = Customer::where('status',true)->count();
-        $this->bill_count               = Bill::whereYear('bill_date',$year)->count();
-        $this->invoice_count            = Invoice::whereYear('date',$year)->count();
-        $this->employee_count           = Employee::doesntHave('driver')->where('archive',false)->count();
-        $this->driver_count             = Driver::where('archive',false)->count();
+        $this->customer_count           = DashboardMetrics::count('customers_active');
+        $this->bill_count               = DashboardMetrics::count('bills_ytd');
+        $this->invoice_count            = DashboardMetrics::count('invoices_ytd');
+        $this->employee_count           = DashboardMetrics::count('admin_employees');
+        $this->driver_count             = DashboardMetrics::count('drivers_all');
         $this->tyre_count               = Tyre::listFilter(['location' => 'in_store'])->count();
         $this->tyre_fitted_count        = Tyre::listFilter(['location' => 'fitted'])->count();
         $this->service_count            = Service::count();
-        $this->inventory_count          = Inventory::where('disposed',0)->where('status',1)->count();
+        $this->inventory_count          = DashboardMetrics::count('inventory_stock');
         $this->product_count            = Product::where('buy',true)->where('department','inventory')->where('status',1)->count();
-        $this->inventory_dispatches_count = Dispatch::whereYear('date',$year)->count();
-        $this->inventory_purchases_count  = Purchase::whereYear('date',$year)->where('department','inventory')->count();
-        $this->booking_count            = Booking::where('authorization','approved')->whereYear('created_at',$year)->count();
-        $this->ticket_count             = Ticket::whereYear('created_at',$year)->count();
+        $this->inventory_dispatches_count = DashboardMetrics::count('dispatches_ytd');
+        $this->inventory_purchases_count  = DashboardMetrics::count('purchases_ytd');
+        $this->booking_count            = DashboardMetrics::count('bookings_ytd');
+        $this->ticket_count             = DashboardMetrics::count('tickets_ytd');
         $this->workshop_inspection_count  = Inspection::whereYear('created_at',$year)->count();
         $this->fuel_supplier_count      = Container::count();
-        $this->fuel_order_count         = Fuel::whereYear('date',$year)->count();
-        $this->transport_order_count    = TransportOrder::whereYear('created_at',$year)->count();
-        $this->leave_count              = Leave::whereYear('created_at',$year)->count();
+        $this->fuel_order_count         = DashboardMetrics::count('fuel_orders_ytd');
+        $this->transport_order_count    = DashboardMetrics::count('transport_orders_ytd');
+        $this->leave_count              = DashboardMetrics::count('leaves_ytd');
         $this->attendance_count         = Attendance::whereMonth('created_at',date('m'))->count();
 
         $this->my_tickets_count = Ticket::whereHas('booking.employees', fn($q) => $q->where('employees.id',$this->employee->id))

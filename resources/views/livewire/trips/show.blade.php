@@ -38,7 +38,7 @@
                                 <li role="presentation" ><a class="" href="#locations" aria-controls="locations" role="tab" data-toggle="tab" >Location Updates</a></li>
                                 <li role="presentation" ><a class="" href="#trip_updates" aria-controls="trip_updates" role="tab" data-toggle="tab" >Trip Updates</a></li>
                                 <li role="presentation" ><a class="" href="#edit_history" aria-controls="edit_history" role="tab" data-toggle="tab" >Edit History</a></li>
-                                <li role="presentation" ><a class="" href="#breakdowns" aria-controls="breakdowns" role="tab" data-toggle="tab" >Incident(s)</a></li>
+                                <li role="presentation" ><a class="" href="#breakdowns" aria-controls="breakdowns" role="tab" data-toggle="tab" >Incidents/Defects</a></li>
                             </ul>
                             <!-- Tab panes -->
                             <div class="tab-content bg-white pt-30">

@@ -71,9 +71,42 @@ class Documents extends Component
         'document_number.0' => 'nullable|unique:trip_documents,document_number,NULL,id,deleted_at,NULL|string|min:2',
     ];
 
-    public function mount($trip){
-    $this->trip = $trip;
-    $this->documents = $this->trip->trip_documents;
+    public function mount($trip = null, $id = null){
+        // Trip page passes the trip; the third-party trip page passes its id.
+        $this->trip = $trip instanceof Trip ? $trip : Trip::findOrFail($trip ?: $id);
+        $this->documents = $this->trip->trip_documents;
+        $this->rand = rand();
+    }
+
+    /** Uploader, or anyone on an old row without one, or an admin. */
+    private function canChange(TripDocument $document): bool
+    {
+        $user = Auth::user();
+        return is_null($document->user_id) || $document->user_id == $user->id || $user->is_admin();
+    }
+
+    public function showDelete($id){
+        $document = TripDocument::where('trip_id', $this->trip->id)->find($id);
+        if (!$document || !$this->canChange($document)) {
+            return;
+        }
+        $this->document_id = $document->id;
+        $this->title = $document->title;
+        $this->dispatchBrowserEvent('show-tripDocumentDeleteModal');
+    }
+
+    public function delete(){
+        $document = TripDocument::where('trip_id', $this->trip->id)->find($this->document_id);
+        if ($document && $this->canChange($document)) {
+            $document->delete();
+        }
+        $this->document_id = null;
+        $this->resetInputFields();
+        $this->dispatchBrowserEvent('hide-tripDocumentDeleteModal');
+        $this->dispatchBrowserEvent('alert', [
+            'type' => 'success',
+            'message' => 'Document Deleted Successfully!!',
+        ]);
     }
 
    
@@ -136,7 +169,10 @@ class Documents extends Component
     }
     public function edit($id){
 
-        $document = TripDocument::find($id);
+        $document = TripDocument::where('trip_id', $this->trip->id)->find($id);
+        if (!$document || !$this->canChange($document)) {
+            return;
+        }
         $this->trip_id = $document->trip_id;
         $document->user_id = $document->user_id ?? Auth::user()->id;
         $this->title = $document->title;
@@ -191,7 +227,8 @@ class Documents extends Component
         }
     public function render()
     {
-        $this->documents = TripDocument::where('trip_id', $this->trip->id)->latest()->get();
+        $this->documents = TripDocument::with(['user', 'document.latestMovement.fromUser', 'document.latestMovement.toUser'])
+            ->where('trip_id', $this->trip->id)->latest()->get();
         return view('livewire.trips.documents',[
             'documents'=> $this->documents
         ]);

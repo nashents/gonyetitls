@@ -5,6 +5,7 @@ namespace App\Http\Livewire\Applications;
 use App\Models\RecruitmentCheck;
 use App\Models\RecruitmentDecision;
 use App\Models\RecruitmentQualification;
+use App\Models\RecruitmentReminder;
 use App\Models\RecruitmentScore;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -13,6 +14,9 @@ class Show extends Component
 {
     use WithPagination;
     protected $paginationTheme = 'bootstrap';
+
+    // Reminders pop-up (Applications\CandidateExtras) saved something.
+    protected $listeners = ['recruitmentExtrasChanged' => '$refresh'];
     public $application;
     public $candidate;
     public $candidate_id;
@@ -32,7 +36,9 @@ class Show extends Component
             'recruitment_qualifications' => RecruitmentQualification::where('candidate_id',$this->candidate_id)->orderBy('created_at','desc')->paginate(10),
             'scores' => RecruitmentScore::where('candidate_id',$this->candidate_id)->orderBy('created_at','desc')->paginate(10),
             'checks' => RecruitmentCheck::where('candidate_id',$this->candidate_id)->orderBy('created_at','desc')->paginate(10),
-            'decisions' => RecruitmentDecision::where('candidate_id',$this->candidate_id)->orderBy('created_at','desc')->paginate(10)
+            'decisions' => RecruitmentDecision::where('candidate_id',$this->candidate_id)->orderBy('created_at','desc')->paginate(10),
+            'reminders' => RecruitmentReminder::where('candidate_id',$this->candidate_id)->with('user:id,name,surname')->orderByRaw("status = 'done'")->orderBy('due_at')->get(),
+            'documentsCount' => $this->application->documents()->count(),
         ]);
     }
 }

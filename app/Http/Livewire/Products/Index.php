@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\Session;
 class Index extends Component
 {
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
 
     use WithFileUploads;
 
@@ -212,11 +213,27 @@ class Index extends Component
 
     public function render()
     {
+        // Stock rows for the "Item(s) in Inventory" column, with the qty held
+        // on pending dispatches (reserved_qty): on hand = balance, on hold =
+        // reserved, available = on hand - on hold. Loaded up front instead of
+        // a query per product.
+        $stockRows = fn ($q) => $q->where('status', 1)->where('qty', '>', 0)->where('balance', '>', 0)->withReservedQty();
+        $pendingDispatch = fn ($d) => $d->where('authorization', 'pending');
+
         $products = Product::query()
             ->with(['brand', 'category', 'category_value', 'sageMapping'])
+            ->when($this->department === 'inventory', fn ($q) => $q->with(['inventories' => $stockRows]))
+            ->when($this->department === 'asset', fn ($q) => $q->with(['assets' => $stockRows]))
+            ->when($this->department === 'tyre', fn ($q) => $q->withCount([
+                'tyres as tyres_in_stock' => fn ($t) => $t->where('status', 1),
+                'tyres as tyres_on_hold' => fn ($t) => $t->where('status', 1)
+                    ->whereHas('dispatch_items.dispatch', $pendingDispatch),
+            ]))
             ->where('department', $this->department)
             ->where('archive', 0)
             ->where('status', 1)
+            // Dashboard drill-down (e.g. Low Stock): exactly the metric's products
+            ->when($this->dashboardMetricActive(Product::class), fn ($q) => $this->applyDashboardMetric($q))
             ->when(filled($this->search), function ($query) {
                 $search = '%' . trim($this->search) . '%';
 

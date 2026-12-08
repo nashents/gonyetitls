@@ -19,6 +19,7 @@ use Maatwebsite\Excel\Excel;
 class Manage extends Component
 {
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
     protected $paginationTheme = 'bootstrap';
     public $search;
     protected $queryString = ['search'];
@@ -485,9 +486,13 @@ class Manage extends Component
     {
             
 
+           $drillDown = $this->dashboardMetricActive(Leave::class);
+
            $leaves = Leave::with('employee','user','department','leave_type')
             ->visibleTo()
-            ->filterLeaves($this->leave_filter, $this->range_from, $this->range_to, $this->search)
+            // Dashboard drill-down: exactly the metric's leave rows, any date (search still narrows)
+            ->when($drillDown, fn ($q) => $this->applyDashboardMetric($q)->filterLeaves('all', '1900-01-01', '2999-12-31', $this->search))
+            ->when(!$drillDown, fn ($q) => $q->filterLeaves($this->leave_filter, $this->range_from, $this->range_to, $this->search))
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 

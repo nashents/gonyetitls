@@ -43,6 +43,7 @@ class Index extends Component
     use WithFileUploads;
 
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
     use \App\Http\Livewire\Concerns\FiltersAuthStatus;
     protected $paginationTheme = 'bootstrap';
 
@@ -968,9 +969,20 @@ class Index extends Component
                 // add these if the relationships exist and you use them in search:
                 'vehicle','trailer','ticket','vendor',
                 'journal_entry.journal_entry_lines','bill_expenses',
-            ])
-            ->where('to_be_paid', true);
-        if ($this->status === 'unpaid') {
+            ]);
+
+        // Dashboard drill-down: exactly the metric's bills (search still narrows)
+        $drillDown = $this->dashboardMetricActive(Bill::class);
+
+        if ($drillDown) {
+            $this->applyDashboardMetric($base);
+        } else {
+            $base->where('to_be_paid', true);
+        }
+
+        if ($drillDown) {
+            // no date window / status defaults
+        } elseif ($this->status === 'unpaid') {
             $base->where('currency_id',$cur)->where('status', '!=', 'Paid');
         }
         else{
@@ -1056,6 +1068,10 @@ class Index extends Component
                 });
             });
         });
+
+        if ($drillDown) {
+            return $base;
+        }
 
         if ($this->customer_id != "") {
             $base->where('customer_id', $this->customer_id);

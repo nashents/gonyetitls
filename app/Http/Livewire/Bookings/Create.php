@@ -67,6 +67,8 @@ class Create extends Component
     public $stations;
     public $station_id;
     public $is_safety_incident = false;
+    /** Report being booked in (Incident/Defect Reports > Book In, ?report=ID): banner only. */
+    public $incident_report;
 
 
     public $searchAsset;
@@ -124,11 +126,52 @@ class Create extends Component
         if ($this->company && in_array($this->company->default_booking_transaction_type, ['expense', 'income'])) {
             $this->transaction_type = $this->company->default_booking_transaction_type;
         }
-        $this->service_types = ServiceType::where('status',1)->orderBy('name','asc')->get();
+        $this->service_types = ServiceType::where('status',1)->withCount('inspection_services')->orderBy('name','asc')->get();
         $this->stations = Station::where('status',1)->orderBy('name','asc')->get();
       
         $this->breakdowns = collect();
-    
+
+        $this->prefillFromReport(request()->query('report'));
+    }
+
+    /** Book In from Incident/Defect Reports: prefill the unit, problem and description, and link the report. */
+    protected function prefillFromReport($reportId): void
+    {
+        if (blank($reportId)) {
+            return;
+        }
+        $report = Breakdown::find($reportId);
+        if (! $report || $report->report_status !== Breakdown::OPEN) {
+            return;
+        }
+        $this->incident_report = $report;
+        $this->type = in_array($report->unit_type, ['Horse', 'Trailer', 'Vehicle']) ? $report->unit_type : 'Horse';
+        if ($this->type === 'Horse' && $report->horse_id) {
+            $this->selectedHorse = $report->horse_id;
+            $this->updatedSelectedHorse($report->horse_id);
+        } elseif ($this->type === 'Trailer' && $report->trailer_id) {
+            $this->selectedTrailer = $report->trailer_id;
+            $this->updatedSelectedTrailer($report->trailer_id);
+        } elseif ($this->type === 'Vehicle' && $report->vehicle_id) {
+            $this->selectedVehicle = $report->vehicle_id;
+            $this->updatedSelectedVehicle($report->vehicle_id);
+        }
+        if ($report->driver?->employee_id) {
+            $this->employee_id = $report->driver->employee_id;
+        }
+        $this->breakdown_id = $report->id;
+        $this->updatedBreakdownId($report->id);
+    }
+
+    /** Open Incident/Defect Reports on the selected unit (any reporter: driver, trip or fleet manager). */
+    protected function loadOpenReports(): void
+    {
+        $column = ['Horse' => 'horse_id', 'Vehicle' => 'vehicle_id', 'Trailer' => 'trailer_id'][$this->type] ?? null;
+        $unitId = ['Horse' => $this->selectedHorse, 'Vehicle' => $this->selectedVehicle, 'Trailer' => $this->selectedTrailer][$this->type] ?? null;
+
+        $this->breakdowns = ($column && $unitId)
+            ? Breakdown::with(['horse', 'vehicle', 'trailer'])->open()->where($column, $unitId)->orderByDesc('id')->get()
+            : collect();
     }
 
     public function refresh($category){
@@ -140,7 +183,7 @@ class Create extends Component
                     'message'=>"Work Stations Refreshed Successfully!!."
                 ]);
         }elseif($category == "service_types"){
-                $this->service_types = ServiceType::where('status',1)->orderBy('name','asc')->get();
+                $this->service_types = ServiceType::where('status',1)->withCount('inspection_services')->orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
                     'message'=>"Service Types Refreshed Successfully!!."
@@ -162,6 +205,7 @@ class Create extends Component
            $this->mileage = $horse ? $horse->mileage : "";
            $this->hours = $horse ? $horse->hours : "";
            $this->applyLiveCartrackMileage($horse);
+           $this->loadOpenReports();
         }
     }
 
@@ -177,6 +221,7 @@ class Create extends Component
             $this->selected_equipment = Trailer::selectable()->with('bookings')->find($id);
            $this->mileage = $trailer ? $trailer->mileage : "";
            $this->applyLiveCartrackMileage($trailer);
+           $this->loadOpenReports();
         }
 
     }
@@ -187,6 +232,7 @@ class Create extends Component
            $this->mileage = $vehicle ? $vehicle->mileage : "";
            $this->hours = $vehicle ? $vehicle->hours : "";
            $this->applyLiveCartrackMileage($vehicle);
+           $this->loadOpenReports();
         }
     }
 
@@ -235,26 +281,16 @@ class Create extends Component
     }
 
     public function updatedEmployeeId($id){
-        if(!is_null($id)){
-            $employee = Employee::find($id);
-            $driver = $employee?->driver;
-            if($driver){
-                if($this->type == "Horse" && $this->selectedHorse){
-                    $this->breakdowns = Breakdown::where('driver_id',$driver->id)->where('horse_id', $this->selectedHorse)->whereYear('date',date('Y'))->where('status',True)->orderBy('created_at','desc')->get();
-                }elseif($this->type == "Vehicle" && $this->selectedVehicle){
-                    $this->breakdowns = Breakdown::where('driver_id',$driver->id)->where('vehicle_id', $this->selectedVehicle)->whereYear('date',date('Y'))->where('status',True)->orderBy('created_at','desc')->get();
-                }elseif($this->type == "Trailer" && $this->selectedTrailer){
-                    $this->breakdowns = Breakdown::where('driver_id',$driver->id)->where('trailer_id', $this->selectedTrailer)->whereYear('date',date('Y'))->where('status',True)->orderBy('created_at','desc')->get();
-                }
-            }
-        }
-        
+        $this->loadOpenReports();
     }
 
     public function updatedBreakdownId($id){
-        if(!is_null($id)){
+        if(!is_null($id) && $id !== ''){
             $breakdown = Breakdown::find($id);
-            $this->description = $breakdown?->description;
+            if ($breakdown) {
+                $this->description = trim($breakdown->category . ' ' . $breakdown->breakdown_number . ': ' . $breakdown->description);
+                $this->problem_category_id = $breakdown->problem_category_id ?: $this->problem_category_id;
+            }
         }
     }
 
@@ -320,7 +356,7 @@ class Create extends Component
         $booking->booking_number = $this->bookingNumber();
         $booking->user_id = Auth::user()->id;
         $booking->assigned_to = $this->assigned_to;
-        $booking->breakdown_id = $this->breakdown_id;
+        $booking->breakdown_id = $this->breakdown_id ?: null;
         $booking->problem_category_id = $this->problem_category_id;
         $booking->transaction_type = $this->transaction_type;
         $booking->customer_id = $this->transaction_type === "income" ? ($this->customer_id ?: null) : null;
@@ -384,6 +420,8 @@ class Create extends Component
         $booking->service_type_id = $this->service_type_id;
         $booking->status = 1;
         $booking->save();
+
+        // BookingObserver::created books the linked report in (breakdown_id)
 
         if ($this->assigned_to == "Mechanic") {
             $booking->employees()->syncWithoutDetaching($this->mechanic_id);

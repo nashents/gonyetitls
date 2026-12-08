@@ -102,7 +102,7 @@
                         </button>
                         <ul class="dropdown-menu">
                             <li><a href="{{route('fitnesses.show',$fitness->id)}}" ><i class="fa fa-eye color-default"></i> View</a></li>
-                            <li><a href="#" wire:click="edit({{$fitness->id}})"><i class="fa fa-edit color-success"></i> Edit</a></li>
+                            @if($fitness->document_id)<li><a href="#" wire:click="edit({{$fitness->id}})" title="Set from a document: update it on the document"><i class="fa fa-lock text-muted"></i> Edit on document</a></li>@else<li><a href="#" wire:click="edit({{$fitness->id}})"><i class="fa fa-edit color-success"></i> Edit</a></li>@endif
                             <li><a href="#" data-toggle="modal" data-target="#fitnessDeleteModal{{$fitness->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
                         </ul>
                         @include('fitnesses.delete')

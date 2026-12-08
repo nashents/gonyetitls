@@ -54,6 +54,25 @@ class Fitness extends Model  implements Auditable
     public function vendor(){
         return $this->belongsTo('App\Models\Vendor');
     }
+    /** Set when the reminder was raised from a document's expiry date. */
+    public function document(){
+        return $this->belongsTo('App\Models\Document')->withTrashed();
+    }
+
+    /** Raised from a document: its dates follow the document, so it is not edited here. */
+    public function isFromDocument(): bool
+    {
+        return !is_null($this->document_id);
+    }
+
+    public function documentLockMessage(): string
+    {
+        $document = $this->document;
+        $where = $document && $document->category ? ' (' . ucwords(str_replace('_', ' ', $document->category)) . ' documents)' : '';
+
+        return 'This reminder comes from the document "' . ($document->title ?? $this->name) . '"' . $where
+            . '. Update the expiry date, title or copy list on the document itself and the reminder follows.';
+    }
 
     /**
      * What a reminder can be "for": type label => column. A reminder has at
@@ -109,23 +128,91 @@ class Fitness extends Model  implements Auditable
         return '';
     }
 
-    public function scopeVisibleTo($query)
+    /**
+     * Reminders a user may see on the Reminders screen. Admins also see every
+     * asset/customer/vendor reminder (below). Everyone sees:
+     *  - ones they set (user_id),
+     *  - ones about their own employee record (a driver's reminders live on
+     *    the driver's employee, there is no driver_id column),
+     *  - ones they are copied on: cc on and they are an active copy, either
+     *    picked on the reminder or, when none were picked, on the setter's
+     *    copy list (same rule as copyRecipients()).
+     */
+    public function scopeVisibleTo($query, $user = null, bool $includeAdminShared = true)
     {
-        // Fleet and customer/vendor reminders are shared; personal ("Other")
-        // and staff reminders only show to the person who set them.
-        return $query->where(function ($q) {
-            $q->whereNotNull('horse_id')
-            ->orWhereNotNull('vehicle_id')
-            ->orWhereNotNull('trailer_id')
-            ->orWhereNotNull('customer_id')
-            ->orWhereNotNull('vendor_id')
-            ->orWhere(function ($q) {
-                $q->whereNull('horse_id')
-                    ->whereNull('vehicle_id')
-                    ->whereNull('trailer_id')
-                    ->whereNull('customer_id')
-                    ->whereNull('vendor_id')
-                    ->where('user_id', Auth::id());
+        $user = $user ?? Auth::user();
+        if (!$user) {
+            return $query->whereRaw('1 = 0');
+        }
+
+        $employeeIds = collect([
+            optional($user->employee)->id,
+            optional($user->driver)->employee_id,
+        ])->filter()->unique()->values()->all();
+        $email = filled($user->email) ? strtolower(trim($user->email)) : null;
+
+        // An active copy-list entry that points at this user.
+        $isMe = function ($c) use ($employeeIds, $email) {
+            $c->where('reminder_copies.status', true)
+                ->whereNull('reminder_copies.deleted_at')
+                ->where(function ($m) use ($employeeIds, $email) {
+                    $m->whereRaw('1 = 0');
+                    if ($employeeIds) {
+                        $m->orWhereIn('reminder_copies.employee_id', $employeeIds);
+                    }
+                    if ($email) {
+                        $m->orWhereRaw('LOWER(TRIM(reminder_copies.email)) = ?', [$email]);
+                    }
+                });
+        };
+
+        // Admins (is_admin, Super Admin, or a departmental admin with the Admin
+        // role) keep the old shared view of asset and business reminders: horse,
+        // vehicle, trailer, customer, vendor. Other people's Employee and
+        // personal ("Other") reminders stay hidden.
+        // $includeAdminShared = false (navbar bell): admins get only their own
+        // reminders there, otherwise every expired asset reminder floods the bell.
+        $isAdmin = $includeAdminShared && (
+            $user->is_admin()
+            || $user->roles()->whereIn('name', ['Super Admin', 'Admin'])->exists()
+        );
+
+        return $query->where(function ($q) use ($user, $employeeIds, $isMe, $isAdmin) {
+            $q->where('fitnesses.user_id', $user->id);
+
+            if ($isAdmin) {
+                $q->orWhereNotNull('fitnesses.horse_id')
+                    ->orWhereNotNull('fitnesses.vehicle_id')
+                    ->orWhereNotNull('fitnesses.trailer_id')
+                    ->orWhereNotNull('fitnesses.customer_id')
+                    ->orWhereNotNull('fitnesses.vendor_id');
+            }
+
+            if ($employeeIds) {
+                $q->orWhereIn('fitnesses.employee_id', $employeeIds);
+            }
+
+            $q->orWhere(function ($cc) use ($isMe) {
+                $cc->where('fitnesses.cc', true)->where(function ($w) use ($isMe) {
+                    // Picked on this reminder.
+                    $w->whereExists(function ($e) use ($isMe) {
+                        $e->selectRaw('1')->from('fitness_reminder_copy')
+                            ->join('reminder_copies', 'reminder_copies.id', '=', 'fitness_reminder_copy.reminder_copy_id')
+                            ->whereColumn('fitness_reminder_copy.fitness_id', 'fitnesses.id')
+                            ->where($isMe);
+                    })
+                    // Nobody picked: everyone on the setter's copy list.
+                    ->orWhere(function ($w2) use ($isMe) {
+                        $w2->whereNotExists(function ($e) {
+                            $e->selectRaw('1')->from('fitness_reminder_copy')
+                                ->whereColumn('fitness_reminder_copy.fitness_id', 'fitnesses.id');
+                        })->whereExists(function ($e) use ($isMe) {
+                            $e->selectRaw('1')->from('reminder_copies')
+                                ->whereColumn('reminder_copies.user_id', 'fitnesses.user_id')
+                                ->where($isMe);
+                        });
+                    });
+                });
             });
         });
     }
@@ -157,6 +244,7 @@ class Fitness extends Model  implements Auditable
         'customer_id',
         'vendor_id',
         'reminder_item_id',
+        'document_id',
         'name',
         'issued_at',
         'expires_at',

@@ -114,6 +114,7 @@ class DataBackupService
 
             // Workshop
             'Workshop/Bookings'                  => fn () => new Exports\BookingsExport('all', null, $from, $to),
+            'Workshop/Incident-Defect Reports'   => fn () => new Exports\BreakdownsExport('all'),
             'Workshop/Tickets'                   => fn () => new Exports\TicketsExport(null, null, null, $from, $to),
             'Workshop/Workshop Services'         => fn () => new Exports\WorkshopServicesExport(),
 

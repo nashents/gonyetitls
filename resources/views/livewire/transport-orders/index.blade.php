@@ -257,6 +257,7 @@
                          
                               
                                 {{-- <div class="table-responsive"> --}}
+                            @include('partials.dashboard-drilldown')
                                     <table class="table  table-striped table-bordered table-sm table-responsive sortable" cellspacing="0" width="100%" style=" width:100%; height:100%;  font-size: 13px;">
                                         <thead>
                                             <tr>

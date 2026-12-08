@@ -1,171 +1,7 @@
 <div>
     <x-loading/>
 
-    <style>
-        .documents-toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 18px;
-            padding: 14px 16px;
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-        }
-
-        .documents-title h4 {
-            margin: 0;
-            font-weight: 700;
-        }
-
-        .documents-title small {
-            color: #6b7280;
-        }
-
-        .documents-actions a {
-            margin-left: 6px;
-        }
-
-        .document-folder {
-            margin-bottom: 12px;
-            padding: 12px 14px;
-            background: #f9fafb;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-        }
-
-        .document-folder-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .document-folder-header a {
-            font-weight: 700;
-        }
-
-        .documents-list {
-            margin-top: 10px;
-        }
-
-        .doc-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 13px 15px;
-            margin-bottom: 9px;
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-left: 5px solid #28a745;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,.03);
-        }
-
-        .doc-card.doc-expired {
-            border-left-color: #dc3545;
-            background: #fff8f8;
-        }
-
-        .doc-card.doc-warning {
-            border-left-color: #ffc107;
-            background: #fffdf5;
-        }
-
-        .doc-icon {
-            width: 42px;
-            height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f3f4f6;
-            border-radius: 10px;
-            font-size: 19px;
-        }
-
-        .doc-main {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex: 1;
-            min-width: 0;
-        }
-
-        .doc-name {
-            min-width: 0;
-        }
-
-        .doc-name a {
-            font-weight: 700;
-        }
-
-        .doc-file-name {
-            display: block;
-            max-width: 420px;
-            color: #6b7280;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .doc-meta {
-            min-width: 250px;
-            text-align: right;
-        }
-
-        .doc-actions {
-            min-width: 60px;
-            text-align: right;
-        }
-
-        .doc-actions a {
-            margin-left: 8px;
-        }
-
-        .empty-docs {
-            padding: 30px;
-            text-align: center;
-            color: #6b7280;
-            background: #fff;
-            border: 1px dashed #d1d5db;
-            border-radius: 10px;
-        }
-
-        .documents-pagination {
-            margin-top: 18px;
-            padding: 12px 0;
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        .documents-pagination nav {
-            margin-bottom: 0;
-        }
-
-        @media(max-width: 768px) {
-            .documents-toolbar,
-            .doc-card,
-            .doc-main {
-                display: block;
-            }
-
-            .documents-actions,
-            .doc-meta,
-            .doc-actions {
-                text-align: left;
-                margin-top: 10px;
-            }
-
-            .doc-icon {
-                margin-bottom: 8px;
-            }
-
-            .documents-pagination {
-                justify-content: flex-start;
-            }
-        }
-    </style>
+    @include('livewire.documents.partials.styles')
 
     @php
        $canManageDocuments = true;
@@ -196,6 +32,12 @@
                 {{ $category === 'all' ? 'Showing expired documents across all modules.' : 'Manage uploaded files, folders, and expiry tracking.' }}
             </small>
         </div>
+
+        @if($category !== 'all')
+            <label class="mb-0" style="font-weight: normal; white-space: nowrap;" title="Older versions that were replaced by a renewal">
+                <input type="checkbox" wire:model="showReplaced"> Show replaced versions
+            </label>
+        @endif
 
         @if($canManageDocuments)
             <div class="documents-actions">
@@ -359,22 +201,16 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <div class="form-group">
                                     <label for="file">Upload File<span class="required" style="color: red">*</span></label>
                                     <input type="file" class="form-control" wire:model.debounce.300ms="file" id="{{ $rand }}" placeholder="Upload File" required>
                                     @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
-
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="expiry_date">Expiry Date</label>
-                                    <input type="date" class="form-control" wire:model.debounce.300ms="expires_at" placeholder="Expiry Date">
-                                    @error('expires_at') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
                         </div>
+
+                        @include('livewire.documents.partials.expiry-fields')
                     </div>
 
                     <div class="modal-footer">
@@ -460,6 +296,123 @@
                         </div>
                     </div>
                 </form>
+            </div>
+        </div>
+    </div>
+
+    <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="documentRenewModal" tabindex="-1" role="dialog" aria-labelledby="documentRenewLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="documentRenewLabel">
+                        <i class="fa fa-refresh"></i> Renew Document
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </h4>
+                </div>
+
+                <form wire:submit.prevent="storeRenewal()">
+                    <div class="modal-body">
+                        <p class="text-muted">
+                            Upload the renewed copy. It becomes the current version; the old one keeps its file and expiry date
+                            and stays in this document's history. Its reminder is closed and a new one is set for the new expiry date.
+                        </p>
+
+                        <div class="form-group">
+                            <label for="renew_title">Title<span class="required" style="color: red">*</span></label>
+                            <input type="text" id="renew_title" class="form-control" wire:model.defer="renew_title" required>
+                            @error('renew_title') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="renew_file_{{ $rand }}">Renewed Document<span class="required" style="color: red">*</span></label>
+                                    <input type="file" class="form-control" wire:model="renew_file" id="renew_file_{{ $rand }}" required>
+                                    <div wire:loading wire:target="renew_file"><small class="text-muted">Uploading...</small></div>
+                                    @error('renew_file') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="renew_expires_at">New Expiry Date<span class="required" style="color: red">*</span></label>
+                                    <input type="date" id="renew_expires_at" class="form-control" wire:model.defer="renew_expires_at" required>
+                                    @error('renew_expires_at') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                        </div>
+
+                        @include('livewire.fitnesses.partials.copy-list')
+                    </div>
+
+                    <div class="modal-footer">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
+                                <i class="fa fa-times"></i> Close
+                            </button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="renew_file,storeRenewal">
+                                <i class="fa fa-refresh"></i> Renew
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="documentHistoryModal" tabindex="-1" role="dialog" aria-labelledby="documentHistoryLabel">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="documentHistoryLabel">
+                        <i class="fa fa-history"></i> Document History: {{ $historyTitle }}
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </h4>
+                </div>
+
+                <div class="modal-body">
+                    <table class="table table-striped table-sm">
+                        <thead>
+                            <tr>
+                                <th>Version</th>
+                                <th>Document</th>
+                                <th>Uploaded</th>
+                                <th>Expiry</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($historyDocuments as $version)
+                                <tr wire:key="doc-history-{{ $version['id'] }}">
+                                    <td>v{{ $version['version'] }}</td>
+                                    <td>
+                                        @if($version['url'])
+                                            <a href="{{ $version['url'] }}" target="_blank"><i class="fa fa-file"></i> {{ $version['title'] }}</a>
+                                        @else
+                                            {{ $version['title'] }}
+                                        @endif
+                                        <small class="text-muted d-block">{{ $version['filename'] }}</small>
+                                    </td>
+                                    <td>{{ $version['uploaded_at'] }}<small class="text-muted d-block">{{ $version['uploaded_by'] }}</small></td>
+                                    <td class="{{ $version['expired'] ? 'text-danger' : '' }}">{{ $version['expires_at'] }}</td>
+                                    <td><span class="badge bg-{{ $version['state_class'] }}">{{ $version['state'] }}</span></td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="5" class="text-center text-muted">No versions found.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
+                        <i class="fa fa-times"></i> Close
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -564,7 +517,7 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <div class="form-group">
                                     <label for="file">Upload File</label>
 
@@ -581,15 +534,9 @@
                                     @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
-
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="expiry_date">Expiry Date</label>
-                                    <input type="date" class="form-control" wire:model.debounce.300ms="expires_at" placeholder="Expiry Date">
-                                    @error('expires_at') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
                         </div>
+
+                        @include('livewire.documents.partials.expiry-fields')
                     </div>
 
                     <div class="modal-footer">

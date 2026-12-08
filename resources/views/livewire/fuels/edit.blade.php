@@ -50,47 +50,7 @@
                                     <br>
                                      @if (isset($type) && $type == "Horse")
                                     <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="vehicles">Horses<span class="required" style="color: red">*</span></label>
-                                               <select wire:model.debounce.300ms="selectedHorse" class="form-control" required>
-                                                   <option value="">Select Horse</option>
-                                                  @foreach ($horses as $horse)
-                                                      <option value="{{$horse->id}}">{{$horse->registration_number}} {{$horse->horse_make ? $horse->horse_make->name : ""}} {{$horse->horse_model ? $horse->horse_model->name : ""}}</option>
-                                                  @endforeach
-                                               </select>
-                                                @error('selectedHorse') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="employees">Trips</label>
-                                               <select wire:model="pickTrip" class="form-control" >
-                                                   <option value="">Select trip(s) - pick one to add it</option>
-                                                  @foreach ($trips as $trip)
-                                                      <option value="{{$trip->id}}">{{ $trip->trip_number }} <strong>From:</strong> {{$trip->loading_point ? $trip->loading_point->name : ""}} <strong>To:</strong> {{$trip->offloading_point ? $trip->offloading_point->name : ""}}</option>
-                                                  @endforeach
-                                               </select>
-                                                @error('selectedTrip') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                            </div>
-                                        </div>
-                                    </div>
-                                    @include('livewire.fuels._trip_allocations')
-                                    @if ($selectedTrip)
-                                    <div class="row">
-                                        @include('livewire.fuels._customer_supplied', ['part' => 'funding', 'flag' => 'supplied_by_customer', 'customerField' => 'fuel_customer_id', 'customers' => $customers, 'selectable' => !$this->isBulkBuy])
-                                        @include('livewire.fuels._customer_supplied', ['part' => 'customer', 'flag' => 'supplied_by_customer', 'customerField' => 'fuel_customer_id', 'customers' => $customers, 'selectable' => !$this->isBulkBuy])
-                                    </div>
-                                    @endif
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="mileage">Mileage<span class="required" style="color: red">*</span></label>
-                                                <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="mileage" placeholder="Enter Horse Mileage" required>
-                                                @error('mileage') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
+                                        <div class="col-md-12">
                                             <div class="form-group">
                                                 <label for="vendors">Fueling Station<span class="required" style="color: red">*</span></label>
                                                <select wire:model.debounce.300ms="selectedContainer" class="form-control" required>
@@ -200,6 +160,48 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="vehicles">Horses<span class="required" style="color: red">*</span></label>
+                                               <select wire:model.debounce.300ms="selectedHorse" class="form-control" required>
+                                                   <option value="">Select Horse</option>
+                                                  @foreach ($horses as $horse)
+                                                      <option value="{{$horse->id}}">{{$horse->registration_number}} {{$horse->horse_make ? $horse->horse_make->name : ""}} {{$horse->horse_model ? $horse->horse_model->name : ""}}</option>
+                                                  @endforeach
+                                               </select>
+                                                @error('selectedHorse') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="employees">Trips</label>
+                                               <select wire:model="pickTrip" class="form-control" >
+                                                   <option value="">Select trip(s) - pick one to add it</option>
+                                                  @foreach ($trips as $trip)
+                                                      <option value="{{$trip->id}}">{{ $trip->trip_number }} <strong>From:</strong> {{$trip->loading_point ? $trip->loading_point->name : ""}} <strong>To:</strong> {{$trip->offloading_point ? $trip->offloading_point->name : ""}}</option>
+                                                  @endforeach
+                                               </select>
+                                                @error('selectedTrip') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="mileage">Mileage<span class="required" style="color: red">*</span></label>
+                                                <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="mileage" placeholder="Enter Horse Mileage" required>
+                                                @error('mileage') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @include('livewire.fuels._trip_allocations')
+                                    @if ($selectedTrip)
+                                    <div class="row">
+                                        @include('livewire.fuels._customer_supplied', ['part' => 'funding', 'flag' => 'supplied_by_customer', 'customerField' => 'fuel_customer_id', 'customers' => $customers, 'selectable' => !$this->isBulkBuy])
+                                        @include('livewire.fuels._customer_supplied', ['part' => 'customer', 'flag' => 'supplied_by_customer', 'customerField' => 'fuel_customer_id', 'customers' => $customers, 'selectable' => !$this->isBulkBuy])
+                                    </div>
+                                    @endif
                                     <div class="form-group">
                                         <label for="file">Comments</label>
                                        <textarea wire:model.debounce.300ms="comments" class="form-control" cols="30" rows="4" placeholder="Write fuel order comments..."></textarea>

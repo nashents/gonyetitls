@@ -40,6 +40,9 @@ class Breakdowns extends Component
     public $location;
     public $date;
     public $country_id;
+    public $category = 'Breakdown';
+    public $problem_category_id;
+    public $mileage;
 
     private function resetInputFields(){
         $this->trip_id = "" ;
@@ -51,6 +54,9 @@ class Breakdowns extends Component
         $this->description = "";
         $this->location = "";
         $this->date = "";
+        $this->category = 'Breakdown';
+        $this->problem_category_id = null;
+        $this->mileage = null;
 
     }
 
@@ -78,6 +84,7 @@ class Breakdowns extends Component
         $this->horses = collect();
         $this->drivers = collect();
         $this->trailers = collect();
+        $this->mileage = $trip->horse?->mileage;
     }
 
     public function updatedSelectedTransporter($transporter){
@@ -98,35 +105,7 @@ class Breakdowns extends Component
     }
 
     public function breakdownNumber(){
-
-        if (isset(Auth::user()->company)) {
-            $str = Auth::user()->company->name;
-            $words = explode(' ', $str);
-            if (isset($words[1][0])) {
-                $initials = $words[0][0].$words[1][0];
-            }else {
-                $initials = $words[0][0];
-            }
-        }elseif (isset(Auth::user()->employee->company)) {
-            $str = Auth::user()->employee->company->name;
-            $words = explode(' ', $str);
-            if (isset($words[1][0])) {
-                $initials = $words[0][0].$words[1][0];
-            }else {
-                $initials = $words[0][0];
-            }
-        }
-
-        $breakdown = Breakdown::orderBy('id','desc')->first();
-
-        if (!$breakdown) {
-            $breakdown_number =  $initials .'TI'. str_pad(1, 5, "0", STR_PAD_LEFT);
-        }else {
-            $number = $breakdown->id + 1;
-            $breakdown_number =  $initials .'TI'. str_pad($number, 5, "0", STR_PAD_LEFT);
-        }
-
-        return  $breakdown_number;
+        return Breakdown::nextNumber();
     }
 
     public function store(){
@@ -140,6 +119,11 @@ class Breakdowns extends Component
         $breakdown->transporter_id = $this->trip->transporter_id;
         $breakdown->horse_id = $this->trip->horse_id;
         $breakdown->driver_id = $this->trip->driver_id;
+        $breakdown->category = $this->category ?: 'Breakdown';
+        $breakdown->unit_type = 'Horse';
+        $breakdown->problem_category_id = $this->problem_category_id ?: null;
+        $breakdown->mileage = ($this->mileage === '' || $this->mileage === null) ? null : $this->mileage;
+        $breakdown->report_status = Breakdown::OPEN;
         $breakdown->date = $this->date;
         $breakdown->location = $this->location;
         $breakdown->description = $this->description;
@@ -217,6 +201,13 @@ class Breakdowns extends Component
     public function edit($id){
 
         $breakdown = Breakdown::find($id);
+        if (!$breakdown || $breakdown->report_status !== Breakdown::OPEN) {
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Only open reports can be edited.']);
+            return;
+        }
+        $this->category = $breakdown->category ?: 'Breakdown';
+        $this->problem_category_id = $breakdown->problem_category_id;
+        $this->mileage = $breakdown->mileage;
         $this->trip_id = $breakdown->trip_id;
         $this->location = $breakdown->location;
         $this->description = $breakdown->description;
@@ -282,7 +273,9 @@ class Breakdowns extends Component
             $breakdown->date = $this->date;
             $breakdown->location = $this->location;
             $breakdown->description = $this->description;
-            $breakdown->status = $this->status;
+            $breakdown->category = $this->category ?: 'Breakdown';
+            $breakdown->problem_category_id = $this->problem_category_id ?: null;
+            $breakdown->mileage = ($this->mileage === '' || $this->mileage === null) ? null : $this->mileage;
             $breakdown->update();
             $breakdown->trailers()->detach();
             $breakdown->trailers()->sync($this->trip->trailers);
@@ -303,6 +296,7 @@ class Breakdowns extends Component
         $this->breakdowns = Breakdown::where('trip_id', $this->trip->id)->latest()->get();
         $this->breakdown_assignments = BreakdownAssignment::where('trip_id', $this->trip->id)->latest()->get();
         return view('livewire.trips.breakdowns',[
+            'problem_categories' => \App\Models\ProblemCategory::orderBy('name')->get(),
             'breakdowns' => $this->breakdowns,
             'breakdown_assignments' => $this->breakdown_assignments
         ]);

@@ -453,9 +453,14 @@
 
                                         <div class="mt-15 trips-toolbar">
                                             <div class="trips-toolbar-group">
+                                                @if (\App\Support\DriverRestrictions::isRestrictedDriver(Auth::user()))
+                                                {{-- Drivers capture trips with driver-safe data only; an admin creates the trip. --}}
+                                                <a href="{{ route('trip_captures.index') }}"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-plus-square-o"></i>Capture Trip</a>
+                                                @else
                                                 <a href="{{ route('trips.create') }}"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-plus-square-o"></i>Trip</a>
                                                 <a href="#" wire:click.prevent="$emitTo('trips.bulk-create', 'openBulkTrips')" class="btn btn-default border-primary btn-rounded btn-wide" title="Schedule several trucks on the same job at once"><i class="fa fa-truck"></i>Bulk Schedule</a>
                                                 <a href="" data-toggle="modal" data-target="#tripsImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>Import</a>
+                                                @endif
                                                 <a href="#" wire:click.prevent="exportTripsExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                                 <a href="#" wire:click.prevent="exportTripsCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                                 <a href="#" wire:click.prevent="exportTripsPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
@@ -504,6 +509,7 @@
                                
                               
                                 <div class="trips-table-scroll">
+                            @include('partials.dashboard-drilldown')
                                     <table class="table  table-striped table-bordered table-sm sortable trips-index-table" cellspacing="0" width="100%" style=" width:100%; height:100%;  font-size: 13px;">
                                         <thead>
                                             <tr>

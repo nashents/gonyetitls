@@ -54,7 +54,11 @@
                             </div>
                             {{-- KPI Strip --}}
                                 <div class="panel-body" style="border-bottom: 1px solid #eee; padding: 15px 20px;">
-                                    <div class="row">
+                                    <style>
+                                        .horse-kpi-strip { display: flex; flex-wrap: wrap; }
+                                        .horse-kpi-strip > div { flex: 1 1 0; min-width: 140px; width: auto; }
+                                    </style>
+                                    <div class="row horse-kpi-strip">
                                         <div class="col-xs-6 col-sm-4 col-md-2">
                                             <div class="text-center">
                                                 <small class="text-muted">Inspection Compliance</small>
@@ -105,6 +109,18 @@
                                                 <span class="badge bg-warning">Horses</span>
                                             </div>
                                         </div>
+                                        <div class="col-xs-6 col-sm-4 col-md-2">
+                                            <div class="text-center">
+                                                <small class="text-muted">Horse Incidents/Defects Outstanding</small>
+                                                <h4 class="text-danger m-t-5">
+                                                    <a href="{{ route('breakdowns.index', ['unitFilter' => 'Horse']) }}" style="color: inherit;" title="Open Incident/Defect Reports">{{ $kpis['defects_outstanding'] }}</a>
+                                                </h4>
+                                                <span class="badge bg-{{ $kpis['defects_unbooked'] ? 'danger' : ($kpis['defects_outstanding'] ? 'warning' : 'success') }}">
+                                                    {{ $kpis['defects_unbooked'] ? $kpis['defects_unbooked'] . ' not booked in' : ($kpis['defects_outstanding'] ? 'All booked in' : 'Clear') }}
+                                                </span>
+                                                <br><small class="text-muted">{{ $kpis['defects_reported'] }} reported in period</small>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             <div class="panel-body p-20" style="overflow-x:auto; width:100%; height:100%;">
@@ -113,6 +129,7 @@
                                         <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search horses...">
                                     </div>
                                 </div>
+                            @include('partials.dashboard-drilldown')
                                 <table class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
                                         <tr>

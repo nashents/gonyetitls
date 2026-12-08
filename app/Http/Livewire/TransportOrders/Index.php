@@ -40,6 +40,7 @@ class Index extends Component
     use CalculatesTripDistance;
     use WithFileUploads;
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
 
     use \App\Http\Livewire\Concerns\FiltersAuthStatus;
     protected $paginationTheme = 'bootstrap';
@@ -1343,6 +1344,18 @@ public function getAuthorizer($id){
         |--------------------------------------------------------------------------
         | Remove "filter_" and use the matching DB column
         */
+        if ($this->dashboardMetricActive(TransportOrder::class)) {
+            // Dashboard drill-down: exactly the metric's orders (search still narrows)
+            $this->applyDashboardMetric($transport_orders);
+            if (filled($this->search)) {
+                $applySearch($transport_orders);
+            }
+
+            return view('livewire.transport-orders.index', [
+                'transport_orders' => $transport_orders->orderByDesc('created_at')->orderByDesc('id')->paginate($this->perPage),
+            ]);
+        }
+
         $exactFilters = [
            
             'filter_currency_id'    => 'currency_id',

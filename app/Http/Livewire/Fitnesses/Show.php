@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Auth;
 
 class Show extends Component
 {
-    use \App\Http\Livewire\Concerns\ManagesReminderCopies;
+    use \App\Http\Livewire\Concerns\ManagesReminderCopies, \App\Http\Livewire\Concerns\LocksDocumentReminders;
 
     public $fitness;
     public $reminder_items;
@@ -210,6 +210,9 @@ class Show extends Component
 
     public function edit($id){
         $fitness = Fitness::find($id);
+        if (!$fitness || $this->documentReminderLocked($fitness)) {
+            return;
+        }
         $this->user_id = $fitness->user_id;
         $this->reminder_item_id = $fitness->reminder_item_id;
         // fitnesses.type is not maintained (null on most rows) - derive it from
@@ -239,6 +242,10 @@ class Show extends Component
 
     public function update()
     {
+        if ($this->fitness_id && $this->documentReminderLocked($this->fitness_id)) {
+            return;
+        }
+
          DB::transaction(function () {
 
             if (! $this->fitness_id) {

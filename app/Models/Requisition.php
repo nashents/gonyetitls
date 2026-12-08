@@ -75,6 +75,42 @@ class Requisition extends Model implements Auditable
         });
     }
 
+    /**
+     * Who may open Manage Requisitions (everyone else gets My Requisitions).
+     * Same rule as the menu's $reqManageVis in MenuRegistrySeeder: department
+     * head, Admin in Finance, or Super Admin.
+     */
+    public static function canManageList(?User $user): bool
+    {
+        if (! $user) {
+            return false;
+        }
+        $ctx = \App\Support\MenuContext::build($user);
+
+        return ! empty($ctx['hasDeptHead'])
+            || (! empty($ctx['isAdmin']) && ! empty($ctx['inFinance']))
+            || ! empty($ctx['isSuperAdmin']);
+    }
+
+    /** Finance and Super Admin see every requisition; others only their departments'. */
+    public function scopeVisibleTo($query, ?User $user = null)
+    {
+        $user = $user ?? auth()->user();
+
+        if (! $user) {
+            return $query->whereRaw('1 = 0');
+        }
+
+        $user->loadMissing(['employee.departments', 'roles']);
+        $departments = $user->employee?->departments ?? collect();
+
+        if ($departments->contains('name', 'Finance') || $user->roles->contains('name', 'Super Admin')) {
+            return $query;
+        }
+
+        return $query->whereIn('department_id', $departments->pluck('id')->all());
+    }
+
     public function scopeListFilter($query, User $user, array $filters)
     {
         // created_at (Created At) or date (the requisition's own Y-m-d date)
@@ -89,12 +125,17 @@ class Requisition extends Model implements Auditable
         $user->loadMissing(['employee.departments', 'roles']);
         $departments = $user->employee?->departments ?? collect();
 
-        $isFinanceOrSuper = $departments->contains('name', 'Finance')
-            || $user->roles->contains('name', 'Super Admin');
-
-        // Non-finance/non-super: restrict to their departments
-        if (! $isFinanceOrSuper) {
-            $query->whereIn('department_id', $departments->pluck('id')->all());
+        if (! empty($filters['mine'])) {
+            // My Requisitions: only the ones this user raised or is the requesting employee on
+            $employeeId = $user->employee?->id;
+            $query->where(function ($q) use ($user, $employeeId) {
+                $q->where('user_id', $user->id);
+                if ($employeeId) {
+                    $q->orWhere('employee_id', $employeeId);
+                }
+            });
+        } else {
+            $query->visibleTo($user);
         }
 
         if ($type === 'po_requisition') {
@@ -123,7 +164,7 @@ class Requisition extends Model implements Auditable
             $query->whereDate($dateColumn, '>=', $from);
         } elseif (filled($to)) {
             $query->whereDate($dateColumn, '<=', $to);
-        } elseif ($search === '' && ! filled($poStatus)) {
+        } elseif ($search === '' && ! filled($poStatus) && empty($filters['all_dates'])) {
             $query->whereMonth($dateColumn, now()->month)
                 ->whereYear($dateColumn, now()->year);
         }

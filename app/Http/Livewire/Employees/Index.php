@@ -30,6 +30,7 @@ class Index extends Component
 
     use WithFileUploads;
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
     use \App\Http\Livewire\Concerns\FiltersStaff;
     use \App\Http\Livewire\Concerns\ManagesPositionDepartments;
     protected $paginationTheme = 'bootstrap';
@@ -352,8 +353,14 @@ class Index extends Component
         $query = Employee::query()
             ->with('departments')
             ->doesntHave('driver')
-            ->where('archive', '0')
-            ->filterBy($this->staffFilters());
+            ->where('archive', '0');
+
+        // Dashboard drill-down: exactly the metric's staff (search still narrows)
+        if ($this->dashboardMetricActive(Employee::class)) {
+            $this->applyDashboardMetric($query);
+        } else {
+            $query->filterBy($this->staffFilters());
+        }
 
         if (filled($search)) {
             $query->where(function ($q) use ($search) {

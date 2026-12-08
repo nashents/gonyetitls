@@ -17,7 +17,18 @@ class RequisitionController extends Controller
      */
     public function index()
     {
+        // Manage Requisitions is for dept heads, Finance admins and Super Admins only
+        if (! \App\Models\Requisition::canManageList(auth()->user())) {
+            return redirect()->route('requisitions.mine');
+        }
+
         return view('requisitions.index');
+    }
+
+    /** My Requisitions: everyone, own requisitions only. */
+    public function mine()
+    {
+        return view('requisitions.index', ['mine' => true]);
     }
 
     public function deleted()

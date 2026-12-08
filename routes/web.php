@@ -711,6 +711,8 @@ Route::get('payroll-runs', 'PayrollRunController@index')->name('payroll-runs.ind
 Route::get('payroll-runs/department-costs', 'PayrollRunController@departmentCosts')->name('payroll-runs.department-costs');
 Route::get('payroll-runs/{payrollRun}', 'PayrollRunController@show')->name('payroll-runs.show');
 Route::get('payroll-config', 'PayrollConfigController@index')->name('payroll-config.index');
+Route::get('hr-config', 'HrConfigController@index')->name('hr-config.index');
+Route::get('recruitment-reminders', 'RecruitmentReminderController@index')->name('recruitment-reminders.index');
 Route::get('salary-advances', 'SalaryAdvanceController@index')->name('salary-advances.index');
 Route::resource('folders','FolderController');
 Route::resource('loans','LoanController');
@@ -729,6 +731,7 @@ Route::resource('transporters','TransporterController');
 Route::resource('trips','TripController');
 Route::get('trips/{trip}/positions', 'TripController@positions')->name('trips.positions');
 Route::resource('reminder_items','ReminderItemController');
+Route::get('requisitions/mine','RequisitionController@mine')->name('requisitions.mine');
 Route::resource('requisitions','RequisitionController');
 Route::resource('currencies','CurrencyController');
 Route::resource('vendors','VendorController');
@@ -933,6 +936,7 @@ Route::post('/login/location', [LoginController::class, 'saveLoginLocation'])
 Route::get('documents/{id}/{category}/all','DocumentController@documents')->name('documents.all');
 Route::get('documents/custody/mine','DocumentController@custodyMine')->name('documents.custody.mine');
 Route::get('documents/{document}/custody','DocumentController@custody')->name('documents.custody');
+Route::get('trip_documents/{tripDocument}/custody','DocumentController@tripDocumentCustody')->name('trip_documents.custody');
 Route::get('documents/{document}/custody/label','DocumentController@custodyLabel')->name('documents.custody.label');
 Route::get('documents/{document}/custody/print','DocumentController@custodyPrint')->name('documents.custody.print');
 Route::get('product_services/{category}/all','ProductServiceController@all')->name('product_services.all');
@@ -1068,6 +1072,8 @@ Route::get('recoveries/authorization/rejected','RecoveryController@rejected')->n
 Route::get('trips/authorization/pending','TripController@pending')->name('trips.pending');
 Route::get('trips/authorization/approved','TripController@approved')->name('trips.approved');
 Route::get('trips/authorization/rejected','TripController@rejected')->name('trips.rejected');
+// Driver trip captures: drivers record client-given loads with driver-safe data; reviewers turn them into trips.
+Route::get('trip-captures','TripCaptureController@index')->name('trip_captures.index');
 
 Route::get('transport_orders/authorization/pending','TransportOrderController@pending')->name('transport_orders.pending');
 Route::get('transport_orders/authorization/approved','TransportOrderController@approved')->name('transport_orders.approved');

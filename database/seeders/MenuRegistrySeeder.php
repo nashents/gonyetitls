@@ -435,9 +435,10 @@ class MenuRegistrySeeder extends Seeder
             ['Job Titles','job_titles.index','fas fa-list'],
             ['Leave Types','leave_types.index','fas fa-list'],
             ['Qualifications','qualifications.index','fas fa-list'],
-            ['Recruitment Checks','recruitment-checks.index','fas fa-list'],
-            ['Recruitment Criterions','recruitment-criterions.index','fas fa-list'],
-            ['Recruitment Stages','recruitment-stages.index','fas fa-list'],
+            ['Recruitment Checks','recruitment-checks.index','fas fa-list', $hrMasterNotDriver = $any([$all(['isAdmin', 'inHR', 'isNotDriver']), $all(['isSuperAdmin'])])],
+            ['Recruitment Criterions','recruitment-criterions.index','fas fa-list', $hrMasterNotDriver],
+            ['Recruitment Stages','recruitment-stages.index','fas fa-list', $hrMasterNotDriver],
+            ['Human Resources Config','hr-config.index','fas fa-cog'],
         ];
 
         $i = 10;
@@ -462,15 +463,17 @@ class MenuRegistrySeeder extends Seeder
             'icon' => 'fas fa-user-tie',
             'sort_order' => 15,
             'route_name' => Null,
+            // Hidden from drivers entirely (RecruitmentAccess also blocks the URLs)
             'visibility' => $any([
-                $all(['inTransport']),
-                $all(['inHR']),
+                $all(['inTransport', 'isNotDriver']),
+                $all(['inHR', 'isNotDriver']),
                 $all(['isSuperAdmin']),
             ]),
         ]);
 
         $upsertSub($m, ['name'=>'Manage Postings','slug'=>'manage-job-postings','icon'=>'fas fa-list','route_name'=>'job_postings.index','sort_order'=>10]);
         $upsertSub($m, ['name'=>'Manage Applications','slug'=>'manage-applications','icon'=>'fas fa-list','route_name'=>'applications.index','sort_order'=>20]);
+        $upsertSub($m, ['name'=>'Reminders','slug'=>'recruitment-reminders','icon'=>'fas fa-bell','route_name'=>'recruitment-reminders.index','sort_order'=>30]);
     
 
         $m = $upsertModule($g, [
@@ -511,9 +514,10 @@ class MenuRegistrySeeder extends Seeder
             'icon' => 'fas fa-users',
             'route_name' => 'drivers.*',
             'sort_order' => 40,
+            // Hidden from drivers (2026-12-08)
             'visibility' => $any([
-                $all(['inTransport']),
-                $all(['inHR']),
+                $all(['inTransport', 'isNotDriver']),
+                $all(['inHR', 'isNotDriver']),
                 $all(['isSuperAdmin']),
             ]),
         ]);
@@ -532,7 +536,7 @@ class MenuRegistrySeeder extends Seeder
             'visibility' => [], // explicit public, even if HR group hidden for some companies
         ]);
 
-        $upsertSub($m, ['name'=>'Apply for leave','slug'=>'apply-for-leave','icon'=>'fas fa-plus','route_name'=>'leaves.index','sort_order'=>10, 'visibility'=>[]]);
+        $upsertSub($m, ['name'=>'My Leaves','slug'=>'apply-for-leave','icon'=>'fas fa-list','route_name'=>'leaves.index','sort_order'=>10, 'visibility'=>[]]);
         $upsertSub($m, ['name'=>'My Team','slug'=>'my-team','icon'=>'fas fa-users','route_name'=>'leaves.myteam','sort_order'=>20, 'visibility'=>[]]);
 
         $leaveManageVis = $any([
@@ -614,7 +618,7 @@ class MenuRegistrySeeder extends Seeder
             'visibility' => null,
         ]);
 
-        $upsertSub($m, ['name'=>'My Applications','slug'=>'my-applications','icon'=>'fas fa-arrow-right','route_name'=>'loans.myloans','sort_order'=>10,'visibility'=>[]]);
+        $upsertSub($m, ['name'=>'My Loans','slug'=>'my-applications','icon'=>'fas fa-list','route_name'=>'loans.myloans','sort_order'=>10,'visibility'=>[]]);
 
         $loanManageVis = $any([
             $all(['hasFinanceDeptHead']),
@@ -932,14 +936,15 @@ class MenuRegistrySeeder extends Seeder
             'sort_order' => 60,
             'visibility' => null,
         ]);
-        $upsertSub($m, ['name'=>'Manage Requisitions','slug'=>'manage-requisitions','icon'=>'fas fa-list','route_name'=>'requisitions.index','sort_order'=>10]);
-
+        // Keep in step with Requisition::canManageList (RequisitionController@index redirects everyone else to My Requisitions)
         $reqManageVis = $any([
             $all(['hasDeptHead']),
             $all(['isAdmin','inFinance']),
             // $all(['isAdmin','inStores']),
             $all(['isSuperAdmin']),
         ]);
+        $upsertSub($m, ['name'=>'My Requisitions','slug'=>'my-requisitions','icon'=>'fas fa-list','route_name'=>'requisitions.mine','sort_order'=>5,'visibility'=>[]]);
+        $upsertSub($m, ['name'=>'Manage Requisitions','slug'=>'manage-requisitions','icon'=>'fas fa-list','route_name'=>'requisitions.index','sort_order'=>10,'visibility'=>$reqManageVis]);
         $upsertSub($m, ['name'=>'Pending Requisitions','slug'=>'pending-requisitions','icon'=>'fas fa-clock','route_name'=>'requisitions.pending','sort_order'=>20,'badge_key'=>'requisitions_pending_count','visibility'=>$reqManageVis]);
         $upsertSub($m, ['name'=>'Approved Requisitions','slug'=>'approved-requisitions','icon'=>'fas fa-check','route_name'=>'requisitions.approved','sort_order'=>30,'badge_key'=>'requisitions_approved_count','visibility'=>$reqManageVis]);
         $upsertSub($m, ['name'=>'Rejected Requisitions','slug'=>'rejected-requisitions','icon'=>'fas fa-ban','route_name'=>'requisitions.rejected','sort_order'=>40,'badge_key'=>'requisitions_rejected_count','visibility'=>$reqManageVis]);
@@ -1604,6 +1609,17 @@ class MenuRegistrySeeder extends Seeder
         $upsertSub($m, ['name'=>'Manage Inspections','slug'=>'manage-inspections','icon'=>'fas fa-tasks','route_name'=>'checklists.index','sort_order'=>10]);
         $upsertSub($m, ['name'=>'Inspection Schedules','slug'=>'inspections-schedules','icon'=>'fas fa-tasks','route_name'=>'inspection_schedules.index','sort_order'=>20]);
 
+        // Incident/Defect Reports (Breakdown): drivers, trips and fleet managers report; workshop books them in.
+        // Slug kept from the earlier "Defect Reports" row so it is renamed, not duplicated.
+        $upsertModule($g, [
+            'name' => 'Incident/Defect Reports',
+            'slug' => 'defect-reports',
+            'icon' => 'fas fa-exclamation-triangle',
+            'route_name' => 'breakdowns.index',
+            'badge_key' => 'incident_reports_open_count',
+            'sort_order' => 65,
+        ]);
+
         // ----------------------------
         // GROUP: Fuel Management (header existed always) -> group public
         // ----------------------------
@@ -1929,8 +1945,18 @@ class MenuRegistrySeeder extends Seeder
             ])
         ]);
         // Road routes (was Trip Master > Road Routes), sits above Manage Trips.
-        $upsertSub($m, ['name'=>'Route Planning','slug'=>'route-planning','icon'=>'fas fa-road','route_name'=>'routes.index','sort_order'=>15]);
-        $upsertSub($m, ['name'=>'Manage Trips','slug'=>'manage-trips','icon'=>'fas fa-list','route_name'=>'trips.index','sort_order'=>20]);
+        // Drivers: no Route Planning, and the trips list reads "My Trips" (it already shows only their own trips).
+        $notDriverOrSuper = $any([$all(['isNotDriver']), $all(['isSuperAdmin'])]);
+        $upsertSub($m, ['name'=>'Route Planning','slug'=>'route-planning','icon'=>'fas fa-road','route_name'=>'routes.index','sort_order'=>15,'visibility'=>$notDriverOrSuper]);
+        $upsertSub($m, ['name'=>'Manage Trips','slug'=>'manage-trips','icon'=>'fas fa-list','route_name'=>'trips.index','sort_order'=>20,'visibility'=>$notDriverOrSuper]);
+        $upsertSub($m, ['name'=>'My Trips','slug'=>'my-trips','icon'=>'fas fa-list','route_name'=>'trips.index','sort_order'=>20,
+            'visibility'=>$any([$all(['isEmployeeDriver'])])]);
+        // Driver trip captures (2026-12-08): drivers capture client-given loads with
+        // driver-safe data only; trip approvers review them and create the trip.
+        $upsertSub($m, ['name'=>'Capture Trip','slug'=>'capture-trip','icon'=>'fas fa-plus','route_name'=>'trip_captures.index','sort_order'=>10,
+            'visibility'=>$any([$all(['isEmployeeDriver'])])]);
+        $upsertSub($m, ['name'=>'Driver Captures','slug'=>'driver-trip-captures','icon'=>'fas fa-truck','route_name'=>'trip_captures.index','sort_order'=>28,
+            'badge_key'=>'trip_captures_pending_count','visibility'=>$tripManageVis]);
         // Road legs from the client's freight instance (Gonyeti Instance Link, role transport).
         $upsertSub($m, ['name'=>'Trip Requests','slug'=>'trip-requests','icon'=>'fas fa-inbox','route_name'=>'trip_requests.index','sort_order'=>25,
             'badge_key'=>'trip_requests_pending_count',
@@ -2073,6 +2099,7 @@ class MenuRegistrySeeder extends Seeder
         $upsertSub($m, ['name'=>'Pending Bookings','slug'=>'pending-bookings','icon'=>'fas fa-clock','route_name'=>'bookings.pending','sort_order'=>30,'badge_key'=>'bookings_pending_count','visibility'=>$bookingManageVis]);
         $upsertSub($m, ['name'=>'Approved Bookings','slug'=>'approved-bookings','icon'=>'fas fa-check','route_name'=>'bookings.approved','sort_order'=>40,'badge_key'=>'bookings_approved_count','visibility'=>$bookingManageVis]);
         $upsertSub($m, ['name'=>'Rejected Bookings','slug'=>'rejected-bookings','icon'=>'fas fa-ban','route_name'=>'bookings.rejected','sort_order'=>50,'badge_key'=>'bookings_rejected_count','visibility'=>$bookingManageVis]);
+        $upsertSub($m, ['name'=>'Incident/Defect Reports','slug'=>'reported-defects','icon'=>'fas fa-exclamation-triangle','route_name'=>'breakdowns.index','sort_order'=>60,'badge_key'=>'incident_reports_open_count']);
 
         // Tickets
         $m = $upsertModule($g, [

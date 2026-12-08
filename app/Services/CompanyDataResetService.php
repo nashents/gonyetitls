@@ -50,7 +50,7 @@ class CompanyDataResetService
             'empty_runs', 'mileages', 'consumptions', 'consumption_logs', 'fuel_requests', 'top_ups', 'rehandlings',
             'fitness_notification', 'fitness_recipient', 'fitnesses', 'trailer_fitnesses',
             'reminders', 'reminder_items', 'reminder_copies', 'recipient_reminder',
-            'allocations', 'employee_inspection', 'fuels', 'visitors', 'trip_documents', 'logs',
+            'allocations', 'employee_inspection', 'fuels', 'visitors', 'trip_documents', 'driver_trip_captures', 'logs',
             'vehicle_assignments', 'trailer_assignments',
         ],
         'Incidents, inspections & workshop' => [
@@ -91,6 +91,7 @@ class CompanyDataResetService
             'loans', 'salaries', 'salary_items', 'salary_advances',
             'payroll_runs', 'payroll_salaries', 'payroll_salary_items', 'payrolls',
             'payroll_audit_logs', 'payroll_reversals', 'cpd_points',
+            'recruitment_reminders',
             'recruitment_candidates', 'recruitment_checks', 'recruitment_decisions',
             'recruitment_qualifications', 'recruitment_scores',
             'applications', 'job_postings',

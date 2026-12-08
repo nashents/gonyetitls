@@ -21,6 +21,7 @@ class Index extends Component
 {
     use WithFileUploads;
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
     use PullsFromSage;
     use ResolvesSageIntegration;
 
@@ -185,6 +186,9 @@ class Index extends Component
             'user',
             'goods_received',
         ]);
+
+        // Dashboard drill-down: exactly the metric's stock rows (search still narrows)
+        $this->applyDashboardMetric($query);
 
         if (filled($this->search)) {
             $search = $this->search;

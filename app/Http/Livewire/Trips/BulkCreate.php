@@ -119,6 +119,8 @@ class BulkCreate extends Component
 
     public function open()
     {
+        // Drivers capture trips (Trips > Capture Trip) instead of scheduling them with rates.
+        abort_if(\App\Support\DriverRestrictions::isRestrictedDriver(Auth::user()), 403);
         $this->reset(array_merge(self::JOB_FIELDS, ['transporter_rate', 'rows', 'expenseLines', 'truckSearch', 'pickerTransporterId', 'pickedHorses', 'newVendorFor', 'newVendor']));
         $this->sameJob = true;
         $this->freight_calculation = null;
@@ -612,6 +614,7 @@ class BulkCreate extends Component
 
     public function store(BulkTripScheduleService $service)
     {
+        abort_if(\App\Support\DriverRestrictions::isRestrictedDriver(Auth::user()), 403);
         foreach ($this->rows as $i => $row) {
             $this->rows[$i]['trip_ref'] = trim((string) ($row['trip_ref'] ?? ''));
         }

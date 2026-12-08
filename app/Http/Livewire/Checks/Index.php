@@ -28,14 +28,27 @@ class Index extends Component
         $this->validateOnly($value);
     }
     private function resetInputFields(){
+        $this->check_id = null;
         $this->name = "";
         $this->description = "";
-        $this->status = "";
-      
+        $this->status = 1;
+        $this->resetErrorBag();
     }
-    protected $rules = [
-        'name' => 'required|unique:checks,name,NULL,id,deleted_at,NULL|string|min:2',
-    ];
+
+    protected function rules()
+    {
+        // Unique among live rows, ignoring the record being edited.
+        $ignore = $this->check_id ?: 'NULL';
+
+        return [
+            'name' => "required|string|min:2|unique:" . (new Check)->getTable() . ",name,{$ignore},id,deleted_at,NULL",
+        ];
+    }
+
+    public function create(){
+        $this->resetInputFields();
+        $this->dispatchBrowserEvent('show-checkModal');
+    }
 
     public function store(){
       
@@ -71,15 +84,17 @@ class Index extends Component
     public function delete($id){
 
         $check = Check::find($id);
+        if (!$check) return;
         $this->check_id = $check->id;
+        $this->name = $check->name;
         $this->dispatchBrowserEvent('show-checkDeleteModal');
 
     }
     public function destroy(){
 
-        $check = Check::find($this->check_id);
-        $check->delete();
+        Check::find($this->check_id)?->delete();
         $this->dispatchBrowserEvent('hide-checkDeleteModal');
+        $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
                 'message'=>"Recruitment Check Deleted Successfully!!"
@@ -90,7 +105,9 @@ class Index extends Component
     public function update()
     {
         if ($this->check_id) {
-       
+
+            $this->validate();
+
 
             $check = Check::find($this->check_id);
             $check->name = $this->name;

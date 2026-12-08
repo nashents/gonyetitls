@@ -95,6 +95,10 @@
                     $hasCheck = $checksExist && !$hasBlockingCheck;
 
                     $hasScore = $candidate->scores->isNotEmpty();
+                    $averageScore = $candidate->averageInterviewScore();
+                    $passScore = $candidate->interviewPassScore();
+                    $passesInterviews = $averageScore !== null && $averageScore >= $passScore;
+                    $fmtPct = fn ($v) => rtrim(rtrim(number_format((float) $v, 2), '0'), '.') . '%';
                 @endphp
                 <tr wire:key="{{ '34cacd-84-' . ($loop->parent?->index ?? 'r') . '-' . $loop->index . '-' . ($application->id ?? '') }}">
 
@@ -127,6 +131,14 @@
                             <i class="fa fa-car"></i> {{ $candidate->drivers_license_number ?? 'N/A' }}<br>
                             <i class="fa fa-briefcase"></i> {{ $candidate->years_experience }} yr(s)
                         </small>
+                        <div style="margin-top:5px; white-space:nowrap;">
+                            <a href="{{ route('applications.show', $application->id) }}#documents" title="Documents / attachments"><i class="fa fa-paperclip"></i> Attachments ({{ $application->documents_count ?? 0 }})</a>
+                            <br>
+                            <a href="#" wire:click.prevent="$emit('openCandidateReminders', {{ $candidate->id }})" title="Reminders"><i class="fa fa-bell"></i> Reminders ({{ $candidate->open_reminders_count ?? 0 }})</a>
+                            @if (!empty($candidate->overdue_reminders_count))
+                                <span class="badge bg-danger">{{ $candidate->overdue_reminders_count }} overdue</span>
+                            @endif
+                        </div>
                     </td>
 
                     {{-- Qualifications (step 1, always open) --}}
@@ -218,39 +230,41 @@
                             @empty
                                 <span class="text-muted">None added</span>
                             @endforelse
+                            @if ($averageScore !== null)
+                                <br><strong>Average:</strong>
+                                <span class="badge bg-{{ $passesInterviews ? 'success' : 'danger' }}" title="Pass score {{ $fmtPct($passScore) }} (HR Config)">{{ $fmtPct($averageScore) }}</span>
+                                <span class="text-muted">/ pass {{ $fmtPct($passScore) }}</span>
+                            @endif
                         </small>
                     </td>
 
-                    {{-- Management Decision (step 4, needs scores) --}}
+                    {{-- Management Decision (step 4): one overall decision, unlocked by the average interview score --}}
                     <td>
-                        @if ($hasScore)
+                        @php $latestDecision = $candidate->latestDecision(); @endphp
+                        @if ($passesInterviews)
                             <button wire:key="add-decisions-{{ $candidate->id }}" class="btn btn-success btn-rounded btn-xs mb-1" wire:click.prevent="showDecisions({{ $candidate->id }})">
-                                <i class="fa fa-plus"></i> Add
+                                <i class="fa fa-{{ $latestDecision ? 'edit' : 'plus' }}"></i> {{ $latestDecision ? 'Edit' : 'Decide' }}
                             </button>
                         @else
-                            <button wire:key="locked-decisions-{{ $candidate->id }}" class="btn btn-default btn-rounded btn-xs mb-1" disabled title="Score the candidate first">
+                            <button wire:key="locked-decisions-{{ $candidate->id }}" class="btn btn-default btn-rounded btn-xs mb-1" disabled
+                                title="{{ $hasScore ? 'Average interview score must reach ' . $fmtPct($passScore) . ' (currently ' . ($averageScore === null ? 'not captured' : $fmtPct($averageScore)) . ')' : 'Score the candidate first' }}">
                                 <i class="fa fa-lock"></i> Locked
                             </button>
                         @endif
                         <br>
                         <small>
-                            @forelse ($candidate->decisions as $decision)
-                                {{ $loop->iteration }}) {{ $decision->stage }}
-                                @if ($decision->decision)
-                                    <span class="badge bg-{{ match(strtolower($decision->decision)) {
-                                        'engage' => 'success',
-                                        'fail'   => 'danger',
-                                        default  => 'secondary'
-                                    } }}">{{ $decision->decision }}</span>
+                            @if ($latestDecision && $latestDecision->decision)
+                                <span class="badge bg-{{ match(strtolower($latestDecision->decision)) {
+                                    'engage' => 'success',
+                                    'fail'   => 'danger',
+                                    default  => 'secondary'
+                                } }}">{{ $latestDecision->decision }}</span>
+                                @if ($latestDecision->comment)
+                                    <br><span class="text-muted">{{ \Illuminate\Support\Str::limit($latestDecision->comment, 60) }}</span>
                                 @endif
-                                @if ($loop->last)
-                                    &nbsp;<a href="#" wire:click.prevent="showEditDecisions({{ $candidate->id }})"><i class="fa fa-edit"></i></a>
-                                @else
-                                    <br>
-                                @endif
-                            @empty
+                            @else
                                 <span class="text-muted">None added</span>
-                            @endforelse
+                            @endif
                         </small>
                     </td>
 
@@ -282,6 +296,8 @@
                             <ul class="dropdown-menu dropdown-menu-right">
                                 <li><a href="{{ route('applications.show', $application->id) }}"><i class="fa fa-eye color-default"></i> View</a></li>
                                 <li><a href="#" wire:click="edit({{ $application->id }})"><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                <li><a href="{{ route('applications.show', $application->id) }}#documents"><i class="fa fa-paperclip color-default"></i> Add Attachments</a></li>
+                                <li><a href="#" wire:click.prevent="$emit('openCandidateReminders', {{ $candidate->id }})"><i class="fa fa-bell color-warning"></i> Add Reminder</a></li>
                                 <li role="separator" class="divider"></li>
                                 <li><a href="#" wire:click="delete({{ $application->id }})"><i class="fa fa-trash color-danger"></i> Delete</a></li>
                             </ul>
@@ -332,6 +348,8 @@
             </div>
             <!-- /.container-fluid -->
         </section>
+
+    @livewire('applications.candidate-extras', key('applications-candidate-extras'))
 
     <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="qualificationModal" tabindex="-1" role="dialog" aria-labelledby="modal4Label" data-backdrop-color="blue">
         <div class="modal-dialog  mw-100 w-50" role="document">
@@ -586,95 +604,27 @@
     </div>
 
 
-    <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="decisionModal" tabindex="-1" role="dialog" aria-labelledby="modal4Label" data-backdrop-color="blue">
-        <div class="modal-dialog  mw-100 w-50" role="document">
+    <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="decisionModal" tabindex="-1" role="dialog" aria-labelledby="decisionModalLabel" data-backdrop-color="blue">
+        <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Add Management Decision <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="decisionModalLabel"><i class="fa fa-gavel"></i> Management Decision <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
-                <form wire:submit.prevent="addDecisions()" >
+                <form wire:submit.prevent="saveDecision()" >
                     <div class="modal-body">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="country">Recruitement Stages<span class="required" style="color: red">*</span></label>
-                                    <select wire:model.debounce.300ms="stage_name.0" class="form-control" required>
-                                        <option value="">Select Option</option>
-                                        @foreach ($stages as $stage)
-                                        <option value="{{$stage->name}}">{{$stage->name}}</option>
-                                        @endforeach
-                                    </select>
-                                     <small>  <a href="{{ route('recruitment-stages.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Stage</a></small> <a href="#" wire:click.prevent="refresh('stages')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
-                                    @error('stage_name.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group" >
-                                    <label for="one" class="radio-label">Management Decision</label>
-                                    <select wire:model.debounce.300ms="decision.0" class="form-control" required>
-                                        <option value="">Select Option</option>
-                                        <option value="Engage">Engage</option>
-                                        <option value="Fail">Fail</option>
-                                    </select>
-                                    @error('decision.0') <span class="text-danger error">{{ $message }}</span>@enderror
-                                </div>   
-                            </div>
+                        <div class="form-group">
+                            <label for="final_decision">Decision<span class="required" style="color: red">*</span></label>
+                            <select id="final_decision" wire:model.defer="final_decision" class="form-control" required>
+                                <option value="">Select Option</option>
+                                <option value="Engage">Engage</option>
+                                <option value="Fail">Fail</option>
+                            </select>
+                            @error('final_decision') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
                         <div class="form-group">
-                            <label for="description">Comments</label>
-                            <textarea class="form-control" wire:model.debounce.300ms="comments.0" cols="30" rows="2"></textarea>
-                            @error('comments.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                        </div>
-                        
-                        @foreach($inputs as $key => $value)
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="country">Recruitement Stages<span class="required" style="color: red">*</span></label>
-                                        <select wire:model.debounce.300ms="stage_name.{{$value}}" class="form-control" required>
-                                            <option value="">Select Option</option>
-                                            @foreach ($stages as $stage)
-                                            <option value="{{$stage->name}}">{{$stage->name}}</option>
-                                            @endforeach
-                                        </select>
-                                        <small>  <a href="{{ route('recruitment-stages.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Stage</a></small> <a href="#" wire:click.prevent="refresh('stages')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
-                                        @error('stage_name.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group" >
-                                        <label for="one" class="radio-label">Management Decision</label>
-                                        <select wire:model.debounce.300ms="decision.{{$value}}" class="form-control" required>
-                                            <option value="">Select Option</option>
-                                            <option value="Engage">Engage</option>
-                                            <option value="Fail">Fail</option>
-                                        </select>
-                                        @error('decision.'.$value) <span class="text-danger error">{{ $message }}</span>@enderror
-                                    </div>
-                                </div>
-                            </div>
-                           <div class="row">
-                                <div class="col-md-10">
-                                     <div class="form-group">
-                                        <label for="description">Comments</label>
-                                        <textarea class="form-control" wire:model.debounce.300ms="comments.{{$value}}" cols="30" rows="2"></textarea>
-                                        @error('comments.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                    </div>
-                                </div>
-                                <div class="col-md-1">
-                                    <div class="form-group" style="padding-top:28px; ">
-                                        <label for=""></label>
-                                        <button class="btn btn-danger btn-rounded btn-xs" wire:click.prevent="remove({{$key}})"> <i class="fa fa-times"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                        <div class="row mt-10">
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <button class="btn btn-success btn-rounded btn-xs" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> Decision</button>
-                                </div>
-                            </div>
+                            <label for="decision_comment">Comments</label>
+                            <textarea id="decision_comment" class="form-control" wire:model.defer="decision_comment" cols="30" rows="3" placeholder="Optional"></textarea>
+                            @error('decision_comment') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -682,126 +632,12 @@
                             <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
                             <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
                         </div>
-                        <!-- /.btn-group -->
                     </div>
                 </form>
             </div>
         </div>
     </div>
 
-    <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="decisionEditModal" tabindex="-1" role="dialog" aria-labelledby="modal4Label" data-backdrop-color="blue">
-        <div class="modal-dialog  mw-100 w-50" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Edit Management Decision <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
-                </div>
-                <form wire:submit.prevent="updateDecisions()" >
-                    <div class="modal-body">
-                        @foreach ($existing_decisions as $key => $value)
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="country">Recruitement Stages<span class="required" style="color: red">*</span></label>
-                                        <select wire:model.debounce.300ms="current_stage_name.{{$key}}" class="form-control" required>
-                                            <option value="">Select Option</option>
-                                            @foreach ($stages as $stage)
-                                            <option value="{{$stage->name}}">{{$stage->name}}</option>
-                                            @endforeach
-                                        </select>
-                                        <small>  <a href="{{ route('recruitment-stages.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Stage</a></small> <a href="#" wire:click.prevent="refresh('stages')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
-                                        @error('current_stage_name.'.$key) <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group" >
-                                        <label for="one" class="radio-label">Management Decision</label>
-                                        <select wire:model.debounce.300ms="current_decision.{{$key}}" class="form-control" required>
-                                            <option value="">Select Option</option>
-                                            <option value="Engage">Engage</option>
-                                            <option value="Fail">Fail</option>
-                                        </select>
-                                        @error('current_decision.'.$key) <span class="text-danger error">{{ $message }}</span>@enderror
-                                    </div>   
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-10">
-                                    <div class="form-group">
-                                        <label for="description">Comments</label>
-                                        <textarea class="form-control" wire:model.debounce.300ms="current_comments.{{$key}}" cols="30" rows="2"></textarea>
-                                        @error('current_comments.'.$key) <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                    </div>
-                                </div>
-                                <div class="col-md-1">
-                                    <div class="form-group" style="margin-top: 29px; ">
-                                        <a href="#" wire:click.prevent="removeShow({{ $value->id }},'decisions')" ><i class="fa fa-trash color-danger"></i></a>
-                                    </div>
-                                </div> 
-                            </div>
-                        @endforeach
-                        @foreach($inputs as $key => $value)
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="country">Recruitement Stages<span class="required" style="color: red">*</span></label>
-                                        <select wire:model.debounce.300ms="stage_name.{{$value}}" class="form-control" required>
-                                            <option value="">Select Option</option>
-                                            @foreach ($stages as $stage)
-                                            <option value="{{$stage->name}}">{{$stage->name}}</option>
-                                            @endforeach
-                                        </select>
-                                        <small>  <a href="{{ route('recruitment-stages.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Stage</a></small> <a href="#" wire:click.prevent="refresh('stages')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
-                                        @error('stage_name.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group" >
-                                        <label for="one" class="radio-label">Management Decision</label>
-                                        <select wire:model.debounce.300ms="decision.{{$value}}" class="form-control" required>
-                                            <option value="">Select Option</option>
-                                            <option value="Engage">Engage</option>
-                                            <option value="Fail">Fail</option>
-                                        </select>
-                                        @error('decision.'.$value) <span class="text-danger error">{{ $message }}</span>@enderror
-                                    </div>   
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-10">
-                                     <div class="form-group">
-                                        <label for="description">Comments</label>
-                                        <textarea class="form-control" wire:model.debounce.300ms="comments.{{$value}}" cols="30" rows="2"></textarea>
-                                        @error('comments.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                    </div>
-                                </div>
-                                <div class="col-md-1">
-                                    <div class="form-group" style="padding-top:28px; ">
-                                        <label for=""></label>
-                                        <button class="btn btn-danger btn-rounded btn-xs" wire:click.prevent="remove({{$key}})"> <i class="fa fa-times"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                           
-                        @endforeach
-                        <div class="row mt-10">
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <button class="btn btn-success btn-rounded btn-xs" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> Decision</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>    
-                    <div class="modal-footer">
-                        <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
-                        </div>
-                        <!-- /.btn-group -->
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
     <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="stageModal" tabindex="-1" role="dialog" aria-labelledby="modal4Label" data-backdrop-color="blue">
         <div class="modal-dialog  mw-100 w-50" role="document">
             <div class="modal-content">
@@ -1494,8 +1330,13 @@
                                         <option value="Applied">Applied</option>
                                         <option value="Engaged">Engaged</option>
                                         <option value="Declined">Declined</option>
+                                        @php $onboardStatus = \App\Http\Livewire\Applications\Index::onboardStatusFor(optional(collect($job_postings)->firstWhere('id', $job_posting_id))->contract_type); @endphp
+                                        @if (!$onboardStatus || $onboardStatus === 'Contracted')
                                         <option value="Contracted">Contracted</option>
+                                        @endif
+                                        @if (!$onboardStatus || $onboardStatus === 'Hired')
                                         <option value="Hired">Hired</option>
+                                        @endif
                                     </select>
                                     @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
@@ -1660,8 +1501,13 @@
                                         <option value="Applied">Applied</option>
                                         <option value="Engaged">Engaged</option>
                                         <option value="Declined">Declined</option>
+                                        @php $onboardStatus = \App\Http\Livewire\Applications\Index::onboardStatusFor(optional(collect($job_postings)->firstWhere('id', $job_posting_id))->contract_type); @endphp
+                                        @if (!$onboardStatus || $onboardStatus === 'Contracted')
                                         <option value="Contracted">Contracted</option>
+                                        @endif
+                                        @if (!$onboardStatus || $onboardStatus === 'Hired')
                                         <option value="Hired">Hired</option>
+                                        @endif
                                     </select>
                                     @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
@@ -1720,11 +1566,20 @@
                                 <option value="Applied">Applied</option>
                                 <option value="Engaged">Engaged</option>
                                 <option value="Declined">Declined</option>
+                                @php $onboardStatus = \App\Http\Livewire\Applications\Index::onboardStatusFor($status_contract_type); @endphp
+                                @if (!$onboardStatus || $onboardStatus === 'Contracted')
                                 <option value="Contracted">Contracted</option>
+                                @endif
+                                @if (!$onboardStatus || $onboardStatus === 'Hired')
                                 <option value="Hired">Hired</option>
+                                @endif
                             </select>
                             @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                            @if ($status_contract_type)
+                                <div style="margin-top:6px; font-size:13px;">Post contract type: <strong>{{ $status_contract_type }}</strong>, so onboarding status is <strong>{{ $onboardStatus }}</strong>.</div>
+                            @endif
                         </div>
+                        @include('livewire.applications.partials.status-help')
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">

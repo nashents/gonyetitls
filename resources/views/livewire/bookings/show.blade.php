@@ -24,7 +24,7 @@
                         @endif
                         @if ($booking->breakdown)
                         <tr>
-                            <th class="w-10 text-center line-height-35">Incident#</th>
+                            <th class="w-10 text-center line-height-35">Incident/Defect Report#</th>
                             <td class="w-20 line-height-35">
                                 <a href="{{ route('breakdowns.show',$booking->breakdown->id) }}" style="color: blue"> {{ucfirst($booking->breakdown->breakdown_number)}}</a>
                             </td>

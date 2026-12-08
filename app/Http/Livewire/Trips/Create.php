@@ -47,6 +47,7 @@ use App\Models\Transporter;
 use App\Models\TransportOrder;
 use App\Models\Trip;
 use App\Models\TripCmrDetail;
+use App\Models\TripDocument;
 use App\Models\TripDestination;
 use App\Models\TripExpense;
 use App\Models\TripGroup;
@@ -1478,7 +1479,153 @@ class Create extends Component
         $this->vendors = Vendor::orderBy('name','asc')->get();
         $this->from_destinations = Destination::with('country')->get()->sortBy('city')->sortBy('country.name');
         $this->to_destinations = Destination::with('country')->get()->sortBy('city')->sortBy('country.name');
+
+        if ($captureId = request()->query('capture')) {
+            $this->prefillFromDriverCapture((int) $captureId);
+        }
       }
+
+    /** Pending driver trip capture this trip is being created from (Trips > Driver Captures). */
+    public $driver_capture_id;
+    public $driver_capture_ref;
+
+    /**
+     * Fill the form from a driver's capture: assets, driver, client, cargo,
+     * route, dates and quantities. Money fields (rates, freight, currency,
+     * expenses) are left for the reviewer, which is the point of the review.
+     */
+    private function prefillFromDriverCapture(int $id): void
+    {
+        $capture = \App\Models\DriverTripCapture::find($id);
+        if (! $capture || ! $capture->isPending()) {
+            session()->flash('error', 'That driver capture was not found or was already reviewed.');
+            return;
+        }
+
+        $this->driver_capture_id = $capture->id;
+        $this->driver_capture_ref = $capture->reference;
+
+        // Each handler below also loads dependent lists; none may break the page.
+        $safely = function (callable $fn) {
+            try {
+                $fn();
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning('Driver capture prefill step failed: ' . $e->getMessage());
+            }
+        };
+
+        $this->selectedStatus = $capture->offloaded ? 'Offloaded' : 'Loaded';
+        $this->start_date = optional($capture->start_date)->toDateString();
+        $this->end_date = $capture->offloaded ? optional($capture->end_date)->toDateString() : null;
+
+        $horse = $capture->horse_id ? Horse::find($capture->horse_id) : null;
+        if ($horse) {
+            $this->mode_of_transport = 'Horse';
+            if ($horse->transporter_id) {
+                $this->selectedTransporter = $horse->transporter_id;
+                $safely(fn () => $this->updatedSelectedTransporter($horse->transporter_id));
+            }
+            $this->selectedHorse = $horse->id;
+            $safely(fn () => $this->updatedSelectedHorse($horse->id));
+        }
+
+        // The driver who captured it, and the trailers they named, win over the horse's assignment.
+        $this->driver_id = $capture->driver_id;
+        if (! empty($capture->trailer_ids)) {
+            $this->with_trailer = true;
+            $safely(fn () => $this->setTrailerRows($capture->trailer_ids));
+        }
+
+        if ($capture->customer_id) {
+            $this->customer_id = $capture->customer_id;
+        }
+        if ($capture->cargo_id) {
+            $this->selectedCargo = $capture->cargo_id;
+            $this->cargos = Cargo::selectable($this->selectedCargo)->orderBy('name', 'asc')->get();
+            $safely(fn () => $this->updatedSelectedCargo($capture->cargo_id));
+        }
+
+        $this->loading_point_id = $capture->loading_point_id;
+        $this->offloading_point_id = $capture->offloading_point_id;
+        if ($capture->from_destination_id) {
+            $this->selectedFrom = $capture->from_destination_id;
+        }
+        if ($capture->to_destination_id) {
+            $this->selectedTo = $capture->to_destination_id;
+            $safely(fn () => $this->updatedSelectedTo($capture->to_destination_id));
+        }
+        if ($capture->customer_id) {
+            $safely(fn () => $this->updatedCustomerId($capture->customer_id));
+        }
+
+        // Solid / liquid measures. A listed cargo set cargo_type above
+        // (updatedSelectedCargo); otherwise use the type the driver chose so
+        // the right fields show.
+        if (! in_array($this->cargo_type, ['Solid', 'Liquid'], true) && in_array($capture->cargo_type, ['Solid', 'Liquid'], true)) {
+            $this->cargo_type = $capture->cargo_type;
+            $this->calculation_measurement = $capture->cargo_type === 'Liquid' ? 'litreage_at_20' : 'weight';
+        }
+        $this->quantity = $capture->quantity;
+        $this->weight = $capture->weight;
+        $this->net_weight = $capture->net_weight;
+        $this->litreage = $capture->litreage;
+        $this->litreage_at_20 = $capture->litreage_at_20;
+        $this->temparature = $capture->temperature;
+
+        // Anything without a field of its own goes into the notes for the reviewer.
+        $offloadedRows = collect($capture->measureRows())
+            ->filter(fn ($v, $label) => $v !== null && str_contains(strtolower($label), 'offloaded'))
+            ->map(fn ($v, $label) => "{$label}: {$v}")->values()->all();
+        $this->notes = trim(implode("\n", array_filter(array_merge([
+            "Captured by driver ({$capture->reference}).",
+            ! $capture->customer_id && $capture->customer_name ? "Client (not in list): {$capture->customer_name}" : null,
+            $capture->cargo_description ? "Cargo: {$capture->cargo_description}" : null,
+            $capture->cargo_type === 'Liquid' && $capture->litreage_at_20 !== null ? "Litres loaded at 20°C: {$capture->litreage_at_20}" : null,
+            $capture->loading_place ? "Loaded at: {$capture->loading_place}" : null,
+            $capture->offloading_place ? "Offloaded at: {$capture->offloading_place}" : null,
+        ], $offloadedRows, [
+            $capture->pod_numbers ? "POD#: {$capture->pod_numbers}" : null,
+            $capture->notes ? "Driver notes: {$capture->notes}" : null,
+        ]))));
+    }
+
+    /**
+     * After the trip is saved: link the capture and attach the driver's POD
+     * files as trip documents. Runs inside store()'s transaction; locks the
+     * capture so two reviewers cannot turn it into two trips.
+     */
+    private function linkDriverCapture(Trip $trip): void
+    {
+        if (! $this->driver_capture_id) {
+            return;
+        }
+
+        $capture = \App\Models\DriverTripCapture::whereKey($this->driver_capture_id)->lockForUpdate()->first();
+        if (! $capture || ! $capture->isPending()) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'driver_capture_id' => 'This driver capture was already turned into a trip or rejected. Reload the page.',
+            ]);
+        }
+
+        $podNumbers = array_values(array_filter(array_map('trim', explode(',', (string) $capture->pod_numbers))));
+        foreach (array_values($capture->attachments ?? []) as $i => $filename) {
+            $document = new TripDocument;
+            $document->user_id = $capture->user_id;
+            $document->trip_id = $trip->id;
+            $document->title = 'POD';
+            $document->document_number = $podNumbers[$i] ?? ($podNumbers[0] ?? null);
+            $document->date = optional($capture->end_date ?? $capture->created_at)->toDateString();
+            $document->filename = $filename;
+            $document->save();
+        }
+
+        $capture->update([
+            'status' => \App\Models\DriverTripCapture::CONVERTED,
+            'trip_id' => $trip->id,
+            'reviewed_by' => Auth::id(),
+            'reviewed_at' => now(),
+        ]);
+    }
 
 
       public function updated($value){
@@ -2644,6 +2791,9 @@ class Create extends Component
                 }
 
                 $trip->save();
+
+                // Created from a driver capture: link it and attach the driver's PODs.
+                $this->linkDriverCapture($trip);
 
                 // Insurance fields only count when "Insurance Details" is ticked.
                 if (! $this->has_insurance) {

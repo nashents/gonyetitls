@@ -6,14 +6,15 @@
         <div class="col-md-10 col-md-offset-1" >
 
             <ul class="nav nav-tabs nav-justified" role="tablist">
-                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Application Details</a></li>
-                <li role="presentation"><a href="#qualifications" aria-controls="qualifications" role="tab" data-toggle="tab">Qualifications</a></li>
-                <li role="presentation"><a href="#checks" aria-controls="checks" role="tab" data-toggle="tab">Checks</a></li>
-                <li role="presentation"><a href="#scores" aria-controls="scores" role="tab" data-toggle="tab">Interview Scores</a></li>
-                <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">Documents</a></li>
+                <li role="presentation" class="active" wire:ignore.self><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Application Details</a></li>
+                <li role="presentation" wire:ignore.self><a href="#qualifications" aria-controls="qualifications" role="tab" data-toggle="tab">Qualifications</a></li>
+                <li role="presentation" wire:ignore.self><a href="#checks" aria-controls="checks" role="tab" data-toggle="tab">Checks</a></li>
+                <li role="presentation" wire:ignore.self><a href="#scores" aria-controls="scores" role="tab" data-toggle="tab">Interview Scores</a></li>
+                <li role="presentation" wire:ignore.self><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab"><i class="fa fa-paperclip"></i> Attachments &amp; Documents ({{ $documentsCount }})</a></li>
+                <li role="presentation" wire:ignore.self><a href="#reminders" aria-controls="reminders" role="tab" data-toggle="tab"><i class="fa fa-bell"></i> Reminders ({{ $reminders->where('status', 'open')->count() }})</a></li>
             </ul>
             <div class="tab-content bg-white p-15">
-                <div role="tabpanel" class="tab-pane active" id="basic">
+                <div role="tabpanel" class="tab-pane active" id="basic" wire:ignore.self>
                     <table class="table table-striped">
 
                         <tbody class="text-center line-height-35 ">
@@ -77,7 +78,7 @@
                         </tbody>
                     </table>
                 </div>
-                <div role="tabpanel" class="tab-pane" id="qualifications">
+                <div role="tabpanel" class="tab-pane" id="qualifications" wire:ignore.self>
                     <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead>
                             <tr>
@@ -130,7 +131,7 @@
                         </ul>
                     </nav> 
                 </div> 
-                <div role="tabpanel" class="tab-pane" id="checks">
+                <div role="tabpanel" class="tab-pane" id="checks" wire:ignore.self>
                     <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead>
                             <tr>
@@ -177,7 +178,7 @@
                         </ul>
                     </nav> 
                 </div> 
-                <div role="tabpanel" class="tab-pane" id="scores">
+                <div role="tabpanel" class="tab-pane" id="scores" wire:ignore.self>
                       <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead>
                             <tr>
@@ -228,9 +229,54 @@
                     </nav> 
                 </div> 
                 
-                <div role="tabpanel" class="tab-pane" id="documents">
-                  @livewire('documents.index', ['id' => $application->id,'category' => 'application'])
+                <div role="tabpanel" class="tab-pane" id="documents" wire:ignore.self>
+                  @livewire('documents.index', ['id' => $application->id,'category' => 'application'], key('application-documents-'.$application->id))
                 </div> 
+                <div role="tabpanel" class="tab-pane" id="reminders" wire:ignore.self>
+                    <div class="text-right" style="margin-bottom:10px;">
+                        <a href="#" class="btn btn-success btn-rounded btn-sm" wire:click.prevent="$emit('openCandidateReminders', {{ $candidate_id }})"><i class="fa fa-bell"></i> Add / Manage Reminders</a>
+                    </div>
+                    <table class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Due</th>
+                                <th>Type</th>
+                                <th>Reminder</th>
+                                <th>Emails</th>
+                                <th>Set by</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($reminders as $reminder)
+                                @php $daysLeft = $reminder->daysLeft(); @endphp
+                                <tr wire:key="show-rem-{{ $reminder->id }}" style="{{ $reminder->isDone() ? 'opacity:.6;' : '' }}">
+                                    <td style="white-space:nowrap;">{{ $reminder->due_at->format('d M Y') }}</td>
+                                    <td>{{ $reminder->type }}</td>
+                                    <td>
+                                        {{ $reminder->title }}
+                                        @if ($reminder->notes)<br><small class="text-muted">{{ $reminder->notes }}</small>@endif
+                                    </td>
+                                    <td><small>{{ $reminder->remindLabel() }}</small></td>
+                                    <td>{{ trim(($reminder->user->name ?? '') . ' ' . ($reminder->user->surname ?? '')) }}</td>
+                                    <td>
+                                        @if ($reminder->isDone())
+                                            <span class="badge bg-success">Done</span>
+                                        @elseif ($daysLeft < 0)
+                                            <span class="badge bg-danger">Overdue {{ abs($daysLeft) }}d</span>
+                                        @elseif ($daysLeft === 0)
+                                            <span class="badge bg-warning">Due today</span>
+                                        @else
+                                            <span class="badge bg-info">Due in {{ $daysLeft }}d</span>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="6" class="text-center text-muted" style="padding:15px;">No reminders yet. Use Add / Manage Reminders to set a contract, follow-up or checks reminder.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
                 <div class="row">
                     <div class="col-md-12">
                         <div class="btn-group pull-right mt-10" >
@@ -243,4 +289,6 @@
         <!-- /.col-md-9 -->
     </div>
    
+
+    @livewire('applications.candidate-extras', key('show-candidate-extras'))
 </div>

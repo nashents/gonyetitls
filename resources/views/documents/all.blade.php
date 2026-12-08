@@ -38,7 +38,8 @@
                             <!-- /.row -->
                         </div>
 
-                        @livewire('documents.all', ['id' => $id,'category' =>'department'])
+                        {{-- Same screen as every module's Documents tab (renew, history, reminders, copy list). --}}
+                        @livewire('documents.index', ['id' => (int) $id, 'category' => 'department'])
 
                     </div>
 

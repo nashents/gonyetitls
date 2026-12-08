@@ -2,18 +2,20 @@
     {{-- <blockquote class="blockquote-reverse mt-20"> --}}
         @if (Auth::user()->employee)
         @if ($trip->authorization == "approved")
-        <a href="" data-toggle="modal" data-target="#breakdownModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Incident</a>
+        <a href="" data-toggle="modal" data-target="#breakdownModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i> Report Incident/Defect</a>
         @endif
         <br>
         <br>
         @endif
         {{-- <x-loading/> --}}
         <table id="breakdownsTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
-            <caption>Incidents Table</caption>
+            <caption>Incident/Defect Reports</caption>
             <thead >
                 <th class="th-sm">AddedBy
                 </th>
-                <th class="th-sm">Incident#
+                <th class="th-sm">Report#
+                </th>
+                <th class="th-sm">Category
                 </th>
                 <th class="th-sm">Transporter
                 </th>
@@ -48,13 +50,14 @@
                     <small><strong>AddedBy: </strong>{{ date('d M, Y', strtotime($breakdown->created_at)) }}</small>
                 </td>
                 <td>{{$breakdown->breakdown_number}}</td>
+                <td>{{$breakdown->category}}</td>
                 <td>{{$breakdown->transporter ? $breakdown->transporter->name : ""}}</td>
                 <td>
                     @if ($breakdown->horse)
                         {{$breakdown->horse ? $breakdown->horse->registration_number : ""}} {{$breakdown->horse->horse_make ? $breakdown->horse->horse_make->name : ""}} {{$breakdown->horse->horse_model ? $breakdown->horse->horse_model->name : ""}}        
                     @endif
                 </td>
-                <td>{{$breakdown->driver->employee ? $breakdown->driver->employee->name : ""}} {{$breakdown->driver->employee ? $breakdown->driver->employee->surname : ""}}</td>
+                <td>{{$breakdown->driver?->employee?->name}} {{$breakdown->driver?->employee?->surname}}</td>
                 <td>
                     @foreach ($breakdown->trailers as $trailer)
                             {{ $trailer->registration_number }} {{ $trailer->make }} {{ $trailer->model }} <br>  
@@ -63,7 +66,7 @@
                 <td>{{$breakdown->date}}</td>
                 <td>{{$breakdown->location}}</td>
                 <td>{{$breakdown->description}}</td>      
-                <td><span class="badge bg-{{$breakdown->status == 1 ? "warning" : "success"}}">{{$breakdown->status == 1 ? "Open" : "Closed"}}</span></td>      
+                <td><span class="badge bg-{{ $breakdown->status_badge }}">{{ $breakdown->status_label }}</span>@if ($breakdown->booking)<br><small>{{ $breakdown->booking->booking_number }}</small>@endif</td>      
                 @if (Auth::user()->category == "employee" || Auth::user()->category == "employee" || Auth::user()->category == "admin")
                 <td class="w-10 line-height-35 table-dropdown">
                     <div class="dropdown">
@@ -86,9 +89,9 @@
             </tr>
             @empty
             <tr>
-                <td colspan="10">
+                <td colspan="12">
                     <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                        No Incidents Recorded ....
+                        No Incident/Defect Reports Recorded ....
                     </div>
                    
                 </td>
@@ -191,7 +194,7 @@
         <div class="modal-dialog mw-100 w-50" role="breakdown">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Incident <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Report Incident/Defect <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
@@ -213,6 +216,37 @@
                                     
                             </select>
                         @error('trip_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Category<span class="required" style="color: red">*</span></label>
+                                <select class="form-control" wire:model.defer="category" required>
+                                    @foreach (\App\Models\Breakdown::CATEGORIES as $cat)
+                                        <option value="{{ $cat }}">{{ $cat }}</option>
+                                    @endforeach
+                                </select>
+                                @error('category') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Problem Category</label>
+                                <select class="form-control" wire:model.defer="problem_category_id">
+                                    <option value="">Select Problem Category</option>
+                                    @foreach ($problem_categories as $pc)
+                                        <option value="{{ $pc->id }}">{{ $pc->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Mileage</label>
+                                <input type="number" step="any" min="0" class="form-control" wire:model.defer="mileage" placeholder="Horse mileage">
+                                @error('mileage') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6">
@@ -252,7 +286,7 @@
         <div class="modal-dialog mw-100 w-50" role="breakdown">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Incident Details <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Incident/Defect Report <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
@@ -274,6 +308,37 @@
                                     
                             </select>
                         @error('trip_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Category<span class="required" style="color: red">*</span></label>
+                                <select class="form-control" wire:model.defer="category" required>
+                                    @foreach (\App\Models\Breakdown::CATEGORIES as $cat)
+                                        <option value="{{ $cat }}">{{ $cat }}</option>
+                                    @endforeach
+                                </select>
+                                @error('category') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Problem Category</label>
+                                <select class="form-control" wire:model.defer="problem_category_id">
+                                    <option value="">Select Problem Category</option>
+                                    @foreach ($problem_categories as $pc)
+                                        <option value="{{ $pc->id }}">{{ $pc->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Mileage</label>
+                                <input type="number" step="any" min="0" class="form-control" wire:model.defer="mileage" placeholder="Horse mileage">
+                                @error('mileage') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6">

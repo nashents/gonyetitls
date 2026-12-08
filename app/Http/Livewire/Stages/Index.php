@@ -28,14 +28,27 @@ class Index extends Component
         $this->validateOnly($value);
     }
     private function resetInputFields(){
+        $this->stage_id = null;
         $this->name = "";
-        $this->status = "";
+        $this->status = 1;
         $this->description = "";
-      
+        $this->resetErrorBag();
     }
-    protected $rules = [
-        'name' => 'required|unique:stages,name,NULL,id,deleted_at,NULL|string|min:2',
-    ];
+
+    protected function rules()
+    {
+        // Unique among live rows, ignoring the record being edited.
+        $ignore = $this->stage_id ?: 'NULL';
+
+        return [
+            'name' => "required|string|min:2|unique:" . (new Stage)->getTable() . ",name,{$ignore},id,deleted_at,NULL",
+        ];
+    }
+
+    public function create(){
+        $this->resetInputFields();
+        $this->dispatchBrowserEvent('show-stageModal');
+    }
 
     public function store(){
       
@@ -60,7 +73,7 @@ class Index extends Component
 
     public function edit($id){
 
-    $stage = stage::find($id);
+    $stage = Stage::find($id);
     $this->name = $stage->name;
     $this->description = $stage->description;
     $this->status = $stage->status;
@@ -73,7 +86,9 @@ class Index extends Component
     public function update()
     {
         if ($this->stage_id) {
-       
+
+            $this->validate();
+
 
             $stage = Stage::find($this->stage_id);
             $stage->name = $this->name;
@@ -96,15 +111,17 @@ class Index extends Component
        public function delete($id){
 
         $stage = Stage::find($id);
+        if (!$stage) return;
         $this->stage_id = $stage->id;
+        $this->name = $stage->name;
         $this->dispatchBrowserEvent('show-stageDeleteModal');
 
     }
     public function destroy(){
 
-        $stage = Stage::find($this->stage_id);
-        $stage->delete();
+        Stage::find($this->stage_id)?->delete();
         $this->dispatchBrowserEvent('hide-stageDeleteModal');
+        $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
                 'message'=>"Recruitment Stage Deleted Successfully!!"

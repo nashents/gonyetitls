@@ -43,6 +43,7 @@ class Index extends Component
     use WithFileUploads;
 
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
     use \App\Http\Livewire\Concerns\FiltersAuthStatus;
     protected $paginationTheme = 'bootstrap';
     public $search;
@@ -1298,8 +1299,14 @@ class Index extends Component
         ->with(['vendor', 'booking', 'purchase_products', 'purchase_products.product', 'sageMapping'])
         ->where('department', $this->department);
 
-        // Date filter
-        if (!empty($this->from) && !empty($this->to)) {
+        $drillDown = $this->dashboardMetricActive(Purchase::class);
+
+        // Date filter (a dashboard drill-down shows the metric's orders over all dates)
+        if ($drillDown) {
+
+            $this->applyDashboardMetric($query);
+
+        } elseif (!empty($this->from) && !empty($this->to)) {
 
             $query->whereBetween($this->purchase_filter, [$this->from, $this->to]);
 
@@ -1331,7 +1338,9 @@ class Index extends Component
             });
         }
 
-        $this->applyAuthStatus($query);
+        if (!$drillDown) {
+            $this->applyAuthStatus($query);
+        }
 
         $purchases = $query
             ->orderBy($this->purchase_filter, 'desc')

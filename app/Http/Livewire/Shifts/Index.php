@@ -66,6 +66,7 @@ class Index extends Component
 {
 
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
     use \App\Http\Livewire\Concerns\FiltersAuthStatus;
     use WithFileUploads;
     use \App\Http\Livewire\Concerns\ValidatesUniqueReference;
@@ -2652,6 +2653,11 @@ class Index extends Component
             'fuel',
        ]);
 
+        // Dashboard drill-down: exactly the metric's shifts (search still narrows)
+        $drillDown = $this->dashboardMetricActive(Shift::class);
+        $this->applyDashboardMetric($baseQuery);
+
+        if (!$drillDown) {
         /**
          * 1) Date filtering: range if from/to, else default current month/year
          */
@@ -2706,6 +2712,7 @@ class Index extends Component
         ->when(filled($this->filter_offloading_point_id), fn (Builder $q) =>
             $q->whereHas('trips', fn (Builder $t) => $t->where('offloading_point_id', $this->filter_offloading_point_id))
         );
+        } // end normal list filters
 
         /**
          * 3) Search filtering (free text)
@@ -2741,7 +2748,9 @@ class Index extends Component
             });
         });
 
-        $this->applyAuthStatus($baseQuery);
+        if (!$drillDown) {
+            $this->applyAuthStatus($baseQuery);
+        }
 
         return view('livewire.shifts.index', [
             'shifts' => $baseQuery

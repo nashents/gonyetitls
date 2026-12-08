@@ -185,7 +185,7 @@
                                         <div class="row">
                                             <center>
                                                 @if ($fitness->closed == 0)
-                                                    <a href="#" wire:click="edit({{ $fitness->id }})"  class="btn btn-success border-primary btn-rounded btn-wide"><i class="fa fa-edit"></i>Edit</a>
+                                                    @if($fitness->document_id)<a href="#" wire:click="edit({{ $fitness->id }})" class="btn btn-default btn-rounded btn-wide" title="Set from a document: update it on the document"><i class="fa fa-lock"></i> Edit on document</a>@else<a href="#" wire:click="edit({{ $fitness->id }})"  class="btn btn-success border-primary btn-rounded btn-wide"><i class="fa fa-edit"></i>Edit</a>@endif
                                                     <a href="#" wire:click="close({{ $fitness->id }})"  class="btn btn-danger border-primary btn-rounded btn-wide"><i class="fa fa-remove"></i>Close</a>
                                                     @php
                                                         $expired = Carbon\Carbon::parse($fitness->expires_at)->lessThanOrEqualTo(now());

@@ -101,6 +101,44 @@ class RecruitmentCandidate extends Model implements Auditable
         return $this->hasMany(RecruitmentDecision::class, 'candidate_id')->latest('decided_at');
     }
 
+    public function reminders()
+    {
+        return $this->hasMany(RecruitmentReminder::class, 'candidate_id');
+    }
+
+    /** The overall management decision: one per candidate (latest row wins). */
+    public function latestDecision(): ?RecruitmentDecision
+    {
+        return $this->relationLoaded('decisions')
+            ? $this->decisions->sortByDesc('id')->first()
+            : $this->decisions()->reorder()->orderByDesc('id')->first();
+    }
+
+    /** Plain average of the interview scores that have a % entered, or null if none. */
+    public function averageInterviewScore(): ?float
+    {
+        $values = $this->scores
+            ->pluck('score_percent')
+            ->filter(fn ($v) => $v !== null && $v !== '')
+            ->map(fn ($v) => (float) $v);
+
+        return $values->isEmpty() ? null : round($values->avg(), 2);
+    }
+
+    /** Average a candidate needs before the Management Decision unlocks (HR Config). */
+    public function interviewPassScore(): float
+    {
+        $company = $this->company ?? \Illuminate\Support\Facades\Auth::user()?->employee?->company;
+        $score = $company?->recruitment_pass_score;
+        return $score === null ? 75.0 : (float) $score;
+    }
+
+    public function passesInterviews(): bool
+    {
+        $avg = $this->averageInterviewScore();
+        return $avg !== null && $avg >= $this->interviewPassScore();
+    }
+
     // handy accessor
     public function getFullNameAttribute(): string
     {

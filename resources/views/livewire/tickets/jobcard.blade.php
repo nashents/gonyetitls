@@ -94,7 +94,7 @@
           <div class="k">Driver</div><div class="v" data-field="driver.name">{{$booking->employee ? $booking->employee->name : ""}} {{$booking->employee ? $booking->employee->surname : ""}}</div>
           <div class="k">Driver Phone</div><div class="v" data-field="driver.phone">{{$booking->employee ? $booking->employee->phonenumber : ""}}</div>
           <div class="k">Reported At</div><div class="v" data-field="reported.at"></div>
-          <div class="k">Breakdown Ref</div><div class="v" data-field="breakdown.ref"></div>
+          <div class="k">Incident/Defect Ref</div><div class="v" data-field="breakdown.ref"></div>
         </div>
       </div>
 

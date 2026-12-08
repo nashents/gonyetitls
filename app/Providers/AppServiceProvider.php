@@ -119,5 +119,6 @@ class AppServiceProvider extends ServiceProvider
         DispatchItem::observe(DispatchItemObserver::class);
         Trip::observe(TripObserver::class);
         \App\Models\ShipmentLeg::observe(\App\Observers\ShipmentLegObserver::class);
+        \App\Models\Document::observe(\App\Observers\DocumentObserver::class);
     }
 }

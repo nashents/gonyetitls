@@ -47,6 +47,7 @@ use App\Models\Vehicle;
 use App\Models\Vendor;
 use App\Models\WasteCollection;
 use App\Models\WasteDisposal;
+use App\Services\DocumentReminderService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
@@ -56,7 +57,7 @@ use Livewire\WithPagination;
 
 class Index extends Component
 {
-    use WithFileUploads, WithPagination;
+    use WithFileUploads, WithPagination, \App\Http\Livewire\Concerns\ManagesReminderCopies;
 
     protected $paginationTheme = 'bootstrap';
 
@@ -165,11 +166,26 @@ class Index extends Component
 
     public $title;
     public $expires_at;
+    /** "Does this document expire?" - the expiry date (and its reminder) only when ticked. */
+    public $has_expiry = false;
     public $file;
     public $filename;
     public $rand;
 
     public bool $expiredDocumentsOnly = false;
+
+    /** Also list versions that were replaced by a renewal. */
+    public bool $showReplaced = false;
+
+    // Renewal of an existing document (the old one stays as it is).
+    public $renew_document_id;
+    public $renew_title;
+    public $renew_expires_at;
+    public $renew_file;
+
+    /** Version trail shown in the history modal. */
+    public $historyDocuments = [];
+    public $historyTitle;
 
     protected $queryString = [
         'expiredDocumentsOnly' => ['as' => 'expired_documents', 'except' => false],
@@ -180,7 +196,7 @@ class Index extends Component
         return [
             'title' => 'required|string|max:255',
             'file' => $this->document_id ? 'nullable|file|max:10240' : 'required|file|max:10240',
-            'expires_at' => 'nullable|date',
+            'expires_at' => $this->has_expiry ? 'required|date' : 'nullable',
             'folder_id' => 'nullable|integer',
         ];
     }
@@ -262,7 +278,13 @@ class Index extends Component
 
     private function baseDocumentsQuery(): Builder
     {
-        $query = Document::query()->with(['user', 'latestMovement.fromUser', 'latestMovement.toUser']);
+        $query = Document::query()->with(['user', 'latestMovement.fromUser', 'latestMovement.toUser', 'renewedBy']);
+
+        // Replaced versions live in the document's history, not the list
+        // (the expired list in particular: a renewed document needs no action).
+        if (!$this->showReplaced || $this->category === 'all') {
+            $query->whereNull('renewed_by_id');
+        }
 
         if ($this->category !== 'all') {
             $map = $this->categoryMap()[$this->category] ?? null;
@@ -289,28 +311,8 @@ class Index extends Component
 
     private function applyDocumentVisibility($query)
     {
-        $user = Auth::user();
-
-        $roleNames = $user->roles->pluck('name')->toArray();
-
-        if (in_array('Super Admin', $roleNames) || in_array('Admin', $roleNames)) {
-            return $query;
-        }
-
-        $departmentNames = optional($user->employee)->departments
-            ? $user->employee->departments->pluck('name')->toArray()
-            : [];
-
-        $isHR = in_array('Human Resource', $departmentNames);
-
-        if ($isHR) {
-            return $query;
-        }
-
-        return $query->where(function ($q) use ($user) {
-            $q->where('category', '!=', 'employee')
-            ->orWhere('employee_id', optional($user->employee)->id);
-        });
+        // Shared with the dashboard's "Expired documents" count
+        return $query->listVisibleTo(Auth::user());
     }
 
     private function refreshDocuments(): void
@@ -332,7 +334,65 @@ class Index extends Component
         $this->file = null;
         $this->filename = '';
         $this->expires_at = '';
+        $this->has_expiry = false;
+        $this->resetCopySelection();
         $this->rand = rand();
+    }
+
+    /** Expiry to save: none unless "Does this document expire?" is ticked. */
+    private function expiryToSave(): ?string
+    {
+        return $this->has_expiry && $this->expires_at ? Carbon::parse($this->expires_at)->toDateTimeString() : null;
+    }
+
+    /** Copy-list choice goes on the document's reminder (made by DocumentObserver on save). */
+    private function applyDocumentCopySelection(Document $document): void
+    {
+        $reminder = app(DocumentReminderService::class)->reminderFor($document);
+        if ($reminder) {
+            $this->applyCopySelection($reminder);
+        }
+    }
+
+    public function updatedHasExpiry($value): void
+    {
+        if (!$value) {
+            $this->expires_at = '';
+            $this->resetErrorBag('expires_at');
+        }
+    }
+
+    /**
+     * Applications: picking a folder names the document "<Folder> - <Candidate>"
+     * when the title is blank or still an earlier suggestion, and the Contract
+     * folder pre-fills the expiry from the onboarded employee's contract end
+     * date (the expiry makes the usual document reminder).
+     */
+    public function updatedFolderId($folderId): void
+    {
+        if ($this->category !== 'application' || !$folderId || $this->document_id) {
+            return;
+        }
+
+        $folder = Folder::find($folderId);
+        $candidate = $this->application?->recruitment_candidate;
+        if (!$folder || !$candidate) {
+            return;
+        }
+
+        $name = trim($candidate->first_name . ' ' . $candidate->last_name);
+        $previousSuggestion = str_ends_with((string) $this->title, ' - ' . $name);
+        if (blank($this->title) || $previousSuggestion) {
+            $this->title = $folder->title . ' - ' . $name;
+        }
+
+        if (strcasecmp(trim($folder->title), 'Contract') === 0 && !$this->has_expiry) {
+            $endDate = $candidate->employee?->end_date;
+            if ($endDate) {
+                $this->has_expiry = true;
+                $this->expires_at = Carbon::parse($endDate)->toDateString();
+            }
+        }
     }
 
     public function setFolder($id): void
@@ -394,7 +454,8 @@ class Index extends Component
         }
 
         if ($this->folder) {
-            $this->folder->documents()->delete();
+            // One by one so each document's reminder goes too (DocumentObserver).
+            $this->folder->documents()->get()->each->delete();
             $this->folder->delete();
         }
 
@@ -518,12 +579,13 @@ class Index extends Component
 
         $document->title = $this->title;
         $document->filename = $fileNameToStore;
-        $document->expires_at = $this->expires_at ? Carbon::parse($this->expires_at)->toDateTimeString() : null;
-        $document->status = $this->calculateStatus($this->expires_at);
+        $document->expires_at = $this->expiryToSave();
+        $document->status = $this->calculateStatus($document->expires_at);
         $document->category = $this->category;
         $document->folder_id = $this->folder_id ?: null;
         $document->user_id = Auth::id();
         $document->save();
+        $this->applyDocumentCopySelection($document);
 
         $this->dispatchBrowserEvent('hide-documentModal');
         $this->resetInputFields();
@@ -550,6 +612,12 @@ class Index extends Component
         $this->title = $document->title;
         $this->filename = $document->filename;
         $this->expires_at = $document->expires_at ? Carbon::parse($document->expires_at)->format('Y-m-d') : null;
+        $this->has_expiry = filled($this->expires_at);
+
+        $this->resetCopySelection();
+        if ($reminder = app(DocumentReminderService::class)->reminderFor($document)) {
+            $this->loadCopySelection($reminder);
+        }
 
         foreach ($this->categoryMap() as $map) {
             $column = $map['column'];
@@ -588,9 +656,10 @@ class Index extends Component
                 }
             }
 
-            $document->expires_at = $this->expires_at ? Carbon::parse($this->expires_at)->toDateTimeString() : null;
-            $document->status = $this->calculateStatus($this->expires_at);
+            $document->expires_at = $this->expiryToSave();
+            $document->status = $this->calculateStatus($document->expires_at);
             $document->update();
+            $this->applyDocumentCopySelection($document);
 
             $this->dispatchBrowserEvent('hide-documentEditModal');
             $this->resetInputFields();
@@ -608,14 +677,144 @@ class Index extends Component
         }
     }
 
-    private function storeUploadedFile(): string
+    public function updatedShowReplaced(): void
     {
-        $fileNameWithExt = $this->file->getClientOriginalName();
+        $this->resetPage();
+    }
+
+    /** Open the renewal form for a document (upload the renewed copy + new expiry). */
+    public function renew($id): void
+    {
+        $document = Document::find($id);
+
+        if (!$document) {
+            return;
+        }
+
+        if ($document->renewed_by_id) {
+            $this->dispatchBrowserEvent('alert', [
+                'type' => 'error',
+                'message' => 'This document has already been renewed. Open its history to see the current version.',
+            ]);
+            return;
+        }
+
+        $this->resetValidation();
+        $this->renew_document_id = $document->id;
+        $this->renew_title = $document->title;
+        $this->renew_expires_at = '';
+        $this->renew_file = null;
+        $this->rand = rand();
+
+        // Start from the old version's copy list; it can be changed here.
+        $this->resetCopySelection();
+        if ($reminder = app(DocumentReminderService::class)->reminderFor($document)) {
+            $this->loadCopySelection($reminder);
+        }
+
+        $this->dispatchBrowserEvent('show-documentRenewModal');
+    }
+
+    public function storeRenewal(): void
+    {
+        $this->validate([
+            'renew_title' => 'required|string|max:255',
+            'renew_file' => 'required|file|max:10240',
+            'renew_expires_at' => 'required|date',
+        ], [], [
+            'renew_title' => 'title',
+            'renew_file' => 'renewed document',
+            'renew_expires_at' => 'new expiry date',
+        ]);
+
+        $old = Document::find($this->renew_document_id);
+
+        if (!$old) {
+            return;
+        }
+
+        try {
+            $new = app(DocumentReminderService::class)->renew(
+                $old,
+                $this->renew_title,
+                $this->storeUploadedFile($this->renew_file),
+                $this->renew_expires_at
+            );
+            $this->applyDocumentCopySelection($new);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            $this->dispatchBrowserEvent('alert', [
+                'type' => 'error',
+                'message' => collect($e->errors())->flatten()->first(),
+            ]);
+            return;
+        }
+
+        $this->renew_document_id = null;
+        $this->renew_title = '';
+        $this->renew_expires_at = '';
+        $this->renew_file = null;
+        $this->resetCopySelection();
+        $this->rand = rand();
+
+        $this->dispatchBrowserEvent('hide-documentRenewModal');
+        $this->dispatchBrowserEvent('alert', [
+            'type' => 'success',
+            'message' => 'Document renewed. The previous version is kept in its history and a reminder is set for the new expiry date.',
+        ]);
+    }
+
+    /** Every version of the document, oldest first. */
+    public function showHistory($id): void
+    {
+        $document = Document::withTrashed()->find($id);
+
+        if (!$document) {
+            return;
+        }
+
+        $trail = app(DocumentReminderService::class)->trail($document);
+        $this->historyTitle = optional($trail->last())->title ?: $document->title;
+        $this->historyDocuments = $trail->values()->map(function (Document $doc, $i) {
+            $expiry = $doc->expires_at ? Carbon::parse($doc->expires_at) : null;
+            $expired = $expiry && $expiry->copy()->endOfDay()->isPast();
+
+            if ($doc->trashed()) {
+                $state = ['Deleted', 'secondary'];
+            } elseif ($doc->renewed_by_id) {
+                $state = ['Replaced' . ($doc->renewed_at ? ' ' . Carbon::parse($doc->renewed_at)->format('d M Y') : ''), 'default'];
+            } elseif ($expired) {
+                $state = ['Expired', 'danger'];
+            } else {
+                $state = ['Current', 'success'];
+            }
+
+            return [
+                'id' => $doc->id,
+                'version' => $i + 1,
+                'title' => $doc->title,
+                'filename' => $doc->filename,
+                'url' => $doc->filename && !$doc->trashed() ? asset('myfiles/documents/' . $doc->filename) : null,
+                'uploaded_at' => optional($doc->created_at)->format('d M Y'),
+                'uploaded_by' => $doc->user ? trim($doc->user->name . ' ' . $doc->user->surname) : 'N/A',
+                'expires_at' => $expiry ? $expiry->format('d M Y') : 'No expiry',
+                'expired' => $expired,
+                'state' => $state[0],
+                'state_class' => $state[1],
+            ];
+        })->all();
+
+        $this->dispatchBrowserEvent('show-documentHistoryModal');
+    }
+
+    private function storeUploadedFile($file = null): string
+    {
+        $file = $file ?: $this->file;
+        $fileNameWithExt = $file->getClientOriginalName();
         $filename = pathinfo($fileNameWithExt, PATHINFO_FILENAME);
-        $extension = $this->file->getClientOriginalExtension();
+        $extension = $file->getClientOriginalExtension();
         $fileNameToStore = $filename . '_' . time() . '.' . $extension;
 
-        $this->file->storeAs('/documents', $fileNameToStore, 'my_files');
+        $file->storeAs('/documents', $fileNameToStore, 'my_files');
 
         return $fileNameToStore;
     }
@@ -645,6 +844,8 @@ class Index extends Component
         return view('livewire.documents.index', [
             'documents' => $this->documents,
             'folders' => $this->folders,
+            'copyList' => $this->copyList(),
+            'copyEmployees' => $this->copyEmployeeOptions(),
         ]);
     }
 }

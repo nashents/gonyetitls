@@ -209,6 +209,7 @@
                                 <br>
                                 @endif
 
+                            @include('partials.dashboard-drilldown')
                                 <table  class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
                                         <tr>

@@ -46,6 +46,7 @@ class Index extends Component
 
     use WithFileUploads;
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
     use \App\Http\Livewire\Concerns\FiltersAuthStatus;
     protected $paginationTheme = 'bootstrap';
     public $search;
@@ -1984,7 +1985,13 @@ class Index extends Component
                         ->where('department',$this->department);
 
             // Same date / search / auth status filters the export applies
-            DispatchesExport::applyFilters($base, $this->exportFilters());
+            if ($this->dashboardMetricActive(Dispatch::class)) {
+                // Dashboard drill-down: exactly the metric's dispatches, any date (search still narrows)
+                $this->applyDashboardMetric($base);
+                DispatchesExport::applyFilters($base, ['from' => '1900-01-01', 'to' => '2999-12-31', 'search' => $this->search]);
+            } else {
+                DispatchesExport::applyFilters($base, $this->exportFilters());
+            }
 
             $dispatches = $base
                 ->orderByDesc($this->dispatch_filter)

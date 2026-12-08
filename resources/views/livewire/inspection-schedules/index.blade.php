@@ -79,6 +79,7 @@
                                     </div>
                                 </div>
                             @endif
+                            @include('partials.dashboard-drilldown')
                             <table class="table table-striped table-bordered table-sm" cellspacing="0" width="100%" style="margin-top:10px">
                                 <thead>
                                     <tr>

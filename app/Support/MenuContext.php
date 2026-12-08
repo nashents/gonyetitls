@@ -74,6 +74,8 @@ class MenuContext
             'companyIsFreightForwarder' => (bool) ($company?->hasCompanyType('Freight Forwarding & Clearing') ?? false),
             'companyIsFreightOnly'      => (bool) ($company?->isFreightForwarderOnly() ?? false),
             'isNotDriver'   => !($employee?->driver),
+            // Same test as isNotDriver, positive form (e.g. Trips > My Trips)
+            'isEmployeeDriver' => (bool) ($employee?->driver),
             'hasTrackingIntegration'   => IntegrationGate::activeForCompanyType('tracking', $companyId),
             'hasEzyTrackIntegration'   => IntegrationGate::activeForCompany('ezytrack', $companyId),
             'hasFanTrackerIntegration' => IntegrationGate::activeForCompany('fantracker', $companyId),

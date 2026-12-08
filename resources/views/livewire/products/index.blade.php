@@ -41,6 +41,7 @@
                                 Average Lead Time(ALT): is the days difference from purchase order submission to the supplier to the receiving of items in store. <br>
                                 Total Value: is the average cost of the items in store across multiple currency converted to the base currency.
                             </small>
+                            @include('partials.dashboard-drilldown')
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
@@ -94,13 +95,29 @@
                                     </td>
                                     <td>{{$product->product_number}}</td>
                                     <td>{{$product->identification_number}}</td>
-                                    <td>
-                                        @if ($department == "tyre")
-                                            {{$product->tyres->where('status',1)->count()}}
-                                        @elseif($department == "inventory")
-                                            {{$product->inventories->where('status',1)->where('qty','>',0)->where('balance','>',0)->sum('balance')}}
-                                        @elseif($department == "asset")
-                                            {{$product->assets->where('status',1)->where('qty','>',0)->where('balance','>',0)->sum('balance')}}
+                                    <td style="white-space:nowrap;">
+                                        @php
+                                            // On hand = what is physically in stores (pending dispatches only
+                                            // take stock down once approved). On hold = qty on dispatches still
+                                            // waiting for approval. Available = what can still be dispatched.
+                                            if ($department == "tyre") {
+                                                $onHand = (float) ($product->tyres_in_stock ?? 0);
+                                                $onHold = (float) ($product->tyres_on_hold ?? 0);
+                                            } elseif (in_array($department, ['inventory', 'asset'])) {
+                                                $rows = $department == "inventory" ? $product->inventories : $product->assets;
+                                                $onHand = (float) $rows->sum('balance');
+                                                $onHold = (float) $rows->sum(fn ($r) => min((float) $r->balance, (float) $r->reserved_qty));
+                                            } else {
+                                                $onHand = $onHold = 0;
+                                            }
+                                            $fmtQty = fn ($v) => rtrim(rtrim(number_format($v, 2), '0'), '.');
+                                        @endphp
+                                        @if (in_array($department, ['tyre', 'inventory', 'asset']))
+                                            <span title="Physically in stores">On hand: <strong>{{ $fmtQty($onHand) }}</strong></span>
+                                            @if ($onHold > 0)
+                                                <br><span class="badge bg-warning" title="On dispatches still waiting for approval. Still in stores, but already promised.">On hold: {{ $fmtQty($onHold) }} (pending dispatches)</span>
+                                                <br><span title="On hand minus on hold: what can still be dispatched">Available: <strong>{{ $fmtQty(max(0, $onHand - $onHold)) }}</strong></span>
+                                            @endif
                                         @endif
                                     </td>
                                     <td>{{$product->unit_of_measure}}</td>

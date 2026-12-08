@@ -32,7 +32,7 @@ WithCustomStartCell
     */
     public function query()
     {
-        return Fitness::query()->where('closed',false)->where('status',true)->where('user_id', Auth::user()->id);
+        return Fitness::query()->where('closed',false)->where('status',true)->visibleTo(Auth::user());
     }
     public function map($fitness): array{
         

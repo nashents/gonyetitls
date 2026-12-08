@@ -83,7 +83,11 @@
                                     @endunless
                                     <li><a href="{{ route('trailers.index') }}"><i class="fa fa-plus-square-o"></i>Trailer</a></li>
                                     <li><a href="{{ route('shifts.index') }}"><i class="fa fa-plus-square-o"></i>Shift</a></li>
+                                    @if (\App\Support\DriverRestrictions::isRestrictedDriver(Auth::user()))
+                                    <li><a href="{{ route('trip_captures.index') }}"><i class="fa fa-plus-square-o"></i>Capture Trip</a></li>
+                                    @else
                                     <li><a href="{{ route('trips.create') }}"><i class="fa fa-plus-square-o"></i>Trip</a></li>
+                                    @endif
                                     <li><a href="{{ route('vehicles.create') }}"><i class="fa fa-plus-square-o"></i>Vehicle</a></li>
                                 @endif
 
@@ -299,7 +303,7 @@
                                 @endif
                             </a>
 
-                           @php $useTall = (($reminders?->count() + $expired_reminders?->count() + $mileage_reminders?->count() + min(($freight_reminders ?? collect())->count(), 15) + ($document_handovers ?? collect())->count() + ($trip_location_alerts ?? collect())->count() + min(($maintenance_reminders ?? collect())->count(), 15)) > 10); @endphp
+                           @php $useTall = (($reminders?->count() + $expired_reminders?->count() + $mileage_reminders?->count() + min(($freight_reminders ?? collect())->count(), 15) + ($document_handovers ?? collect())->count() + ($trip_location_alerts ?? collect())->count() + min(($maintenance_reminders ?? collect())->count(), 15) + min(($recruitment_reminders ?? collect())->count(), 15)) > 10); @endphp
 
                             <ul class="dropdown-menu" style="{{ $useTall ? "overflow-x:auto; height:400px;" : "" }}">
                                 <li style="margin: 10px">
@@ -323,6 +327,25 @@
                                     @endforeach
                                     @if ($maintenance_reminders->count() > 15)
                                         <li><a href="{{ route('maintenance_schedules.index') }}"><small>+ {{ $maintenance_reminders->count() - 15 }} more maintenance items &rarr;</small></a></li>
+                                    @endif
+                                @endif
+
+                                @if (isset($recruitment_reminders) && $recruitment_reminders->count() > 0)
+                                    <div class="clearfix"></div>
+                                    <li role="separator" class="divider"></li>
+                                    <li><a href="{{ route('recruitment-reminders.index') }}"><strong style="color:gray">Recruitment Reminders ({{ $recruitment_reminders->filter(fn ($r) => $r->daysLeft() < 0)->count() }} overdue)</strong></a></li>
+                                    @foreach ($recruitment_reminders->take(15) as $rr)
+                                        @php $rrDays = $rr->daysLeft(); @endphp
+                                        <li>
+                                            <a href="{{ route('recruitment-reminders.index') }}">
+                                                <i class="fa fa-user-plus" style="color: {{ $rrDays < 0 ? '#c0392b' : ($rrDays === 0 ? '#d35400' : '#2980b9') }}"></i>
+                                                {{ $rr->title }}
+                                                <small class="text-muted">({{ $rrDays < 0 ? 'Overdue ' . abs($rrDays) . 'd' : ($rrDays === 0 ? 'Due today' : 'Due ' . $rr->due_at->format('d M')) }})</small>
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                    @if ($recruitment_reminders->count() > 15)
+                                        <li><a href="{{ route('recruitment-reminders.index') }}"><small>+ {{ $recruitment_reminders->count() - 15 }} more recruitment reminders &rarr;</small></a></li>
                                     @endif
                                 @endif
 

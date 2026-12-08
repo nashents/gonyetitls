@@ -10,6 +10,15 @@
 
                             <form wire:submit.prevent="store()" class="p-20" enctype="multipart/form-data">
                                 <h5 class="underline mt-30 mb-30">Create Workshop Booking</h5>
+                                @if ($incident_report)
+                                    <div class="alert alert-warning">
+                                        <i class="fa fa-wrench"></i> Booking in {{ strtolower($incident_report->category) }} report <strong>{{ $incident_report->breakdown_number }}</strong>
+                                        reported by {{ $incident_report->reporter_label }}
+                                        @if ($incident_report->date) on {{ \Carbon\Carbon::parse($incident_report->date)->format('d M Y H:i') }} @endif
+                                        @if ($incident_report->location) at {{ $incident_report->location }} @endif.
+                                        Saving this booking links it to the report and marks it as Booked In.
+                                    </div>
+                                @endif
                                 <div class="row">
                                     <div class="col-md-{{ $transaction_type == 'income' ? '4' : '6' }}">
                                         <label for="exampleInputEmail13">Transaction Type<span class="required" style="color: red">*</span></label>
@@ -134,10 +143,26 @@
                                        <select wire:model.debounce.300ms="service_type_id" class="form-control" required>
                                            <option value="">Select Job Type</option>
                                          @foreach ($service_types as $service_type)
-                                            <option value="{{$service_type->id}}">{{$service_type->name}}</option>
+                                            <option value="{{$service_type->id}}">{{$service_type->name}}{{ $service_type->inspection_services_count ? '' : ' (no checklist)' }}</option>
                                          @endforeach
                                        </select>
                                             @error('service_type_id') <span class="text-danger error">{{ $message }}</span>@enderror
+                                            @php
+                                                $selectedJobType = $service_type_id ? $service_types->firstWhere('id', $service_type_id) : null;
+                                            @endphp
+                                            @if ($selectedJobType)
+                                                @if ($selectedJobType->inspection_services_count)
+                                                    <small class="d-block" style="color: green">
+                                                        <i class="fa fa-check-square-o"></i> Checklist has {{ $selectedJobType->inspection_services_count }} item(s).
+                                                        <a href="{{ route('service_types.show', $selectedJobType->id) }}" target="_blank" style="color: blue; text-decoration: underline;">View / update checklist</a>
+                                                    </small>
+                                                @else
+                                                    <small class="d-block text-danger">
+                                                        <i class="fa fa-exclamation-triangle"></i> No checklist attached to this job type.
+                                                        <a href="{{ route('service_types.show', $selectedJobType->id) }}" target="_blank" style="color: blue; text-decoration: underline;">Add checklist items</a>, then click refresh.
+                                                    </small>
+                                                @endif
+                                            @endif
                                             <small><a href="{{ route('service_types.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Job Type</a></small> <a href="#" wire:click.prevent="refresh('service_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                         </div>
                                     </div>
@@ -255,11 +280,11 @@
                                     <!-- /.col-md-6 -->
                                 </div>
                                 <div class="form-group">
-                                    <label for="stops">Incident Report(s)</label>
+                                    <label for="stops">Incident/Defect Report <small class="text-muted">(open reports on the selected unit; booking one marks it Booked In)</small></label>
                                         <select class="form-control" wire:model.debounce.300ms="breakdown_id"  size="4">
-                                            <option value="" disabled>Select Incident </option>
+                                            <option value="">No report</option>
                                             @foreach ($breakdowns as $breakdown)
-                                                <option value="{{$breakdown->id}}">{{$breakdown->location}} {{$breakdown->date}}
+                                                <option value="{{$breakdown->id}}">{{ $breakdown->breakdown_number }} | {{ $breakdown->category }} | {{$breakdown->location}} {{$breakdown->date}}
                                                     @if ($breakdown->horse)
                                                         {{ $breakdown->horse->identifier_label }}                                                        
                                                     @elseif($breakdown->vehicle)    

@@ -44,6 +44,7 @@ class Index extends Component
 
     use WithFileUploads;
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
 
     use \App\Http\Livewire\Concerns\FiltersAuthStatus;
     protected $paginationTheme = 'bootstrap';
@@ -307,6 +308,7 @@ class Index extends Component
             'type'        => $this->type_filter,
             'po_status'   => $this->po_status_filter,
             'auth_status' => $this->auth_status,
+            'mine'        => $this->mine,
         ];
     }
 
@@ -553,8 +555,12 @@ class Index extends Component
     }
 
 
-    public function mount(){
+    /** My Requisitions (requisitions.mine): only the user's own requisitions. */
+    public $mine = false;
 
+    public function mount($mine = false){
+
+        $this->mine = (bool) $mine;
         $this->user = Auth::user();
         $this->employee = $this->user->employee;
       
@@ -1899,7 +1905,12 @@ class Index extends Component
 
     $base = Requisition::query()
         ->with(['employee', 'department', 'trip', 'currency', 'payments', 'purchase', 'purchase_orders'])
-        ->listFilter(Auth::user(), $this->listFilters());
+        // Dashboard drill-down: the metric's requisitions over all dates, search only
+        ->listFilter(Auth::user(), $this->dashboardMetricActive(Requisition::class)
+            ? ['search' => $this->search, 'all_dates' => true]
+            : $this->listFilters());
+
+    $this->applyDashboardMetric($base);
 
     return view('livewire.requisitions.index', [
         'requisitions' => $base->paginate(10),

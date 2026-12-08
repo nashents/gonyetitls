@@ -14,6 +14,20 @@
                         </div>
                         <div class="panel-body">
 
+                            @if (session('error'))
+                                <div class="alert alert-danger">{{ session('error') }}</div>
+                            @endif
+                            @if ($driver_capture_id)
+                                <div class="alert alert-info">
+                                    <i class="fa fa-truck"></i>
+                                    Creating this trip from driver capture <strong>{{ $driver_capture_ref }}</strong>.
+                                    The driver's details are filled in; add the rates, freight and anything else, then save.
+                                    The driver's POD files will be attached to the trip.
+                                    <a href="{{ route('trip_captures.index') }}">Back to Driver Captures</a>
+                                </div>
+                                @error('driver_capture_id') <div class="alert alert-danger">{{ $message }}</div> @enderror
+                            @endif
+
                             <form wire:submit.prevent="store()" class="p-20" enctype="multipart/form-data">
                                 <h6 class="underline mt-20 mb-20"><strong>Order Details</strong></h6>
                                 <div class="mb-10">

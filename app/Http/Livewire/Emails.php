@@ -102,18 +102,42 @@ class Emails extends Component
                 $this->employee = FALSE;
                 $this->driver = TRUE;
                 $this->branch = FALSE;
-            }elseif ($destination == "employees") {
-                $this->employees = Employee::all();
-            }elseif ($destination == "drivers") {
-                $this->drivers = Employee::all();
+            }else {
+                // All Employees / All Admin Employees / All Drivers: no picker
+                $this->department = FALSE;
+                $this->employee = FALSE;
+                $this->driver = FALSE;
+                $this->branch = FALSE;
             }
         }
     }
    
 
+    /**
+     * Unique email addresses of active employees for a group destination:
+     * employees = admin staff and drivers, admins = no Driver record,
+     * drivers = has a Driver record.
+     */
+    protected function groupRecipients(string $destination): array
+    {
+        return Employee::query()
+            ->activeStaff()
+            ->when($destination === 'admins', fn ($q) => $q->whereDoesntHave('driver'))
+            ->when($destination === 'drivers', fn ($q) => $q->whereHas('driver'))
+            ->whereNotNull('email')
+            ->where('email', '!=', '')
+            ->pluck('email')
+            ->map(fn ($address) => trim($address))
+            ->filter(fn ($address) => filter_var($address, FILTER_VALIDATE_EMAIL))
+            ->unique(fn ($address) => strtolower($address))
+            ->values()
+            ->all();
+    }
+
  public function send(){
 
-    if ($this->selectedDestination == "employees") {
+    // All Employees (admin + drivers) / All Admin Employees / All Drivers
+    if (in_array($this->selectedDestination, ['employees', 'admins', 'drivers'], true)) {
 
         $email = new Email;
         $email->user_id = Auth::user()->id;
@@ -147,62 +171,8 @@ class Emails extends Component
             'subject'=> $this->subject,
         );
 
-        foreach ($this->employees as $employee) {
-            if (!$employee->driver) {
-                if ((isset($employee->email) && $employee->email != Null && $employee->email != "")) {
-                    Mail::to($employee->email)->send(new SendEmails($data, $attachment));
-                }
-            }
-          
-        }
-  
-        $email->status = 1;
-        $email->update();
-
-        $this->dispatchBrowserEvent('hide-emailModal');
-        $this->resetInputFields();
-        $this->dispatchBrowserEvent('alert',[
-            'type'=>'success',
-            'message'=>"Email(s) Successfully Sent!!"
-        ]);
-
-    }elseif ($this->selectedDestination == "drivers") {
-        $email = new Email;
-        $email->user_id = Auth::user()->id;
-        $email->destination = $this->selectedDestination;
-        $email->subject = $this->subject;
-        $email->body = $this->body;
-        $email->save();
-
-        if(isset($this->file)){
-            $file = $this->file;
-            // get file with ext
-            $fileNameWithExt = $file->getClientOriginalName();
-            //get filename
-            $filename = pathinfo($fileNameWithExt, PATHINFO_FILENAME);
-            //get extention
-            $extention = $file->getClientOriginalExtension();
-            //file name to store
-            $fileNameToStore= $filename.'_'.time().'.'.$extention;
-            $file->storeAs('/attachments', $fileNameToStore, 'my_files');
-        }
-
-        $attachment = new Attachment;
-        $attachment->email_id = $email->id;
-        if (isset($fileNameToStore)) {
-            $attachment->filename = $fileNameToStore;
-        }
-        $attachment->save();
-
-        $data= array(
-            'body'=> $this->body,
-            'subject'=> $this->subject,
-        );
-
-        foreach ($this->drivers as $driver) {
-            if (isset($driver->employee->email) && $driver->employee->email != Null && $driver->employee->email != "") {
-                Mail::to($driver->employee->email)->send(new SendEmails($data, $attachment));
-            }
+        foreach ($this->groupRecipients($this->selectedDestination) as $address) {
+            Mail::to($address)->send(new SendEmails($data, $attachment));
         }
   
         $email->status = 1;

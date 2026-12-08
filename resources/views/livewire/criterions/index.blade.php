@@ -10,7 +10,7 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                <a href="" data-toggle="modal" data-target="#criterionModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Criterion</a>
+                                <a href="#" wire:click.prevent="create" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Criterion</a>
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
@@ -47,7 +47,7 @@
                                             </button>
                                             <ul class="dropdown-menu">
                                                 <li><a href="#"  wire:click="edit({{$criterion->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#criterionDeleteModal{{ $criterion->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#" wire:click.prevent="delete({{ $criterion->id }})" ><i class="fa fa-trash color-danger"></i> Delete</a></li>
                                             </ul>
                                         </div>
                                       
@@ -184,5 +184,21 @@
         </div>
     </div>
 
-</div>
 
+    <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="criterionDeleteModal" tabindex="-1" role="dialog" aria-labelledby="criterionDeleteLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-danger">
+                <div class="modal-body">
+                    <center><strong id="criterionDeleteLabel">Are you sure you want to delete the Recruitment Criterion "{{ $name }}"?</strong></center>
+                    <center><small>Records already captured on applications keep their values.</small></center>
+                </div>
+                <div class="modal-footer no-border">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
+                        <button type="button" class="btn bg-black btn-wide btn-rounded" wire:click="destroy" wire:loading.attr="disabled"><i class="fa fa-trash"></i>Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

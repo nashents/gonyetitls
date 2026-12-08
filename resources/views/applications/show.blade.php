@@ -63,6 +63,12 @@
     $(document).ready( function () {
         $('#applicationsTable').DataTable();
     } );
+    // Open the tab named in the link (e.g. #documents, #reminders from the Applications list).
+    $(function () {
+        if (window.location.hash) {
+            $('a[data-toggle="tab"][href="' + window.location.hash + '"]').tab('show');
+        }
+    });
     </script>
 
 @endsection

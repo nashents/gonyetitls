@@ -41,8 +41,8 @@
                                     <td>
                                         @if ($email->destination == "employee")
                                             {{ucfirst($email->employee ? $email->employee->email : "")}}
-                                        @else 
-                                            {{ucfirst($email->destination)}}
+                                        @else
+                                            {{ ['employees' => 'All Employees', 'admins' => 'All Admin Employees', 'drivers' => 'All Drivers'][$email->destination] ?? ucfirst($email->destination) }}
                                         @endif
                                         
                                     </td>
@@ -110,7 +110,8 @@
                           <label for="title">Send email to<span class="required" style="color: red">*</span></label>
                          <select class="form-control" wire:model.debounce.300ms="selectedDestination" required>
                          <option value="">Select Destination</option>
-                         <option value="employees">All Employees</option>
+                         <option value="employees">All Employees (Admin and Drivers)</option>
+                         <option value="admins">All Admin Employees</option>
                          <option value="drivers">All Drivers</option>
                          <option value="employee">Employee</option>
                          <option value="driver">Driver</option>

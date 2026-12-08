@@ -30,6 +30,7 @@ class Index extends Component
 {
     use WithFileUploads;
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
     use \App\Http\Livewire\Concerns\PullsFromSage;
     use \App\Http\Livewire\Concerns\FiltersStaff;
     use \App\Http\Livewire\Concerns\ManagesPositionDepartments;
@@ -328,7 +329,10 @@ class Index extends Component
         });
 }
 
-    if ($this->hasStaffFilters()) {
+    // Dashboard drill-down: exactly the metric's drivers (search still narrows)
+    if ($this->dashboardMetricActive(Driver::class)) {
+        $this->applyDashboardMetric($query);
+    } elseif ($this->hasStaffFilters()) {
         $query->whereHas('employee', fn ($e) => $e->filterBy($this->staffFilters()));
     }
 

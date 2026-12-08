@@ -26,4 +26,9 @@ class Application extends Model implements Auditable
         return $this->hasOne('App\Models\RecruitmentCandidate');
     }
 
+    /** Documents tab (shared Documents module, category "application"); current versions only. */
+    public function documents(){
+        return $this->hasMany('App\Models\Document')->where('category', 'application')->whereNull('renewed_by_id');
+    }
+
 }

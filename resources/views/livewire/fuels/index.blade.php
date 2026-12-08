@@ -197,6 +197,7 @@
                                 <span class="badge badge-warning">&nbsp;</span> Top Up
                             </div>
 
+                            @include('partials.dashboard-drilldown')
                             <table class="table table-hover table-bordered table-sm align-middle" cellspacing="0" width="100%">
                                 <thead class="thead-light">
                                     <tr>
@@ -565,176 +566,8 @@
                         </div>
                     @endif
                     <div class="row">
-                    <div class="form-group">
-                             <div class="col-sm-10">
-                                <label for="gender">Fuel Order For?<span class="required" style="color: red">*</span></label>
-                                <div class="mb-10">
-                                    <input type="radio" wire:model.debounce.300ms="type" value="Horse"  class="line-style" required  />
-                                    <label for="one" class="radio-label">Horse</label>
-                                    <input type="radio" wire:model.debounce.300ms="type" value="Vehicle"  class="line-style" />
-                                    <label for="one" class="radio-label">Vehicle</label>
-                                    <input type="radio" wire:model.debounce.300ms="type" value="Asset"  class="line-style"  />
-                                    <label for="one" class="radio-label">Asset</label>
-                                    <input type="radio" wire:model.debounce.300ms="type" value="Other"  class="line-style"  />
-                                    <label for="one" class="radio-label">Other</label>
-                                </div>  
-                            </div>
-                            @error('type') <span class="text-danger error">{{ $message }}</span>@enderror
-                        </div>
-                    </div>
-                     @if ($type == "Horse" || $type == "Vehicle")
-                        <div class="row">
-                            <div class="col-md-3">
-                                @if ($type == "Horse")
-                                    <div class="form-group">
-                                        <label for="horses">Horses<span class="required" style="color: red">*</span></label>
-                                        <input type="text" wire:model.debounce.300ms="searchHorse" placeholder="Search horses..." class="form-control">
-                                        <select wire:model.debounce.300ms="selectedHorse" class="form-control" required size="4">
-                                            <option value="">Select Horse</option>
-                                            @foreach ($horses as $horse)
-                                                <option value="{{$horse->id}}">{{$horse->identifier_label}}</option>
-                                            @endforeach
-                                        </select>
-                                        @error('selectedHorse') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                    </div>
-                                @elseif($type == "Vehicle")
-                                    <div class="form-group">
-                                        <label for="vehicles">Vehicles<span class="required" style="color: red">*</span></label>
-                                        <input type="text" wire:model.debounce.300ms="searchHorse" placeholder="Search horses..." class="form-control">
-                                        <select wire:model.debounce.300ms="selectedVehicle" class="form-control" required size="4">
-                                            <option value="">Select Vehicle</option>
-                                            @foreach ($vehicles as $vehicle)
-                                                <option value="{{$vehicle->id}}"> {{$vehicle->identifier_label}} </option>
-                                            @endforeach
-                                        </select>
-                                        @error('selectedVehicle') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                    </div>
-                                @endif
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="employees">Employees(Driver)<span class="required" style="color: red">*</span></label>
-                                    <input type="text" wire:model.debounce.300ms="searchEmployee" placeholder="Search employees..." class="form-control">
-                                    <select wire:model.debounce.300ms="employee_id" class="form-control" required size="4">
-                                        <option value="">Select Employee</option>
-                                        @foreach ($employees as $employee)
-                                            <option value="{{$employee->id}}">{{ $employee->name }} {{$employee->surname}}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('employee_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="trips">Trips</label>
-                                    <input type="text" wire:model.debounce.300ms="searchTrip" placeholder="Search trips..." class="form-control">
-                                    <select wire:model="pickTrip" class="form-control" size="4">
-                                        <option value="">Select trip(s) - pick one to add it</option>
-                                            @foreach ($trips as $trip)
-                                            <option value="{{$trip->id}}">{{ $trip->trip_number }}{{ $trip->trip_ref ? "/".$trip->trip_ref : "" }} | {{$trip->start_date}} |
-                                                @if ($trip->horse)
-                                                    {{ $trip->horse ? $trip->horse->identifier_label : "" }}
-                                                @endif
-                                                @if ($trip->vehicle)
-                                                    {{ $trip->vehicle ? $trip->vehicle->identifier_label : "" }}
-                                                @endif
-                                                |
-                                                @php
-                                                    $from = $trip->fromDestination ?? App\Models\Destination::find($trip->from);
-                                                    $to = $trip->toDestination ?? App\Models\Destination::find($trip->to);
-                                                @endphp
-                                                From: {{$from ? $from->country->name : ""}} {{$from ? $from->city : ""}} {{$trip->loading_point ? $trip->loading_point->name : ""}} To: {{$to ? $to->country->name : ""}} {{$to ? $to->city : ""}} {{$trip->offloading_point ? $trip->offloading_point->name : ""}}</option>
-                                            @endforeach
-                                    </select>
-                                    @error('selectedTrip') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
-                        </div>
-                        @include('livewire.fuels._trip_allocations')
-                        @if ($selectedTrip)
-                        <div class="row">
-                            @include('livewire.fuels._customer_supplied', ['part' => 'funding', 'flag' => 'supplied_by_customer', 'customerField' => 'fuel_customer_id', 'customers' => $customers, 'selectable' => !$this->isBulkBuy && !($type == 'Horse' && $fuel_source == 'truck'), 'col' => 'col-md-6'])
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="fuel_category">Category<span class="required" style="color: red">*</span></label>
-                                    <select wire:model.debounce.300ms="fuel_category" class="form-control" required>
-                                        <option value="">Select Category</option>
-                                        <option value="Self">Self</option>
-                                        <option value="Transporter">Transporter</option>
-                                        <option value="Customer">Customer</option>
-                                    </select>
-                                    @error('fuel_category') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
-                            @include('livewire.fuels._customer_supplied', ['part' => 'customer', 'flag' => 'supplied_by_customer', 'customerField' => 'fuel_customer_id', 'customers' => $customers, 'selectable' => !$this->isBulkBuy && !($type == 'Horse' && $fuel_source == 'truck'), 'col' => 'col-md-6'])
-                        </div>
-                        @endif
-                    @elseif($type == "Asset")
-                        <div class="row">
+                        @if ($type == "Horse")
                             <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="drivers">Categories</label>
-                                <select wire:model.debounce.300ms="selectedCategory" class="form-control">
-                                    <option value="">Select Category</option>
-                                    @foreach ($categories as $category)
-                                        <option value="{{$category->id}}">{{$category->name}} </option>
-                                    @endforeach
-                                </select>
-                                    @error('selectedCategory') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="drivers">Sub Categories</label>
-                                    <select wire:model.debounce.300ms="selectedCategoryValue" class="form-control">
-                                        <option value="">Select Sub Category</option>
-                                        @foreach ($category_values as $category_value)
-                                            <option value="{{$category_value->id}}">{{$category_value->name}} </option>
-                                        @endforeach
-                                    </select>
-                                    @error('selectedCategoryValue') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="drivers">Assets<span class="required" style="color: red">*</span></label>
-                                    <select wire:model.debounce.300ms="asset_id" class="form-control" required size="4">
-                                        <option value="">Select Asset</option>
-                                        @if (!is_null($selectedCategory))
-                                        @foreach ($assets as $asset)
-                                            <option value="{{$asset->id}}">{{$asset->product->brand ? $asset->product->brand->name : ""}} {{$asset->product ? $asset->product->name : ""}}</option>
-                                        @endforeach
-                                        @endif
-                                    </select>
-                                    @error('asset_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
-                        </div>
-                    @endif
-                    <div class="row">
-                        @if ($type == "Horse" || $type == "Vehicle")
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="mileage">Mileage<span class="required" style="color: red">*</span></label>
-                                    @if ($mileage_is_live_from_cartrack)
-                                        <span class="badge badge-success" title="Pulled live from Cartrack">Live from Cartrack</span>
-                                    @endif
-                                    @if ($mileage_is_live_from_ezytrack)
-                                        <span class="badge badge-success" title="Pulled live from EzyTrack">Live from EzyTrack</span>
-                                    @endif
-                                    <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="mileage" placeholder="Enter Horse Mileage" required>
-                                    @error('mileage') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="hours">Hours</label>
-                                    <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="hours" placeholder="Enter Engine Hours" >
-                                    @error('hours') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                @if ($type == "Horse")
                                     <div class="form-group">
                                         <label>Fuel Source<span class="required" style="color: red">*</span></label>
                                         <div class="mb-10">
@@ -744,8 +577,33 @@
                                             <label for="one" class="radio-label">Another Truck</label>
                                         </div>
                                     </div>
-                                @endif
-                                @if ($type == "Vehicle" || $fuel_source == "station")
+                            </div>
+                        @endif
+                        <div class="{{ $type == "Horse" ? "col-md-8" : "col-md-12" }}">
+                            @if ($type == "Horse" && $fuel_source == "truck")
+                                <div class="form-group">
+                                    <label for="source_horse">Source Truck<span class="required" style="color: red">*</span></label>
+                                    <select wire:model.debounce.300ms="selectedSourceHorse" class="form-control" required>
+                                        <option value="">Select Source Truck</option>
+                                        @foreach ($horses as $horse)
+                                            @continue($horse->id == $selectedHorse)
+                                            <option value="{{$horse->id}}">{{$horse->identifier_label}}</option>
+                                        @endforeach
+                                    </select>
+                                    @error('selectedSourceHorse') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                    @if ($selectedSourceHorse)
+                                        <div class="fuel-balance-card">
+                                            <strong>Available Fuel Balance</strong>
+                                            @if (is_numeric($source_horse_balance))
+                                                <span>{{ number_format($source_horse_balance, 2) }} L</span>
+                                            @else
+                                                <span class="text-danger">Not set</span>
+                                                <a href="#" wire:click.prevent="openSourceHorseBalanceModal({{ $selectedSourceHorse }})">Click here to update</a>
+                                            @endif
+                                        </div>
+                                    @endif
+                                </div>
+                            @else
                                 <div class="form-group">
                                     <label for="vendors">Fueling Station<span class="required" style="color: red">*</span></label>
                                     <select wire:model.debounce.300ms="selectedContainer" class="form-control" required>
@@ -770,59 +628,8 @@
                                         @endif
                                     @endif
                                 </div>
-                                @elseif ($type == "Horse" && $fuel_source == "truck")
-                                <div class="form-group">
-                                    <label for="source_horse">Source Truck<span class="required" style="color: red">*</span></label>
-                                    <select wire:model.debounce.300ms="selectedSourceHorse" class="form-control" required>
-                                        <option value="">Select Source Truck</option>
-                                        @foreach ($horses as $horse)
-                                            @continue($horse->id == $selectedHorse)
-                                            <option value="{{$horse->id}}">{{$horse->identifier_label}}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('selectedSourceHorse') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                    @if ($selectedSourceHorse)
-                                        <div class="fuel-balance-card">
-                                            <strong>Available Fuel Balance</strong>
-                                            @if (is_numeric($source_horse_balance))
-                                                <span>{{ number_format($source_horse_balance, 2) }} L</span>
-                                            @else
-                                                <span class="text-danger">Not set</span>
-                                                <a href="#" wire:click.prevent="openSourceHorseBalanceModal({{ $selectedSourceHorse }})">Click here to update</a>
-                                            @endif
-                                        </div>
-                                    @endif
-                                </div>
-                                @endif
-                            </div>
-                        @else
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label for="vendors">Fueling Station<span class="required" style="color: red">*</span></label>
-                                    <select wire:model.debounce.300ms="selectedContainer" class="form-control" required>
-                                        <option value="">Select Fueling Station</option>
-                                        @include('containers._station_options')
-                                    </select>
-@include('containers._station_vendor_note')
-                                    @error('selectedContainer') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                    <small>  <a href="{{ route('containers.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Fueling Station</a></small> <a href="#" wire:click.prevent="refreshStations" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a> 
-                                    @if (!is_null($selectedContainer) && isset($selected_container) )
-                                        @if ($selected_container->purchase_type == "Bulk Buy")
-                                            <div class="fuel-balance-card">
-                                                @if (isset($container_balance))
-                                                    <strong>Quantity Balance</strong>
-                                                    <span>{{ number_format($this->effectiveContainerBalance ?? $container_balance ?? 0, 2) }} L</span>
-                                                @endif
-                                                @if (isset($account_balance))
-                                                    <strong class="mt-1">Account Balance</strong>
-                                                    <span>{{$selected_container->currency?->symbol}}{{ number_format($this->effectiveAccountBalance ?? $account_balance ?? 0, 2) }}</span>
-                                                @endif
-                                            </div>
-                                        @endif 
-                                    @endif
-                                </div>
-                            </div>
-                        @endif
+                            @endif
+                        </div>
                     </div>
                     @if (isset($selected_container) && $selected_container->purchase_type == "Bulk Buy")
                         <div class="form-group">
@@ -990,75 +797,7 @@
                             </div>
                         </div>
                     </div>
-                   
-                    <div class="form-group">
-                        <label for="file">Comments</label>
-                       <textarea wire:model.debounce.300ms="comments" class="form-control" cols="30" rows="4" placeholder="Write fuel order comments..."></textarea>
-                        @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    @if($this->fuelOrderBlocked)
-                        <div class="alert alert-danger guard-alert text-left" style="width:100%;">
-                            <strong>Cannot save fuel order:</strong>
-                            <ul>
-                                @foreach($this->fuelOrderIssues as $issue)
-                                    <li>{{ $issue }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-                    @error('fuel_guard')
-                        <div class="alert alert-danger text-left" style="width:100%;">{{ $message }}</div>
-                    @enderror
-                    <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="store" @if($this->fuelOrderBlocked) disabled @endif><i class="fa fa-save"></i>Save</button>
-                    </div>
-                    <!-- /.btn-group -->
-                </div>
-            </form>
-            </div>
-        </div>
-    </div>
 
-    <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="fuelEditModal" tabindex="-1" role="dialog" aria-labelledby="modal4Label" data-backdrop-color="blue">
-        <div class="modal-dialog  mw-100 w-70" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Edit Fuel Order <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
-                </div>
-                <form wire:submit.prevent="update()" >
-                    <div class="modal-body">
-                                <div class="mb-10">
-                        <input type="checkbox" wire:model.debounce.300ms="attach_fuel_request"   class="line-style" />
-                        <label for="one" class="radio-label">Attach fuel request to this order.</label>
-                        @error('attach_fuel_request') <span class="text-danger error">{{ $message }}</span>@enderror
-                    </div>
-                    @if (!is_null($attach_fuel_request) && $attach_fuel_request == "True")
-                        <div class="form-group">
-                            <label for="horses">Fuel Requisitions<span class="required" style="color: red">*</span></label>
-                            <input type="text" wire:model.debounce.300ms="searchRequest" placeholder="Search requests..." class="form-control">
-                            <select wire:model.debounce.300ms="selectedFuelRequest" class="form-control" required size="4">
-                                <option value="">Select Fuel Request</option>
-                                @foreach ($fuel_requests as $fuel_request)
-                                    <option value="{{$fuel_request->id}}">CreatedBy: {{$fuel_request->user?->name}} {{$fuel_request->user?->surname}} RequestedBy: {{$fuel_request->employee?->name}} {{$fuel_request->employee?->surname}} RequestFor:
-                                        @if ($fuel_request->horse)
-                                            {{$fuel_request->horse?->identifier_label}}
-                                        @elseif ($fuel_request->vehicle)
-                                            {{$fuel_request->vehicle?->identifier_label}}
-                                        @elseif ($fuel_request->asset)
-                                            {{$fuel_request->asset->product->brand ? $fuel_request->asset->product->brand->name : ""}} {{$fuel_request->asset->product ? $fuel_request->asset->product->name : ""}}
-                                        @else
-                                            Other
-                                        @endif
-                                        FuelType: {{$fuel_request->fuel_type}} Qty: {{$fuel_request->quantity ? $fuel_request->quantity."l" : ""}}
-                                    </option>
-                                @endforeach
-                            </select>
-                            @error('selectedFuelRequest') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                        </div>
-                    @endif
                     <div class="row">
                     <div class="form-group">
                              <div class="col-sm-10">
@@ -1145,6 +884,28 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="mileage">Mileage<span class="required" style="color: red">*</span></label>
+                                    @if ($mileage_is_live_from_cartrack)
+                                        <span class="badge badge-success" title="Pulled live from Cartrack">Live from Cartrack</span>
+                                    @endif
+                                    @if ($mileage_is_live_from_ezytrack)
+                                        <span class="badge badge-success" title="Pulled live from EzyTrack">Live from EzyTrack</span>
+                                    @endif
+                                    <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="mileage" placeholder="Enter Horse Mileage" required>
+                                    @error('mileage') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="hours">Hours</label>
+                                    <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="hours" placeholder="Enter Engine Hours" >
+                                    @error('hours') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                        </div>
                         @include('livewire.fuels._trip_allocations')
                         @if ($selectedTrip)
                         <div class="row">
@@ -1206,30 +967,78 @@
                             </div>
                         </div>
                     @endif
+                   
+                    <div class="form-group">
+                        <label for="file">Comments</label>
+                       <textarea wire:model.debounce.300ms="comments" class="form-control" cols="30" rows="4" placeholder="Write fuel order comments..."></textarea>
+                        @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    @if($this->fuelOrderBlocked)
+                        <div class="alert alert-danger guard-alert text-left" style="width:100%;">
+                            <strong>Cannot save fuel order:</strong>
+                            <ul>
+                                @foreach($this->fuelOrderIssues as $issue)
+                                    <li>{{ $issue }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                    @error('fuel_guard')
+                        <div class="alert alert-danger text-left" style="width:100%;">{{ $message }}</div>
+                    @enderror
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="store" @if($this->fuelOrderBlocked) disabled @endif><i class="fa fa-save"></i>Save</button>
+                    </div>
+                    <!-- /.btn-group -->
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
+
+    <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="fuelEditModal" tabindex="-1" role="dialog" aria-labelledby="modal4Label" data-backdrop-color="blue">
+        <div class="modal-dialog  mw-100 w-70" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Edit Fuel Order <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                </div>
+                <form wire:submit.prevent="update()" >
+                    <div class="modal-body">
+                                <div class="mb-10">
+                        <input type="checkbox" wire:model.debounce.300ms="attach_fuel_request"   class="line-style" />
+                        <label for="one" class="radio-label">Attach fuel request to this order.</label>
+                        @error('attach_fuel_request') <span class="text-danger error">{{ $message }}</span>@enderror
+                    </div>
+                    @if (!is_null($attach_fuel_request) && $attach_fuel_request == "True")
+                        <div class="form-group">
+                            <label for="horses">Fuel Requisitions<span class="required" style="color: red">*</span></label>
+                            <input type="text" wire:model.debounce.300ms="searchRequest" placeholder="Search requests..." class="form-control">
+                            <select wire:model.debounce.300ms="selectedFuelRequest" class="form-control" required size="4">
+                                <option value="">Select Fuel Request</option>
+                                @foreach ($fuel_requests as $fuel_request)
+                                    <option value="{{$fuel_request->id}}">CreatedBy: {{$fuel_request->user?->name}} {{$fuel_request->user?->surname}} RequestedBy: {{$fuel_request->employee?->name}} {{$fuel_request->employee?->surname}} RequestFor:
+                                        @if ($fuel_request->horse)
+                                            {{$fuel_request->horse?->identifier_label}}
+                                        @elseif ($fuel_request->vehicle)
+                                            {{$fuel_request->vehicle?->identifier_label}}
+                                        @elseif ($fuel_request->asset)
+                                            {{$fuel_request->asset->product->brand ? $fuel_request->asset->product->brand->name : ""}} {{$fuel_request->asset->product ? $fuel_request->asset->product->name : ""}}
+                                        @else
+                                            Other
+                                        @endif
+                                        FuelType: {{$fuel_request->fuel_type}} Qty: {{$fuel_request->quantity ? $fuel_request->quantity."l" : ""}}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('selectedFuelRequest') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                        </div>
+                    @endif
                     <div class="row">
-                        @if ($type == "Horse" || $type == "Vehicle")
+                        @if ($type == "Horse")
                             <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="mileage">Mileage<span class="required" style="color: red">*</span></label>
-                                    @if ($mileage_is_live_from_cartrack)
-                                        <span class="badge badge-success" title="Pulled live from Cartrack">Live from Cartrack</span>
-                                    @endif
-                                    @if ($mileage_is_live_from_ezytrack)
-                                        <span class="badge badge-success" title="Pulled live from EzyTrack">Live from EzyTrack</span>
-                                    @endif
-                                    <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="mileage" placeholder="Enter Horse Mileage" required>
-                                    @error('mileage') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="hours">Hours</label>
-                                    <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="hours" placeholder="Enter Engine Hours" >
-                                    @error('hours') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                @if ($type == "Horse")
                                     <div class="form-group">
                                         <label>Fuel Source<span class="required" style="color: red">*</span></label>
                                         <div class="mb-10">
@@ -1239,8 +1048,33 @@
                                             <label for="one" class="radio-label">Another Truck</label>
                                         </div>
                                     </div>
-                                @endif
-                                @if ($type == "Vehicle" || $fuel_source == "station")
+                            </div>
+                        @endif
+                        <div class="{{ $type == "Horse" ? "col-md-8" : "col-md-12" }}">
+                            @if ($type == "Horse" && $fuel_source == "truck")
+                                <div class="form-group">
+                                    <label for="source_horse">Source Truck<span class="required" style="color: red">*</span></label>
+                                    <select wire:model.debounce.300ms="selectedSourceHorse" class="form-control" required>
+                                        <option value="">Select Source Truck</option>
+                                        @foreach ($horses as $horse)
+                                            @continue($horse->id == $selectedHorse)
+                                            <option value="{{$horse->id}}">{{$horse->identifier_label}}</option>
+                                        @endforeach
+                                    </select>
+                                    @error('selectedSourceHorse') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                    @if ($selectedSourceHorse)
+                                        <div class="fuel-balance-card">
+                                            <strong>Available Fuel Balance</strong>
+                                            @if (is_numeric($source_horse_balance))
+                                                <span>{{ number_format($source_horse_balance, 2) }} L</span>
+                                            @else
+                                                <span class="text-danger">Not set</span>
+                                                <a href="#" wire:click.prevent="openSourceHorseBalanceModal({{ $selectedSourceHorse }})">Click here to update</a>
+                                            @endif
+                                        </div>
+                                    @endif
+                                </div>
+                            @else
                                 <div class="form-group">
                                     <label for="vendors">Fueling Station<span class="required" style="color: red">*</span></label>
                                     <select wire:model.debounce.300ms="selectedContainer" class="form-control" required>
@@ -1265,59 +1099,8 @@
                                         @endif
                                     @endif
                                 </div>
-                                @elseif ($type == "Horse" && $fuel_source == "truck")
-                                <div class="form-group">
-                                    <label for="source_horse">Source Truck<span class="required" style="color: red">*</span></label>
-                                    <select wire:model.debounce.300ms="selectedSourceHorse" class="form-control" required>
-                                        <option value="">Select Source Truck</option>
-                                        @foreach ($horses as $horse)
-                                            @continue($horse->id == $selectedHorse)
-                                            <option value="{{$horse->id}}">{{$horse->identifier_label}}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('selectedSourceHorse') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                    @if ($selectedSourceHorse)
-                                        <div class="fuel-balance-card">
-                                            <strong>Available Fuel Balance</strong>
-                                            @if (is_numeric($source_horse_balance))
-                                                <span>{{ number_format($source_horse_balance, 2) }} L</span>
-                                            @else
-                                                <span class="text-danger">Not set</span>
-                                                <a href="#" wire:click.prevent="openSourceHorseBalanceModal({{ $selectedSourceHorse }})">Click here to update</a>
-                                            @endif
-                                        </div>
-                                    @endif
-                                </div>
-                                @endif
-                            </div>
-                        @else
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label for="vendors">Fueling Station<span class="required" style="color: red">*</span></label>
-                                    <select wire:model.debounce.300ms="selectedContainer" class="form-control" required>
-                                        <option value="">Select Fueling Station</option>
-                                        @include('containers._station_options')
-                                    </select>
-@include('containers._station_vendor_note')
-                                    @error('selectedContainer') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                    <small>  <a href="{{ route('containers.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Fueling Station</a></small> <a href="#" wire:click.prevent="refreshStations" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a> 
-                                    @if (!is_null($selectedContainer) && isset($selected_container) )
-                                        @if ($selected_container->purchase_type == "Bulk Buy")
-                                            <div class="fuel-balance-card">
-                                                @if (isset($container_balance))
-                                                    <strong>Quantity Balance</strong>
-                                                    <span>{{ number_format($this->effectiveContainerBalance ?? $container_balance ?? 0, 2) }} L</span>
-                                                @endif
-                                                @if (isset($account_balance))
-                                                    <strong class="mt-1">Account Balance</strong>
-                                                    <span>{{$selected_container->currency?->symbol}}{{ number_format($this->effectiveAccountBalance ?? $account_balance ?? 0, 2) }}</span>
-                                                @endif
-                                            </div>
-                                        @endif 
-                                    @endif
-                                </div>
-                            </div>
-                        @endif
+                            @endif
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-md-4">
@@ -1473,6 +1256,176 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="row">
+                    <div class="form-group">
+                             <div class="col-sm-10">
+                                <label for="gender">Fuel Order For?<span class="required" style="color: red">*</span></label>
+                                <div class="mb-10">
+                                    <input type="radio" wire:model.debounce.300ms="type" value="Horse"  class="line-style" required  />
+                                    <label for="one" class="radio-label">Horse</label>
+                                    <input type="radio" wire:model.debounce.300ms="type" value="Vehicle"  class="line-style" />
+                                    <label for="one" class="radio-label">Vehicle</label>
+                                    <input type="radio" wire:model.debounce.300ms="type" value="Asset"  class="line-style"  />
+                                    <label for="one" class="radio-label">Asset</label>
+                                    <input type="radio" wire:model.debounce.300ms="type" value="Other"  class="line-style"  />
+                                    <label for="one" class="radio-label">Other</label>
+                                </div>  
+                            </div>
+                            @error('type') <span class="text-danger error">{{ $message }}</span>@enderror
+                        </div>
+                    </div>
+                     @if ($type == "Horse" || $type == "Vehicle")
+                        <div class="row">
+                            <div class="col-md-3">
+                                @if ($type == "Horse")
+                                    <div class="form-group">
+                                        <label for="horses">Horses<span class="required" style="color: red">*</span></label>
+                                        <input type="text" wire:model.debounce.300ms="searchHorse" placeholder="Search horses..." class="form-control">
+                                        <select wire:model.debounce.300ms="selectedHorse" class="form-control" required size="4">
+                                            <option value="">Select Horse</option>
+                                            @foreach ($horses as $horse)
+                                                <option value="{{$horse->id}}">{{$horse->identifier_label}}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('selectedHorse') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                    </div>
+                                @elseif($type == "Vehicle")
+                                    <div class="form-group">
+                                        <label for="vehicles">Vehicles<span class="required" style="color: red">*</span></label>
+                                        <input type="text" wire:model.debounce.300ms="searchHorse" placeholder="Search horses..." class="form-control">
+                                        <select wire:model.debounce.300ms="selectedVehicle" class="form-control" required size="4">
+                                            <option value="">Select Vehicle</option>
+                                            @foreach ($vehicles as $vehicle)
+                                                <option value="{{$vehicle->id}}"> {{$vehicle->identifier_label}} </option>
+                                            @endforeach
+                                        </select>
+                                        @error('selectedVehicle') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                    </div>
+                                @endif
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="employees">Employees(Driver)<span class="required" style="color: red">*</span></label>
+                                    <input type="text" wire:model.debounce.300ms="searchEmployee" placeholder="Search employees..." class="form-control">
+                                    <select wire:model.debounce.300ms="employee_id" class="form-control" required size="4">
+                                        <option value="">Select Employee</option>
+                                        @foreach ($employees as $employee)
+                                            <option value="{{$employee->id}}">{{ $employee->name }} {{$employee->surname}}</option>
+                                        @endforeach
+                                    </select>
+                                    @error('employee_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="trips">Trips</label>
+                                    <input type="text" wire:model.debounce.300ms="searchTrip" placeholder="Search trips..." class="form-control">
+                                    <select wire:model="pickTrip" class="form-control" size="4">
+                                        <option value="">Select trip(s) - pick one to add it</option>
+                                            @foreach ($trips as $trip)
+                                            <option value="{{$trip->id}}">{{ $trip->trip_number }}{{ $trip->trip_ref ? "/".$trip->trip_ref : "" }} | {{$trip->start_date}} |
+                                                @if ($trip->horse)
+                                                    {{ $trip->horse ? $trip->horse->identifier_label : "" }}
+                                                @endif
+                                                @if ($trip->vehicle)
+                                                    {{ $trip->vehicle ? $trip->vehicle->identifier_label : "" }}
+                                                @endif
+                                                |
+                                                @php
+                                                    $from = $trip->fromDestination ?? App\Models\Destination::find($trip->from);
+                                                    $to = $trip->toDestination ?? App\Models\Destination::find($trip->to);
+                                                @endphp
+                                                From: {{$from ? $from->country->name : ""}} {{$from ? $from->city : ""}} {{$trip->loading_point ? $trip->loading_point->name : ""}} To: {{$to ? $to->country->name : ""}} {{$to ? $to->city : ""}} {{$trip->offloading_point ? $trip->offloading_point->name : ""}}</option>
+                                            @endforeach
+                                    </select>
+                                    @error('selectedTrip') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="mileage">Mileage<span class="required" style="color: red">*</span></label>
+                                    @if ($mileage_is_live_from_cartrack)
+                                        <span class="badge badge-success" title="Pulled live from Cartrack">Live from Cartrack</span>
+                                    @endif
+                                    @if ($mileage_is_live_from_ezytrack)
+                                        <span class="badge badge-success" title="Pulled live from EzyTrack">Live from EzyTrack</span>
+                                    @endif
+                                    <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="mileage" placeholder="Enter Horse Mileage" required>
+                                    @error('mileage') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="hours">Hours</label>
+                                    <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="hours" placeholder="Enter Engine Hours" >
+                                    @error('hours') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                        </div>
+                        @include('livewire.fuels._trip_allocations')
+                        @if ($selectedTrip)
+                        <div class="row">
+                            @include('livewire.fuels._customer_supplied', ['part' => 'funding', 'flag' => 'supplied_by_customer', 'customerField' => 'fuel_customer_id', 'customers' => $customers, 'selectable' => !$this->isBulkBuy && !($type == 'Horse' && $fuel_source == 'truck'), 'col' => 'col-md-6'])
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="fuel_category">Category<span class="required" style="color: red">*</span></label>
+                                    <select wire:model.debounce.300ms="fuel_category" class="form-control" required>
+                                        <option value="">Select Category</option>
+                                        <option value="Self">Self</option>
+                                        <option value="Transporter">Transporter</option>
+                                        <option value="Customer">Customer</option>
+                                    </select>
+                                    @error('fuel_category') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                            @include('livewire.fuels._customer_supplied', ['part' => 'customer', 'flag' => 'supplied_by_customer', 'customerField' => 'fuel_customer_id', 'customers' => $customers, 'selectable' => !$this->isBulkBuy && !($type == 'Horse' && $fuel_source == 'truck'), 'col' => 'col-md-6'])
+                        </div>
+                        @endif
+                    @elseif($type == "Asset")
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="drivers">Categories</label>
+                                <select wire:model.debounce.300ms="selectedCategory" class="form-control">
+                                    <option value="">Select Category</option>
+                                    @foreach ($categories as $category)
+                                        <option value="{{$category->id}}">{{$category->name}} </option>
+                                    @endforeach
+                                </select>
+                                    @error('selectedCategory') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="drivers">Sub Categories</label>
+                                    <select wire:model.debounce.300ms="selectedCategoryValue" class="form-control">
+                                        <option value="">Select Sub Category</option>
+                                        @foreach ($category_values as $category_value)
+                                            <option value="{{$category_value->id}}">{{$category_value->name}} </option>
+                                        @endforeach
+                                    </select>
+                                    @error('selectedCategoryValue') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="drivers">Assets<span class="required" style="color: red">*</span></label>
+                                    <select wire:model.debounce.300ms="asset_id" class="form-control" required size="4">
+                                        <option value="">Select Asset</option>
+                                        @if (!is_null($selectedCategory))
+                                        @foreach ($assets as $asset)
+                                            <option value="{{$asset->id}}">{{$asset->product->brand ? $asset->product->brand->name : ""}} {{$asset->product ? $asset->product->name : ""}}</option>
+                                        @endforeach
+                                        @endif
+                                    </select>
+                                    @error('asset_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                        </div>
+                    @endif
                    
                     <div class="form-group">
                         <label for="file">Comments</label>

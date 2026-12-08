@@ -30,6 +30,7 @@ use Maatwebsite\Excel\Facades\Excel;
 class Index extends Component
 {
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
 
     protected $paginationTheme = 'bootstrap';
 
@@ -828,13 +829,17 @@ class Index extends Component
         $query = $this->schedulesQuery();
         $summary = [];
 
+        // Dashboard drill-down (Service Overdue): exactly the overdue schedules the dashboard counted
+        $drillDown = $this->dashboardMetricActive(InspectionSchedule::class);
+        $this->applyDashboardMetric($query);
+
         if ($this->isMaintenance()) {
             // Due status depends on each unit's live hours/mileage, so it is worked out in PHP.
             $all = $query->get();
             $statuses = $all->mapWithKeys(fn ($s) => [$s->id => strtolower((string) $s->status) === 'inactive' ? 'inactive' : $s->dueStatus()]);
             $summary = $statuses->countBy()->all();
 
-            if ($this->filterStatus) {
+            if ($this->filterStatus && !$drillDown) {
                 $all = $all->filter(fn ($s) => $statuses[$s->id] === $this->filterStatus)->values();
             }
 

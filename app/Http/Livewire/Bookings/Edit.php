@@ -178,18 +178,26 @@ class Edit extends Component
         $this->breakdowns = collect();
         $this->service_types = ServiceType::where('status',1)->orderBy('name','asc')->get();
        
-         $employee = Employee::find($this->employee_id );
-            $driver = $employee?->driver;
-             if($driver){
-                if($this->type == "Horse" && $this->selectedHorse){
-                    $this->breakdowns = Breakdown::where('driver_id',$driver->id)->where('horse_id', $this->selectedHorse)->whereYear('date',date('Y'))->where('status',True)->orderBy('created_at','desc')->get();
-                }elseif($this->type == "Vehicle" && $this->selectedVehicle){
-                    $this->breakdowns = Breakdown::where('driver_id',$driver->id)->where('vehicle_id', $this->selectedVehicle)->whereYear('date',date('Y'))->where('status',True)->orderBy('created_at','desc')->get();
-                }elseif($this->type == "Trailer" && $this->selectedTrailer){
-                    $this->breakdowns = Breakdown::where('driver_id',$driver->id)->where('trailer_id', $this->selectedTrailer)->whereYear('date',date('Y'))->where('status',True)->orderBy('created_at','desc')->get();
+        $this->loadOpenReports();
+    }
+
+    /** Open Incident/Defect Reports on the unit, plus the one already linked to this booking. */
+    protected function loadOpenReports(): void
+    {
+        $column = ['Horse' => 'horse_id', 'Vehicle' => 'vehicle_id', 'Trailer' => 'trailer_id'][$this->type] ?? null;
+        $unitId = ['Horse' => $this->selectedHorse, 'Vehicle' => $this->selectedVehicle, 'Trailer' => $this->selectedTrailer][$this->type] ?? null;
+
+        $this->breakdowns = Breakdown::with(['horse', 'vehicle', 'trailer'])
+            ->where(function ($q) use ($column, $unitId) {
+                $q->whereRaw('1 = 0');
+                if ($column && $unitId) {
+                    $q->orWhere(fn ($o) => $o->open()->where($column, $unitId));
                 }
-                
-            }
+                if ($this->breakdown_id) {
+                    $q->orWhere('id', $this->breakdown_id);
+                }
+            })
+            ->orderByDesc('id')->get();
     }
 
    public function updatedSelectedHorse($id){
@@ -199,6 +207,7 @@ class Edit extends Component
           
            $this->mileage = $horse ? $horse->mileage : "";
            $this->hours = $horse ? $horse->hours : "";
+           $this->loadOpenReports();
         }
     }
 
@@ -213,7 +222,7 @@ class Edit extends Component
            $trailer = Trailer::find($id);
             $this->selected_equipment = Trailer::selectable($this->selectedTrailer)->with('bookings')->find($id);
            $this->mileage = $trailer ? $trailer->mileage : "";
-           
+           $this->loadOpenReports();
         }
 
     }
@@ -223,6 +232,7 @@ class Edit extends Component
             $this->selected_equipment = Vehicle::selectable($this->selectedVehicle)->with('bookings')->find($id);
            $this->mileage = $vehicle ? $vehicle->mileage : "";
            $this->hours = $vehicle ? $vehicle->hours : "";
+           $this->loadOpenReports();
         }
     }
 
@@ -248,21 +258,7 @@ class Edit extends Component
 
 
     public function updatedEmployeeId($id){
-        if(!is_null($id)){
-            $employee = Employee::find($id);
-            $driver = $employee?->driver;
-             if($driver){
-                if($this->type == "Horse" && $this->selectedHorse){
-                    $this->breakdowns = Breakdown::where('driver_id',$driver->id)->where('horse_id', $this->selectedHorse)->whereYear('date',date('Y'))->where('status',True)->orderBy('created_at','desc')->get();
-                }elseif($this->type == "Vehicle" && $this->selectedVehicle){
-                    $this->breakdowns = Breakdown::where('driver_id',$driver->id)->where('vehicle_id', $this->selectedVehicle)->whereYear('date',date('Y'))->where('status',True)->orderBy('created_at','desc')->get();
-                }elseif($this->type == "Trailer" && $this->selectedTrailer){
-                    $this->breakdowns = Breakdown::where('driver_id',$driver->id)->where('trailer_id', $this->selectedTrailer)->whereYear('date',date('Y'))->where('status',True)->orderBy('created_at','desc')->get();
-                }
-                
-            }
-        }
-        
+        $this->loadOpenReports();
     }
 
     public function updatedBreakdownId($id){
@@ -291,7 +287,7 @@ class Edit extends Component
         $before = $cascade->snapshot($booking);
 
         $booking->vendor_id = $this->assigned_to === "Vendor" ? ($this->vendor_id ?: null) : null;
-        $booking->breakdown_id = $this->breakdown_id;
+        $booking->breakdown_id = $this->breakdown_id ?: null;
         $booking->problem_category_id = $this->problem_category_id;
         $booking->transaction_type = $this->transaction_type;
         $booking->customer_id = $this->transaction_type === "income" ? ($this->customer_id ?: null) : null;

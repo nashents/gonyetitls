@@ -3,6 +3,7 @@
     $isExpired = $expiresAt && $expiresAt->isPast();
     $daysLeft = $expiresAt ? now()->startOfDay()->diffInDays($expiresAt->copy()->startOfDay(), false) : null;
     $isWarning = $expiresAt && !$isExpired && $daysLeft <= 30;
+    $isReplaced = $document->isReplaced();
     $extension = strtolower(pathinfo($document->filename, PATHINFO_EXTENSION));
     if ($extension === 'pdf') {
         $icon = 'fa-file-pdf-o';
@@ -17,7 +18,7 @@
     }
 @endphp
 
-<div class="doc-card {{ $isExpired ? 'doc-expired' : ($isWarning ? 'doc-warning' : '') }}">
+<div class="doc-card {{ $isReplaced ? '' : ($isExpired ? 'doc-expired' : ($isWarning ? 'doc-warning' : '')) }}" @if($isReplaced) style="opacity: .7;" @endif>
     <div class="doc-main">
         <div class="doc-icon">
             <i class="fa {{ $icon }}"></i>
@@ -49,6 +50,13 @@
                 @endif
             </span>
             <small class="text-muted d-block">Expiry: {{ $expiresAt->format('d M Y') }}</small>
+            @if($isReplaced)
+                <span class="badge bg-secondary">
+                    Replaced by renewal{{ $document->renewed_at ? ' on '.\Carbon\Carbon::parse($document->renewed_at)->format('d M Y') : '' }}
+                </span>
+            @elseif(!$isExpired)
+                <small class="text-muted d-block"><i class="fa fa-bell-o"></i> Reminder set</small>
+            @endif
         @else
             <span class="badge bg-secondary">No expiry</span>
         @endif
@@ -72,7 +80,15 @@
 
     <div class="doc-actions">
         <a href="{{ route('documents.custody', $document->id) }}" title="Chain of custody / hand over"><i class="fa fa-exchange color-primary"></i></a>
+        @if($document->hasVersions())
+            <a href="#" wire:click.prevent="showHistory({{ $document->id }})" title="Version history"><i class="fa fa-history"></i></a>
+        @endif
     @if($canManageDocuments)
+            @if($expiresAt && !$isReplaced)
+                <a href="#" wire:click.prevent="renew({{ $document->id }})" title="Renew: upload the renewed document with its new expiry date">
+                    <i class="fa fa-refresh {{ $isExpired ? 'color-danger' : ($isWarning ? 'color-warning' : 'color-primary') }}"></i>
+                </a>
+            @endif
             <a href="#" wire:click.prevent="edit({{ $document->id }})"><i class="fa fa-edit color-success"></i></a>
             <a href="#" wire:click.prevent="showDocumentDelete({{ $document->id }})"><i class="fa fa-trash color-danger"></i></a>
     @endif

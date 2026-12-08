@@ -28,14 +28,27 @@ class Index extends Component
         $this->validateOnly($value);
     }
     private function resetInputFields(){
+        $this->criterion_id = null;
         $this->name = "";
-        $this->status = "";
+        $this->status = 1;
         $this->description = "";
-      
+        $this->resetErrorBag();
     }
-    protected $rules = [
-        'name' => 'required|unique:criterions,name,NULL,id,deleted_at,NULL|string|min:2',
-    ];
+
+    protected function rules()
+    {
+        // Unique among live rows, ignoring the record being edited.
+        $ignore = $this->criterion_id ?: 'NULL';
+
+        return [
+            'name' => "required|string|min:2|unique:" . (new Criterion)->getTable() . ",name,{$ignore},id,deleted_at,NULL",
+        ];
+    }
+
+    public function create(){
+        $this->resetInputFields();
+        $this->dispatchBrowserEvent('show-criterionModal');
+    }
 
     public function store(){
       
@@ -60,7 +73,7 @@ class Index extends Component
 
     public function edit($id){
 
-    $criterion = criterion::find($id);
+    $criterion = Criterion::find($id);
     $this->name = $criterion->name;
     $this->description = $criterion->description;
     $this->status = $criterion->status;
@@ -72,15 +85,17 @@ class Index extends Component
     public function delete($id){
 
         $criterion = Criterion::find($id);
+        if (!$criterion) return;
         $this->criterion_id = $criterion->id;
+        $this->name = $criterion->name;
         $this->dispatchBrowserEvent('show-criterionDeleteModal');
 
     }
     public function destroy(){
 
-        $criterion = Criterion::find($this->criterion_id);
-        $criterion->delete();
+        Criterion::find($this->criterion_id)?->delete();
         $this->dispatchBrowserEvent('hide-criterionDeleteModal');
+        $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
                 'message'=>"Recruitment Criterion Deleted Successfully!!"
@@ -90,7 +105,9 @@ class Index extends Component
     public function update()
     {
         if ($this->criterion_id) {
-       
+
+            $this->validate();
+
 
             $criterion = Criterion::find($this->criterion_id);
             $criterion->name = $this->name;

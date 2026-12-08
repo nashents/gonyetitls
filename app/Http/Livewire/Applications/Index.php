@@ -40,6 +40,9 @@ class Index extends Component
 
     protected $paginationTheme = 'bootstrap';
 
+    // Attachments / Reminders pop-ups (Applications\CandidateExtras) changed a count.
+    protected $listeners = ['recruitmentExtrasChanged' => '$refresh'];
+
     public $search;
     protected $queryString = ['search'];
     public $from;
@@ -67,6 +70,7 @@ class Index extends Component
     public $job_postings;
 
     public $job_posting_id;
+    public $status_contract_type; // contract type of the post behind the Update Status modal
 
     public $item_id;
     public $score_id;
@@ -101,6 +105,8 @@ class Index extends Component
     public $stage_name = [];
     public $weight = [];
     public $decision = [];
+    public $final_decision;
+    public $decision_comment;
 
     public $level = [];
     public $expires_at = [];
@@ -191,6 +197,9 @@ class Index extends Component
         $this->criterion = [];
         $this->weight = [];
         $this->decision = [];
+        $this->final_decision = null;
+        $this->decision_comment = null;
+        $this->decision_id = null;
 
         $this->level = [];
         $this->date_awarded = [];
@@ -650,98 +659,82 @@ class Index extends Component
         $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Recruitment Stages Scores Updated Successfully!!"]);
     }
 
-    /* ----------------------- DECISIONS (step 4, needs scores) ------------ */
+    /* ----------------------- DECISIONS (step 4, needs passing scores) ---- */
+
+    // One overall decision per candidate (not per stage). It unlocks only once
+    // the average interview score reaches the company's pass score (HR Config).
+    private function decisionGateBlocked($candidate){
+        if ($this->gateBlocked($candidate, 'scores', 'Score the candidate before making a decision.')) {
+            return true;
+        }
+        $candidate->loadMissing('scores');
+        $average = $candidate->averageInterviewScore();
+        $pass = $candidate->interviewPassScore();
+        if ($average === null || $average < $pass) {
+            $this->dispatchBrowserEvent('alert', [
+                'type' => 'error',
+                'message' => 'Average interview score is ' . ($average === null ? 'not captured' : rtrim(rtrim(number_format($average, 2), '0'), '.') . '%')
+                    . '. The Management Decision unlocks at ' . rtrim(rtrim(number_format($pass, 2), '0'), '.') . '%.',
+            ]);
+            return true;
+        }
+        return false;
+    }
 
     public function showDecisions($id){
 
         $candidate = RecruitmentCandidate::find($id);
-        if ($this->gateBlocked($candidate, 'scores', 'Score the candidate before making a decision.')) {
+        if ($this->decisionGateBlocked($candidate)) {
             return;
         }
 
+        $this->resetInputFields();
         $this->recruitment_candidate_id = $id;
 
-        $existingDecisions = RecruitmentDecision::where('candidate_id', $id)->pluck('stage')->toArray();
-
-        $this->stages = Stage::whereNotIn('name', $existingDecisions)
-            ->orderBy('name', 'asc')->get();
+        $existing = $candidate->latestDecision();
+        $this->decision_id = $existing?->id;
+        $this->final_decision = $existing?->decision;
+        $this->decision_comment = $existing?->comment;
 
         $this->dispatchBrowserEvent('show-decisionModal');
     }
 
-    public function addDecisions(){
+    // Kept for old links: editing goes through the same single-decision modal.
+    public function showEditDecisions($id){
+        $this->showDecisions($id);
+    }
 
-        if(isset($this->stage_name)){
-            foreach ($this->stage_name as $key => $name) {
+    public function saveDecision(){
 
-                $recruitment_decision = new RecruitmentDecision;
-                $recruitment_decision->candidate_id = $this->recruitment_candidate_id;
-                $recruitment_decision->decided_by = Auth::user()->id;
-                $recruitment_decision->decided_at = now();
-                $recruitment_decision->stage = $name;
-                $recruitment_decision->decision = $this->decision[$key] ?? Null;
-                $recruitment_decision->comment = $this->comments[$key] ?? Null;
-                $recruitment_decision->save();
-            }
+        $this->validate([
+            'final_decision' => 'required|in:Engage,Fail',
+            'decision_comment' => 'nullable|string',
+        ], [
+            'final_decision.required' => 'Select a decision.',
+        ]);
+
+        $candidate = RecruitmentCandidate::find($this->recruitment_candidate_id);
+        if ($this->decisionGateBlocked($candidate)) {
+            return;
         }
+
+        $recruitment_decision = $this->decision_id ? RecruitmentDecision::find($this->decision_id) : null;
+        if (!$recruitment_decision || (int) $recruitment_decision->candidate_id !== (int) $candidate->id) {
+            $recruitment_decision = new RecruitmentDecision;
+            $recruitment_decision->candidate_id = $candidate->id;
+        }
+        $recruitment_decision->decided_by = Auth::user()->id;
+        $recruitment_decision->decided_at = now();
+        $recruitment_decision->stage = null;
+        $recruitment_decision->decision = $this->final_decision;
+        $recruitment_decision->comment = $this->decision_comment ?: null;
+        $recruitment_decision->save();
 
         $this->applyDecisionOutcome();
 
         $this->dispatchBrowserEvent('hide-decisionModal');
         $this->resetInputFields();
-        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Recruitment Decision Effected Successfully!!"]);
-    }
-
-    public function showEditDecisions($id){
-
-        $this->recruitment_candidate_id = $id;
-        $candidate = RecruitmentCandidate::find($id);
-        $this->existing_decisions = $candidate->decisions;
-        if ($this->existing_decisions) {
-            foreach ($this->existing_decisions as $decision) {
-                $this->current_stage_name[] = $decision->stage;
-                $this->current_decision[] = $decision->decision;
-                $this->current_comments[] = $decision->comment;
-            }
-        }
-        $this->stages = Stage::orderBy('name', 'asc')->get();
-
-        $this->dispatchBrowserEvent('show-decisionEditModal');
-    }
-
-    public function updateDecisions(){
-
-        if(isset($this->existing_decisions)){
-            foreach ($this->existing_decisions as $key => $existing_decision) {
-
-                $recruitment_decision = RecruitmentDecision::find($existing_decision->id);
-                $recruitment_decision->candidate_id = $this->recruitment_candidate_id;
-                $recruitment_decision->decided_by = Auth::user()->id;
-                $recruitment_decision->stage = $this->current_stage_name[$key] ?? Null;
-                $recruitment_decision->decision = $this->current_decision[$key] ?? Null;
-                $recruitment_decision->comment = $this->current_comments[$key] ?? Null;
-                $recruitment_decision->update();
-            }
-        }
-
-        if(isset($this->stage_name)){
-            foreach ($this->stage_name as $key => $name) {
-
-                $recruitment_decision = new RecruitmentDecision;
-                $recruitment_decision->candidate_id = $this->recruitment_candidate_id;
-                $recruitment_decision->decided_by = Auth::user()->id;
-                $recruitment_decision->stage = $name;
-                $recruitment_decision->decision = $this->decision[$key] ?? Null;
-                $recruitment_decision->comment = $this->comments[$key] ?? Null;
-                $recruitment_decision->save();
-            }
-        }
-
-        $this->applyDecisionOutcome();
-
-        $this->dispatchBrowserEvent('hide-decisionEditModal');
-        $this->resetInputFields();
-        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Recruitment Decisions Updated Successfully!!"]);
+        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Management Decision Saved Successfully!!"]);
     }
 
     /* ===========================================================
@@ -753,11 +746,15 @@ class Index extends Component
         $candidate = RecruitmentCandidate::find($this->recruitment_candidate_id);
         if(!$candidate) return;
 
-        $decisions = $candidate->decisions()->pluck('decision')
-            ->map(fn($d) => strtolower((string) $d));
+        // One overall decision per candidate: the latest one counts.
+        $decision = strtolower((string) $candidate->latestDecision()?->decision);
 
-        if($decisions->contains('fail'))          $candidate->status = 'Declined';
-        elseif($decisions->contains('engage'))    $candidate->status = 'Engaged';
+        if($decision === 'fail')            $candidate->status = 'Declined';
+        elseif($decision === 'engage'){
+            // Don't pull a Contracted/Hired candidate back to Engaged on a re-save.
+            if(in_array($candidate->status, ['Contracted','Hired'])) return;
+            $candidate->status = 'Engaged';
+        }
         else return;
 
         $candidate->save();
@@ -837,6 +834,11 @@ class Index extends Component
             $employee->idnumber = $candidate->national_id;
             $employee->post = $jobTitle?->title;
             $employee->start_date = now()->toDateString();
+            $posting = optional(Application::with('job_posting')->find($candidate->application_id))->job_posting;
+            if (self::onboardStatusFor($posting?->contract_type) === 'Contracted' && is_numeric($posting?->duration) && (float) $posting->duration > 0) {
+                $employee->duration = $posting->duration;
+                $employee->end_date = now()->addMonthsNoOverflow((int) ceil((float) $posting->duration))->toDateString();
+            }
             $employee->save();
 
             $position = new EmployeePosition;
@@ -882,6 +884,36 @@ class Index extends Component
         ]);
     }
 
+    /* ===========================================================
+     |  Onboarding status follows the post's contract type:
+     |  Fixed Term post -> Contracted, Full Time post -> Hired.
+     * =========================================================== */
+
+    public static function onboardStatusFor(?string $contractType): ?string
+    {
+        $type = strtolower(trim((string) $contractType));
+        if ($type === 'fixed term') return 'Contracted';
+        if ($type === 'full time')  return 'Hired';
+        return null; // post has no contract type: either is allowed
+    }
+
+    private function postingContractType($jobPostingId): ?string
+    {
+        return $jobPostingId ? JobPosting::whereKey($jobPostingId)->value('contract_type') : null;
+    }
+
+    // Adds a validation error and returns true when Contracted/Hired doesn't match the post.
+    private function onboardStatusMismatch($status, ?string $contractType): bool
+    {
+        if (!in_array($status, ['Contracted', 'Hired'])) return false;
+        $expected = self::onboardStatusFor($contractType);
+        if ($expected && $expected !== $status) {
+            $this->addError('status', "This post is {$contractType}, so the onboarding status must be {$expected}, not {$status}.");
+            return true;
+        }
+        return false;
+    }
+
     // Centralised, reusable Livewire upload handler.
     private function storeUpload($file){
         $filename = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
@@ -895,6 +927,10 @@ class Index extends Component
      * =========================================================== */
 
     public function store(){
+
+        if ($this->onboardStatusMismatch($this->status, $this->postingContractType($this->job_posting_id))) {
+            return;
+        }
 
         DB::transaction(function () {
 
@@ -961,6 +997,10 @@ class Index extends Component
 
     public function update(){
 
+        if ($this->onboardStatusMismatch($this->status, $this->postingContractType($this->job_posting_id))) {
+            return;
+        }
+
         DB::transaction(function () {
 
             $this->validate();
@@ -1007,6 +1047,7 @@ class Index extends Component
 
         $this->recruitment_candidate_id = $id;
         $this->status = $candidate->status;
+        $this->status_contract_type = $this->postingContractType(Application::whereKey($candidate->application_id)->value('job_posting_id'));
 
         $this->dispatchBrowserEvent('show-statusModal');
     }
@@ -1015,6 +1056,9 @@ class Index extends Component
         $this->validate(['status' => 'required']);
 
         $candidate = RecruitmentCandidate::find($this->recruitment_candidate_id);
+        if ($candidate && $this->onboardStatusMismatch($this->status, $this->postingContractType(Application::whereKey($candidate->application_id)->value('job_posting_id')))) {
+            return;
+        }
         if($candidate){
             $candidate->status = $this->status;
             $candidate->save();
@@ -1039,6 +1083,7 @@ class Index extends Component
         $recruitment_candidate?->decisions()->delete();
         $recruitment_candidate?->qualifications()->delete();
         $recruitment_candidate?->scores()->delete();
+        $recruitment_candidate?->reminders()->delete();
         $recruitment_candidate?->delete();
         $application?->delete();
         $this->dispatchBrowserEvent('hide-deleteModal');
@@ -1051,13 +1096,18 @@ class Index extends Component
         $search = trim($this->search);
 
         $applications = Application::query()
+            ->withCount('documents')
             ->with([
                 'job_posting.job_title',
-                'recruitment_candidate',
+                'recruitment_candidate' => fn ($q) => $q->withCount([
+                    'reminders as open_reminders_count' => fn ($r) => $r->where('status', 'open'),
+                    'reminders as overdue_reminders_count' => fn ($r) => $r->where('status', 'open')->whereDate('due_at', '<', now()->toDateString()),
+                ]),
                 'recruitment_candidate.qualifications.qualification',
                 'recruitment_candidate.checks',
                 'recruitment_candidate.scores',
                 'recruitment_candidate.decisions',
+                'recruitment_candidate.company',
             ])
             ->when($this->from || $this->to, function ($q) {
                 $from = $this->from ? Carbon::parse($this->from)->startOfDay() : null;

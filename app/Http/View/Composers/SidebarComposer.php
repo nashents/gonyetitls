@@ -809,6 +809,10 @@ class SidebarComposer
         'trip_requests_pending_count' => \Illuminate\Support\Facades\Schema::hasTable('trip_requests')
             ? \App\Models\TripRequest::where('status', 'pending')->where('company_id', \App\Services\Integrations\IntegrationGate::companyIdForUser())->count()
             : 0,
+        // Driver trip captures waiting for review (all days, not just today)
+        'trip_captures_pending_count' => \Illuminate\Support\Facades\Schema::hasTable('driver_trip_captures')
+            ? \App\Models\DriverTripCapture::where('status', \App\Models\DriverTripCapture::PENDING)->count()
+            : 0,
         'trips_approved_count' => (int) ($tripsApprovedCount ?? 0),
         'trips_rejected_count' => (int) ($tripsRejectedCount ?? 0),
         'trips_deleted_count'  => (int) ($tripsDelectedCount ?? 0), // note: your variable is spelled Delected
@@ -832,6 +836,9 @@ class SidebarComposer
         'bookings_pending_count'  => (int) ($bookingsPendingCount ?? 0),
         'bookings_approved_count' => (int) ($bookingsApprovedCount ?? 0),
         'bookings_rejected_count' => (int) ($bookingsRejectedCount ?? 0),
+
+        // Incident/Defect Reports waiting for the workshop to book them in
+        'incident_reports_open_count' => (int) $this->incidentReportsOpenCount(),
 
         // Tickets / Inspections (Workshop “My” counters)
         'job_cards_count'    => (int) ($jobCardsCount ?? 0),
@@ -1094,5 +1101,15 @@ class SidebarComposer
             'retreadsPendingCount'          => $retreadsPendingCount,
             // add other counters (loans, payrolls, invoices, bills, etc.)
         ]);
+    }
+
+    /** Open Incident/Defect Reports (company-scoped by Breakdown); 0 before the migration runs. */
+    protected function incidentReportsOpenCount(): int
+    {
+        try {
+            return \App\Models\Breakdown::open()->count();
+        } catch (\Throwable $e) {
+            return 0;
+        }
     }
 }

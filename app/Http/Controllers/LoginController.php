@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\Role;
 use App\Models\User;
+use App\Services\Auth\ActiveSessionService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -41,8 +42,14 @@ class LoginController extends Controller
         return redirect()->route('dashboard.index');
     }
 
-    public function login()
+    public function login(Request $request)
     {
+        $ended = app(ActiveSessionService::class)->pullEndedNotice($request->session()->getId());
+        if ($ended) {
+            Session::now('warning', 'You were signed out because your account was signed in on another device'
+                . ($ended['ip'] ? " ({$ended['ip']})" : '') . " at {$ended['at']}. "
+                . 'If that was not you, change your password and tell your administrator.');
+        }
 
         return view('authentication.login');
     }
@@ -84,6 +91,24 @@ class LoginController extends Controller
             Auth::logout();
             Session::flash('error', 'Failed to login. User account suspended.');
             return back();
+        }
+
+        // 3b) One live session per account (discourages shared logins). The user can
+        // take over by ticking "Sign out the other session" and signing in again.
+        $sessions = app(ActiveSessionService::class);
+        $others = $sessions->others($user, $request->session()->getId());
+        if ($others->isNotEmpty()) {
+            if (! $request->boolean('end_other_sessions')) {
+                Auth::logout();
+                Session::flash('warning', 'This account is already signed in somewhere else ('
+                    . $sessions->describe($others->first()) . '). '
+                    . 'Accounts are personal and must not be shared. Log out there first, '
+                    . 'or tick "Sign out the other session" below and sign in again.');
+                Session::flash('concurrent_login', true);
+                return back()->withInput($request->only('username'));
+            }
+            $sessions->endOthers($user, $request->session()->getId(), $request->ip());
+            Log::info('Login took over an open session', ['user_id' => $user->id, 'ip' => $request->ip(), 'ended' => $others->count()]);
         }
 
         // 4) Category routing
@@ -276,6 +301,9 @@ class LoginController extends Controller
 
     public function logout(Request $request){
         Auth::logout();
+        // End the session itself so it no longer counts as an open login.
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
         Session::flash('success','Logout Successful');
         return redirect('/');
     }

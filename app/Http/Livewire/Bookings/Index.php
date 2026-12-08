@@ -25,6 +25,7 @@ class Index extends Component
     use WithPagination;
     use \App\Http\Livewire\Concerns\FiltersAuthStatus;
     use \App\Http\Livewire\Concerns\SyncsBookingJobCard;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
 
     protected $paginationTheme = 'bootstrap';
 
@@ -279,6 +280,9 @@ class Index extends Component
         $query = Booking::query()
             ->with(['ticket.sageMapping','inspection','horse','trailer','vehicle']);
 
+        if ($this->dashboardMetricActive(Booking::class)) {
+            $this->applyDashboardMetric($query);
+        } else {
         $this->applyAuthStatus($query);
 
         // Date window
@@ -338,6 +342,8 @@ class Index extends Component
                     break;
             }
         }
+
+        } // end normal list filters (skipped for a dashboard drill-down)
 
         // Search (GROUPED to avoid breaking previous filters)
         if (filled($this->search)) {

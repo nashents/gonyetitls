@@ -23,6 +23,7 @@ class Index extends Component
 
 
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
     public $selectedRows = [];
     public $selectPageRows = false;
     protected $paginationTheme = 'bootstrap';
@@ -309,8 +310,12 @@ class Index extends Component
         $query = Ticket::query()
             ->with(['booking', 'inspection', 'horse', 'trailer', 'vehicle', 'service_type']);
 
-        // ✅ Status vs overdue logic
-        if ($this->overdueOnly) {
+        $drillDown = $this->dashboardMetricActive(Ticket::class);
+
+        // ✅ Status vs overdue logic (a dashboard drill-down shows exactly the metric's job cards)
+        if ($drillDown) {
+            $this->applyDashboardMetric($query);
+        } elseif ($this->overdueOnly) {
             // All overdue logic lives on ticket.booking
             $now = now();
 
@@ -347,6 +352,7 @@ class Index extends Component
             }
         }
 
+        if (!$drillDown) {
         // ✅ Service type filter (ticket column)
         if ($this->service_type_id) {
             $query->where('service_type_id', $this->service_type_id);
@@ -383,6 +389,7 @@ class Index extends Component
                     break;
             }
         }
+        } // end normal list filters
 
         // ✅ Search filter
         if (($search = trim((string) $this->search)) !== '') {

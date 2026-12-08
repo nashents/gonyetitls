@@ -1,78 +1,123 @@
 <div>
-    {{-- <blockquote class="blockquote-reverse mt-20"> --}}
-        @if (Auth::user()->employee)
-        @if ($trip->authorization == "approved")
-        <a href="" data-toggle="modal" data-target="#documentModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Document</a>
-        @endif
-        <br>
-        <br>
-        @endif
-        <x-loading/>
-        <table  class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
-            <thead >
-                <th class="th-sm">UploadedBy
-                </th>
-                <th class="th-sm">Document#
-                </th>
-                <th class="th-sm">Title
-                </th>
-                <th class="th-sm">File
-                </th>
-                <th class="th-sm">Submitted On
-                </th>
-                @if (Auth::user()->category == "employee" || Auth::user()->category == "admin")
-                <th class="th-sm">Actions
-                </th>
-                @endif
-              </tr>
-            </thead>
+    <x-loading/>
 
-            <tbody>
-                @forelse ($documents as $document)
-              <tr wire:key="{{ '90e681-31-' . ($loop->parent?->index ?? 'r') . '-' . $loop->index . '-' . ($document->id ?? '') }}">
-                <td>
-                    {{$document->user ? $document->user->name : ""}} {{$document->user ? $document->user->surname : ""}}
-                    <br>
-                    <small><strong>UploadedOn: </strong> {{ date('d M, Y', strtotime($document->created_at)) }}</small>
-                </td>
-                <td>{{$document->document_number}}</td>
-                <td>{{$document->title}}</td>
-                <td>
-                    <a href="{{asset('myfiles/documents/'.$document->filename)}}"> <i class="fa fa-file"></i> {{$document->filename}}</a>
-                </td>
-                <td>{{$document->date}}</td>
-                @if (Auth::user()->category == "employee" || Auth::user()->category == "admin")
-                <td class="w-10 line-height-35 table-dropdown">
-                    <div class="dropdown">
-                        <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <i class="fa fa-bars"></i>
-                            <span class="caret"></span>
-                        </button>
-                        <ul class="dropdown-menu">
-                             @if ($document->user_id == Null || $document->user_id == Auth::user()->id || Auth::user()->is_admin() )
-                                <li><a href="#" wire:click="edit({{$document->id}})"><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                <li><a href="#" data-toggle="modal" data-target="#documentDeleteModal{{$document->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+    @include('livewire.documents.partials.styles')
+
+    @php
+        $canUpload = Auth::user()->employee && $trip->authorization == "approved";
+        $canAct = Auth::user()->category == "employee" || Auth::user()->category == "admin";
+    @endphp
+
+    <div class="documents-toolbar">
+        <div class="documents-title">
+            <h4><i class="fa fa-file"></i> Trip Documents</h4>
+            <small>PODs, CD3s and drop-off slips for trip {{ $trip->trip_number }}.</small>
+        </div>
+
+        @if($canUpload)
+            <div class="documents-actions">
+                <a href="#" data-toggle="modal" data-target="#documentModal" class="btn btn-default">
+                    <i class="fa fa-plus-square-o"></i> Document
+                </a>
+            </div>
+        @endif
+    </div>
+
+    <div class="documents-list">
+        @forelse ($documents as $document)
+            @php
+                $extension = strtolower(pathinfo((string) $document->filename, PATHINFO_EXTENSION));
+                if ($extension === 'pdf') {
+                    $icon = 'fa-file-pdf-o';
+                } elseif (in_array($extension, ['xls', 'xlsx', 'csv'])) {
+                    $icon = 'fa-file-excel-o';
+                } elseif (in_array($extension, ['doc', 'docx'])) {
+                    $icon = 'fa-file-word-o';
+                } elseif (in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
+                    $icon = 'fa-file-image-o';
+                } else {
+                    $icon = 'fa-file-o';
+                }
+                $submittedOn = $document->date ? \Carbon\Carbon::parse($document->date) : null;
+                $mine = is_null($document->user_id) || $document->user_id == Auth::id() || Auth::user()->is_admin();
+            @endphp
+
+            <div class="doc-card" wire:key="trip-doc-{{ $document->id }}">
+                <div class="doc-main">
+                    <div class="doc-icon">
+                        <i class="fa {{ $icon }}"></i>
+                    </div>
+
+                    <div class="doc-name">
+                        <a href="{{ asset('myfiles/documents/'.$document->filename) }}" target="_blank">
+                            {{ $document->titleLabel() }}
+                        </a>
+                        <small class="doc-file-name">{{ $document->filename }}</small>
+                        @if($document->document_number)
+                            <span class="badge bg-info">#{{ $document->document_number }}</span>
+                        @endif
+                    </div>
+                </div>
+
+                <div class="doc-meta">
+                    @if($submittedOn)
+                        <span class="badge bg-success">Submitted {{ $submittedOn->format('d M Y') }}</span>
+                    @else
+                        <span class="badge bg-secondary">Submission date not set</span>
+                    @endif
+                    <small class="text-muted d-block">
+                        Uploaded by: {{ $document->user ? $document->user->name.' '.$document->user->surname : 'N/A' }}
+                    </small>
+                    <small class="text-muted d-block">Uploaded on: {{ optional($document->created_at)->format('d M Y') }}</small>
+
+                    @if($lastMove = optional($document->document)->latestMovement)
+                        <small class="d-block">
+                            @if($lastMove->status === 'pending')
+                                <span class="badge bg-warning">In transit to {{ $lastMove->toLabel() }}</span>
+                            @elseif($lastMove->status === 'received')
+                                <i class="fa fa-user"></i> With {{ $lastMove->toLabel() }}@if($lastMove->location) · {{ $lastMove->location }}@endif
+                            @else
+                                <i class="fa fa-user"></i> With {{ $lastMove->fromLabel() }}
                             @endif
-                        </ul>
-                    </div>
-                    @include('trips.documents.delete')
+                        </small>
+                    @endif
+                </div>
 
-            </td>
-            @endif
-            </tr>
-            @empty
-            <tr>
-                <td colspan="5">
-                    <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                        No Trip Documents Uploaded....
+                <div class="doc-actions">
+                    <a href="{{ route('trip_documents.custody', $document->id) }}" title="Chain of custody / hand over"><i class="fa fa-exchange color-primary"></i></a>
+                    @if($canAct && $mine)
+                        <a href="#" wire:click.prevent="edit({{ $document->id }})" title="Edit"><i class="fa fa-edit color-success"></i></a>
+                        <a href="#" wire:click.prevent="showDelete({{ $document->id }})" title="Delete"><i class="fa fa-trash color-danger"></i></a>
+                    @endif
+                </div>
+            </div>
+        @empty
+            <div class="empty-docs">
+                <i class="fa fa-folder-open"></i><br>
+                No trip documents uploaded.
+            </div>
+        @endforelse
+    </div>
+
+    <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal fade" id="tripDocumentDeleteModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-danger">
+                <div class="modal-body">
+                    <center><strong>Are you sure you want to delete this Document?</strong></center>
+                </div>
+                <div class="modal-footer no-border">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal">
+                            <i class="fa fa-times"></i> Close
+                        </button>
+                        <button wire:click.prevent="delete()" class="btn bg-black btn-wide btn-rounded">
+                            <i class="fa fa-trash"></i> Delete
+                        </button>
                     </div>
-                   
-                </td>
-              </tr>  
-            @endforelse
-            </tbody>
-          </table>
-    {{-- </blockquote> --}}
+                </div>
+            </div>
+        </div>
+    </div>
     <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="documentModal" tabindex="-1" role="dialog" aria-labelledby="modal4Label" data-backdrop-color="blue">
         <div class="modal-dialog  mw-100 w-50" role="document">
             <div class="modal-content">
@@ -244,10 +289,3 @@
     </div>
 </div>
 
-@section('extra-js')
-<script>
-    $(document).ready( function () {
-        $('#documentsTable').DataTable();
-    } );
-    </script>
-@endsection

@@ -36,6 +36,8 @@ class Index extends Component
     }
 
      private function resetInputFields(){
+        $this->qualification_id = null;
+        $this->resetErrorBag();
         $this->name = '';
         $this->code= '';
         $this->category = '';
@@ -48,9 +50,54 @@ class Index extends Component
     public function updated($value){
         $this->validateOnly($value);
     }
-    protected $rules = [
-        'name' => 'required|unique:qualifications,name,NULL,id,deleted_at,NULL',
-    ];
+    protected function rules()
+    {
+        // Unique among live rows, ignoring the record being edited.
+        $ignore = $this->qualification_id ?: 'NULL';
+
+        return [
+            'name' => "required|string|unique:" . (new Qualification)->getTable() . ",name,{$ignore},id,deleted_at,NULL",
+        ];
+    }
+
+    /**
+     * qualifications.code has a DB unique index that also covers deleted rows,
+     * so a code already used (even by a deleted qualification) gets -2, -3...
+     */
+    private function uniqueCode(string $code, $ignoreId = null): string
+    {
+        $base = $code !== '' ? $code : 'qualification';
+        $candidate = $base;
+        $n = 2;
+        while (Qualification::withTrashed()->where('code', $candidate)->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))->exists()) {
+            $candidate = $base . '-' . $n++;
+        }
+        return $candidate;
+    }
+
+    public function create(){
+        $this->resetInputFields();
+        $this->is_expiring = false;
+        $this->dispatchBrowserEvent('show-qualificationModal');
+    }
+
+    public function delete($id){
+        $qualification = Qualification::find($id);
+        if (!$qualification) return;
+        $this->qualification_id = $qualification->id;
+        $this->name = $qualification->name;
+        $this->dispatchBrowserEvent('show-qualificationDeleteModal');
+    }
+
+    public function destroy(){
+        Qualification::find($this->qualification_id)?->delete();
+        $this->dispatchBrowserEvent('hide-qualificationDeleteModal');
+        $this->resetInputFields();
+        $this->dispatchBrowserEvent('alert',[
+            'type'=>'success',
+            'message'=>"Qualification Deleted Successfully!!"
+        ]);
+    }
 
     
 
@@ -61,7 +108,7 @@ class Index extends Component
         $qualification = new Qualification;
         $qualification->user_id = Auth::user()->id;
         $qualification->name = $this->name;
-        $qualification->code = $this->code ?? Str::slug($this->name);
+        $qualification->code = $this->uniqueCode($this->code ?: Str::slug($this->name));
         $qualification->category = $this->category;
         $qualification->level = $this->level;
         $qualification->is_expiring = $this->is_expiring;
@@ -94,8 +141,10 @@ class Index extends Component
 
     public function update(){
 
+        $this->validate();
+
         $qualification = Qualification::find($this->qualification_id);
-        $qualification->code = $this->code;
+        $qualification->code = $this->uniqueCode($this->code ?: Str::slug($this->name), $qualification->id);
         $qualification->name = $this->name;
         $qualification->category = $this->category;
         $qualification->level = $this->level;

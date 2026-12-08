@@ -22,8 +22,9 @@ use Illuminate\Support\Facades\Auth;
 
 class Index extends Component
 {
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
 
-    use WithPagination, \App\Http\Livewire\Concerns\ManagesReminderCopies;
+    use WithPagination, \App\Http\Livewire\Concerns\ManagesReminderCopies, \App\Http\Livewire\Concerns\LocksDocumentReminders;
     public bool $expiredRemindersOnly = false;
     protected $paginationTheme = 'bootstrap';
     public $search;
@@ -219,7 +220,7 @@ class Index extends Component
                     : array_filter(array_merge([
                         'company_id'        => $companyId,
                         'reminder_item_id'  => $this->reminder_item_id,
-                    ], $targets), fn ($v) => $v !== null); // type target: only one is set
+                    ], $targets), fn ($v) => $v !== null) + ['document_id' => null]; // type target: only one is set; never a document's reminder
 
                 // ----------------------------
                 // 4) Build "update" payload
@@ -313,6 +314,9 @@ class Index extends Component
 
     public function edit($id){
         $fitness = Fitness::find($id);
+        if (!$fitness || $this->documentReminderLocked($fitness)) {
+            return;
+        }
         $this->reminder_item_id = $fitness->reminder_item_id;
         $this->issued_at  = $this->dbToDateTimeLocal($fitness->issued_at);
         $this->expires_at = $this->dbToDateTimeLocal($fitness->expires_at);
@@ -346,6 +350,10 @@ class Index extends Component
 
     public function update()
     {
+        if ($this->fitness_id && $this->documentReminderLocked($this->fitness_id)) {
+            return;
+        }
+
          DB::transaction(function () {
 
             if (! $this->fitness_id || empty($this->reminder_item_id)) {
@@ -460,7 +468,10 @@ class Index extends Component
             ->where('closed', false)
             ->where('status', true)
             ->visibleTo();
-            if ($this->expiredRemindersOnly) {
+            if ($this->dashboardMetricActive(Fitness::class)) {
+                // Dashboard drill-down: exactly the metric's reminders (search still narrows)
+                $this->applyDashboardMetric($query);
+            } elseif ($this->expiredRemindersOnly) {
                 $query->whereNotNull('expires_at')
                     ->where('expires_at', '<', now());
             }
