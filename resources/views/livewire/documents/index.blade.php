@@ -24,12 +24,13 @@
 
     <div class="documents-toolbar">
         <div class="documents-title">
+            @php $fromDashboard = $category === 'all' && $this->dashboardMetricActive(\App\Models\Document::class); @endphp
             <h4>
                 <i class="fa fa-file"></i>
-                {{ $category === 'all' ? 'Expired Documents' : 'Documents' }}
+                {{ $fromDashboard ? $this->dashboardMetricLabel() : ($category === 'all' ? 'Expired Documents' : 'Documents') }}
             </h4>
             <small>
-                {{ $category === 'all' ? 'Showing expired documents across all modules.' : 'Manage uploaded files, folders, and expiry tracking.' }}
+                {{ $fromDashboard ? 'Soonest expiry first.' : ($category === 'all' ? 'Showing expired documents across all modules.' : 'Manage uploaded files, folders, and expiry tracking.') }}
             </small>
         </div>
 
@@ -52,6 +53,7 @@
     </div>
 
     @if($category === 'all')
+        @include('partials.dashboard-drilldown')
         <div class="documents-list">
             @forelse ($documentsCollection as $document)
                 @include('livewire.documents.partials.document-row', [
@@ -61,7 +63,7 @@
             @empty
                 <div class="empty-docs">
                     <i class="fa fa-folder-open"></i><br>
-                    No expired documents found.
+                    {{ ($fromDashboard ?? false) ? 'No documents match.' : 'No expired documents found.' }}
                 </div>
             @endforelse
         </div>

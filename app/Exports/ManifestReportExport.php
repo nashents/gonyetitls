@@ -60,6 +60,30 @@ class ManifestReportExport extends TripsReportExport
     protected float $cumulativeTransporter = 0.0;
     protected float $cumulativeCustomer = 0.0;
 
+    /**
+     * Every amount column is in the reporting (base) currency: a trip, fuel
+     * order, invoice or bill in another currency is converted at its own
+     * rate. Rates (per tonne / per litre) stay in the trip's / order's currency.
+     */
+    private function toBase($amount, $currencyId, $rate, $exchange = null): float
+    {
+        if (! is_numeric($amount) || (float) $amount == 0.0) {
+            return 0.0;
+        }
+        if (! $currencyId || \App\Support\BaseCurrencyRate::isBase($currencyId, $this->company->id ?? null)) {
+            return (float) $amount;
+        }
+        if (is_numeric($exchange) && (float) $exchange != 0.0) {
+            return (float) $exchange;
+        }
+        if (is_numeric($rate) && (float) $rate > 0) {
+            return round((float) $amount * (float) $rate, 2);
+        }
+
+        // No rate: not guessed. Left out (forms now require a rate).
+        return 0.0;
+    }
+
     public function __construct($from, $to, $trip_filter, $search, array $filters = [])
     {
         // Parent constructor builds the summary metrics - not needed here
@@ -144,20 +168,24 @@ class ManifestReportExport extends TripsReportExport
         $allowableLoss = ($allowablePct && $loadedAt20 > 0) ? round($loadedAt20 * $allowablePct / 100, 3) : null;
         $chargeableLoss = (! is_null($meterLossAt20) && ! is_null($allowableLoss)) ? max(0, round($meterLossAt20 - $allowableLoss, 3)) : null;
         $chargeableLossAmount = $trip->chargeableLossAmount($chargeableLoss);
+        if (! is_null($chargeableLossAmount)) {
+            $chargeableLossAmount = $this->toBase($chargeableLossAmount, $trip->currency_id, $trip->exchange_rate);
+        }
 
         // Freight + VAT
-        $transporterFreight = is_numeric($trip->transporter_freight) ? (float) $trip->transporter_freight : 0.0;
+        $transporterFreight = $this->toBase($trip->transporter_freight, $trip->currency_id, $trip->exchange_rate, $trip->exchange_transporter_freight);
         $transporterVat = $this->transporterVat($trip);
-        $customerFreight = is_numeric($trip->freight) ? (float) $trip->freight : 0.0;
-        $invoiceItems = InvoiceItem::with('invoice:id,invoice_number')
+        $customerFreight = $this->toBase($trip->freight, $trip->currency_id, $trip->exchange_rate, $trip->exchange_customer_freight);
+        $invoiceItems = InvoiceItem::with('invoice:id,invoice_number,currency_id,exchange_rate')
             ->where('trip_id', $trip->id)
             ->whereHas('invoice')
             ->get();
-        $customerVat = round((float) $invoiceItems->sum(fn ($item) => is_numeric($item->tax_amount) ? $item->tax_amount : 0), 2);
+        $customerVat = round((float) $invoiceItems->sum(fn ($item) => $this->toBase($item->tax_amount,
+            $item->invoice->currency_id ?? null, ($item->invoice->exchange_rate ?? null) ?: $item->exchange_rate)), 2);
 
         // Fuel orders - this trip's allocated share of each
         $fuels = $trip->allocatedFuels();
-        $fuelCost = $fuels->sum(fn ($fuel) => is_numeric($fuel->amount) ? (float) $fuel->amount : 0.0);
+        $fuelCost = $fuels->sum(fn ($fuel) => $this->toBase($fuel->amount, $fuel->currency_id, $fuel->exchange_rate));
         $fuelAmount = $fuels->sum(fn ($fuel) => $this->fuelDeduction($fuel));
 
         // Transporter expenses (fuel-order lines are already in the fuel columns)
@@ -273,12 +301,12 @@ class ManifestReportExport extends TripsReportExport
             'OP Litreage @ Ambient (M)', 'Gain/Loss @ Ambient (M)', 'OP Litreage @ 20 (M)', 'Gain/Loss @ 20 (M)',
             'OP Litreage @ Ambient (D)', 'Gain/Loss @ Ambient (D)', 'OP Litreage @ 20 (D)', 'Gain/Loss @ 20 (D)',
             'Shoretank @ 20', 'Shoretank Loss (LP @ 20 (M) less Shoretank)',
-            'Allowable Loss %', 'Chargeable Loss Rate', 'Allowable Loss', 'Chargeable Loss', 'Chargeable Loss Amt',
-            'Transporter Rate', 'Transporter Freight(Excl VAT)', 'Transporter VAT', 'Transporter Freight(Incl VAT)',
-            'Customer Rate', 'Customer Freight (Excl VAT)', 'Customer Freight VAT', 'Customer Freight (Incl VAT)',
-            'FuelOrder#', 'FuelOrder Book#', 'FuelOrder Qty', 'FuelOrder Rate', 'FuelOrder Retail Rate', 'FuelOrderAmt', 'FuelOrder Retail Amt',
-            'Other Expenses', 'Total Expenses (Fuel + Chargeable Loss + Other)', 'Net Payable (Transporter)',
-            'CummulativeAmt Transporter', 'CummulativeAmt Customer', 'Invoice#',
+            'Allowable Loss %', 'Chargeable Loss Rate', 'Allowable Loss', 'Chargeable Loss', 'Chargeable Loss Amt (' . $this->baseCcy() . ')',
+            'Transporter Rate', 'Transporter Freight(Excl VAT) (' . $this->baseCcy() . ')', 'Transporter VAT (' . $this->baseCcy() . ')', 'Transporter Freight(Incl VAT) (' . $this->baseCcy() . ')',
+            'Customer Rate', 'Customer Freight (Excl VAT) (' . $this->baseCcy() . ')', 'Customer Freight VAT (' . $this->baseCcy() . ')', 'Customer Freight (Incl VAT) (' . $this->baseCcy() . ')',
+            'FuelOrder#', 'FuelOrder Book#', 'FuelOrder Qty', 'FuelOrder Rate', 'FuelOrder Retail Rate', 'FuelOrderAmt (' . $this->baseCcy() . ')', 'FuelOrder Retail Amt (' . $this->baseCcy() . ')',
+            'Other Expenses (' . $this->baseCcy() . ')', 'Total Expenses (Fuel + Chargeable Loss + Other) (' . $this->baseCcy() . ')', 'Net Payable (Transporter) (' . $this->baseCcy() . ')',
+            'CummulativeAmt Transporter (' . $this->baseCcy() . ')', 'CummulativeAmt Customer (' . $this->baseCcy() . ')', 'Invoice#',
         ];
     }
 
@@ -398,18 +426,23 @@ class ManifestReportExport extends TripsReportExport
         return round((float) BillExpense::whereHas('bill', function ($q) use ($trip) {
                 $q->where('trip_id', $trip->id)->where('category', TransporterPaymentBillService::CATEGORY);
             })
+            ->with('bill:id,currency_id,exchange_rate')
             ->get()
-            ->sum(fn ($line) => is_numeric($line->tax_amount) ? $line->tax_amount : 0), 2);
+            ->sum(fn ($line) => $this->toBase($line->tax_amount, $line->bill->currency_id ?? null,
+                ($line->bill->exchange_rate ?? null) ?: $line->exchange_rate)), 2);
+    }
+
+    private function baseCcy(): string
+    {
+        return $this->company->currency->name ?? 'base';
     }
 
     /** What the transporter is charged for the fuel (falls back to cost when no transporter total). */
     private function fuelDeduction($fuel): float
     {
-        if (is_numeric($fuel->transporter_total) && $fuel->transporter_total > 0) {
-            return (float) $fuel->transporter_total;
-        }
+        $amount = (is_numeric($fuel->transporter_total) && $fuel->transporter_total > 0) ? $fuel->transporter_total : $fuel->amount;
 
-        return is_numeric($fuel->amount) ? (float) $fuel->amount : 0.0;
+        return $this->toBase($amount, $fuel->currency_id, $fuel->exchange_rate);
     }
 
     /**

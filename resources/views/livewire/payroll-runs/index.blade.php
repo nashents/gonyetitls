@@ -37,6 +37,7 @@
                             </div>
 
                             <div style="overflow-x:auto;">
+                                @include('partials.dashboard-drilldown')
                                 <table class="table table-striped table-bordered table-sm">
                                     <thead>
                                         <tr>

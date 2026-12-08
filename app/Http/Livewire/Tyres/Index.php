@@ -19,6 +19,7 @@ class Index extends Component
 {
 
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
 
     protected $paginationTheme = 'bootstrap';
     public $search;
@@ -247,7 +248,7 @@ class Index extends Component
     public function render()
     {
 
-        $tyres = Tyre::query()
+        $query = Tyre::query()
             ->with([
                 'product.brand',
                 'user',
@@ -257,8 +258,17 @@ class Index extends Component
                     ->latest()
                     ->with(['horse', 'vehicle', 'trailer']);
                 },
-            ])
-            ->listFilter($this->filters())
+            ]);
+
+        // Dashboard drill-down: exactly the metric's tyres; only search still narrows.
+        if ($this->dashboardMetricActive(Tyre::class)) {
+            $this->applyDashboardMetric($query)
+                ->when(filled($this->search), fn ($q) => $q->listFilter(['search' => $this->search]));
+        } else {
+            $query->listFilter($this->filters());
+        }
+
+        $tyres = $query
             ->orderByDesc('created_at')
             // Tie-breaker: GRV tyres share created_at, and unstable ties repeat/skip rows across pages.
             ->orderByDesc('id')

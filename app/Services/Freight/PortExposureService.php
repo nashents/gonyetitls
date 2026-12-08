@@ -6,7 +6,9 @@ use App\Models\ChargeFreeDayPolicy;
 use App\Models\ChargeRateTier;
 use App\Models\ContainerChargeExposure;
 use App\Models\ChargeType;
+use App\Models\FreightCost;
 use App\Models\ShippingContainer;
+use App\Support\BaseCurrencyRate;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
@@ -130,9 +132,75 @@ class PortExposureService
         $exposure->estimated_exposure = $this->calculator->estimateExposure($chargeableDays, $tiers);
         $exposure->currency_id = optional($tiers->sortBy('day_from')->first())->currency_id ?? $exposure->currency_id;
         $exposure->status = $this->calculator->status($lastFreeDay, $stopDate);
+        $exposure->actual_charge = $this->actualCharge($exposure);
         $exposure->save();
 
         return $exposure;
+    }
+
+    /**
+     * What the carrier actually billed: the container's freight cost lines of
+     * this charge type (charge_types.exposure_code) that sit on a live bill
+     * (not deleted, not rejected), excluding tax, in the exposure's currency.
+     * Null when nothing has been billed yet.
+     */
+    public function actualCharge(ContainerChargeExposure $exposure): ?float
+    {
+        $costs = FreightCost::where('shipping_container_id', $exposure->shipping_container_id)
+            ->whereNotNull('bill_id')
+            ->whereHas('bill', fn ($b) => $b->where(fn ($a) => $a->whereNull('authorization')->orWhere('authorization', '!=', 'rejected')))
+            ->whereHas('charge_type', fn ($c) => $c->where('exposure_code', $exposure->charge_type))
+            ->get(['id', 'amount', 'currency_id']);
+
+        if ($costs->isEmpty()) {
+            return null;
+        }
+
+        $total = 0.0;
+        foreach ($costs as $cost) {
+            $total += $this->convert((float) $cost->amount, $cost->currency_id, $exposure->currency_id);
+        }
+
+        return round($total, 2);
+    }
+
+    /** Amount from one currency to another through the reporting currency (Exchange Rates); unchanged when either is unknown or a rate is missing. */
+    private function convert(float $amount, $from, $to): float
+    {
+        if (!$from || !$to || (int) $from === (int) $to) {
+            return $amount;
+        }
+
+        $toBase = BaseCurrencyRate::isBase($from) ? 1.0 : (float) (BaseCurrencyRate::predefinedRate($from) ?? 0);
+        $fromBase = BaseCurrencyRate::isBase($to) ? 1.0 : (float) (BaseCurrencyRate::predefinedRate($to) ?? 0);
+
+        if ($toBase <= 0 || $fromBase <= 0) {
+            return $amount;
+        }
+
+        return $amount * $toBase / $fromBase;
+    }
+
+    /**
+     * Refresh the billed amount on every exposure of these containers,
+     * stopped ones included (carriers usually bill after the empty return;
+     * only actual_charge changes on a stopped exposure).
+     */
+    public function refreshActualCharges(iterable $containerIds): void
+    {
+        $ids = collect($containerIds)->filter()->unique()->values();
+        if ($ids->isEmpty()) {
+            return;
+        }
+
+        ContainerChargeExposure::whereIn('shipping_container_id', $ids)->get()
+            ->each(function (ContainerChargeExposure $exposure) {
+                $actual = $this->actualCharge($exposure);
+                if ($actual !== ($exposure->actual_charge === null ? null : (float) $exposure->actual_charge)) {
+                    $exposure->actual_charge = $actual;
+                    $exposure->save();
+                }
+            });
     }
 
     public function handleContainerTransition(ShippingContainer $container, string $newStatus, Carbon $eventDate): void

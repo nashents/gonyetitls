@@ -190,6 +190,13 @@ class GoodsReceivedItemReversalService
                     $model->balance = round((float) $model->balance - $qty, 4);
                     $model->qty = round(($received - $qty) / $weight, 4);
                     $model->subtotal = round($subtotal - $amount, 2);
+                    // The line's total (and tax) shrink with the quantity left on it.
+                    $keep = $received > 0 ? ($received - $qty) / $received : 0;
+                    foreach (['total', 'tax_amount'] as $col) {
+                        if (is_numeric($model->getAttribute($col))) {
+                            $model->setAttribute($col, round((float) $model->getAttribute($col) * $keep, 2));
+                        }
+                    }
                     if ($model->balance <= self::EPSILON) {
                         $model->balance = 0;
                         $model->status = 0;

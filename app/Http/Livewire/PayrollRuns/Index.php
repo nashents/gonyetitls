@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Auth;
 class Index extends Component
 {
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
 
     protected $paginationTheme = 'bootstrap';
 
@@ -157,7 +158,8 @@ class Index extends Component
     {
         $runs = PayrollRun::where('company_id', $this->company->id)
             ->when($this->search, fn($q) => $q->where('name', 'like', "%{$this->search}%"))
-            ->when($this->filterStatus, fn($q) => $q->where('status', $this->filterStatus))
+            ->when($this->filterStatus && !$this->dashboardMetricActive(PayrollRun::class), fn($q) => $q->where('status', $this->filterStatus))
+            ->when($this->dashboardMetricActive(PayrollRun::class), fn($q) => $this->applyDashboardMetric($q))
             ->with(['frequency', 'currency', 'createdBy', 'approvedBy'])
             ->orderByDesc('period_start')
             ->paginate(15);

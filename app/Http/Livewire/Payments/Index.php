@@ -29,6 +29,7 @@ class Index extends Component
     use WithFileUploads;
 
     use WithPagination;
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
 
     protected $paginationTheme = 'bootstrap';
 
@@ -597,6 +598,10 @@ class Index extends Component
         $query = Payment::query()
         ->with(['customer:id,name','vendor:id,name', 'currency:id,name,symbol', 'transaction_type:id,name', 'journalEntry']);
 
+        $drillDown = $this->dashboardMetricActive(Payment::class);
+        if ($drillDown) {
+            $this->applyDashboardMetric($query);
+        } else {
         switch ($this->movement) {
         case 'Debit':
             $query->whereNotNull('bill_id');
@@ -621,6 +626,7 @@ class Index extends Component
 
             $query->whereBetween($this->payment_filter, [$from, $to]);
         }
+        }
 
 
         $search = trim((string) ($this->search ?? ''));
@@ -636,11 +642,11 @@ class Index extends Component
             });
         }
 
-        if ($this->filter_customer_id != "") {
+        if (!$drillDown && $this->filter_customer_id != "") {
             $query->where('customer_id', $this->filter_customer_id);
         }
 
-        if ($this->filter_vendor_id != "") {
+        if (!$drillDown && $this->filter_vendor_id != "") {
             $query->where('vendor_id', $this->filter_vendor_id);
         }
 

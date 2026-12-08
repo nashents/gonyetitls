@@ -22,6 +22,9 @@ use Livewire\WithPagination;
 class Breakdowns extends Component
 {
     use WithPagination;
+    use \App\Http\Livewire\Concerns\HandlesReportAttachments;
+
+    protected $listeners = ['reportAttachmentsChanged' => '$refresh'];
 
     protected $paginationTheme = 'bootstrap';
     public $search;
@@ -132,6 +135,7 @@ class Breakdowns extends Component
     public function save()
     {
         $this->validate();
+        $this->validateAttachments();
         $editing = (bool) $this->report_id;
 
         $report = $editing ? Breakdown::where('driver_id', $this->driver->id)->findOrFail($this->report_id) : new Breakdown();
@@ -164,9 +168,10 @@ class Breakdowns extends Component
         $report->mileage = $this->mileage === '' ? null : $this->mileage;
         $report->description = $this->description;
         $report->save();
+        $files = $this->storeReportAttachments($report);
 
         $this->dispatchBrowserEvent('hide-breakdownModal');
-        $this->alert('success', $editing ? 'Report updated.' : 'Report sent. The workshop will book it in.');
+        $this->alert('success', ($editing ? 'Report updated.' : 'Report sent. The workshop will book it in.') . ($files ? ' ' . $files . ' file(s) attached.' : ''));
         $this->resetForm();
     }
 
@@ -210,7 +215,7 @@ class Breakdowns extends Component
     protected function resetForm()
     {
         $this->reset(['report_id', 'selectedHorse', 'selectedTrailer', 'selectedVehicle', 'trip_id', 'problem_category_id',
-            'date', 'location', 'mileage', 'description']);
+            'date', 'location', 'mileage', 'description', 'attachments']);
         $this->category = 'Breakdown';
         $this->unit_type = 'Horse';
         $this->resetErrorBag();
@@ -245,6 +250,7 @@ class Breakdowns extends Component
         };
 
         $reports = Breakdown::with(['horse', 'trailer', 'vehicle', 'trip', 'booking', 'problem_category'])
+            ->withCount('attachments')
             ->where('driver_id', $this->driver->id)
             ->when(filled($this->search), function ($q) {
                 $term = '%' . $this->search . '%';

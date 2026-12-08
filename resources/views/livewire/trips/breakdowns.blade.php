@@ -33,6 +33,8 @@
                 </th>
                 <th class="th-sm">Status
                 </th>
+                <th class="th-sm">Photos
+                </th>
                 @if (Auth::user()->category == "employee" || Auth::user()->category == "driver" || Auth::user()->category == "admin")
                 <th class="th-sm">Actions
                 </th>
@@ -66,8 +68,9 @@
                 <td>{{$breakdown->date}}</td>
                 <td>{{$breakdown->location}}</td>
                 <td>{{$breakdown->description}}</td>      
-                <td><span class="badge bg-{{ $breakdown->status_badge }}">{{ $breakdown->status_label }}</span>@if ($breakdown->booking)<br><small>{{ $breakdown->booking->booking_number }}</small>@endif</td>      
-                @if (Auth::user()->category == "employee" || Auth::user()->category == "employee" || Auth::user()->category == "admin")
+                <td><span class="badge bg-{{ $breakdown->status_badge }}">{{ $breakdown->status_label }}</span>@if ($breakdown->booking)<br><small>{{ $breakdown->booking->booking_number }}</small>@endif</td>
+                <td><a href="#" wire:click.prevent="$emit('openReportAttachments', {{ $breakdown->id }})" style="color: blue; text-decoration: underline; white-space: nowrap;"><i class="fa fa-camera"></i> {{ $breakdown->attachments_count ?: 'Add' }}</a></td>
+                @if (Auth::user()->category == "employee" || Auth::user()->category == "driver" || Auth::user()->category == "admin")
                 <td class="w-10 line-height-35 table-dropdown">
                     <div class="dropdown">
                         <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -89,7 +92,7 @@
             </tr>
             @empty
             <tr>
-                <td colspan="12">
+                <td colspan="13">
                     <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
                         No Incident/Defect Reports Recorded ....
                     </div>
@@ -269,6 +272,7 @@
                             <textarea wire:model.debounce.300ms="description" cols="30" rows="5" class="form-control" placeholder="Write incident details... " required></textarea>
                         @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
+                    @include('livewire.breakdowns.partials.attachment-input', ['inputId' => 'trip-report-attachments-new'])
                     
                 </div>
                 <div class="modal-footer">
@@ -361,6 +365,7 @@
                             <textarea wire:model.debounce.300ms="description" cols="30" rows="5" class="form-control" placeholder="Write incident details... " required></textarea>
                         @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
+                    @include('livewire.breakdowns.partials.attachment-input', ['inputId' => 'trip-report-attachments-edit', 'label' => 'Add Photos / Files'])
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
@@ -586,7 +591,8 @@
             </div>
         </div>
     </div>
-   
+
+    @livewire('breakdowns.attachments', key('report-attachments-popup'))
 </div>
 @section('extra-js')
 <script>

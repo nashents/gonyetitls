@@ -35,7 +35,8 @@
                             </div>
                             <!-- /.row -->
                         </div>
-                        @livewire('maintenance-items.index')
+                        @livewire('maintenance-items.index', ['kind' => 'job'], key('job-tracker'))
+                        @livewire('maintenance-items.index', ['kind' => 'item'], key('component-tracker'))
                         @livewire('inspection-schedules.index',['type' => 'maintenance'])
                     </div>
 

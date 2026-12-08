@@ -35,6 +35,30 @@ class BillObserver
         if ($bill->isDirty('authorization') && $bill->authorization === 'approved' && $bill->to_be_paid == True) {
             $this->post($bill);
         }
+
+        if ($bill->wasChanged('authorization')) {
+            $this->refreshContainerActualCharges($bill);
+        }
+    }
+
+    /**
+     * A freight bill's container cost lines feed the "Actual Charged" of
+     * port storage / demurrage / detention exposures; a deleted or
+     * rejected (or re-approved) bill changes that figure.
+     */
+    private function refreshContainerActualCharges(Bill $bill): void
+    {
+        try {
+            $containerIds = \App\Models\FreightCost::where('bill_id', $bill->id)
+                ->whereNotNull('shipping_container_id')
+                ->pluck('shipping_container_id');
+
+            if ($containerIds->isNotEmpty()) {
+                app(\App\Services\Freight\PortExposureService::class)->refreshActualCharges($containerIds);
+            }
+        } catch (\Throwable $e) {
+            Log::error('Container actual charge refresh failed: ' . $e->getMessage());
+        }
     }
 
     /**
@@ -75,17 +99,13 @@ class BillObserver
             "Bill {$bill->bill_number} deleted",
             $bill->deleted_by_id
         );
+
+        $this->refreshContainerActualCharges($bill);
     }
 
-    /**
-     * Handle the Bill "restored" event.
-     *
-     * @param  \App\Models\Bill  $bill
-     * @return void
-     */
     public function restored(Bill $bill)
     {
-        //
+        $this->refreshContainerActualCharges($bill);
     }
 
     /**

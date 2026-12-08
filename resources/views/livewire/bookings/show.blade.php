@@ -27,6 +27,8 @@
                             <th class="w-10 text-center line-height-35">Incident/Defect Report#</th>
                             <td class="w-20 line-height-35">
                                 <a href="{{ route('breakdowns.show',$booking->breakdown->id) }}" style="color: blue"> {{ucfirst($booking->breakdown->breakdown_number)}}</a>
+                                @php $reportFiles = $booking->breakdown->attachments()->count(); @endphp
+                                <a href="#" wire:click.prevent="$emit('openReportAttachments', {{ $booking->breakdown->id }})" style="color: blue; text-decoration: underline; margin-left: 10px;"><i class="fa fa-camera"></i> {{ $reportFiles ? $reportFiles . ' photo(s) / file(s)' : 'Add photos' }}</a>
                             </td>
                         </tr>
                         @endif
@@ -128,4 +130,5 @@
         </div>
     </div>
     </div>
+    @livewire('breakdowns.attachments', key('report-attachments-popup'))
 </div>

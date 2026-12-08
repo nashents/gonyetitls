@@ -33,6 +33,7 @@
                                     <th class="th-sm">Details</th>
                                     <th class="th-sm">Status</th>
                                     <th class="th-sm">Booking</th>
+                                    <th class="th-sm">Photos</th>
                                     <th class="th-sm">Actions</th>
                                 </tr>
                             </thead>
@@ -53,6 +54,9 @@
                                             @endif
                                         </td>
                                         <td>{{ $breakdown->booking?->booking_number }}</td>
+                                        <td>
+                                            <a href="#" wire:click.prevent="$emit('openReportAttachments', {{ $breakdown->id }})" style="color: blue; text-decoration: underline; white-space: nowrap;"><i class="fa fa-camera"></i> {{ $breakdown->attachments_count ?: 'Add' }}</a>
+                                        </td>
                                         <td class="w-10 line-height-35 table-dropdown">
                                             @if ($this->canChange($breakdown))
                                                 <div class="dropdown">
@@ -70,7 +74,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="10">
+                                        <td colspan="11">
                                             <div style="text-align:center; color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
                                                 No Incident/Defect Reports Recorded ....
                                             </div>
@@ -187,11 +191,12 @@
                     <textarea wire:model.defer="description" cols="30" rows="5" class="form-control" placeholder="What happened or what is wrong..." required></textarea>
                     @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                 </div>
+                @include('livewire.breakdowns.partials.attachment-input', ['inputId' => 'driver-report-attachments', 'label' => $report_id ? 'Add Photos / Files' : 'Photos / Attachments'])
             </div>
             <div class="modal-footer">
                 <div class="btn-group" role="group">
                     <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                    <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                    <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="attachments,save"><i class="fa fa-save"></i>Save</button>
                 </div>
             </div>
             </form>
@@ -224,4 +229,6 @@
     </div>
 </div>
 
+
+@livewire('breakdowns.attachments', key('report-attachments-popup'))
 </div>

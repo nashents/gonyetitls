@@ -82,6 +82,7 @@
                                             <th>Reported By</th>
                                             <th>Status</th>
                                             <th>Booking</th>
+                                            <th>Files</th>
                                             <th class="th-sm">Actions</th>
                                         </tr>
                                     </thead>
@@ -113,6 +114,9 @@
                                                         <a href="{{ route('bookings.show', $report->booking->id) }}" target="_blank" style="color: blue; text-decoration: underline;">{{ $report->booking->booking_number }}</a>
                                                     @endif
                                                 </td>
+                                                <td>
+                                                    <a href="#" wire:click.prevent="$emit('openReportAttachments', {{ $report->id }})" style="color: blue; text-decoration: underline; white-space: nowrap;"><i class="fa fa-camera"></i> {{ $report->attachments_count ?: 'Add' }}</a>
+                                                </td>
                                                 <td class="w-10 line-height-35 table-dropdown">
                                                     <div class="dropdown">
                                                         <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -128,6 +132,7 @@
                                                                 <li><a href="#" wire:click.prevent="confirmClose({{ $report->id }}, 'resolved')"><i class="fa fa-check color-success"></i> Close (no booking needed)</a></li>
                                                                 <li><a href="#" wire:click.prevent="confirmClose({{ $report->id }}, 'cancelled')"><i class="fa fa-ban color-danger"></i> Cancel</a></li>
                                                             @endif
+                                                            <li><a href="#" wire:click.prevent="$emit('openReportAttachments', {{ $report->id }})"><i class="fa fa-camera color-primary"></i> Photos / Attachments ({{ $report->attachments_count }})</a></li>
                                                             @if ($report->booking)
                                                                 <li><a href="{{ route('bookings.show', $report->booking->id) }}" target="_blank"><i class="fa fa-eye color-default"></i> View Booking</a></li>
                                                             @endif
@@ -137,7 +142,7 @@
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="13" class="text-center text-muted py-3">No reports found.</td>
+                                                <td colspan="14" class="text-center text-muted py-3">No reports found.</td>
                                             </tr>
                                         @endforelse
                                     </tbody>
@@ -258,11 +263,12 @@
                             <textarea wire:model.defer="description" class="form-control" rows="4" placeholder="What happened or what is wrong, and anything the workshop should know..." required></textarea>
                             @error('description') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
+                        @include('livewire.breakdowns.partials.attachment-input', ['inputId' => 'report-attachments-form', 'label' => $report_id ? 'Add Photos / Files' : 'Photos / Attachments'])
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
                             <button type="button" class="btn btn-default btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                            <button type="submit" class="btn btn-primary btn-rounded"><i class="fa fa-save"></i> {{ $report_id ? 'Update' : 'Save Report' }}</button>
+                            <button type="submit" class="btn btn-primary btn-rounded" wire:loading.attr="disabled" wire:target="attachments,save"><i class="fa fa-save"></i> {{ $report_id ? 'Update' : 'Save Report' }}</button>
                         </div>
                     </div>
                 </form>
@@ -303,4 +309,6 @@
             </div>
         </div>
     </div>
+
+    @livewire('breakdowns.attachments', key('report-attachments-popup'))
 </div>

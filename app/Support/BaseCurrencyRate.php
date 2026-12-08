@@ -57,6 +57,8 @@ class BaseCurrencyRate
             return;
         }
 
+        self::requireForeignRate($model);
+
         foreach (self::PAIRS as $currencyColumn => [$rateColumn, $amountPrefix]) {
             if (! array_key_exists($rateColumn, $model->getAttributes())) {
                 continue;
@@ -102,6 +104,89 @@ class BaseCurrencyRate
                 }
             }
         }
+    }
+
+    /**
+     * A record in a foreign currency must carry an exchange rate to the
+     * reporting currency: reports and the dashboard convert every figure with
+     * it. When the form left it empty, the active rate from Settings >
+     * Exchange Rates is used (the same rate the forms pre-fill); with no such
+     * rate the save is refused (App\Exceptions\MissingExchangeRate).
+     *
+     * Like the rate-1 rule: only on create or when the currency / rate is
+     * itself changed, so old records still save on unrelated updates. Only the
+     * document currency (currency_id + exchange_rate); a cross-currency
+     * payment's paid_exchange_rate is relative to the document, not the base.
+     */
+    private static function requireForeignRate(Model $model): void
+    {
+        if (! self::hasColumn($model, 'exchange_rate') || ! self::hasColumn($model, 'currency_id')) {
+            return;
+        }
+
+        if ($model->exists && ! $model->isDirty(['currency_id', 'exchange_rate'])) {
+            return;
+        }
+
+        $currencyId = $model->getAttribute('currency_id');
+        $rate = $model->getAttribute('exchange_rate');
+
+        if (! $currencyId || (is_numeric($rate) && (float) $rate > 0)) {
+            return;
+        }
+
+        $base = self::baseCurrencyFor($model);
+        if (! $base || (int) $currencyId === (int) $base) {
+            return;
+        }
+
+        $predefined = self::predefinedRate($currencyId);
+
+        if (! is_numeric($predefined) || (float) $predefined <= 0) {
+            $names = DB::table('currencies')->whereIn('id', [$currencyId, $base])->pluck('name', 'id');
+            $foreign = $names[$currencyId] ?? 'this currency';
+            $baseName = $names[$base] ?? 'the reporting currency';
+
+            throw \App\Exceptions\MissingExchangeRate::make('exchange_rate',
+                "Enter the exchange rate for {$foreign} ({$baseName} per 1 {$foreign}), or add a current {$foreign} rate under Exchange Rates.");
+        }
+
+        $model->setAttribute('exchange_rate', $predefined);
+
+        // Fill the reporting-currency amounts the form left empty: native x rate.
+        $attributes = $model->getAttributes();
+        foreach ($attributes as $column => $value) {
+            if ($column === 'exchange_rate' || ! str_starts_with($column, 'exchange_')
+                || (is_numeric($value) && (float) $value != 0.0)) {
+                continue;
+            }
+
+            $native = substr($column, strlen('exchange_'));
+            if (! array_key_exists($native, $attributes) && $column === 'exchange_amount') {
+                $native = 'total';
+            }
+
+            if (array_key_exists($native, $attributes) && is_numeric($attributes[$native])) {
+                $model->setAttribute($column, round((float) $attributes[$native] * (float) $predefined, 2));
+            }
+        }
+    }
+
+    /** table => [column => true], per request */
+    private static array $columns = [];
+
+    private static function hasColumn(Model $model, string $column): bool
+    {
+        if (array_key_exists($column, $model->getAttributes())) {
+            return true;
+        }
+
+        $table = $model->getTable();
+        if (! isset(self::$columns[$table])) {
+            self::$columns[$table] = array_flip(\Illuminate\Support\Facades\Schema::getColumnListing($table));
+        }
+
+        return isset(self::$columns[$table][$column]);
     }
 
     /** Whether $currencyId is the reporting currency of $companyId (or of the logged-in user's company). */

@@ -324,4 +324,31 @@ trait ProfitLossLineItems
 
         return $items;
     }
+
+    /**
+     * A trip amount in the reporting currency: as is for a reporting-currency
+     * trip, else its stored reporting figure or amount x the trip's rate. A
+     * foreign amount with no rate is not guessed (it used to count at rate 1):
+     * it is left out and counted in missing_rates for the page to show.
+     */
+    protected function tripAmountInBase(\App\Models\Trip $trip, $amount, $exchange, bool $sameCurrency): float
+    {
+        if (! is_numeric($amount) || (float) $amount == 0.0) {
+            return 0.0;
+        }
+        if ($sameCurrency) {
+            return (float) $amount;
+        }
+        if (is_numeric($exchange) && (float) $exchange != 0.0) {
+            return (float) $exchange;
+        }
+        if ((float) $trip->exchange_rate > 0) {
+            return round((float) $amount * (float) $trip->exchange_rate, 2);
+        }
+        if (property_exists($this, 'missing_rates')) {
+            $this->missing_rates++;
+        }
+
+        return 0.0;
+    }
 }

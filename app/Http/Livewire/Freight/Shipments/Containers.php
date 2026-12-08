@@ -195,6 +195,8 @@ class Containers extends Component
 
             if ($expandedContainer) {
                 $exposureService->refreshOpenExposures($expandedContainer);
+                // Stopped exposures too: carriers usually bill after the empty return.
+                $exposureService->refreshActualCharges([$expandedContainer->id]);
                 $expandedContainer->load('exposures.currency');
             }
         }

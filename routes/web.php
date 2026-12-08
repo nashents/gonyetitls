@@ -590,6 +590,8 @@ Route::get('transportation/order/{trip}/export-to-pdf','TransportOrderController
 
 Route::get('horses/{horse}/edit','HorseController@edit')->name('horses.edit')->withTrashed();
 Route::resource('inspection_schedules','InspectionScheduleController');
+// Job Tracker import template (generated live: Job Type dropdown lists this system's job types)
+Route::get('maintenance-jobs/import-template','MaintenanceScheduleController@jobsImportTemplate')->name('maintenance_jobs.import_template');
 Route::resource('maintenance_schedules','MaintenanceScheduleController');
 Route::resource('ticket_requests','TicketRequestController');
 Route::resource('payment_methods','PaymentMethodController');

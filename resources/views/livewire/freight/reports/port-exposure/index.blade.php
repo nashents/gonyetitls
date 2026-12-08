@@ -65,6 +65,9 @@
                                         </div>
                                         @endforeach
                                     </div>
+                                    @if ($missing_rates > 0)
+                                        <div class="alert alert-danger mt-20">{{ $missing_rates }} exposure(s) are in a currency with no rate under Exchange Rates and are left out of these {{ $default_currency?->name }} totals.</div>
+                                    @endif
                                     <div class="row text-center mt-20">
                                         <div class="col-md-6">
                                             <h5>Total Estimated Exposure</h5><br>
@@ -126,6 +129,57 @@
                                 </tbody>
                             </table>
                             @include('livewire.freight.partials.pagination', ['paginator' => $pagedRows])
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-10 col-md-offset-1">
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <div class="col-xs-8 p-n"><strong>OPEN CONTAINER EXPOSURES</strong> <small class="text-muted">({{ $containerRows->total() }})</small></div>
+                            </div>
+                        </div>
+                        <hr style="width:100%;" size="3" color="black">
+                        <div class="panel-body">
+                            <div style="overflow-x:auto;">
+                            <table class="table table-bordered table-striped table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Container #</th>
+                                        <th>Shipping Line</th>
+                                        <th>Charge Type</th>
+                                        <th>Status</th>
+                                        <th>Last Free Day</th>
+                                        <th class="text-right">Chargeable Days</th>
+                                        <th class="text-right">Estimated</th>
+                                        <th class="text-right">Actual Charged</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($containerRows as $exposureRow)
+                                        @php
+                                            $statusClass = ['within_free_period' => 'success', 'expiring_soon' => 'warning', 'expiring_today' => 'warning', 'accruing' => 'danger'][$exposureRow['status']] ?? 'default';
+                                        @endphp
+                                        <tr>
+                                            <td>{{ $exposureRow['container_number'] ?? '-' }}</td>
+                                            <td>{{ $exposureRow['vendor'] ?? 'Unassigned Shipping Line' }}</td>
+                                            <td>{{ $exposureRow['charge_type'] }}</td>
+                                            <td><span class="badge bg-{{ $statusClass }}">{{ $statusLabels[$exposureRow['status']] ?? ucwords(str_replace('_', ' ', (string) $exposureRow['status'])) }}</span></td>
+                                            <td>{{ $exposureRow['last_free_day'] ?? '-' }}</td>
+                                            <td class="text-right">{{ $exposureRow['chargeable_days'] ?? 0 }}</td>
+                                            <td class="text-right">{{$default_currency?->name}} {{$default_currency?->symbol}}{{ $this->fmt($exposureRow['estimated_exposure']) }}</td>
+                                            <td class="text-right">{{$default_currency?->name}} {{$default_currency?->symbol}}{{ $this->fmt($exposureRow['actual_charge']) }}</td>
+                                        </tr>
+                                    @empty
+                                        <tr><td colspan="8" class="text-center text-muted">No open container exposures.</td></tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                            </div>
+                            @include('livewire.freight.partials.pagination', ['paginator' => $containerRows])
                         </div>
                     </div>
                 </div>

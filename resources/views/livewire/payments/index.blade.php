@@ -114,6 +114,7 @@
                                         <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search payments...">
                                     </div>
                                 </div>
+                                @include('partials.dashboard-drilldown')
                                 <table  class="table  table-spaymented table-bordered table-sm table-responsive" cellspacing="0" width="100%" style=" width:100%; height:100%;">
                                     <thead >
                                         <th class="th-sm">Payment#

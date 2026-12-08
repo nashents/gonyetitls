@@ -25,6 +25,9 @@ class Index extends Component
 {
     use WithPagination;
     use \App\Http\Livewire\Concerns\DashboardDrillDown;
+    use \App\Http\Livewire\Concerns\HandlesReportAttachments;
+
+    protected $listeners = ['reportAttachmentsChanged' => '$refresh'];
 
     protected $paginationTheme = 'bootstrap';
 
@@ -155,13 +158,14 @@ class Index extends Component
     public function save()
     {
         $this->validate();
+        $this->validateAttachments();
         $editing = (bool) $this->report_id;
 
-        DB::transaction(function () {
+        $saved = DB::transaction(function () {
             $report = $this->report_id ? Breakdown::lockForUpdate()->findOrFail($this->report_id) : new Breakdown();
 
             if ($report->exists && ! $this->canChange($report)) {
-                return;
+                return null;
             }
 
             if (! $report->exists) {
@@ -189,10 +193,14 @@ class Index extends Component
             $report->mileage = $this->mileage === '' ? null : $this->mileage;
             $report->description = $this->description;
             $report->save();
+
+            return $report;
         });
 
+        $files = $saved ? $this->storeReportAttachments($saved) : 0;
+
         $this->dispatchBrowserEvent('hide-reportModal');
-        $this->alert('success', $editing ? 'Report updated.' : 'Report saved. The workshop can now book it in.');
+        $this->alert('success', ($editing ? 'Report updated.' : 'Report saved. The workshop can now book it in.') . ($files ? ' ' . $files . ' file(s) attached.' : ''));
         $this->resetForm();
     }
 
@@ -261,7 +269,7 @@ class Index extends Component
     protected function resetForm()
     {
         $this->reset(['report_id', 'horse_id', 'trailer_id', 'vehicle_id', 'searchUnit', 'driver_id', 'searchDriver',
-            'problem_category_id', 'date', 'location', 'mileage', 'description']);
+            'problem_category_id', 'date', 'location', 'mileage', 'description', 'attachments']);
         $this->category = 'Defect';
         $this->unit_type = 'Horse';
         $this->resetErrorBag();
@@ -304,6 +312,7 @@ class Index extends Component
     public function render()
     {
         $reports = Breakdown::with(['horse', 'trailer', 'vehicle', 'user', 'driver.employee', 'problem_category', 'booking', 'trip'])
+            ->withCount('attachments')
             // A dashboard drill-down shows the metric rows whatever the status/category/unit filters say
             ->when($this->dashboardMetricActive(Breakdown::class),
                 fn ($q) => $this->applyDashboardMetric($q)->listFilter('all', null, null, $this->search),

@@ -197,7 +197,8 @@ class BillsExport implements
         $summaryBase = $this->applyFilters(Bill::query());
 
         $this->summaryBillsCount      = (int) (clone $summaryBase)->count();
-        $this->summaryTotalCost       = (float) (clone $summaryBase)->sum('total');
+        // Bills in every currency, in the reporting currency (foreign x own rate)
+        $this->summaryTotalCost       = (float) (clone $summaryBase)->sum(\Illuminate\Support\Facades\DB::raw(\App\Support\Dashboard\DashboardMetrics::base('bills.total', 'bills')));
         $this->summaryDistinctAccounts = (int) (clone $summaryBase)->distinct('account_id')->count('account_id');
 
         // Bills per account (name + count + sum)
@@ -207,7 +208,7 @@ class BillsExport implements
             ->selectRaw("
                 COALESCE(accounts.name, 'Unassigned') as account_name,
                 COUNT(bills.id) as bills_count,
-                COALESCE(SUM(bills.total), 0) as total_sum
+                COALESCE(SUM(" . \App\Support\Dashboard\DashboardMetrics::base('bills.total', 'bills') . "), 0) as total_sum
             ")
             ->groupBy('accounts.name')
             ->orderByDesc('bills_count')
@@ -355,7 +356,7 @@ class BillsExport implements
     $sheet->setCellValue('C3', 'Total Bills Count');
     $sheet->setCellValue('D3', $this->summaryBillsCount);
 
-    $sheet->setCellValue('C4', 'Total Bill Cost');
+    $sheet->setCellValue('C4', trim('Total Bill Cost ' . (optional(optional(optional(auth()->user())->employee)->company)->currency->name ?? '')));
     $sheet->setCellValue('D4', $this->summaryTotalCost);
 
     $sheet->setCellValue('C5', 'Distinct Accounts');

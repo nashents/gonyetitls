@@ -1558,7 +1558,27 @@ class Index extends Component
         return $dispatch_total;
     }
 
+    /**
+     * Company setting (default on): stores issued to a horse/trailer/vehicle
+     * must be on a job card. True when the dispatch may go ahead.
+     */
+    private function unitDispatchHasTicket(): bool
+    {
+        $toUnit = $this->horse_id || $this->trailer_id || $this->vehicle_id;
+        if (! $toUnit || $this->selectedTicket || ! ($this->company?->requiresTicketForUnitDispatch() ?? true)) {
+            return true;
+        }
+        $message = 'Stores issued to a horse, trailer or vehicle must be on a job card. Tick "Attach a ticket to dispatch" and pick the job card (an admin can switch this off in Company Settings).';
+        $this->addError('selectedTicket', $message);
+        $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => $message]);
+
+        return false;
+    }
+
     public function store(){
+        if (! $this->unitDispatchHasTicket()) {
+            return;
+        }
 
         if ($this->isTyreDispatch()) {
             $this->expand = true; // tyres are always dispatched individually (serial numbers required)
@@ -1948,6 +1968,9 @@ class Index extends Component
 
 
     public function update(){
+        if (! $this->unitDispatchHasTicket()) {
+            return;
+        }
 
         DB::transaction(function () {
         

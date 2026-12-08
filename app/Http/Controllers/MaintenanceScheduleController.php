@@ -13,6 +13,12 @@ class MaintenanceScheduleController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    /** Maintenance Planning > Job Tracker > Import: the jobs template. */
+    public function jobsImportTemplate()
+    {
+        return (new \App\Exports\Templates\MaintenanceJobsImportTemplate())->download();
+    }
+
     public function index()
     {
         return view('maintenance_schedules.index');

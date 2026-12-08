@@ -73,9 +73,9 @@
                                     <th class="th-sm">Street Address
                                     </th>
                                     @if ($canViewRevenue)
-                                    <th class="th-sm">Trip Revenue
+                                    <th class="th-sm">Trip Revenue ({{ Auth::user()->employee->company->currency->name ?? "" }})
                                     </th>
-                                    <th class="th-sm">Invoiced Revenue
+                                    <th class="th-sm">Invoiced Revenue ({{ Auth::user()->employee->company->currency->name ?? "" }})
                                     </th>
                                     @endif
                                     <th class="th-sm">Action

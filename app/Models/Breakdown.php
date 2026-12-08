@@ -92,6 +92,10 @@ class Breakdown extends Model implements Auditable
     public function problem_category(){
         return $this->belongsTo('App\Models\ProblemCategory');
     }
+    /** Photos / files attached to the report (Documents, category 'breakdown'). */
+    public function attachments(){
+        return $this->hasMany('App\Models\Document')->where('category', 'breakdown')->orderBy('id');
+    }
 
     public function scopeOpen($query)
     {

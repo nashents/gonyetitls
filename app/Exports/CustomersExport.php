@@ -87,7 +87,7 @@ WithCustomStartCell
 
             if ($this->canViewRevenue) {
                 $tripsQuery = $customer->trips();
-                $invoicesQuery = Invoice::where('customer_id', $customer->id);
+                $invoicesQuery = Invoice::where('customer_id', $customer->id)->where('authorization', 'approved');
 
                 if ($this->from && $this->to) {
                     $tripsQuery->whereBetween('trips.created_at', [$this->from, $this->to]);
@@ -95,7 +95,7 @@ WithCustomStartCell
                 }
 
                 $row[] = number_format((float) $tripsQuery->sum('turnover'), 2);
-                $row[] = number_format((float) $invoicesQuery->sum('total'), 2);
+                $row[] = number_format((float) $invoicesQuery->sum(\Illuminate\Support\Facades\DB::raw(\App\Support\Dashboard\DashboardMetrics::base('total', 'invoices'))), 2);
             }
 
             return $row;
@@ -113,8 +113,9 @@ WithCustomStartCell
             ];
 
             if ($this->canViewRevenue) {
-                $headings[] = 'Trip Revenue';
-                $headings[] = 'Invoiced Revenue';
+                $ccy = optional(optional(optional(auth()->user())->employee)->company)->currency->name ?? '';
+                $headings[] = trim('Trip Revenue ' . $ccy);
+                $headings[] = trim('Invoiced Revenue ' . $ccy);
             }
 
             return $headings;

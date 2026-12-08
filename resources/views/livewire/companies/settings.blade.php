@@ -11,6 +11,11 @@
             <br><small class="form-text text-muted">When on, a tyre with no serial number recorded cannot be dispatched until one is entered. When off, the serial can be left blank on dispatch and added later.</small>
         </div>
         <div class="mb-10">
+            <input type="checkbox" wire:model.debounce.300ms="require_ticket_for_unit_dispatch" class="line-style" />
+            <label for="one" class="radio-label">Require a Job Card for Stores Issued to a Horse, Trailer or Vehicle</label>
+            <br><small class="form-text text-muted">When on, a dispatch to a horse, trailer or vehicle must be attached to a job card (ticket), so parts fitted to a unit show in its maintenance history. Dispatches to a department or employee only are not affected. Switch off to allow quick issues such as roadside top-ups without a job card.</small>
+        </div>
+        <div class="mb-10">
             <input type="checkbox" wire:model.debounce.300ms="record_login_location" class="line-style" />
             <label for="one" class="radio-label">Record Staff Login Location</label>
             <br><small class="form-text text-muted">When on, staff are asked by their browser to share their location once each time they log in, so you can see where they logged in from. Staff can refuse the browser prompt. When off, no location is asked for or recorded.</small>

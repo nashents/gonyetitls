@@ -23,11 +23,32 @@ class Items extends Component
 
     }
 
+    /** Deleting every inventory item of a product is for is_admin users only. */
+    private function denyUnlessAdmin(): bool
+    {
+        if (\Illuminate\Support\Facades\Auth::user()?->is_admin()) {
+            return false;
+        }
+        $this->dispatchBrowserEvent('hide-removeModal');
+        $this->dispatchBrowserEvent('alert', [
+            'type' => 'error',
+            'message' => "Only an admin can delete all inventory items.",
+        ]);
+
+        return true;
+    }
+
     public function deleteShow(){
+        if ($this->denyUnlessAdmin()) {
+            return;
+        }
         $this->dispatchBrowserEvent('show-removeModal');
     }
 
     public function deleteItems(){
+        if ($this->denyUnlessAdmin()) {
+            return;
+        }
 
         if (!empty($this->items)) {
             foreach ($this->items as $item) {
@@ -56,6 +77,13 @@ class Items extends Component
             'product.brand', 'product.category', 'product.category_value',
             'store', 'currency',
             'goods_received',
+            // Only lines that still hold stock: a GRV item reversal (or a dispatch
+            // line reversal) stamps reversed_at, and a reversed/rejected dispatch
+            // never took the item out of stores.
+            'dispatch_items' => fn ($q) => $q->whereNull('reversed_at')
+                ->whereHas('dispatch', fn ($d) => $d->whereNull('reversed_at')
+                    ->where(fn ($a) => $a->whereNull('authorization')->orWhere('authorization', '!=', 'rejected')))
+                ->orderBy('id'),
             'dispatch_items.dispatch',
         ];
         if ($this->department !== 'tyre') {

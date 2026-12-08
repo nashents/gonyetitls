@@ -38,6 +38,7 @@ class Index extends Component
     public $company;
     public $default_currency;
     public $default_currency_id;
+    public $missing_rates = 0;
 
     public $cost_of_goods_sold_accounts;
     public $operating_expenses_accounts;
@@ -279,8 +280,10 @@ class Index extends Component
         $this->total_trips = $matchingTrips->count();
 
         $totalIncome = 0.0;
+        $this->missing_rates = 0;
         foreach ($matchingTrips as $trip) {
-            $sameCurrency = ((int) $trip->currency_id === (int) $this->default_currency_id);
+            // No currency on the trip = reporting currency (as the ledger treats it)
+            $sameCurrency = ! $trip->currency_id || ((int) $trip->currency_id === (int) $this->default_currency_id);
 
             if ($this->basis === 'cash') {
                 $totalIncome += $this->tripPaymentsIncome($trip, $sameCurrency);
@@ -292,13 +295,9 @@ class Index extends Component
                 && (float) $trip->transporter_freight > 0;
 
             if ($useTransporterFreight) {
-                $totalIncome += $sameCurrency
-                    ? (float) $trip->transporter_freight
-                    : (float) $trip->exchange_transporter_freight;
+                $totalIncome += $this->tripAmountInBase($trip, $trip->transporter_freight, $trip->exchange_transporter_freight, $sameCurrency);
             } else {
-                $totalIncome += $sameCurrency
-                    ? (float) $trip->freight
-                    : (float) $trip->exchange_customer_freight;
+                $totalIncome += $this->tripAmountInBase($trip, $trip->freight, $trip->exchange_customer_freight, $sameCurrency);
             }
         }
 
@@ -361,7 +360,7 @@ class Index extends Component
                 return $payment->exchange_amount;
             }
 
-            return $sameCurrency ? $payment->trip_amount : $payment->trip_amount * (float) ($trip->exchange_rate ?: 1);
+            return $this->tripAmountInBase($trip, $payment->trip_amount, null, $sameCurrency);
         });
     }
 

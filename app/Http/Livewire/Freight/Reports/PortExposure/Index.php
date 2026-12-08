@@ -17,7 +17,10 @@ class Index extends Component
     public function updated($property)
     {
         $this->resetPage();
+        $this->resetPage('containersPage');
     }
+
+    public $containersPage = 1;
 
     public $shipping_line_id;
     public $details;
@@ -28,6 +31,7 @@ class Index extends Component
 
     public $vendor_rows = [];
     public $grand_totals = ['buckets' => [], 'total' => 0, 'actual_total' => 0];
+    public $missing_rates = 0;
     public $status_breakdown = [];
 
     public function getShippingLinesProperty()
@@ -71,10 +75,14 @@ class Index extends Component
 
         $calculator = new PortExposureCalculator($this->shipping_line_id ?: null);
         [$this->vendor_rows, $this->grand_totals] = $calculator->byShippingLine();
+        $this->missing_rates = $calculator->missingRates;
         $this->status_breakdown = $calculator->statusBreakdown();
 
         return view('livewire.freight.reports.port-exposure.index', [
             'pagedRows' => $this->paginateRows($this->vendor_rows ?? []),
+            // Every open exposure behind the status counts, including those still
+            // within their free period (estimate 0, so absent from the money table).
+            'containerRows' => $this->paginateRows($calculator->details(), 'containersPage'),
         ]);
     }
 }

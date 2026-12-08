@@ -17,6 +17,10 @@
                                         @if ($incident_report->date) on {{ \Carbon\Carbon::parse($incident_report->date)->format('d M Y H:i') }} @endif
                                         @if ($incident_report->location) at {{ $incident_report->location }} @endif.
                                         Saving this booking links it to the report and marks it as Booked In.
+                                        @php $reportFiles = $incident_report->attachments()->count(); @endphp
+                                        @if ($reportFiles)
+                                            <br><a href="#" wire:click.prevent="$emit('openReportAttachments', {{ $incident_report->id }})" style="color: blue; text-decoration: underline;"><i class="fa fa-camera"></i> View {{ $reportFiles }} photo(s) / file(s) on the report</a>
+                                        @endif
                                     </div>
                                 @endif
                                 <div class="row">
@@ -388,6 +392,7 @@
                                     </div>
                                     </div>
                             </form>
+                            @livewire('breakdowns.attachments', key('report-attachments-popup'))
 
                             <!-- /.col-md-12 -->
                         </div>

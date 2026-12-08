@@ -457,6 +457,9 @@
                                 <p style="color: #a94442">Select a ticket with a horse, trailer or vehicle.</p>
                             @endif
                         @else
+                            @if ($company?->requiresTicketForUnitDispatch() ?? true)
+                                <p style="color: #a94442;"><i class="fa fa-info-circle"></i> Stores issued to a horse, trailer or vehicle must be on a job card: tick "Attach a ticket to dispatch" above. Only dispatches to a department or employee can go without one.</p>
+                            @endif
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="form-group">

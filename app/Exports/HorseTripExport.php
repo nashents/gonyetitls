@@ -53,6 +53,26 @@ WithCustomStartCell
         ->whereYear('created_at', date('Y'))->orderBy('created_at','desc');
     }
 
+    /**
+     * Amount columns are in the reporting (base) currency; Rate / Trans Rate
+     * stay in the trip's currency (the Trip Currency column).
+     */
+    private function toBase($amount, $currencyId, $rate, $exchange = null): float
+    {
+        if (! is_numeric($amount) || (float) $amount == 0.0) {
+            return 0.0;
+        }
+        if (! $currencyId || \App\Support\BaseCurrencyRate::isBase($currencyId)) {
+            return (float) $amount;
+        }
+        if (is_numeric($exchange) && (float) $exchange != 0.0) {
+            return (float) $exchange;
+        }
+
+        // No rate: not guessed, left out (forms now require one)
+        return (is_numeric($rate) && (float) $rate > 0) ? round((float) $amount * (float) $rate, 2) : 0.0;
+    }
+
     public function map($trip): array{
         if ( $trip->horse) {
             $horse_make =  $trip->horse->horse_make ? $trip->horse->horse_make->name : "";
@@ -149,15 +169,7 @@ WithCustomStartCell
 
            
 
-            $customer_expenses_total = TripExpense::where('currency_id',$trip->currency_id)
-            ->where('trip_id',$trip->id)
-            ->where('category', 'customer')->sum('amount');
-            $transporter_expenses_total = TripExpense::where('currency_id',$trip->currency_id)
-            ->where('trip_id',$trip->id)
-            ->where('category', 'transporter')->sum('amount');
-            $total_expenses = TripExpense::where('currency_id',$trip->currency_id)
-            ->where('trip_id',$trip->id)
-            ->where('category', 'self')->sum('amount');
+
            
 
             $latest_location = TripLocation::where('trip_id',$trip->id)->orderBy('created_at','desc')->get()->first();
@@ -168,30 +180,19 @@ WithCustomStartCell
             }
           
 
+            // Expense totals by category, every currency, in the reporting currency
             $total_transporter_expenses = 0;
             $total_customer_expenses = 0;
             $total_expenses = 0;
                 foreach ($trip->trip_expenses as $expense) {
-                    if ($expense->currency_id == Auth::user()->employee->company->currency_id) {
-                        if ($expense->category == "Transporter") {
-                            $total_transporter_expenses = $total_transporter_expenses + $expense->amount;
-                        }
-                        elseif ($expense->category == "Customer") {
-                            $total_customer_expenses = $total_customer_expenses + $expense->amount;
-                        }
-                        elseif ($expense->category == "Self") {
-                            $total_expenses = $total_expenses + $expense->amount;
-                        }
-                    }else{
-                        if ($expense->category == "Transporter") {
-                            $total_transporter_expenses = $total_transporter_expenses + $expense->exchange_amount;
-                        }
-                        elseif ($expense->category == "Customer") {
-                            $total_customer_expenses = $total_customer_expenses + $expense->exchange_amount;
-                        }
-                        elseif ($expense->category == "Self") {
-                            $total_expenses = $total_expenses + $expense->exchange_amount;
-                        }
+                    $amount = $this->toBase($expense->amount, $expense->currency_id ?: $trip->currency_id,
+                        $expense->exchange_rate ?: $trip->exchange_rate, $expense->exchange_amount);
+                    if ($expense->category == "Transporter") {
+                        $total_transporter_expenses += $amount;
+                    } elseif ($expense->category == "Customer") {
+                        $total_customer_expenses += $amount;
+                    } elseif ($expense->category == "Self") {
+                        $total_expenses += $amount;
                     }
                 }
 
@@ -250,9 +251,10 @@ WithCustomStartCell
                 $offloading_date = "";
             }     
             
-                $fuel_purchased = $trip->fuels->where('amount','!=',Null)->where('amount','!=','')->sum('amount');
-                $fuel_sold = $trip->fuels->where('transporter_total','!=',Null)->where('transporter_total','!=','')->sum('transporter_total');
-                $fuel_profit = $trip->fuels->where('profit','!=',Null)->where('profit','!=','')->sum('profit');
+                $fuelBase = fn ($column) => round($trip->fuels->sum(fn ($fuel) => $this->toBase($fuel->{$column}, $fuel->currency_id, $fuel->exchange_rate)), 2);
+                $fuel_purchased = $fuelBase('amount');
+                $fuel_sold = $fuelBase('transporter_total');
+                $fuel_profit = $fuelBase('profit');
             
                 $weight = $trip->weight ? $trip->weight : "";
                 $quantity = $trip->quantity ? $trip->quantity : "";
@@ -339,36 +341,11 @@ WithCustomStartCell
                 $transporter_deductable_weight_loss = "";
                }
 
-               if ($trip->trip_expenses) {
-                foreach ($trip->trip_expenses as $expense) {
-                 
-                  if (isset($expense->category)  && isset($expense->amount) && isset($expense->currency_id)) {
-      
-                      if ($expense->currency_id == Auth::user()->employee->company->currency_id) {
-                          if ($expense->category == "Transporter") {
-                              $total_transporter_expenses = $total_transporter_expenses + $expense->amount;
-                          }
-                      }else{
-                          if ($expense->category == "Transporter") {
-                              $total_transporter_expenses = $total_transporter_expenses + $expense->exchange_amount;
-                           }
-                      }
-                  }      
-               
-                }
-              
-              }
-
               $cost_of_sales_less_transporter_expenses = 0 ;
 
-            if($trip->currency_id == Auth::user()->employee->company->currency_id){
-                if ($total_transporter_expenses > 0) {
-                    $cost_of_sales_less_transporter_expenses = $trip->transporter_freight - $total_transporter_expenses;
-                }
-            }else{
-                if ($total_transporter_expenses > 0) {
-                    $cost_of_sales_less_transporter_expenses = $trip->exchange_transporter_freight - $total_transporter_expenses;
-                }
+            $base_transporter_freight = $this->toBase($trip->transporter_freight, $trip->currency_id, $trip->exchange_rate, $trip->exchange_transporter_freight);
+            if ($total_transporter_expenses > 0) {
+                $cost_of_sales_less_transporter_expenses = $base_transporter_freight - $total_transporter_expenses;
             }
 
                 if (isset($trip->cost_of_sales) && $trip->cost_of_sales != "" && $trip->cost_of_sales > 0) {
@@ -441,19 +418,19 @@ WithCustomStartCell
                     $chargeable_litreage_loss ? $chargeable_litreage_loss : "",
                     $trip->currency ? $trip->currency->name : "",
                     $trip->rate ? number_format($trip->rate,2) : 0,
-                    $trip->freight ? number_format($trip->freight,2) : 0,
+                    $trip->freight ? number_format($this->toBase($trip->freight, $trip->currency_id, $trip->exchange_rate, $trip->exchange_customer_freight),2) : 0,
                     $total_customer_expenses ? number_format($total_customer_expenses,2) : 0,
                     $trip->transporter_rate ? number_format($trip->transporter_rate,2) : 0,
-                    $trip->transporter_freight ? number_format($trip->transporter_freight,2) : 0,
+                    $trip->transporter_freight ? number_format($this->toBase($trip->transporter_freight, $trip->currency_id, $trip->exchange_rate, $trip->exchange_transporter_freight),2) : 0,
                     $total_transporter_expenses ? number_format($total_transporter_expenses,2) : 0,
                     $trip->turnover ? number_format($trip->turnover,2) : 0,
                     $trip->gross_profit ? number_format($trip->gross_profit,2) : 0,
-                    $trip->transporter_freight ? number_format($trip->transporter_freight,2) : 0,
+                    $trip->transporter_freight ? number_format($this->toBase($trip->transporter_freight, $trip->currency_id, $trip->exchange_rate, $trip->exchange_transporter_freight),2) : 0,
                     $total_expenses ? number_format($total_expenses,2) : 0,
-                    $deductable_weight_loss ? number_format($deductable_weight_loss,2) : 0,
-                    $transporter_deductable_weight_loss ? number_format($transporter_deductable_weight_loss,2) : 0,
-                    $deductable_litreage_loss ? number_format($deductable_litreage_loss,2) : 0,
-                    $transporter_deductable_litreage_loss ? number_format($transporter_deductable_litreage_loss,2) : 0,
+                    $deductable_weight_loss ? number_format($this->toBase($deductable_weight_loss, $trip->currency_id, $trip->exchange_rate, null),2) : 0,
+                    $transporter_deductable_weight_loss ? number_format($this->toBase($transporter_deductable_weight_loss, $trip->currency_id, $trip->exchange_rate, null),2) : 0,
+                    $deductable_litreage_loss ? number_format($this->toBase($deductable_litreage_loss, $trip->currency_id, $trip->exchange_rate, null),2) : 0,
+                    $transporter_deductable_litreage_loss ? number_format($this->toBase($transporter_deductable_litreage_loss, $trip->currency_id, $trip->exchange_rate, null),2) : 0,
                     $trip->cost_of_sales ? number_format($trip->cost_of_sales,2) : 0,
                     $net_profit ? number_format($net_profit,2) : 0,
                     $cost_of_sales_less_transporter_expenses ? number_format($cost_of_sales_less_transporter_expenses,2) : 0,
@@ -522,29 +499,29 @@ WithCustomStartCell
                 'Chargeable Loss (Tons)',
                 'Chargeable Qty Loss',
                 'Chargeable Loss (Litres)',
-                'Currency',
+                'Trip Currency (rates)',
                 'Rate',
-                'Freight',
-                'Client Expenses',
+                'Freight (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'Client Expenses (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
                 'Trans Rate',
-                'Trans Freight',
-                'Trans Expenses',
-                'TurnOver',
-                'Gross Profit',
-                'Trans Gross Profit',
-                'Expenses',
-                'Deductable Weight Loss Val',
-                'Trans Deductable Weight Loss Val',
-                'Deductable Vol Loss Val',
-                'Trans Deductable Vol Loss Val',
-                'Cost Of Sales',
-                'Net Profit',
-                'Trans Net Profit',
+                'Trans Freight (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'Trans Expenses (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'TurnOver (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'Gross Profit (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'Trans Gross Profit (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'Expenses (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'Deductable Weight Loss Val (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'Trans Deductable Weight Loss Val (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'Deductable Vol Loss Val (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'Trans Deductable Vol Loss Val (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'Cost Of Sales (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'Net Profit (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'Trans Net Profit (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
                 'Net Profit Percentage',
                 'Markup Percentage',
-                'Fuel Purchased',
-                'Fuel Sold',
-                'Fuel Profit',
+                'Fuel Purchased (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'Fuel Sold (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
+                'Fuel Profit (' . (Auth::user()->employee->company->currency->name ?? 'base') . ')',
                 'Trip Status',
                 'Updated On',
                 'Location',

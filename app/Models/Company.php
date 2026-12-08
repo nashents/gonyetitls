@@ -15,6 +15,12 @@ class Company extends Model  implements Auditable
     const FLEET_COMPOSITION_HORSE_VEHICLE = 'horse_vehicle';
     const FLEET_COMPOSITION_HORSE_VEHICLE_TRAILER = 'horse_vehicle_trailer';
 
+    /** Setting (default on): stores issued to a horse/trailer/vehicle must be on a job card. */
+    public function requiresTicketForUnitDispatch(): bool
+    {
+        return (bool) ($this->require_ticket_for_unit_dispatch ?? true);
+    }
+
     public function countsTrailersInFleet(): bool
     {
         return $this->fleet_composition === self::FLEET_COMPOSITION_HORSE_VEHICLE_TRAILER;

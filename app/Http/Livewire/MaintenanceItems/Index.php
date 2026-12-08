@@ -7,20 +7,27 @@ use Database\Seeders\MaintenanceItemSeeder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 use Livewire\WithPagination;
 
 /**
- * Tracked maintenance items (the planner's "set constants"), managed on the
- * Maintenance Schedules page.
+ * Maintenance Planning trackers, rendered twice on the page:
+ *  - kind "item": Component Tracker (THERMOSTATS @ 15000 HRS...)
+ *  - kind "job":  Job Tracker (SMALL SERVICE @ 250 HRS...), each job tied to
+ *    its job card job type, so closing such a job card marks it done.
+ * Both are maintenance_items rows; schedules use them the same way.
  */
 class Index extends Component
 {
-    use WithPagination;
+    use WithPagination, WithFileUploads;
 
     protected $paginationTheme = 'bootstrap';
 
+    public $kind = 'item';
     public $search;
     public $item_id;
+    /** Job Tracker: the job's own job type. */
+    public $job_service_type_id;
     public $name;
     public $category;
     public $units = ['hours'];
@@ -34,9 +41,32 @@ class Index extends Component
     /** Job types (service_types) that cover this item: closing such a job card pre-ticks it. */
     public $service_type_ids = [];
 
+    // Job Tracker import
+    public $importFile;
+    public $importResult;   // [created, updated, skipped[], notes[]] after an import
+
+    public function mount($kind = 'item')
+    {
+        $this->kind = $kind === 'job' ? 'job' : 'item';
+    }
+
+    public function isJob(): bool
+    {
+        return $this->kind === 'job';
+    }
+
+    /** Picking a job type names a new job after it. */
+    public function updatedJobServiceTypeId($id)
+    {
+        if ($id && blank($this->name)) {
+            $this->name = strtoupper((string) \App\Models\ServiceType::whereKey($id)->value('name'));
+        }
+    }
+
     protected function rules()
     {
         return [
+            'job_service_type_id' => ($this->isJob() ? 'required' : 'nullable') . '|exists:service_types,id',
             'name' => ['required', 'string', 'max:191', Rule::unique('maintenance_items', 'name')->ignore($this->item_id)->whereNull('deleted_at')],
             'category' => 'nullable|string|max:191',
             'units' => 'required|array|min:1',
@@ -65,12 +95,12 @@ class Index extends Component
 
     public function updatingSearch()
     {
-        $this->resetPage();
+        $this->resetPage($this->kind . 'sPage');
     }
 
     public function resetInputFields()
     {
-        $this->reset(['item_id', 'name', 'category', 'description', 'delete_id', 'intervals', 'warnings', 'service_type_ids']);
+        $this->reset(['item_id', 'name', 'category', 'description', 'delete_id', 'intervals', 'warnings', 'service_type_ids', 'job_service_type_id']);
         $this->units = ['hours'];
         $this->applies_to = ['horse', 'vehicle', 'trailer'];
         $this->is_monitoring = false;
@@ -78,10 +108,16 @@ class Index extends Component
         $this->resetErrorBag();
     }
 
+    /** Modal ids differ per tracker: both trackers sit on the same page. */
+    public function modalId(string $name = 'Modal'): string
+    {
+        return $this->kind . 'MaintenanceItem' . $name;
+    }
+
     public function create()
     {
         $this->resetInputFields();
-        $this->dispatchBrowserEvent('show-maintenanceItemModal');
+        $this->dispatchBrowserEvent('show-' . $this->modalId());
     }
 
     public function edit($id)
@@ -104,8 +140,9 @@ class Index extends Component
         $this->description = $item->description;
         $this->status = $item->status ? 1 : 0;
         $this->service_type_ids = $item->service_types()->pluck('service_types.id')->map(fn ($id) => (string) $id)->all();
+        $this->job_service_type_id = $item->service_type_id;
 
-        $this->dispatchBrowserEvent('show-maintenanceItemModal');
+        $this->dispatchBrowserEvent('show-' . $this->modalId());
     }
 
     public function save()
@@ -125,10 +162,13 @@ class Index extends Component
         $units = MaintenanceItem::parseUnits($this->units);
         $data = [
             'name' => strtoupper(trim($this->name)),
+            'kind' => $this->kind,
+            'service_type_id' => $this->isJob() ? $this->job_service_type_id : null,
             'category' => $this->category,
             'interval_unit' => implode(',', $units),
             'applies_to' => MaintenanceItem::encodeAppliesTo((array) $this->applies_to),
-            'is_monitoring' => (bool) $this->is_monitoring,
+            // "Inspect / monitor only" is a component label; jobs never carry it.
+            'is_monitoring' => ! $this->isJob() && (bool) $this->is_monitoring,
             'description' => $this->description,
             'status' => (bool) $this->status,
         ];
@@ -152,15 +192,20 @@ class Index extends Component
 
             $item = MaintenanceItem::findOrFail($this->item_id);
             $item->update($data);
-            $message = 'Tracked Item Updated Successfully!!';
+            $message = ($this->isJob() ? 'Job' : 'Tracked Item') . ' Updated Successfully!!';
         } else {
             $item = MaintenanceItem::create($data + ['created_by' => Auth::id()]);
-            $message = 'Tracked Item Created Successfully!!';
+            $message = ($this->isJob() ? 'Job' : 'Tracked Item') . ' Created Successfully!!';
         }
 
-        $item->service_types()->sync(array_values(array_filter((array) $this->service_type_ids)));
+        // A job is always covered by its own job type (closing that job card marks it done).
+        $covering = array_filter((array) $this->service_type_ids);
+        if ($this->isJob()) {
+            $covering[] = $this->job_service_type_id;
+        }
+        $item->service_types()->sync(array_values(array_unique(array_map('intval', $covering))));
 
-        $this->dispatchBrowserEvent('hide-maintenanceItemModal');
+        $this->dispatchBrowserEvent('hide-' . $this->modalId());
         $this->resetInputFields();
         $this->emit('maintenanceItemsChanged');
         $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => $message]);
@@ -169,13 +214,13 @@ class Index extends Component
     public function confirmDelete($id)
     {
         $this->delete_id = $id;
-        $this->dispatchBrowserEvent('show-maintenanceItemDeleteModal');
+        $this->dispatchBrowserEvent('show-' . $this->modalId('DeleteModal'));
     }
 
     public function destroy()
     {
         $item = MaintenanceItem::withCount(['schedules' => fn ($q) => $q->whereNull('deleted_at')])->find($this->delete_id);
-        $this->dispatchBrowserEvent('hide-maintenanceItemDeleteModal');
+        $this->dispatchBrowserEvent('hide-' . $this->modalId('DeleteModal'));
 
         if (!$item) {
             return;
@@ -193,7 +238,46 @@ class Index extends Component
         $item->delete();
         $this->delete_id = null;
         $this->emit('maintenanceItemsChanged');
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Tracked Item Deleted Successfully!!']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => ($this->isJob() ? 'Job' : 'Tracked Item') . ' Deleted Successfully!!']);
+    }
+
+    // ---------------------------------------------------------------
+    // Job Tracker import (template: MaintenanceJobsImportTemplate)
+    // ---------------------------------------------------------------
+
+    public function openImport()
+    {
+        abort_unless($this->isJob(), 404);
+        $this->reset(['importFile', 'importResult']);
+        $this->resetErrorBag();
+        $this->dispatchBrowserEvent('show-' . $this->modalId('ImportModal'));
+    }
+
+    public function importJobs()
+    {
+        abort_unless($this->isJob(), 404);
+        $this->validate(['importFile' => 'required|file|mimes:xlsx,xls'], ['importFile.required' => 'Choose the filled-in template.']);
+
+        $import = new \App\Imports\MaintenanceJobsImport();
+        try {
+            $import->import($this->importFile->getRealPath(), null, \Maatwebsite\Excel\Excel::XLSX);
+        } catch (\Throwable $e) {
+            $this->addError('importFile', 'The file could not be read: ' . $e->getMessage());
+            return;
+        }
+
+        $this->importResult = [
+            'created' => $import->created,
+            'updated' => $import->updated,
+            'skipped' => $import->skipped,
+            'notes' => $import->notes,
+        ];
+        $this->reset('importFile');
+        $this->emit('maintenanceItemsChanged');
+        $this->dispatchBrowserEvent('alert', [
+            'type' => $import->skipped ? 'warning' : 'success',
+            'message' => "{$import->created} job(s) added, {$import->updated} updated" . ($import->skipped ? ', ' . count($import->skipped) . ' row(s) skipped' : '') . '.',
+        ]);
     }
 
     public function loadStandardItems()
@@ -211,17 +295,21 @@ class Index extends Component
         $search = trim((string) $this->search);
 
         $items = MaintenanceItem::query()
-            ->with('service_types:id,name')
+            ->ofKind($this->kind)
+            ->with(['service_types:id,name', 'service_type:id,name'])
             ->withCount(['schedules' => fn ($q) => $q->whereNull('deleted_at')])
             ->when($search !== '', fn ($q) => $q->where(function ($w) use ($search) {
                 $w->where('name', 'like', "%{$search}%")->orWhere('category', 'like', "%{$search}%");
             }))
             ->orderBy('name')
             ->orderBy('id')
-            ->paginate(15);
+            // Own page parameter: both trackers paginate on the same page.
+            ->paginate(15, ['*'], $this->kind . 'sPage');
 
         return view('livewire.maintenance-items.index', [
             'items' => $items,
+            'isJob' => $this->isJob(),
+            'noun' => $this->isJob() ? 'Job' : 'Tracked Item',
             'serviceTypes' => \App\Models\ServiceType::where('status', 1)->orderBy('name')->get(['id', 'name']),
         ]);
     }

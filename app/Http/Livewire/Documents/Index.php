@@ -58,6 +58,8 @@ use Livewire\WithPagination;
 class Index extends Component
 {
     use WithFileUploads, WithPagination, \App\Http\Livewire\Concerns\ManagesReminderCopies;
+    // ?dashboard=<metric> (e.g. fleet_documents_expiring_30d) shows exactly the dashboard's rows
+    use \App\Http\Livewire\Concerns\DashboardDrillDown;
 
     protected $paginationTheme = 'bootstrap';
 
@@ -299,6 +301,11 @@ class Index extends Component
 
         if ($this->selectedFolder) {
             $query->where('folder_id', $this->selectedFolder);
+        }
+
+        // Dashboard drill-down replaces the default "expired" view of All Documents.
+        if ($this->category === 'all' && $this->dashboardMetricActive(Document::class)) {
+            return $this->applyDashboardMetric($query)->reorder()->orderBy('expires_at');
         }
 
         if ($this->expiredDocumentsOnly || $this->category === 'all') {

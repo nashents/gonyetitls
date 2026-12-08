@@ -126,6 +126,10 @@
                                             <div class="col-md-2"></div>
                                         </div>
 
+                                        @if (($missing_rates ?? 0) > 0)
+                                            <div class="alert alert-danger">{{ $missing_rates }} trip amount(s) in a foreign currency have no exchange rate and are left out of Income. Enter the rate on those trips.</div>
+                                        @endif
+
                                         {{-- KPI Row --}}
                                         <div class="row">
                                             <center>

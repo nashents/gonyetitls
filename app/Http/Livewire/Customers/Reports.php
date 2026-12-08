@@ -55,9 +55,12 @@ class Reports extends Component
                     ->whereBetween('trips.created_at', [$this->from, $this->to])
                     ->sum('turnover');
 
+                // Approved invoices in every currency, in the reporting currency
+                // (trip turnover is already stored in it)
                 $customer->invoiced_revenue = (float) Invoice::where('customer_id', $customer->id)
+                    ->where('authorization', 'approved')
                     ->whereBetween('date', [$this->from, $this->to])
-                    ->sum('total');
+                    ->sum(\Illuminate\Support\Facades\DB::raw(\App\Support\Dashboard\DashboardMetrics::base('total', 'invoices')));
             }
         }
 

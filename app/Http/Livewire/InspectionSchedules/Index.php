@@ -67,14 +67,15 @@ class Index extends Component
     public $status = 'active';
     public $notes;
 
-    // track item on fleet (bulk)
-    public $bulk_item_id;
-    public $bulk_equipment = 'Horse';
-    public $bulk_ids = [];
-    public $bulk_intervals = [];
+    // Bulk Scheduler: one or more preset jobs/components on all or picked
+    // horses, vehicles and trailers, each with its preset intervals.
+    public const BULK_TYPES = ['Horse' => 'horse_id', 'Vehicle' => 'vehicle_id', 'Trailer' => 'trailer_id'];
+    public $bulk_item_ids = [];
+    public $bulk_types = ['Horse' => true, 'Vehicle' => false, 'Trailer' => false];
+    public $bulk_scope = ['Horse' => 'all', 'Vehicle' => 'all', 'Trailer' => 'all'];   // all | selected
+    public $bulk_unit_ids = ['Horse' => [], 'Vehicle' => [], 'Trailer' => []];
     public $bulk_last_date;
-    public $bulk_use_current = true;
-    public $bulk_last_readings = [];
+    public $bulk_open = false;   // scheduler lists/preview are only built while it is open
 
     // mark done
     public $done_id;
@@ -133,26 +134,12 @@ class Index extends Component
         foreach ($item->units() as $unit) {
             $this->{"interval_{$unit}"} = MaintenanceItem::formatNumber($item->intervalFor($unit));
         }
+
+        // A job brings its preset details too (its job type is saved from the job itself).
+        if ($item->isJob() && blank($this->notes) && filled($item->description)) {
+            $this->notes = $item->description;
+        }
         $this->prefillLastDone();
-    }
-
-    public function updatedBulkItemId($value)
-    {
-        $item = $value ? MaintenanceItem::find($value) : null;
-        $this->bulk_intervals = [];
-        $this->bulk_last_readings = [];
-        foreach ($item ? $item->units() : [] as $unit) {
-            $this->bulk_intervals[$unit] = MaintenanceItem::formatNumber($item->intervalFor($unit));
-        }
-        if ($item && !$item->appliesTo($this->bulk_equipment)) {
-            $this->bulk_equipment = ucfirst($item->appliesToList()[0] ?? 'horse');
-        }
-        $this->bulk_ids = [];
-    }
-
-    public function updatedBulkEquipment()
-    {
-        $this->bulk_ids = [];
     }
 
     private function resetInputFields()
@@ -268,7 +255,7 @@ class Index extends Component
             'selectedVehicle' => 'required_if:equipment,Vehicle|nullable|integer',
             'selectedTrailer' => 'required_if:equipment,Trailer|nullable|integer',
             'selectedAsset' => 'required_if:equipment,Asset|nullable|integer',
-            'maintenance_item_id' => 'nullable|exists:maintenance_items,id',
+            'maintenance_item_id' => ($this->isMaintenance() ? 'required' : 'nullable') . '|exists:maintenance_items,id',
             'trigger_units' => 'required|array|min:1',
             'trigger_units.*' => 'in:hours,km,days',
             'interval_hours' => (in_array('hours', (array) $this->trigger_units) ? 'required' : 'nullable') . '|numeric|gt:0',
@@ -286,6 +273,7 @@ class Index extends Component
     }
 
     protected $messages = [
+        'maintenance_item_id.required' => 'Select a job or component. Set up new ones in the Job Tracker or Component Tracker.',
         'selectedHorse.required_if' => 'Select a horse.',
         'selectedVehicle.required_if' => 'Select a vehicle.',
         'selectedTrailer.required_if' => 'Select a trailer.',
@@ -322,7 +310,9 @@ class Index extends Component
         $schedule->type = $this->type;
         $schedule->maintenance_item_id = $this->isMaintenance() ? ($this->maintenance_item_id ?: null) : null;
         $schedule->problem_category_id = $this->problem_category_id ?: null;
-        $schedule->service_type_id = $this->service_type_id ?: null;
+        // Job type is no longer picked on the form: a job brings its own (Job Tracker), a component has none.
+        $picked = $schedule->maintenance_item_id ? MaintenanceItem::withTrashed()->find($schedule->maintenance_item_id) : null;
+        $schedule->service_type_id = $picked && $picked->isJob() ? $picked->service_type_id : null;
         $this->fillEquipment($schedule);
         $schedule->notes = $this->notes;
         $schedule->trigger_type = implode(',', MaintenanceItem::parseUnits($this->trigger_units));
@@ -470,62 +460,114 @@ class Index extends Component
     }
 
     // ---------------------------------------------------------------
-    // Track an item on many units at once
+    // Bulk Scheduler: many jobs/components on many units at once
     // ---------------------------------------------------------------
 
     public function openBulk()
     {
-        $this->reset(['bulk_item_id', 'bulk_ids', 'bulk_intervals', 'bulk_last_readings']);
-        $this->bulk_equipment = 'Horse';
-        $this->bulk_use_current = true;
+        $this->reset(['bulk_item_ids']);
+        $this->bulk_types = ['Horse' => true, 'Vehicle' => false, 'Trailer' => false];
+        $this->bulk_scope = ['Horse' => 'all', 'Vehicle' => 'all', 'Trailer' => 'all'];
+        $this->bulk_unit_ids = ['Horse' => [], 'Vehicle' => [], 'Trailer' => []];
         $this->bulk_last_date = now()->toDateString();
+        $this->bulk_open = true;
         $this->resetErrorBag();
         $this->dispatchBrowserEvent('show-bulkTrackModal');
     }
 
-    public function selectAllBulk()
+    public function selectAllBulk($type)
     {
-        $this->bulk_ids = $this->equipmentOptions($this->bulk_equipment)->pluck('id')->map(fn ($id) => (string) $id)->all();
+        if (isset(self::BULK_TYPES[$type])) {
+            $this->bulk_unit_ids[$type] = $this->equipmentOptions($type)->pluck('id')->map(fn ($id) => (string) $id)->all();
+        }
+    }
+
+    public function clearBulk($type)
+    {
+        if (isset(self::BULK_TYPES[$type])) {
+            $this->bulk_unit_ids[$type] = [];
+        }
+    }
+
+    /** Equipment type => unit ids the Bulk Scheduler covers (all operational units, or the ones ticked). */
+    private function bulkUnitIds(): array
+    {
+        $ids = [];
+        foreach (self::BULK_TYPES as $type => $column) {
+            if (empty($this->bulk_types[$type])) {
+                continue;
+            }
+            $ids[$type] = ($this->bulk_scope[$type] ?? 'all') === 'selected'
+                ? array_values(array_map('intval', array_filter((array) ($this->bulk_unit_ids[$type] ?? []))))
+                : $this->equipmentOptions($type)->pluck('id')->map(fn ($id) => (int) $id)->all();
+        }
+
+        return $ids;
+    }
+
+    /**
+     * What the Bulk Scheduler would do: schedules to create, pairs already
+     * tracked (skipped), and pairs where the job/component does not apply to
+     * that equipment type (skipped). Used for the preview and on save.
+     */
+    private function bulkPlan(): array
+    {
+        $plan = ['create' => [], 'tracked' => 0, 'not_applicable' => 0];
+        $items = MaintenanceItem::active()->whereIn('id', array_filter((array) $this->bulk_item_ids))->get();
+
+        foreach ($this->bulkUnitIds() as $type => $unitIds) {
+            if (!$unitIds) {
+                continue;
+            }
+            $column = self::BULK_TYPES[$type];
+
+            foreach ($items as $item) {
+                if (!$item->appliesTo($type)) {
+                    $plan['not_applicable'] += count($unitIds);
+                    continue;
+                }
+                $already = InspectionSchedule::where('maintenance_item_id', $item->id)->whereIn($column, $unitIds)
+                    ->pluck($column)->map(fn ($id) => (int) $id)->all();
+                $plan['tracked'] += count($already);
+                foreach (array_diff($unitIds, $already) as $unitId) {
+                    $plan['create'][] = [$item, $type, $unitId];
+                }
+            }
+        }
+
+        return $plan;
     }
 
     public function storeBulk()
     {
         $this->validate([
-            'bulk_item_id' => 'required|exists:maintenance_items,id',
-            'bulk_equipment' => 'required|in:Horse,Vehicle,Trailer,Asset',
-            'bulk_ids' => 'required|array|min:1',
+            'bulk_item_ids' => 'required|array|min:1',
+            'bulk_item_ids.*' => 'exists:maintenance_items,id',
             'bulk_last_date' => 'nullable|date',
-        ], ['bulk_ids.required' => 'Tick at least one unit.']);
+        ], ['bulk_item_ids.required' => 'Tick at least one job or component.']);
 
-        $item = MaintenanceItem::findOrFail($this->bulk_item_id);
-        if (!$item->appliesTo($this->bulk_equipment)) {
-            throw ValidationException::withMessages(['bulk_equipment' => "{$item->name} applies to {$item->applies_to_label} only."]);
+        $unitIds = $this->bulkUnitIds();
+        if (!$unitIds) {
+            throw ValidationException::withMessages(['bulk_types' => 'Tick Horses, Vehicles and/or Trailers.']);
         }
-
-        $units = $item->units();
-        $errors = [];
-        foreach ($units as $unit) {
-            if (!is_numeric($this->bulk_intervals[$unit] ?? null) || (float) $this->bulk_intervals[$unit] <= 0) {
-                $errors["bulk_intervals.{$unit}"] = 'Enter the ' . MaintenanceItem::UNITS[$unit] . ' interval.';
-            }
-            $manual = $this->bulk_last_readings[$unit] ?? null;
-            if ($unit !== 'days' && !$this->bulk_use_current && filled($manual) && (!is_numeric($manual) || $manual < 0)) {
-                $errors["bulk_last_readings.{$unit}"] = 'Enter a reading of 0 or more.';
+        foreach ($unitIds as $type => $ids) {
+            if (!$ids) {
+                throw ValidationException::withMessages(['bulk_types' => "Pick at least one {$type}, or choose All {$type}s."]);
             }
         }
-        if ($errors) {
-            throw ValidationException::withMessages($errors);
+
+        $plan = $this->bulkPlan();
+        $classes = ['Horse' => Horse::class, 'Vehicle' => Vehicle::class, 'Trailer' => Trailer::class];
+        $units = [];   // [type][id] => model, loaded once
+        foreach ($unitIds as $type => $ids) {
+            $units[$type] = $classes[$type]::whereIn('id', $ids)->get()->keyBy('id');
         }
 
-        $column = ['Horse' => 'horse_id', 'Vehicle' => 'vehicle_id', 'Trailer' => 'trailer_id', 'Asset' => 'asset_id'][$this->bulk_equipment];
-        $class = ['Horse' => Horse::class, 'Vehicle' => Vehicle::class, 'Trailer' => Trailer::class, 'Asset' => Asset::class][$this->bulk_equipment];
-
-        $already = InspectionSchedule::where('maintenance_item_id', $item->id)->whereIn($column, $this->bulk_ids)->pluck($column)->all();
         $created = 0;
-
-        DB::transaction(function () use ($item, $column, $class, $units, $already, &$created) {
-            foreach ($class::whereIn('id', $this->bulk_ids)->get() as $equipment) {
-                if (in_array($equipment->id, $already)) {
+        DB::transaction(function () use ($plan, $units, &$created) {
+            foreach ($plan['create'] as [$item, $type, $unitId]) {
+                $equipment = $units[$type][$unitId] ?? null;
+                if (!$equipment) {
                     continue;
                 }
 
@@ -534,30 +576,17 @@ class Index extends Component
                 $schedule->inspection_schedule_number = $this->scheduleNumber();
                 $schedule->type = 'maintenance';
                 $schedule->maintenance_item_id = $item->id;
-                $schedule->{$column} = $equipment->id;
-                $schedule->trigger_type = implode(',', $units);
+                $schedule->service_type_id = $item->isJob() ? $item->service_type_id : null;
+                $schedule->notes = $item->isJob() ? $item->description : null;
+                $schedule->{self::BULK_TYPES[$type]} = $equipment->id;
+                $schedule->trigger_type = implode(',', $item->units());
                 $schedule->status = 'active';
                 $schedule->last_inspection_date = $this->bulk_last_date ?: null;
-
-                foreach ($units as $unit) {
-                    $schedule->{"interval_{$unit}"} = $this->bulk_intervals[$unit];
-                    if ($unit === 'days') {
-                        continue;
-                    }
-
-                    $manual = $this->bulk_last_readings[$unit] ?? null;
-                    $reading = $this->bulk_use_current
-                        ? InspectionSchedule::currentReading($equipment, $unit)
-                        : (filled($manual) ? (float) $manual : null);
-
-                    if ($unit === 'hours') {
-                        $schedule->last_inspection_hours = $reading;
-                    } else {
-                        $schedule->last_inspection_km = $reading !== null ? (int) round($reading) : null;
-                    }
+                foreach ($item->units() as $unit) {
+                    $schedule->{"interval_{$unit}"} = $item->intervalFor($unit);
                 }
 
-                // Anything still blank (date cleared, no manual reading) = current details.
+                // Last done reading = each unit's current hour meter / odometer.
                 $schedule->fillBlankLastDone();
                 $schedule->recalculateNextDue();
                 $schedule->save();
@@ -565,11 +594,17 @@ class Index extends Component
             }
         });
 
-        $skipped = count($this->bulk_ids) - $created;
+        $skipped = array_filter([
+            $plan['tracked'] ? "{$plan['tracked']} already tracked" : null,
+            $plan['not_applicable'] ? "{$plan['not_applicable']} not applicable to that equipment type" : null,
+        ]);
+
+        $this->bulk_open = false;
+        $this->bulk_item_ids = [];
         $this->dispatchBrowserEvent('hide-bulkTrackModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "{$item->name} now tracked on {$created} unit(s)" . ($skipped ? ", {$skipped} already tracking it" : '') . '.',
+            'message' => "{$created} schedule(s) created" . ($skipped ? ' (skipped: ' . implode(', ', $skipped) . ')' : '') . '.',
         ]);
     }
 
@@ -855,9 +890,24 @@ class Index extends Component
             'equipmentList' => $equipmentList,
             'selectedReading' => $selectedReading,
             'items' => $this->isMaintenance() ? MaintenanceItem::orderBy('name')->get() : collect(),
-            'formItems' => $this->isMaintenance() ? MaintenanceItem::active()->forEquipment($this->equipment)->orderBy('name')->get() : collect(),
+            // Active jobs/components for the equipment, plus the one already on the schedule
+            // being edited (it is required now, so an inactive one must stay selectable).
+            'formItems' => $this->isMaintenance()
+                ? MaintenanceItem::with(['service_type:id,name', 'service_types:id,name'])
+                    ->where(fn ($q) => $q->where(fn ($a) => $a->active()->forEquipment($this->equipment))
+                        ->when($this->maintenance_item_id, fn ($w) => $w->orWhere('id', $this->maintenance_item_id)))
+                    ->orderBy('name')->get()
+                : collect(),
             'bulkItems' => $this->isMaintenance() ? MaintenanceItem::active()->orderBy('name')->get() : collect(),
-            'bulkUnits' => $this->isMaintenance() ? $this->equipmentOptions($this->bulk_equipment) : collect(),
+            // Unit pick lists only for types set to "Selected units", and only once the Bulk Scheduler was opened.
+            'bulkUnits' => $this->isMaintenance() && $this->bulk_open
+                ? collect(self::BULK_TYPES)->keys()
+                    ->filter(fn ($t) => !empty($this->bulk_types[$t]) && ($this->bulk_scope[$t] ?? 'all') === 'selected')
+                    ->mapWithKeys(fn ($t) => [$t => $this->equipmentOptions($t)])->all()
+                : [],
+            'bulkPreview' => $this->isMaintenance() && $this->bulk_open && array_filter((array) $this->bulk_item_ids)
+                ? (function () { $p = $this->bulkPlan(); return ['create' => count($p['create']), 'tracked' => $p['tracked'], 'not_applicable' => $p['not_applicable']]; })()
+                : null,
             'readingUnits' => $this->isMaintenance()
                 ? $this->equipmentOptions($this->reading_equipment, $this->reading_mode === 'fleet' ? $this->reading_search : null)
                 : collect(),

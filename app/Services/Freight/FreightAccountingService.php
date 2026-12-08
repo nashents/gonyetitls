@@ -135,6 +135,9 @@ class FreightAccountingService
                 $this->billJournal->post($bill->fresh());
 
                 $bills->push($bill);
+
+                // Container demurrage/detention/storage lines now billed: their "Actual Charged".
+                app(PortExposureService::class)->refreshActualCharges($costLines->pluck('shipping_container_id'));
             }
 
             return ['bills' => $bills, 'warnings' => $warnings];

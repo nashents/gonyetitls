@@ -18,6 +18,7 @@
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
+                            @include('partials.dashboard-drilldown')
                             <div class="row">
                                 <div class="col-md-3">
                                     <div class="form-group">

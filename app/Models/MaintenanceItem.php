@@ -38,7 +38,7 @@ class MaintenanceItem extends Model implements Auditable
     ];
 
     protected $fillable = [
-        'name', 'category', 'interval_unit', 'interval_hours', 'interval_km', 'interval_days',
+        'name', 'kind', 'service_type_id', 'category', 'interval_unit', 'interval_hours', 'interval_km', 'interval_days',
         'warning_hours', 'warning_km', 'warning_days',
         'applies_to', 'is_monitoring', 'description', 'status', 'created_by',
     ];
@@ -53,6 +53,30 @@ class MaintenanceItem extends Model implements Auditable
         'is_monitoring' => 'boolean',
         'status' => 'boolean',
     ];
+
+    /** kind: a component/part (THERMOSTATS) or a whole job (SMALL SERVICE) - Component vs Job Tracker. */
+    public const KINDS = [
+        'item' => 'Component',
+        'job' => 'Job',
+    ];
+
+    public function isJob(): bool
+    {
+        return $this->kind === 'job';
+    }
+
+    public function scopeOfKind($query, string $kind)
+    {
+        return $kind === 'job'
+            ? $query->where('kind', 'job')
+            : $query->where(fn ($q) => $q->where('kind', 'item')->orWhereNull('kind'));
+    }
+
+    /** A job's own job card job type (Small Service...). */
+    public function service_type()
+    {
+        return $this->belongsTo(ServiceType::class);
+    }
 
     public function schedules()
     {

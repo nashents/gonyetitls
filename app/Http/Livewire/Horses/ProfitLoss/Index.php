@@ -37,6 +37,7 @@ class Index extends Component
     public $company;
     public $default_currency;
     public $default_currency_id;
+    public $missing_rates = 0;
 
     public $cost_of_goods_sold_accounts;
     public $operating_expenses_accounts;
@@ -214,23 +215,17 @@ class Index extends Component
         [$this->total_fuel_orders, $this->total_fuel, $this->uncosted_fuel_orders] = $this->fuelStats((int) $horseId);
 
         // Income in reporting currency
-        $incomeBase = (float) Trip::query()
+        // Every trip whatever its currency (no currency = reporting currency);
+        // a foreign trip with no rate is left out and counted in missing_rates.
+        $this->missing_rates = 0;
+        $this->total_income = (float) Trip::query()
             ->where('horse_id', $horseId)
             ->where('authorization', 'approved')
             ->where('trip_status', '!=', 'Cancelled')
             ->where(fn ($q) => $this->whereTripInPeriod($q))
-            ->where('currency_id', $this->default_currency_id)
-            ->sum('freight');
-
-        $incomeFxBaseEquivalent = (float) Trip::query()
-            ->where('horse_id', $horseId)
-            ->where('authorization', 'approved')
-            ->where('trip_status', '!=', 'Cancelled')
-            ->where(fn ($q) => $this->whereTripInPeriod($q))
-            ->where('currency_id', '!=', $this->default_currency_id)
-            ->sum('exchange_customer_freight'); // assumed already in reporting currency
-
-        $this->total_income = $incomeBase + $incomeFxBaseEquivalent;
+            ->get(['id', 'currency_id', 'exchange_rate', 'freight', 'exchange_customer_freight'])
+            ->sum(fn ($trip) => $this->tripAmountInBase($trip, $trip->freight, $trip->exchange_customer_freight,
+                ! $trip->currency_id || (int) $trip->currency_id === (int) $this->default_currency_id));
 
         // Line items
         $this->cogs_items = $this->fetchExpenseItemsFlat(

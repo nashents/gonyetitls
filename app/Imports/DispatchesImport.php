@@ -165,6 +165,13 @@ class DispatchesImport implements ToCollection, WithHeadingRow, WithValidation, 
                     );
                 }
 
+                // Company setting (default on): stores to a unit must be on a job card
+                if (($horseId || $trailerId || $vehicleId) && ! $ticketId && ($this->company?->requiresTicketForUnitDispatch() ?? true)) {
+                    throw new \Exception(
+                        "Row for a horse/trailer/vehicle has no problem_description, so no job card is created. Stores issued to a unit must be on a job card: fill problem_description (or an admin can switch this off in Company Settings)."
+                    );
+                }
+
                 // ── Dispatch ──────────────────────────────────────────────
                 $dispatch = new Dispatch;
                 $dispatch->user_id            = Auth::id();

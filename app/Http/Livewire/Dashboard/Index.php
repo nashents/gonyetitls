@@ -210,6 +210,9 @@ class Index extends Component
     public $drivers_docs_expiring    = 0;
     public $pending_leave_requests   = 0;
     public $payroll_cost_mtd         = 0;
+    public $invoices_missing_rate    = 0;
+    public $bills_missing_rate       = 0;
+    public $fuel_missing_rate        = 0;
     public $outstanding_loans        = 0;
 
     // ROW 9 · Pending Authorizations breakdown
@@ -264,7 +267,7 @@ class Index extends Component
         $companyId = $this->company->id ?? null;
         // Per user: reminders, documents, leave and requisitions follow the user's visibility,
         // like the lists the figures open (App\Support\Dashboard\DashboardMetrics)
-        $cacheKey  = "dashboard_kpis_v2_{$companyId}_" . Auth::id() . "_{$this->selectedCurrency}_" . now()->format('YmdH') . floor(now()->minute / 10);
+        $cacheKey  = "dashboard_kpis_v3_{$companyId}_" . Auth::id() . "_{$this->selectedCurrency}_" . now()->format('YmdH') . floor(now()->minute / 10);
 
         $kpis = Cache::remember($cacheKey, 600, function () use ($companyId) {
             return $this->computeAllKpis($companyId);
@@ -298,7 +301,11 @@ class Index extends Component
         $in30d          = $now->copy()->addDays(30)->toDateString();
         $in7d           = $now->copy()->addDays(7)->toDateString();
         $weekEnd        = $now->copy()->endOfWeek()->toDateString();
-        $cur            = $this->selectedCurrency;
+        // Every money figure is in the reporting (base) currency: documents in
+        // any currency count, foreign ones converted at their own exchange rate
+        // (DashboardMetrics::base). Metrics are therefore not filtered by currency.
+        $cur            = null;
+        $b = fn (string $amount, string $table, ?string $rate = null) => DashboardMetrics::base($amount, $table, $rate);
 
         $kpis = [];
 
@@ -309,13 +316,13 @@ class Index extends Component
 
         // ── FINANCIAL ───────────────────────────────────────────────────
 
-        $kpis['revenue_today'] = $sum('revenue_today', 'COALESCE(total+0,0)');
-        $kpis['revenue_mtd'] = $sum('revenue_mtd', 'COALESCE(total+0,0)');
-        $kpis['revenue_ytd'] = $sum('revenue_ytd', 'COALESCE(total+0,0)');
+        $kpis['revenue_today'] = $sum('revenue_today', $b('total', 'invoices'));
+        $kpis['revenue_mtd'] = $sum('revenue_mtd', $b('total', 'invoices'));
+        $kpis['revenue_ytd'] = $sum('revenue_ytd', $b('total', 'invoices'));
 
         $kpis['revenue_prev_month'] = (float) Invoice::where('authorization', 'approved')
-            ->where('currency_id', $cur)->whereBetween('date', [$prevMonthStart, $prevMonthEnd])
-            ->sum(DB::raw('COALESCE(total+0,0)'));
+            ->whereBetween('date', [$prevMonthStart, $prevMonthEnd])
+            ->sum(DB::raw($b('total', 'invoices')));
 
         $kpis['revenue_mtd_change_pct'] = $kpis['revenue_prev_month'] > 0
             ? round((($kpis['revenue_mtd'] - $kpis['revenue_prev_month']) / $kpis['revenue_prev_month']) * 100, 1)
@@ -325,10 +332,10 @@ class Index extends Component
         $kpis['cost_of_sales_mtd'] = (float) BillExpense::whereHas('account.account_type', function ($query) {
             $query->where('name', 'Costs Of Goods Sold');
         })
-        ->whereHas('bill', function ($query) use ($monthStart, $today, $cur) {
-            $query->whereBetween('bill_date', [$monthStart, $today])->where('currency_id', $cur);
+        ->whereHas('bill', function ($query) use ($monthStart, $today) {
+            $query->whereBetween('bill_date', [$monthStart, $today]);
         })
-        ->sum(DB::raw('COALESCE(subtotal_incl+0,0)'));
+        ->sum(DB::raw($b('subtotal_incl', 'bill_expenses')));
 
        $kpis['gross_profit_mtd'] = $kpis['revenue_mtd'] - $kpis['cost_of_sales_mtd'];
 
@@ -337,48 +344,34 @@ class Index extends Component
             ? round(($kpis['gross_profit_mtd'] / $kpis['revenue_mtd']) * 100, 1)
             : 0;
 
-        $kpis['collections_mtd'] = (float) DB::table('invoice_payments')
-            ->join('invoices', 'invoice_payments.invoice_id', '=', 'invoices.id')
-            ->where('invoices.currency_id', $cur)
-            ->whereBetween('invoice_payments.created_at', [$monthStart.' 00:00:00', $monthEnd.' 23:59:59'])
-            ->whereNull('invoice_payments.deleted_at')
-            // customer-supplied fuel and debtors journal credits settle
-            // invoices but aren't cash collected
-            ->where(fn ($q) => $q->whereNull('invoice_payments.source')->orWhereNotIn('invoice_payments.source', ['customer_fuel', 'debtor_journal']))
-            ->sum(DB::raw('COALESCE(invoice_payments.amount+0,0)'));
+        $kpis['collections_mtd'] = (float) DashboardMetrics::cashInMtd($cur)
+            ->sum(DB::raw($b('invoice_payments.amount', 'invoices')));
 
         $kpis['outstanding_invoices_count'] = $count('receivables');
-        $kpis['outstanding_invoices_value'] = $sum('receivables', 'COALESCE(balance+0,0)');
+        $kpis['outstanding_invoices_value'] = $sum('receivables', $b('balance', 'invoices'));
 
         $kpis['overdue_invoices_count'] = $count('invoices_overdue');
-        $kpis['overdue_invoices_value'] = $sum('invoices_overdue', 'COALESCE(balance+0,0)');
+        $kpis['overdue_invoices_value'] = $sum('invoices_overdue', $b('balance', 'invoices'));
 
-        $kpis['outstanding_bills_value'] = $sum('payables', 'COALESCE(balance+0,0)');
+        $kpis['outstanding_bills_value'] = $sum('payables', $b('balance', 'bills'));
 
         $kpis['bills_due_this_week'] = (float) Bill::where('authorization', 'approved')
-            ->where('currency_id', $cur)->where('status', '!=', 'Paid')
+            ->where('status', '!=', 'Paid')
             ->whereBetween('due_date', [$today, $weekEnd])->whereNull('deleted_at')
-            ->sum(DB::raw('COALESCE(balance+0,0)'));
+            ->sum(DB::raw($b('balance', 'bills')));
 
         $kpis['overdue_bills_value'] = (float) Bill::where('authorization', 'approved')
-            ->where('currency_id', $cur)->where('status', '!=', 'Paid')
+            ->where('status', '!=', 'Paid')
             ->where('due_date', '<', $today)->whereNotNull('due_date')
             ->whereNull('deleted_at')
-            ->sum(DB::raw('COALESCE(balance+0,0)'));
+            ->sum(DB::raw($b('balance', 'bills')));
 
-        $billsPaidMtd = (float) DB::table('bill_payments')
-            ->join('bills', 'bill_payments.bill_id', '=', 'bills.id')
-            ->where('bills.currency_id', $cur)
-            ->whereBetween('bill_payments.created_at', [$monthStart.' 00:00:00', $monthEnd.' 23:59:59'])
-            ->whereNull('bill_payments.deleted_at')
-            // suppliers journal debits settle bills but aren't cash paid
-            // nor are bills the customer settled (customer funded expenses)
-            ->where(fn ($q) => $q->whereNull('bill_payments.source')->orWhereNotIn('bill_payments.source', ['supplier_journal', 'customer_fuel']))
-            ->sum(DB::raw('COALESCE(bill_payments.amount+0,0)'));
+        $billsPaidMtd = (float) DashboardMetrics::cashOutMtd($cur)
+            ->sum(DB::raw($b('bill_payments.amount', 'bills')));
         $kpis['cash_position'] = $kpis['collections_mtd'] - $billsPaidMtd;
 
-        $kpis['diesel_balance_litres'] = $sum('diesel_stock', 'COALESCE(balance+0,0)');
-        $kpis['petrol_balance_litres'] = $sum('petrol_stock', 'COALESCE(balance+0,0)');
+        $kpis['diesel_balance_litres'] = $sum('diesel_stock', 'GREATEST(COALESCE(balance+0,0), 0)');
+        $kpis['petrol_balance_litres'] = $sum('petrol_stock', 'GREATEST(COALESCE(balance+0,0), 0)');
 
         // ── TRANSPORT OPERATIONS ─────────────────────────────────────────
 
@@ -452,7 +445,7 @@ class Index extends Component
             ? round(($kpis['trailers_active'] / $totalTrailers) * 100, 1) : 0;
 
         $kpis['reminders_expiring_7d'] = $count('reminders_expiring_7d');
-        $kpis['docs_expiring_30d'] = $count('reminders_expiring_30d');
+        $kpis['docs_expiring_30d'] = $count('fleet_documents_expiring_30d');
         $kpis['reminders_expired'] = $count('reminders_expired');
         $kpis['docs_expired'] = $count('documents_expired');
 
@@ -469,7 +462,7 @@ class Index extends Component
 
         $kpis['fuel_issued_today'] = $sum('fuel_today', 'COALESCE(quantity+0,0)');
         $kpis['fuel_issued_mtd'] = $sum('fuel_mtd', 'COALESCE(quantity+0,0)');
-        $kpis['fuel_cost_mtd'] = $sum('fuel_mtd', 'COALESCE(amount+0,0)');
+        $kpis['fuel_cost_mtd'] = $sum('fuel_mtd', $b('amount', 'fuels'));
 
         $kpis['avg_litres_per_km'] = $kpis['km_mtd'] > 0
             ? round($kpis['fuel_issued_mtd'] / $kpis['km_mtd'], 2) : 0;
@@ -481,20 +474,20 @@ class Index extends Component
         $kpis['open_job_cards'] = $count('open_job_cards');
         $kpis['overdue_repairs_count'] = $count('overdue_repairs');
         $kpis['completed_job_cards_mtd'] = $count('completed_job_cards_mtd');
-        $kpis['workshop_spend_mtd'] = $sum('workshop_spend_mtd', 'COALESCE(total+0,0)');
+        $kpis['workshop_spend_mtd'] = $sum('workshop_spend_mtd', $b('total', 'bills'));
         $kpis['breakdowns_mtd'] = $count('breakdowns_mtd');
 
         $kpis['overdue_services_count'] = $kpis['overdue_repairs_count'];
 
         // ── INVENTORY ────────────────────────────────────────────────────
 
-        $kpis['inventory_total_value'] = $sum('inventory_stock', 'COALESCE(balance+0,0) * COALESCE(total+0,0)');
+        $kpis['inventory_total_value'] = $sum('inventory_stock', $b('COALESCE(balance+0,0) * COALESCE(total+0,0)', 'inventories'));
         $kpis['low_stock_count'] = $count('low_stock');
         $kpis['pending_pos_count'] = $count('pending_pos');
         $kpis['pending_requisitions'] = $count('pending_requisitions');
         // Same rules as the Tyres list location filter, so the linked list shows the same count.
-        $kpis['tyres_in_store'] = Tyre::listFilter(['location' => 'in_store'])->count();
-        $kpis['tyres_fitted'] = Tyre::listFilter(['location' => 'fitted'])->count();
+        $kpis['tyres_in_store'] = $count('tyres_in_store');
+        $kpis['tyres_fitted'] = $count('tyres_fitted');
 
         // ── HR ───────────────────────────────────────────────────────────
 
@@ -509,16 +502,13 @@ class Index extends Component
 
         $kpis['pending_leave_requests'] = $count('pending_leave');
 
-        $kpis['payroll_cost_mtd'] = (float) PayrollSalary::whereNull('deleted_at')
-            ->whereHas('payroll', fn ($q) => $q->where('authorization','approved')
-                ->where('month', Carbon::now()->format('F'))
-                ->where('year', (string) Carbon::now()->year))
-            ->sum(DB::raw('COALESCE(net+0,0)'));
+        $kpis['payroll_cost_mtd'] = $sum('payroll_cost_mtd', $b('total_net', 'payroll_runs', DashboardMetrics::predefinedRateSql('payroll_runs')));
 
-        $kpis['outstanding_loans'] = (float) Loan::visibleTo()->whereNull('deleted_at')
-        ->where('currency_id',$cur)
-            ->where('authorization','approved')->where('status','Unpaid')
-            ->sum(DB::raw('COALESCE(balance+0,0)'));
+        $kpis['outstanding_loans'] = $sum('outstanding_loans', $b('balance', 'loans', DashboardMetrics::predefinedRateSql('loans')));
+
+        $kpis['invoices_missing_rate'] = $count('invoices_missing_rate');
+        $kpis['bills_missing_rate'] = $count('bills_missing_rate');
+        $kpis['fuel_missing_rate'] = $count('fuel_missing_rate');
 
         // ── PENDING AUTHORIZATIONS ────────────────────────────────────────
 
@@ -556,8 +546,8 @@ class Index extends Component
         for ($i = 6; $i >= 0; $i--) {
             $d = Carbon::now()->subDays($i)->toDateString();
             $sparkRevenue[] = (float) Invoice::where('authorization','approved')
-                ->where('currency_id',$cur)->whereDate('date',$d)
-                ->sum(DB::raw('COALESCE(total+0,0)'));
+                ->whereDate('date',$d)
+                ->sum(DB::raw($b('total', 'invoices')));
             $sparkTrips[] = (int) Trip::whereNull('deleted_at')->whereDate('start_date',$d)->count();
             $sparkFuel[]  = (float) Fuel::whereNull('deleted_at')->whereDate('date',$d)
                 ->where('authorization','approved')->sum(DB::raw('COALESCE(quantity+0,0)'));
@@ -693,8 +683,8 @@ class Index extends Component
         $this->invoice_count            = DashboardMetrics::count('invoices_ytd');
         $this->employee_count           = DashboardMetrics::count('admin_employees');
         $this->driver_count             = DashboardMetrics::count('drivers_all');
-        $this->tyre_count               = Tyre::listFilter(['location' => 'in_store'])->count();
-        $this->tyre_fitted_count        = Tyre::listFilter(['location' => 'fitted'])->count();
+        $this->tyre_count               = DashboardMetrics::count('tyres_in_store');
+        $this->tyre_fitted_count        = DashboardMetrics::count('tyres_fitted');
         $this->service_count            = Service::count();
         $this->inventory_count          = DashboardMetrics::count('inventory_stock');
         $this->product_count            = Product::where('buy',true)->where('department','inventory')->where('status',1)->count();
@@ -819,22 +809,23 @@ class Index extends Component
     private function loadFinancials(): void
     {
         $year = (int) date('Y');
-        $cur  = $this->selectedCurrency;
+        $inv = DashboardMetrics::base('total', 'invoices');
+        $bil = DashboardMetrics::base('total', 'bills');
 
-        $inc = Invoice::whereYear('date',$year)->where('currency_id',$cur)->where('authorization','approved')
-            ->selectRaw('MONTH(date) m, SUM(total+0) t')->groupBy('m')->get()->keyBy('m');
+        $inc = Invoice::whereYear('date',$year)->where('authorization','approved')
+            ->selectRaw("MONTH(date) m, SUM($inv) t")->groupBy('m')->get()->keyBy('m');
         $this->spread('%s', $this->pick($inc,'t'));
 
-        $exp = Bill::whereYear('bill_date',$year)->where('currency_id',$cur)->where('to_be_paid',true)->where('authorization','approved')
-            ->selectRaw('MONTH(bill_date) m, SUM(total+0) t')->groupBy('m')->get()->keyBy('m');
+        $exp = Bill::whereYear('bill_date',$year)->where('to_be_paid',true)->where('authorization','approved')
+            ->selectRaw("MONTH(bill_date) m, SUM($bil) t")->groupBy('m')->get()->keyBy('m');
         $this->spread('%s_expense', $this->pick($exp,'t'));
 
-        $yi = Invoice::where('currency_id',$cur)->where('authorization','approved')
+        $yi = Invoice::where('authorization','approved')
             ->whereIn(DB::raw('YEAR(date)'),self::REVENUE_YEARS)
-            ->selectRaw('YEAR(date) y, SUM(total+0) t')->groupBy('y')->pluck('t','y');
-        $ye = Bill::where('currency_id',$cur)->where('to_be_paid',true)->where('authorization','approved')
+            ->selectRaw("YEAR(date) y, SUM($inv) t")->groupBy('y')->pluck('t','y');
+        $ye = Bill::where('to_be_paid',true)->where('authorization','approved')
             ->whereIn(DB::raw('YEAR(bill_date)'),self::REVENUE_YEARS)
-            ->selectRaw('YEAR(bill_date) y, SUM(total+0) t')->groupBy('y')->pluck('t','y');
+            ->selectRaw("YEAR(bill_date) y, SUM($bil) t")->groupBy('y')->pluck('t','y');
 
         foreach (self::REVENUE_YEARS as $y) {
             $this->{'income_'.$y}   = (float)($yi[$y] ?? 0);

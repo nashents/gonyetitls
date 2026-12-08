@@ -16,6 +16,10 @@ use Livewire\Component;
 
 class Breakdowns extends Component
 {
+    use \App\Http\Livewire\Concerns\HandlesReportAttachments;
+
+    protected $listeners = ['reportAttachmentsChanged' => '$refresh'];
+
     public $breakdown_assignments;
     public $breakdown_assignment;
     public $breakdown_assignment_id;
@@ -57,7 +61,7 @@ class Breakdowns extends Component
         $this->category = 'Breakdown';
         $this->problem_category_id = null;
         $this->mileage = null;
-
+        $this->attachments = [];
     }
 
     public function mount($trip){
@@ -109,12 +113,13 @@ class Breakdowns extends Component
     }
 
     public function store(){
-         
+        $this->validateAttachments();
+
         DB::transaction(function () {
 
         $breakdown = new Breakdown;
         $breakdown->user_id = Auth::user()->id;
-        $breakdown->trip_id = $this->trip_id;
+        $breakdown->trip_id = $this->trip->id; // trip_id is blanked by resetInputFields after a save
         $breakdown->breakdown_number = $this->breakdownNumber();
         $breakdown->transporter_id = $this->trip->transporter_id;
         $breakdown->horse_id = $this->trip->horse_id;
@@ -129,7 +134,8 @@ class Breakdowns extends Component
         $breakdown->description = $this->description;
         $breakdown->save();
         $breakdown->trailers()->sync($this->trip->trailers);
-        
+        $this->storeReportAttachments($breakdown);
+
 
         $this->dispatchBrowserEvent('hide-breakdownModal');
         $this->resetInputFields();
@@ -214,7 +220,8 @@ class Breakdowns extends Component
         $this->status = $breakdown->status;
         $this->date = $breakdown->date;
         $this->breakdown_id = $breakdown->id;
-      
+        $this->attachments = [];
+        $this->resetErrorBag();
         $this->dispatchBrowserEvent('show-breakdownEditModal');
 
     }
@@ -260,6 +267,7 @@ class Breakdowns extends Component
 
 
     public function update(){
+     $this->validateAttachments();
 
      DB::transaction(function () {
 
@@ -279,6 +287,7 @@ class Breakdowns extends Component
             $breakdown->update();
             $breakdown->trailers()->detach();
             $breakdown->trailers()->sync($this->trip->trailers);
+            $this->storeReportAttachments($breakdown);
 
             $this->dispatchBrowserEvent('hide-breakdownEditModal');
             $this->resetInputFields();
@@ -293,7 +302,7 @@ class Breakdowns extends Component
 
     public function render()
     {
-        $this->breakdowns = Breakdown::where('trip_id', $this->trip->id)->latest()->get();
+        $this->breakdowns = Breakdown::where('trip_id', $this->trip->id)->withCount('attachments')->latest()->get();
         $this->breakdown_assignments = BreakdownAssignment::where('trip_id', $this->trip->id)->latest()->get();
         return view('livewire.trips.breakdowns',[
             'problem_categories' => \App\Models\ProblemCategory::orderBy('name')->get(),

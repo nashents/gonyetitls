@@ -34,6 +34,7 @@ class Preview extends Component
     public $company;
     public $default_currency;
     public $default_currency_id;
+    public $missing_rates = 0;
 
     public $cost_of_goods_sold_accounts;
     public $operating_expenses_accounts;
@@ -162,12 +163,13 @@ class Preview extends Component
         $this->total_trips = $matchingTrips->count();
 
         $totalIncome = 0.0;
+        $this->missing_rates = 0;
         foreach ($matchingTrips as $trip) {
-            $sameCurrency = ((int) $trip->currency_id === (int) $this->default_currency_id);
+            $sameCurrency = ! $trip->currency_id || ((int) $trip->currency_id === (int) $this->default_currency_id);
 
             if ($this->basis === 'cash') {
                 $totalIncome += (float) $trip->trip_payments->sum(fn ($payment) => $payment->exchange_amount
-                    ?? ($sameCurrency ? $payment->trip_amount : $payment->trip_amount * (float) ($trip->exchange_rate ?: 1)));
+                    ?? $this->tripAmountInBase($trip, $payment->trip_amount, null, $sameCurrency));
                 continue;
             }
 
@@ -176,13 +178,9 @@ class Preview extends Component
                 && (float) $trip->transporter_freight > 0;
 
             if ($useTransporterFreight) {
-                $totalIncome += $sameCurrency
-                    ? (float) $trip->transporter_freight
-                    : (float) $trip->exchange_transporter_freight;
+                $totalIncome += $this->tripAmountInBase($trip, $trip->transporter_freight, $trip->exchange_transporter_freight, $sameCurrency);
             } else {
-                $totalIncome += $sameCurrency
-                    ? (float) $trip->freight
-                    : (float) $trip->exchange_customer_freight;
+                $totalIncome += $this->tripAmountInBase($trip, $trip->freight, $trip->exchange_customer_freight, $sameCurrency);
             }
         }
 

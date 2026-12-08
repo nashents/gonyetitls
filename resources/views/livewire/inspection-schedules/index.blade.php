@@ -20,7 +20,7 @@
                             <div class="panel-title">
                                 <a href="#" wire:click.prevent="create" class="btn btn-default"><i class="fa fa-plus-square-o"></i> {{ $label }}</a>
                                 @if ($isMaintenance)
-                                    <a href="#" wire:click.prevent="openBulk" class="btn btn-default"><i class="fa fa-th-list"></i> Track Item on Fleet</a>
+                                    <a href="#" wire:click.prevent="openBulk" class="btn btn-default"><i class="fa fa-th-list"></i> Bulk Scheduler</a>
                                     <a href="#" wire:click.prevent="openReading" class="btn btn-default"><i class="fa fa-tachometer"></i> Update Hours / Km</a>
                                     <a href="#" wire:click.prevent="exportPlanner" class="btn btn-default" style="float:right"><i class="fa fa-file-excel-o"></i> Download Maintenance Planner</a>
                                 @endif
@@ -53,9 +53,16 @@
                                     </div>
                                     <div class="col-md-3">
                                         <select wire:model="filterItem" class="form-control">
-                                            <option value="">All Tracked Items</option>
-                                            @foreach ($items as $item)
-                                                <option value="{{ $item->id }}">{{ $item->label }}</option>
+                                            <option value="">All Jobs &amp; Components</option>
+                                            @foreach (['job' => 'Jobs', 'item' => 'Components'] as $k => $groupLabel)
+                                                @php $group = $items->filter(fn ($i) => ($i->kind ?: 'item') === $k); @endphp
+                                                @if ($group->isNotEmpty())
+                                                    <optgroup label="{{ $groupLabel }}">
+                                                        @foreach ($group as $item)
+                                                            <option value="{{ $item->id }}">{{ $item->label }}</option>
+                                                        @endforeach
+                                                    </optgroup>
+                                                @endif
                                             @endforeach
                                         </select>
                                     </div>
@@ -117,6 +124,9 @@
                                                 {{ $schedule->equipmentLabel() }}
                                             </td>
                                             <td>
+                                                @if ($schedule->maintenance_item && $schedule->maintenance_item->isJob())
+                                                    <span class="label label-primary" title="From the Job Tracker">Job</span>
+                                                @endif
                                                 {{ $schedule->scheduleFor() }}
                                                 @if ($schedule->maintenance_item && $schedule->service_type)
                                                     <br><small class="text-muted">{{ $schedule->service_type->name }}</small>
@@ -270,25 +280,34 @@
                                 <div class="col-md-6">
                                     @if ($isMaintenance)
                                         <div class="form-group">
-                                            <label>Tracked Item</label>
+                                            <label>Job / Component<span class="required" style="color: red">*</span></label>
                                             <select wire:model="maintenance_item_id" class="form-control">
-                                                <option value="">None - general job type schedule</option>
-                                                @foreach ($formItems as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->label }}</option>
+                                                <option value="">Select a job or component</option>
+                                                @foreach (['job' => 'Jobs', 'item' => 'Components'] as $k => $groupLabel)
+                                                    @php $group = $formItems->filter(fn ($i) => ($i->kind ?: 'item') === $k); @endphp
+                                                    @if ($group->isNotEmpty())
+                                                        <optgroup label="{{ $groupLabel }}">
+                                                            @foreach ($group as $item)
+                                                                <option value="{{ $item->id }}">{{ $item->label }}</option>
+                                                            @endforeach
+                                                        </optgroup>
+                                                    @endif
                                                 @endforeach
                                             </select>
                                             @error('maintenance_item_id') <span class="text-danger error">{{ $message }}</span>@enderror
-                                            <small class="text-muted">Picking an item fills the trigger and interval; change the interval here to override it for this unit.</small>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Job Type</label>
-                                            <select wire:model.defer="service_type_id" class="form-control">
-                                                <option value="">Select Job Type</option>
-                                                @foreach ($service_types as $service_type)
-                                                    <option value="{{ $service_type->id }}">{{ $service_type->name }}</option>
-                                                @endforeach
-                                            </select>
-                                            @error('service_type_id') <span class="text-danger error">{{ $message }}</span>@enderror
+                                            <small class="text-muted">Picking a job or component fills the trigger and interval (a job also fills its details); change the interval here to override it for this unit. Set up new ones in the Job Tracker or Component Tracker above.</small>
+                                            {{-- Job types come from the tracker, not this form (read-only here). --}}
+                                            @php $pickedItem = $maintenance_item_id ? $formItems->firstWhere('id', (int) $maintenance_item_id) : null; @endphp
+                                            @if ($pickedItem && $pickedItem->service_types->isNotEmpty())
+                                                <div style="margin-top:6px;">
+                                                    <small><i class="fa fa-wrench"></i>
+                                                        @if ($pickedItem->isJob() && $pickedItem->service_type)
+                                                            Job type: <strong>{{ $pickedItem->service_type->name }}</strong>.
+                                                        @endif
+                                                        Closing a <strong>{{ $pickedItem->service_types->pluck('name')->implode(' / ') }}</strong> job card on this unit marks it done.
+                                                    </small>
+                                                </div>
+                                            @endif
                                         </div>
                                     @else
                                         <div class="form-group">
@@ -441,66 +460,41 @@
     @endforeach
 
     @if ($isMaintenance)
-        {{-- Track one item on many units --}}
+        {{-- Bulk Scheduler: one or more preset jobs/components on all or picked horses, vehicles, trailers --}}
         <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="bulkTrackModal" tabindex="-1" role="dialog">
             <div class="modal-dialog mw-100 w-70" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title"><i class="fa fa-th-list"></i> Track Item on Fleet <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title"><i class="fa fa-th-list"></i> Bulk Maintenance Scheduler <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="storeBulk()">
                         <div class="modal-body">
-                            @php $bulkItem = $bulk_item_id ? $bulkItems->firstWhere('id', (int) $bulk_item_id) : null; @endphp
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Tracked Item<span class="required" style="color: red">*</span></label>
-                                        <select wire:model="bulk_item_id" class="form-control" required>
-                                            <option value="">Select Item</option>
-                                            @foreach ($bulkItems as $item)
-                                                <option value="{{ $item->id }}">{{ $item->label }}</option>
-                                            @endforeach
-                                        </select>
-                                        @error('bulk_item_id') <span class="text-danger error">{{ $message }}</span>@enderror
-                                    </div>
-                                </div>
-                                <div class="col-md-3">
-                                    <div class="form-group">
-                                        <label>Equipment<span class="required" style="color: red">*</span></label>
-                                        <select wire:model="bulk_equipment" class="form-control">
-                                            @foreach (['Horse', 'Vehicle', 'Trailer', 'Asset'] as $eq)
-                                                @if (!$bulkItem || $bulkItem->appliesTo($eq))
-                                                    @if ($eq !== 'Asset' || !$bulkItem || $bulkItem->units() === ['days'])
-                                                        <option value="{{ $eq }}">{{ $eq }}s</option>
-                                                    @endif
-                                                @endif
-                                            @endforeach
-                                        </select>
-                                        @error('bulk_equipment') <span class="text-danger error">{{ $message }}</span>@enderror
-                                    </div>
-                                </div>
-                            </div>
-                            @php
-                                $bulkUnitsCounted = $bulkItem ? $bulkItem->units() : [];
-                                $bulkMeters = array_values(array_diff($bulkUnitsCounted, ['days']));
-                            @endphp
-                            @if ($bulkItem)
-                                <div class="row">
-                                    @foreach ($bulkUnitsCounted as $u)
-                                        <div class="col-md-3" wire:key="bulk-interval-{{ $u }}">
-                                            <div class="form-group">
-                                                <label>Interval ({{ $suffix[$u] }})<span class="required" style="color: red">*</span></label>
-                                                <input type="number" step="any" class="form-control" wire:model.defer="bulk_intervals.{{ $u }}">
-                                                @error('bulk_intervals.' . $u) <span class="text-danger error">{{ $message }}</span>@enderror
-                                            </div>
+                            <small class="text-muted">Pick one or more preset jobs and/or components, then the equipment. Each schedule uses the job's or component's preset intervals, last done = the date below and each unit's current hour meter / odometer. Edit a single schedule afterwards to change it.</small>
+
+                            <div class="row" style="margin-top:10px;">
+                                @foreach (['job' => 'Jobs', 'item' => 'Components'] as $k => $groupLabel)
+                                    @php $group = $bulkItems->filter(fn ($i) => ($i->kind ?: 'item') === $k); @endphp
+                                    <div class="col-md-6">
+                                        <label>{{ $groupLabel }}</label>
+                                        <div style="max-height:200px; overflow-y:auto; border:1px solid #ddd; padding:6px 10px">
+                                            @forelse ($group as $item)
+                                                <div wire:key="bulk-item-{{ $item->id }}">
+                                                    <label style="font-weight:normal; margin:0">
+                                                        <input type="checkbox" wire:model="bulk_item_ids" value="{{ $item->id }}">
+                                                        {{ $item->label }}
+                                                        <small class="text-muted">({{ $item->applies_to_label }})</small>
+                                                    </label>
+                                                </div>
+                                            @empty
+                                                <small class="text-muted">None set up yet{{ $k === 'job' ? ' - add jobs in the Job Tracker above' : '' }}.</small>
+                                            @endforelse
                                         </div>
-                                    @endforeach
-                                    @if (count($bulkUnitsCounted) > 1)
-                                        <div class="col-md-3"><small class="text-muted">Due when the first of these runs out.</small></div>
-                                    @endif
-                                </div>
-                            @endif
-                            <div class="row">
+                                    </div>
+                                @endforeach
+                            </div>
+                            @error('bulk_item_ids') <span class="text-danger error">{{ $message }}</span>@enderror
+
+                            <div class="row" style="margin-top:10px;">
                                 <div class="col-md-3">
                                     <div class="form-group">
                                         <label>Last Done Date</label>
@@ -508,61 +502,54 @@
                                         @error('bulk_last_date') <span class="text-danger error">{{ $message }}</span>@enderror
                                     </div>
                                 </div>
-                                @if ($bulkMeters)
-                                    <div class="col-md-5">
-                                        <div class="form-group">
-                                            <label>Last Done Reading</label>
-                                            <div class="checkbox" style="margin-top:0">
-                                                <label><input type="checkbox" wire:model="bulk_use_current"> Use each unit's current {{ implode(' and ', array_map(fn ($u) => $u === 'km' ? 'mileage' : 'hour meter', $bulkMeters)) }}</label>
-                                            </div>
-                                            @if (!$bulk_use_current)
-                                                @foreach ($bulkMeters as $u)
-                                                    <input type="number" step="any" class="form-control" style="margin-bottom:4px" wire:key="bulk-reading-{{ $u }}" wire:model.defer="bulk_last_readings.{{ $u }}" placeholder="{{ $suffix[$u] }} - same reading for every unit ticked">
-                                                    @error('bulk_last_readings.' . $u) <span class="text-danger error">{{ $message }}</span>@enderror
-                                                @endforeach
-                                            @endif
-                                        </div>
-                                    </div>
-                                @endif
-                                <div class="col-md-4">
-                                    <small class="text-muted">Units already tracking this item are skipped. Adjust a single unit's last-done reading afterwards with Edit.</small>
-                                </div>
                             </div>
-                            <div class="form-group">
-                                <label>Units<span class="required" style="color: red">*</span>
-                                    <a href="#" wire:click.prevent="selectAllBulk" style="margin-left:10px; font-weight:normal">Select all</a>
-                                    <a href="#" wire:click.prevent="$set('bulk_ids', [])" style="margin-left:10px; font-weight:normal">Clear</a>
-                                    <span class="text-muted" style="font-weight:normal; margin-left:10px">{{ count($bulk_ids) }} selected</span>
-                                </label>
-                                <div style="max-height:260px; overflow-y:auto; border:1px solid #ddd; padding:6px 10px">
-                                    <div class="row">
-                                        @forelse ($bulkUnits as $unit)
-                                            <div class="col-md-3 col-sm-4" wire:key="bulk-unit-{{ $bulk_equipment }}-{{ $unit->id }}">
-                                                <label style="font-weight:normal">
-                                                    <input type="checkbox" wire:model.defer="bulk_ids" value="{{ $unit->id }}">
-                                                    {{ \App\Models\InspectionSchedule::labelFor($unit) }}
-                                                    @if ($bulk_equipment !== 'Asset')
-                                                        <small class="text-muted">
-                                                            {{ implode(' / ', array_map(function ($u) use ($unit, $fmt) {
-                                                                $r = \App\Models\InspectionSchedule::currentReading($unit, $u);
-                                                                return $r !== null ? $fmt($r) . ($u === 'km' ? ' km' : ' hrs') : ($u === 'km' ? 'no km' : 'no hrs');
-                                                            }, $bulkMeters ?: ['hours'])) }}
-                                                        </small>
-                                                    @endif
-                                                </label>
+
+                            <label>Equipment<span class="required" style="color: red">*</span></label>
+                            @error('bulk_types') <br><span class="text-danger error">{{ $message }}</span>@enderror
+                            @foreach (\App\Http\Livewire\InspectionSchedules\Index::BULK_TYPES as $type => $column)
+                                <div style="border:1px solid #eee; padding:6px 10px; margin-bottom:6px;" wire:key="bulk-type-{{ $type }}">
+                                    <label style="margin:0 15px 0 0;"><input type="checkbox" wire:model="bulk_types.{{ $type }}"> {{ $type }}s</label>
+                                    @if (!empty($bulk_types[$type]))
+                                        <label style="font-weight:normal; margin-right:10px;"><input type="radio" wire:model="bulk_scope.{{ $type }}" value="all"> All {{ strtolower($type) }}s</label>
+                                        <label style="font-weight:normal;"><input type="radio" wire:model="bulk_scope.{{ $type }}" value="selected"> Selected {{ strtolower($type) }}s</label>
+                                        @if (($bulk_scope[$type] ?? 'all') === 'selected')
+                                            <span style="margin-left:10px;">
+                                                <a href="#" wire:click.prevent="selectAllBulk('{{ $type }}')">Select all</a>
+                                                <a href="#" wire:click.prevent="clearBulk('{{ $type }}')" style="margin-left:8px">Clear</a>
+                                                <span class="text-muted" style="margin-left:8px">{{ count($bulk_unit_ids[$type] ?? []) }} selected</span>
+                                            </span>
+                                            <div style="max-height:180px; overflow-y:auto; border-top:1px solid #eee; margin-top:6px; padding-top:6px">
+                                                <div class="row">
+                                                    @forelse ($bulkUnits[$type] ?? [] as $unit)
+                                                        <div class="col-md-3 col-sm-4" wire:key="bulk-unit-{{ $type }}-{{ $unit->id }}">
+                                                            <label style="font-weight:normal">
+                                                                <input type="checkbox" wire:model="bulk_unit_ids.{{ $type }}" value="{{ $unit->id }}">
+                                                                {{ \App\Models\InspectionSchedule::labelFor($unit) }}
+                                                            </label>
+                                                        </div>
+                                                    @empty
+                                                        <div class="col-md-12 text-muted">No {{ strtolower($type) }}s found.</div>
+                                                    @endforelse
+                                                </div>
                                             </div>
-                                        @empty
-                                            <div class="col-md-12 text-muted">No units found.</div>
-                                        @endforelse
-                                    </div>
+                                        @endif
+                                    @endif
                                 </div>
-                                @error('bulk_ids') <span class="text-danger error">{{ $message }}</span>@enderror
-                            </div>
+                            @endforeach
+
+                            @if ($bulkPreview)
+                                <div class="alert alert-info" style="margin:10px 0 0;">
+                                    <i class="fa fa-info-circle"></i>
+                                    This will create <strong>{{ $bulkPreview['create'] }}</strong> schedule(s).
+                                    @if ($bulkPreview['tracked']) {{ $bulkPreview['tracked'] }} already tracked will be skipped. @endif
+                                    @if ($bulkPreview['not_applicable']) {{ $bulkPreview['not_applicable'] }} skipped because the job/component does not apply to that equipment type. @endif
+                                </div>
+                            @endif
                         </div>
                         <div class="modal-footer">
                             <div class="btn-group" role="group">
                                 <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                                <button type="submit" class="btn btn-primary btn-wide btn-rounded"><i class="fa fa-save"></i> Track Item</button>
+                                <button type="submit" class="btn btn-primary btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="storeBulk"><i class="fa fa-save"></i> Create Schedules</button>
                             </div>
                         </div>
                     </form>

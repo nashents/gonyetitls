@@ -5,7 +5,8 @@
       <br>
   @endif
    
-    <table id="itemsTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
+    <div style="overflow-x:auto; max-width:100%;">
+    <table id="itemsTable" class="table  table-striped table-bordered table-sm" cellspacing="0" width="100%">
         <thead >
         <th class="th-sm">Item#
         </th>
@@ -106,20 +107,27 @@
                     <br><span class="badge bg-dark">Disposed</span>
                 @endif
             </td>
-            <td>
-                @forelse ($item->dispatch_items as $dispatch_item)
-                    @if ($dispatch_item->dispatch)
-                        <div class="text-nowrap">
-                            <small>
-                                <a href="{{route('dispatches.show',$dispatch_item->dispatch->id)}}">{{$dispatch_item->dispatch->dispatch_number}}</a>
-                                &middot; {{$dispatch_item->dispatch->date}}
-                                &middot; Qty: {{$dispatch_item->qty}}
-                            </small>
-                        </div>
-                    @endif
-                @empty
+            <td style="min-width:10rem;">
+                @if ($item->dispatch_items->isNotEmpty())
+                    <div style="max-height:9rem; overflow-y:auto;">
+                        @foreach ($item->dispatch_items as $dispatch_item)
+                            @if ($dispatch_item->dispatch)
+                                <div>
+                                    <small>
+                                        <a href="{{route('dispatches.show',$dispatch_item->dispatch->id)}}">{{$dispatch_item->dispatch->dispatch_number}}</a>
+                                        &middot; <span class="text-nowrap">{{$dispatch_item->dispatch->date}}</span>
+                                        &middot; <span class="text-nowrap">Qty: {{$dispatch_item->qty}}</span>
+                                        @if ($dispatch_item->dispatch->authorization !== 'approved')
+                                            <span class="badge bg-warning">{{ ucfirst($dispatch_item->dispatch->authorization ?: 'pending') }}</span>
+                                        @endif
+                                    </small>
+                                </div>
+                            @endif
+                        @endforeach
+                    </div>
+                @else
                     <span class="text-muted">&mdash;</span>
-                @endforelse
+                @endif
             </td>
 
           </tr>
@@ -130,7 +138,9 @@
 
 
       </table>
+    </div>
 
+      @if (Auth::user()->is_admin())
       <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal fade" id="removeModal" tabindex="-1" role="dialog">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
@@ -149,6 +159,7 @@
             </div>
         </div>
     </div>
+      @endif
 
     
 </div>

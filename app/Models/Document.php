@@ -75,6 +75,9 @@ class Document extends Model implements Auditable
     public function customs_declaration(){
         return $this->belongsTo('App\Models\CustomsDeclaration');
     }
+    public function breakdown(){
+        return $this->belongsTo('App\Models\Breakdown');
+    }
     public function freight_cost(){
         return $this->belongsTo('App\Models\FreightCost');
     }

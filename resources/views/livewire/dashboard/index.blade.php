@@ -3,7 +3,7 @@
         <div class="container-fluid dashboard-shell">
             @php
                 // Every figure links to the list filtered to exactly the rows it counts
-                $dm = fn (string $metric, array $extra = []) => \App\Support\Dashboard\DashboardMetrics::url($metric, (int) $selectedCurrency, $extra);
+                $dm = fn (string $metric, array $extra = []) => \App\Support\Dashboard\DashboardMetrics::url($metric, null, $extra);
                 $authUser         = Auth::user();
                 $employee         = optional($authUser)->employee;
                 $department_names = $employee && $employee->departments ? $employee->departments->pluck('name')->toArray() : [];
@@ -37,6 +37,7 @@
                 $fmt = fn($value, $decimals = 0) => is_numeric($value) ? number_format((float) $value, $decimals) : $value;
                 $money = fn($value) => ($currency_name ?? 'USD').' '.$this->formatCurrency((float) $value);
                 $alertTotal = ($overdue_invoices_count ?? 0) + ($expired_reminders_count ?? 0) + ($expired_documents_count ?? 0) + ($docs_expiring_7d ?? 0) + ($pending_authorizations_count ?? 0)
+                    + ($invoices_missing_rate ?? 0) + ($bills_missing_rate ?? 0) + ($fuel_missing_rate ?? 0)
                     + ($vehicles_on_breakdown_count ?? 0) + ($freightOnly ? 0 : ($trips_overdue_count ?? 0));
             @endphp
 
@@ -213,6 +214,9 @@
                     @if (($overdue_invoices_count ?? 0) > 0)<a class="gd-alert" href="{{ $dm('invoices_overdue') }}"><span class="num">{{ $overdue_invoices_count }}</span><span class="label"><i class="fa fa-exclamation-circle"></i> Overdue invoices</span></a>@endif
                     @if (($fleet_in_workshop ?? 0) > 0)<a class="gd-alert" href="{{ $dm('fleet_in_workshop') }}"><span class="num">{{ $fleet_in_workshop }}</span><span class="label"><i class="fa fa-wrench"></i> Equipment(s) in workshop</span></a>@endif
                     @if (!$freightOnly && ($trips_overdue_count ?? 0) > 0)<a class="gd-alert warning" href="{{ $dm('trips_overdue') }}"><span class="num">{{ $trips_overdue_count }}</span><span class="label"><i class="fa fa-road"></i> Overdue trips</span></a>@endif
+                    @foreach (['invoices_missing_rate' => 'Invoices', 'bills_missing_rate' => 'Bills', 'fuel_missing_rate' => 'Fuel orders'] as $rateMetric => $rateLabel)
+                        @if (($$rateMetric ?? 0) > 0)<a class="gd-alert" href="{{ $dm($rateMetric) }}" title="Foreign-currency records with no exchange rate count as 0 in the {{ $currency_name ?? 'USD' }} figures"><span class="num">{{ $$rateMetric }}</span><span class="label"><i class="fa fa-exchange"></i> {{ $rateLabel }} missing exchange rate</span></a>@endif
+                    @endforeach
                     @if (($pending_authorizations_count ?? 0) > 0)<a class="gd-alert info" href="#pending-auth"><span class="num">{{ $pending_authorizations_count }}</span><span class="label"><i class="fa fa-hourglass-half"></i> Pending approvals</span></a>@endif
                 </div>
             @endif
@@ -301,11 +305,11 @@
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-send"></i></span><strong class="gd-module-value">{{ $fmt($inventory_dispatches_count ?? 0) }}</strong></div>
                             <span class="gd-module-label">Dispatches <span class="gd-module-badge">YTD</span></span>
                         </a>
-                        <a href="{{ route('tyres.index', ['location' => 'in_store']) }}" class="gd-module-count-card">
+                        <a href="{{ $dm('tyres_in_store') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-circle-o"></i></span><strong class="gd-module-value">{{ $fmt($tyre_count ?? 0) }}</strong></div>
                             <span class="gd-module-label">Tyres In Store</span>
                         </a>
-                        <a href="{{ route('tyres.index', ['location' => 'fitted']) }}" class="gd-module-count-card">
+                        <a href="{{ $dm('tyres_fitted') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-truck"></i></span><strong class="gd-module-value">{{ $fmt($tyre_fitted_count ?? 0) }}</strong></div>
                             <span class="gd-module-label">Tyres Fitted</span>
                         </a>
@@ -335,7 +339,7 @@
                             <a class="gd-kpi {{ ($outstanding_invoices_value ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('receivables') }}"><span class="icon"><i class="fa fa-inbox"></i></span><div class="value">{{ $money($outstanding_invoices_value ?? 0) }}</div><span class="name">Receivables · {{ $outstanding_invoices_count ?? 0 }}</span></a>
                             <a class="gd-kpi {{ ($overdue_invoices_value ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('invoices_overdue') }}"><span class="icon"><i class="fa fa-exclamation-circle"></i></span><div class="value">{{ $money($overdue_invoices_value ?? 0) }}</div><span class="name">Overdue Receivables</span></a>
                             <a class="gd-kpi {{ ($outstanding_bills_value ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('payables') }}"><span class="icon"><i class="fa fa-send"></i></span><div class="value">{{ $money($outstanding_bills_value ?? 0) }}</div><span class="name">Payables</span></a>
-                            <a class="gd-kpi {{ ($cash_position ?? 0) >= 0 ? 'good' : 'danger' }}" href="#"><span class="icon"><i class="fa fa-bank"></i></span><div class="value">{{ $money($cash_position ?? 0) }}</div><span class="name">Net Cash MTD</span></a>
+                            <a class="gd-kpi {{ ($cash_position ?? 0) >= 0 ? 'good' : 'danger' }}" href="{{ $dm('net_cash_mtd') }}" title="Opens the payments behind Net Cash"><span class="icon"><i class="fa fa-bank"></i></span><div class="value">{{ $money($cash_position ?? 0) }}</div><span class="name">Net Cash MTD</span></a>
                         </div>
                     </div>
                 @endif
@@ -366,13 +370,14 @@
                             <a class="gd-kpi {{ ($fleet_on_breakdown ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('fleet_on_breakdown') }}"><span class="icon"><i class="fa fa-warning"></i></span><div class="value">{{ $fleet_on_breakdown ?? 0 }}</div><span class="name">Breakdowns</span></a>
                             <a class="gd-kpi" href="{{ $dm('fleet_active') }}" title="Opens the horses on a trip under way"><span class="icon"><i class="fa fa-pie-chart"></i></span><div class="value">{{ $fleet_utilization_pct ?? 0 }}%</div><span class="name">Horse Utilization</span></a>
                             <a class="gd-kpi" href="{{ $dm('trailers_active') }}"><span class="icon"><i class="fa fa-columns"></i></span><div class="value">{{ $trailers_active ?? 0 }}</div><span class="name">Trailers Active</span></a>
-                            <a class="gd-kpi {{ ($docs_expiring_30d ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('reminders_expiring_30d') }}"><span class="icon"><i class="fa fa-id-card"></i></span><div class="value">{{ $docs_expiring_30d ?? 0 }}</div><span class="name">Docs Expiring 30d</span></a>
+                            <a class="gd-kpi {{ ($docs_expiring_30d ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('fleet_documents_expiring_30d') }}"><span class="icon"><i class="fa fa-id-card"></i></span><div class="value">{{ $docs_expiring_30d ?? 0 }}</div><span class="name">Docs Expiring 30d</span></a>
                             <a class="gd-kpi {{ ($vehicles_overdue_service ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('maintenance_overdue') }}"><span class="icon"><i class="fa fa-cogs"></i></span><div class="value">{{ $vehicles_overdue_service ?? 0 }}</div><span class="name">Service Overdue</span></a>
                         </div>
                     </div>
                 @endif
 
-                @if ($canSee(['Transport & Logistics']) && \App\Services\Integrations\IntegrationGate::enabledForUserType('tracking'))
+                {{-- Shown to every instance: with no active tracker it is an empty map that invites linking the fleet --}}
+                @if ($canSee(['Transport & Logistics']))
                     <div class="gd-panel wide">
                         @livewire('dashboard.fleet-map')
                     </div>
@@ -385,7 +390,7 @@
                             <a class="gd-kpi" href="{{ $dm('fuel_today') }}"><span class="icon"><i class="fa fa-tint"></i></span><div class="value">{{ $fmt($fuel_issued_today ?? 0) }} L</div><span class="name">Issued Today</span></a>
                             <a class="gd-kpi" href="{{ $dm('fuel_mtd') }}"><span class="icon"><i class="fa fa-bar-chart"></i></span><div class="value">{{ $this->formatCurrency($fuel_issued_mtd ?? 0,0) }} L</div><span class="name">Issued MTD</span></a>
                             <a class="gd-kpi warn" href="{{ $dm('fuel_mtd') }}"><span class="icon"><i class="fa fa-money"></i></span><div class="value">{{ $money($fuel_cost_mtd ?? 0) }}</div><span class="name">Cost MTD</span></a>
-                            <a class="gd-kpi {{ ($fuel_exceptions_count ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('fuel_exceptions') }}"><span class="icon"><i class="fa fa-warning"></i></span><div class="value">{{ $fuel_exceptions_count ?? 0 }}</div><span class="name">Exceptions</span></a>
+                            <a class="gd-kpi {{ ($fuel_exceptions_count ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('fuel_exceptions') }}"><span class="icon"><i class="fa fa-warning"></i></span><div class="value">{{ $fuel_exceptions_count ?? 0 }}</div><span class="name">Horse Fuel Not on a Trip</span></a>
                             <a class="gd-kpi" href="{{ $dm('diesel_stock') }}"><span class="icon"><i class="fa fa-database"></i></span><div class="value">{{ $fmt($diesel_balance_litres ?? 0) }} L</div><span class="name">Diesel Stock</span></a>
                             <a class="gd-kpi" href="{{ $dm('petrol_stock') }}"><span class="icon"><i class="fa fa-database"></i></span><div class="value">{{ $fmt($petrol_balance_litres ?? 0) }} L</div><span class="name">Petrol Stock</span></a>
                         </div>
@@ -411,10 +416,8 @@
                         <div class="gd-kpi-grid">
                             <a class="gd-kpi" href="{{ $dm('inventory_stock') }}"><span class="icon"><i class="fa fa-cubes"></i></span><div class="value">{{ $money($inventory_total_value ?? 0) }}</div><span class="name">Stock Value</span></a>
                             <a class="gd-kpi {{ ($low_stock_count ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('low_stock') }}"><span class="icon"><i class="fa fa-warning"></i></span><div class="value">{{ $low_stock_count ?? 0 }}</div><span class="name">Low Stock</span></a>
-                            <a class="gd-kpi {{ ($pending_pos_count ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('pending_pos') }}"><span class="icon"><i class="fa fa-shopping-cart"></i></span><div class="value">{{ $pending_pos_count ?? 0 }}</div><span class="name">Pending POs</span></a>
-                            <a class="gd-kpi {{ ($pending_requisitions ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('pending_requisitions') }}"><span class="icon"><i class="fa fa-list-alt"></i></span><div class="value">{{ $pending_requisitions ?? 0 }}</div><span class="name">Requisitions</span></a>
-                            <a class="gd-kpi" href="{{ route('tyres.index', ['location' => 'in_store']) }}"><span class="icon"><i class="fa fa-circle-o"></i></span><div class="value">{{ $tyres_in_store ?? 0 }}</div><span class="name">Tyres In Store</span></a>
-                            <a class="gd-kpi" href="{{ route('tyres.index', ['location' => 'fitted']) }}"><span class="icon"><i class="fa fa-truck"></i></span><div class="value">{{ $tyres_fitted ?? 0 }}</div><span class="name">Tyres Fitted</span></a>
+                            <a class="gd-kpi" href="{{ $dm('tyres_in_store') }}"><span class="icon"><i class="fa fa-circle-o"></i></span><div class="value">{{ $tyres_in_store ?? 0 }}</div><span class="name">Tyres In Store</span></a>
+                            <a class="gd-kpi" href="{{ $dm('tyres_fitted') }}"><span class="icon"><i class="fa fa-truck"></i></span><div class="value">{{ $tyres_fitted ?? 0 }}</div><span class="name">Tyres Fitted</span></a>
                         </div>
                     </div>
                 @endif
@@ -431,9 +434,9 @@
                             <a class="gd-kpi" href="{{ $dm('on_leave_today') }}"><span class="icon"><i class="fa fa-plane"></i></span><div class="value">{{ $employees_on_leave ?? 0 }}</div><span class="name">On Leave Today</span></a>
                             <a class="gd-kpi {{ ($pending_leave_requests ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('pending_leave') }}"><span class="icon"><i class="fa fa-hourglass-half"></i></span><div class="value">{{ $pending_leave_requests ?? 0 }}</div><span class="name">Pending Leave</span></a>
                             @unless ($hrDriversOnly)
-                            <a class="gd-kpi warn" href="#"><span class="icon"><i class="fa fa-money"></i></span><div class="value">{{ $money($payroll_cost_mtd ?? 0) }}</div><span class="name">Payroll Cost MTD</span></a>
+                            <a class="gd-kpi warn" href="{{ $dm('payroll_cost_mtd') }}"><span class="icon"><i class="fa fa-money"></i></span><div class="value">{{ $money($payroll_cost_mtd ?? 0) }}</div><span class="name">Payroll Cost MTD</span></a>
                             @endunless
-                            <a class="gd-kpi {{ ($outstanding_loans ?? 0) > 0 ? 'warn' : 'good' }}" href="#"><span class="icon"><i class="fa fa-credit-card"></i></span><div class="value">{{ $money($outstanding_loans ?? 0) }}</div><span class="name">Outstanding Loans</span></a>
+                            <a class="gd-kpi {{ ($outstanding_loans ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('outstanding_loans') }}"><span class="icon"><i class="fa fa-credit-card"></i></span><div class="value">{{ $money($outstanding_loans ?? 0) }}</div><span class="name">Outstanding Loans</span></a>
                         </div>
                     </div>
                 @endif

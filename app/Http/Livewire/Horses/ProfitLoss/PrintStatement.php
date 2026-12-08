@@ -125,22 +125,26 @@ class PrintStatement extends Component
        
         if (isset($this->from) && isset($this->to)) {
             if ($this->selectedHorse) {
-            $this->income = Trip::whereDate('start_date','>=',$this->from)
+            // Reporting-currency income: base (or no currency) trips at freight,
+            // foreign ones at their converted freight, else freight x the trip's
+            // rate. A foreign trip with no rate is left out (rates are required).
+            $incomeTrips = Trip::whereDate('start_date','>=',$this->from)
             ->whereDate('start_date','<=',$this->to)
             ->where('horse_id',$this->selectedHorse)
             ->where('authorization','approved')
             ->where('trip_status','!=','Cancelled')
-            ->where('currency_id', $this->default_currency_id)
-            ->whereRaw('freight REGEXP "^-?[0-9]+(\.[0-9]+)?$"')->get()->sum('freight');
+            ->get(['id', 'currency_id', 'exchange_rate', 'freight', 'exchange_customer_freight']);
+            $isBaseTrip = fn ($trip) => ! $trip->currency_id || (int) $trip->currency_id === (int) $this->default_currency_id;
 
-            $this->exchange_income = Trip::whereDate('start_date','>=',$this->from)
-            ->whereDate('start_date','<=',$this->to)
-            ->where('horse_id',$this->selectedHorse)
-            ->where('authorization','approved')
-            ->where('trip_status','!=','Cancelled')
-            ->where('currency_id','!=', $this->default_currency_id)
-            ->whereRaw('exchange_customer_freight REGEXP "^-?[0-9]+(\.[0-9]+)?$"')
-            ->get()->sum('exchange_customer_freight');
+            $this->income = $incomeTrips->filter($isBaseTrip)->sum(fn ($trip) => is_numeric($trip->freight) ? (float) $trip->freight : 0.0);
+            $this->exchange_income = $incomeTrips->reject($isBaseTrip)->sum(function ($trip) {
+                if (is_numeric($trip->exchange_customer_freight) && (float) $trip->exchange_customer_freight != 0.0) {
+                    return (float) $trip->exchange_customer_freight;
+                }
+
+                return (is_numeric($trip->freight) && (float) $trip->exchange_rate > 0)
+                    ? round((float) $trip->freight * (float) $trip->exchange_rate, 2) : 0.0;
+            });
             
             $this->total_income = $this->income +  $this->exchange_income;
             $selected_horse = $this->selectedHorse;
