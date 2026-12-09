@@ -11,7 +11,7 @@
                             </div>
 
                             <div class="panel-title">
-                                <a href="" data-toggle="modal" data-target="#exchange_rateModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Exchange Rate</a>
+                                <a href="#" wire:click.prevent="openAdd" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Exchange Rate</a>
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
@@ -100,8 +100,14 @@
                                     <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>
                                 @endforeach
                                 </select>
-                            
+
                                 @error('selectedCurrency') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                @if ($existing_rate_id)
+                                    <small class="help-block" style="color:#a94442">
+                                        <i class="fa fa-info-circle"></i> {{ $selected_currency?->name ?? 'This currency' }} already has an exchange rate.
+                                        <a href="#" wire:click.prevent="editExisting">Update the existing record</a> instead.
+                                    </small>
+                                @endif
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -113,6 +119,7 @@
                             </div>
                         </div>
                     </div>
+                    <small class="text-muted"><i class="fa fa-clock-o"></i> Frequency: {{ ucfirst($frequency) }} (from Business Settings); the expiry date is set from it.</small>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
@@ -165,6 +172,7 @@
                             </select>
                             @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
+                        <small class="text-muted"><i class="fa fa-clock-o"></i> Saving applies the current Business Settings frequency ({{ ucfirst($frequency) }}) and restarts the expiry date from today.</small>
                     </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
