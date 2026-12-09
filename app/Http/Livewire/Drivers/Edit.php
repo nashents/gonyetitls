@@ -434,17 +434,21 @@ class Edit extends Component
               }
           }
 
-          $rank = Rank::find($this->rank_id[0]);
-          if ($rank->name == "HOD") {
-            $department_head = DepartmentHead::where('department_id', $this->selectedDepartment[0])->first();
+          // A driver may have no rank and/or department on file (both fields are
+          // disabled on this form), so don't assume the first entry exists.
+          $rankId = collect((array) $this->rank_id)->filter()->first();
+          $departmentId = collect((array) $this->selectedDepartment)->filter()->first();
+          $rank = $rankId ? Rank::find($rankId) : null;
+          if ($rank && $rank->name == "HOD" && $departmentId) {
+            $department_head = DepartmentHead::where('department_id', $departmentId)->first();
           if ($department_head) {
             $department_head->employee_id = $employee->id;
-            $department_head->department_id = $this->selectedDepartment[0];
+            $department_head->department_id = $departmentId;
             $department_head->update();
           }else {
             $new_department_head = new DepartmentHead;
             $new_department_head->employee_id = $employee->id;
-            $new_department_head->department_id = $this->selectedDepartment[0];
+            $new_department_head->department_id = $departmentId;
             $new_department_head->save();
           }
 
