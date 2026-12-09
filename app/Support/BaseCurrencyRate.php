@@ -197,6 +197,32 @@ class BaseCurrencyRate
         return $currencyId && $base && (int) $currencyId === (int) $base;
     }
 
+    /**
+     * Copy a rate already captured on a source document (e.g. the PO's
+     * exchange_rate) onto a record raised from it (its Bill / BillExpense),
+     * and fill that record's reporting-currency amounts. Without this the
+     * raised record is saved rate-less and requireForeignRate() demands a
+     * current rate under Exchange Rates, even though the user entered one on
+     * the source. No-op when $rate is empty or not positive.
+     */
+    public static function carryRate(Model $target, $rate): void
+    {
+        if (! is_numeric($rate) || (float) $rate <= 0) {
+            return;
+        }
+        $rate = (float) $rate;
+
+        $target->setAttribute('exchange_rate', $rate);
+
+        $native = $target->getAttribute('total') ?? $target->getAttribute('subtotal');
+        if (is_numeric($native)) {
+            $target->setAttribute('exchange_amount', round((float) $native * $rate, 2));
+        }
+        if (is_numeric($target->getAttribute('balance'))) {
+            $target->setAttribute('exchange_balance', round((float) $target->getAttribute('balance') * $rate, 2));
+        }
+    }
+
     /** Reporting currency id of $companyId (or of the logged-in user's company). */
     public static function baseId($companyId = null)
     {

@@ -96,6 +96,8 @@ class Pending extends Component
             $bill->currency_id = $purchase->currency_id;
             $bill->total = $purchase->value;
             $bill->balance = $purchase->value;
+            // Use the rate entered on the PO (not only Exchange Rates)
+            \App\Support\BaseCurrencyRate::carryRate($bill, $purchase->exchange_rate);
             $bill->save();
 
             $bill_expense = new BillExpense;
@@ -106,6 +108,7 @@ class Pending extends Component
             $bill_expense->qty = 1;
             $bill_expense->amount = $purchase->value;
             $bill_expense->subtotal = $purchase->value;
+            \App\Support\BaseCurrencyRate::carryRate($bill_expense, $purchase->exchange_rate);
             $bill_expense->save();
 
             $this->dispatchBrowserEvent('hide-purchaseAuthorizationModal');

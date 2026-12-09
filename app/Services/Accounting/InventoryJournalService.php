@@ -38,6 +38,24 @@ class InventoryJournalService
      * to this GRV and posts a single receipt bill. Returns null if nothing
      * valued was actually received (nothing to post).
      */
+    /** Rate entered on the GRV's purchase order, else on its first item that has one; null if none. */
+    private function receiptRate(GoodsReceived $goodsReceived, $lines): ?float
+    {
+        $poRate = $goodsReceived->purchase?->exchange_rate;
+        if (is_numeric($poRate) && (float) $poRate > 0) {
+            return (float) $poRate;
+        }
+
+        foreach ($lines as $line) {
+            $itemRate = $line['ref']->exchange_rate ?? null;
+            if (is_numeric($itemRate) && (float) $itemRate > 0) {
+                return (float) $itemRate;
+            }
+        }
+
+        return null;
+    }
+
     public function postReceipt(GoodsReceived $goodsReceived): ?JournalEntry
     {
         return DB::transaction(function () use ($goodsReceived) {
@@ -71,6 +89,12 @@ class InventoryJournalService
 
             $currencyId = $goodsReceived->purchase?->currency_id ?? $lines->first()['ref']->currency_id ?? null;
 
+            // Carry the rate already captured on the PO (else on the GRV items)
+            // onto the bill, so a foreign-currency GRV doesn't need a current
+            // rate under Exchange Rates to be authorized. Null = let the save
+            // guard (BaseCurrencyRate) fall back to Exchange Rates as before.
+            $rate = $this->receiptRate($goodsReceived, $lines);
+
             $bill = Bill::where('goods_received_id', $goodsReceived->id)->first() ?: new Bill;
             $bill->user_id = $bill->user_id ?? Auth::id();
             $bill->bill_number = $bill->bill_number ?? $this->billNumber();
@@ -83,6 +107,11 @@ class InventoryJournalService
             $bill->total = $total;
             $bill->subtotal = $total;
             $bill->balance = $total;
+            if ($rate) {
+                $bill->exchange_rate = $rate;
+                $bill->exchange_amount = round($total * $rate, 2);
+                $bill->exchange_balance = round($total * $rate, 2);
+            }
             $bill->authorized_by_id = $bill->authorized_by_id ?? Auth::id();
             // authorization/to_be_paid set only after the BillExpenses below
             // exist - see FuelJournalService for why (BillObserver would
@@ -109,6 +138,10 @@ class InventoryJournalService
                 $billExpense->qty = 1;
                 $billExpense->amount = $subtotal;
                 $billExpense->subtotal = $subtotal;
+                if ($rate) {
+                    $billExpense->exchange_rate = $rate;
+                    $billExpense->exchange_amount = round($subtotal * $rate, 2);
+                }
                 $billExpense->save();
             }
 
