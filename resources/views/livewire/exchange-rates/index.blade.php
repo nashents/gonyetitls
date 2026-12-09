@@ -123,7 +123,7 @@
                             </div>
                         </div>
                     </div>
-                    <small class="text-muted"><i class="fa fa-clock-o"></i> Frequency: {{ \App\Models\ExchangeRate::FREQUENCIES[$frequency] ?? ucfirst($frequency) }} (from Business Settings); the expiry date is set from it.</small>
+                    <small style="display:block; margin-top:6px; color:#1f4e79; font-weight:600;"><i class="fa fa-clock-o"></i> Frequency: {{ \App\Models\ExchangeRate::FREQUENCIES[$frequency] ?? ucfirst($frequency) }} (from Business Settings); the expiry date is set from it.</small>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
@@ -176,7 +176,7 @@
                             </select>
                             @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
-                        <small class="text-muted"><i class="fa fa-clock-o"></i> Saving applies the current Business Settings frequency ({{ \App\Models\ExchangeRate::FREQUENCIES[$frequency] ?? ucfirst($frequency) }}){{ $frequency === 'standing' ? '; the rate will not expire.' : ' and restarts the expiry date from today.' }}</small>
+                        <small style="display:block; margin-top:6px; color:#1f4e79; font-weight:600;"><i class="fa fa-clock-o"></i> Saving applies the current Business Settings frequency ({{ \App\Models\ExchangeRate::FREQUENCIES[$frequency] ?? ucfirst($frequency) }}){{ $frequency === 'standing' ? '; the rate will not expire.' : ' and restarts the expiry date from today.' }}</small>
                     </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">

@@ -39,7 +39,7 @@
                         </select>
                         @error('frequency') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         @if ($frequency === 'standing')
-                            <small class="help-block">Rates never expire; each one stays in use until it is updated.</small>
+                            <small style="display:block; margin-top:4px; color:#1f4e79; font-weight:600;"><i class="fa fa-info-circle"></i> Standing: rates never expire; each one stays in use until it is updated.</small>
                         @endif
                         <small style="color: blue"> <a href="{{route('exchange_rates.index')}}" target="_blank">Click me to update exchange rates</a></small>
                     </div>
