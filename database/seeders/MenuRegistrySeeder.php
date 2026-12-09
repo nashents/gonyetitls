@@ -939,15 +939,21 @@ class MenuRegistrySeeder extends Seeder
         // Keep in step with Requisition::canManageList (RequisitionController@index redirects everyone else to My Requisitions)
         $reqManageVis = $any([
             $all(['hasDeptHead']),
-            $all(['isAdmin','inFinance']),
+            // Every Finance user (any role) works the requisition queues
+            $all(['inFinance']),
             // $all(['isAdmin','inStores']),
+            $all(['isSuperAdmin']),
+        ]);
+        // Keep in step with Requisition::canViewAuthorizationLists: Pending/Approved/Rejected are Finance Admin + Super Admin only
+        $reqAuthVis = $any([
+            $all(['isAdmin','inFinance']),
             $all(['isSuperAdmin']),
         ]);
         $upsertSub($m, ['name'=>'My Requisitions','slug'=>'my-requisitions','icon'=>'fas fa-list','route_name'=>'requisitions.mine','sort_order'=>5,'visibility'=>[]]);
         $upsertSub($m, ['name'=>'Manage Requisitions','slug'=>'manage-requisitions','icon'=>'fas fa-list','route_name'=>'requisitions.index','sort_order'=>10,'visibility'=>$reqManageVis]);
-        $upsertSub($m, ['name'=>'Pending Requisitions','slug'=>'pending-requisitions','icon'=>'fas fa-clock','route_name'=>'requisitions.pending','sort_order'=>20,'badge_key'=>'requisitions_pending_count','visibility'=>$reqManageVis]);
-        $upsertSub($m, ['name'=>'Approved Requisitions','slug'=>'approved-requisitions','icon'=>'fas fa-check','route_name'=>'requisitions.approved','sort_order'=>30,'badge_key'=>'requisitions_approved_count','visibility'=>$reqManageVis]);
-        $upsertSub($m, ['name'=>'Rejected Requisitions','slug'=>'rejected-requisitions','icon'=>'fas fa-ban','route_name'=>'requisitions.rejected','sort_order'=>40,'badge_key'=>'requisitions_rejected_count','visibility'=>$reqManageVis]);
+        $upsertSub($m, ['name'=>'Pending Requisitions','slug'=>'pending-requisitions','icon'=>'fas fa-clock','route_name'=>'requisitions.pending','sort_order'=>20,'badge_key'=>'requisitions_pending_count','visibility'=>$reqAuthVis]);
+        $upsertSub($m, ['name'=>'Approved Requisitions','slug'=>'approved-requisitions','icon'=>'fas fa-check','route_name'=>'requisitions.approved','sort_order'=>30,'badge_key'=>'requisitions_approved_count','visibility'=>$reqAuthVis]);
+        $upsertSub($m, ['name'=>'Rejected Requisitions','slug'=>'rejected-requisitions','icon'=>'fas fa-ban','route_name'=>'requisitions.rejected','sort_order'=>40,'badge_key'=>'requisitions_rejected_count','visibility'=>$reqAuthVis]);
         $upsertSub($m, ['name'=>'Deleted Requisitions','slug'=>'deleted-requisitions','icon'=>'fas fa-trash','route_name'=>'requisitions.deleted','sort_order'=>50,'badge_key'=>'requisitions_deleted_count','visibility'=>null]);
 
         // ----------------------------

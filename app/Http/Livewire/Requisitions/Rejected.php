@@ -229,12 +229,8 @@ class Rejected extends Component
             $base->whereIn('department_id', (array) $this->department_ids);
         }
 
-        $canViewPaymentRequisitions =
-        (
-            in_array('Finance', $departmentNames)
-            && in_array('Admin', $roleNames)
-        )
-        || in_array('Super Admin', $roleNames);
+        // Every Finance user (any role) and Super Admin see payment requisitions
+        $canViewPaymentRequisitions = $isFinanceOrSuper;
 
         if (!$canViewPaymentRequisitions) {
             $base->where('type', '!=', 'payment_requisition');

@@ -399,6 +399,13 @@ class Edit extends Component
         ]);
     }
 
+    /** Switching "Bill For" clears whatever was picked for the previous choice. */
+    public function updatedBillFor()
+    {
+        $this->reset(['asset_id', 'driver_id', 'horse_id', 'trailer_id', 'transporter_id', 'vehicle_id']);
+        $this->resetErrorBag(['asset_id', 'driver_id', 'horse_id', 'trailer_id', 'transporter_id', 'vehicle_id']);
+    }
+
     public function updated($value){
         $this->validateOnly($value);
     }
@@ -511,7 +518,6 @@ class Edit extends Component
             $bill->vehicle_id = Null;
             $bill->trailer_id = Null;
             $bill->driver_id = Null;
-            $bill->asset_id = Null;
         }
         elseif ($this->bill_for == "Trailer") {
             $bill->category = "Trailer";

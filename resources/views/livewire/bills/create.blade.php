@@ -23,29 +23,27 @@
                                     </div>
                                 </div>
                                 <div class="col-md-7">
-                                    @if (!isset($bill_for))
                                     <div class="form-group" >
                                         <label for="name">Bill For?</label>
                                         <label class="radio-inline">
-                                            <input type="radio" wire:model.debounce.300ms="bill_for" value="Asset" name="optradio" >Asset
+                                            <input type="radio" wire:model="bill_for" value="Asset" name="optradio" >Asset
                                           </label>
                                         <label class="radio-inline">
-                                            <input type="radio" wire:model.debounce.300ms="bill_for" value="Horse" name="optradio" >Driver
+                                            <input type="radio" wire:model="bill_for" value="Driver" name="optradio" >Driver
                                           </label>
                                         <label class="radio-inline">
-                                            <input type="radio" wire:model.debounce.300ms="bill_for" value="Horse" name="optradio" >Horse
+                                            <input type="radio" wire:model="bill_for" value="Horse" name="optradio" >Horse
                                           </label>
                                           <label class="radio-inline">
-                                            <input type="radio" wire:model.debounce.300ms="bill_for" value="Trailer" name="optradio">Trailer
+                                            <input type="radio" wire:model="bill_for" value="Trailer" name="optradio">Trailer
                                           </label>
                                           <label class="radio-inline">
-                                            <input type="radio" wire:model.debounce.300ms="bill_for" value="Transporter" name="optradio">Transporter
+                                            <input type="radio" wire:model="bill_for" value="Transporter" name="optradio">Transporter
                                           </label>
                                           <label class="radio-inline">
-                                            <input type="radio" wire:model.debounce.300ms="bill_for" value="Vehicle" name="optradio">Vehicle
+                                            <input type="radio" wire:model="bill_for" value="Vehicle" name="optradio">Vehicle
                                           </label>
                                     </div>
-                                    @endif
                                     @if ($bill_for == "Transporter")  
                                             <div class="form-group">
                                                 <label for="country">Transporter(s)<span class="required" style="color: red">*</span></label>

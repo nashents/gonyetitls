@@ -309,7 +309,7 @@ class DashboardMetrics
             // Docs Expiring 30d tile: fleet documents still valid but expiring within 30 days
             // (renewed versions excluded, same list visibility as the expired figure).
             'fleet_documents_expiring_30d' => Document::query()->listVisibleTo()->whereNull('renewed_by_id')
-                ->where(fn ($q) => $q->whereNotNull('horse_id')->orWhereNotNull('vehicle_id')->orWhereNotNull('trailer_id'))
+                ->where(fn ($q) => self::whereAnyFleetUnit($q))
                 ->whereNotNull('expires_at')
                 ->whereBetween('expires_at', [$now, $now->copy()->addDays(30)->endOfDay()]),
             'maintenance_overdue' => InspectionSchedule::query()->whereIn('id', self::overdueMaintenanceIds()),
@@ -462,6 +462,29 @@ class DashboardMetrics
     public static function openBookings(): Builder
     {
         return Booking::query()->where('authorization', 'approved')->where('status', 1);
+    }
+
+    /**
+     * Documents linked to a horse, vehicle or trailer. Only columns this
+     * database actually has are used: some client instances have drifted
+     * from the migrations (e.g. documents.vehicle_id missing).
+     */
+    protected static function whereAnyFleetUnit($query)
+    {
+        static $columns = null;
+        $columns ??= array_values(array_filter(
+            ['horse_id', 'vehicle_id', 'trailer_id'],
+            fn ($c) => \Illuminate\Support\Facades\Schema::hasColumn('documents', $c)
+        ));
+
+        if (! $columns) {
+            return $query->whereRaw('1 = 0');
+        }
+        foreach ($columns as $c) {
+            $query->orWhereNotNull($c);
+        }
+
+        return $query;
     }
 
     /**

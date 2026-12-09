@@ -64,7 +64,7 @@
                                                 <select wire:model="selectedBill" class="form-control" size="4" required >
                                                    <option value="" disabled>Select Bill</option>
                                                     @foreach ($bills as $bill)
-                                                        <option value="{{$bill->id}}">{{$bill->bill_number}} | {{$bill->vendor ? $bill->vendor->name : ""}} | {{ $bill->bill_date }} | {{ $bill->currency ? $bill->currency->name : "" }} {{ $bill->currency ? $bill->currency->symbol : "" }}{{number_format($bill->total,2)}} </option>
+                                                        <option value="{{$bill->id}}">{{$bill->bill_number}} | {{$bill->vendor ? $bill->vendor->name : ""}} | {{ $bill->bill_date }} | {{ $bill->currency ? $bill->currency->name : "" }} {{ $bill->currency ? $bill->currency->symbol : "" }}{{number_format((float) $bill->total, 2)}} </option>
                                                     @endforeach
                                                </select>
                                                 @error('selectedBill') <span class="error" style="color:red">{{ $message }}</span> @enderror
@@ -104,7 +104,7 @@
                                                     @forelse ($billExpenses as $billExpense)
                                                         <tr wire:key="{{ 'a591b1-104-' . ($loop->parent?->index ?? 'r') . '-' . $loop->index . '-' . ($billExpense->id ?? '') }}">
                                                             <td>{{ $billExpense->description ?: ($billExpense->account ? $billExpense->account->name : '') }}</td>
-                                                            <td class="text-right">{{ $bill->currency ? $bill->currency->symbol : "" }}{{ number_format($billExpense->subtotal, 2) }}</td>
+                                                            <td class="text-right">{{ $bill->currency ? $bill->currency->symbol : "" }}{{ number_format((float) $billExpense->subtotal, 2) }}</td>
                                                             <td class="text-right">
                                                                 <button type="button" class="btn btn-xs bg-primary" wire:click="addFromBillExpense({{ $billExpense->id }})"><i class="fa fa-plus"></i> Add</button>
                                                             </td>
@@ -193,13 +193,13 @@
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label>Subtotal</label>
-                                                <input type="text" class="form-control" value="{{ number_format($subtotal ?? 0, 2) }}" disabled>
+                                                <input type="text" class="form-control" value="{{ number_format((float) ($subtotal ?: 0), 2) }}" disabled>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label>Total</label>
-                                                <input type="text" class="form-control" value="{{ number_format($total ?? 0, 2) }}" disabled>
+                                                <input type="text" class="form-control" value="{{ number_format((float) ($total ?: 0), 2) }}" disabled>
                                             </div>
                                         </div>
                                     </div>

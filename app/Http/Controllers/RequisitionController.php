@@ -36,16 +36,27 @@ class RequisitionController extends Controller
         // Open to all; rows are scoped per user in Requisitions\Deleted
         return view('requisitions.deleted');
     }
+    // Pending / Approved / Rejected are Finance Admin + Super Admin only;
+    // everyone else goes to My Requisitions.
     public function rejected()
     {
+        if (! \App\Models\Requisition::canViewAuthorizationLists(auth()->user())) {
+            return redirect()->route('requisitions.mine');
+        }
         return view('requisitions.rejected');
     }
     public function pending()
     {
+        if (! \App\Models\Requisition::canViewAuthorizationLists(auth()->user())) {
+            return redirect()->route('requisitions.mine');
+        }
         return view('requisitions.pending');
     }
     public function approved()
     {
+        if (! \App\Models\Requisition::canViewAuthorizationLists(auth()->user())) {
+            return redirect()->route('requisitions.mine');
+        }
         return view('requisitions.approved');
     }
 

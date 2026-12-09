@@ -49,13 +49,19 @@ class Requisition extends Model implements Auditable
      * po_status (attached|awaiting).
      */
     /**
-     * Deleted Requisitions visibility: Super Admin sees all; department heads
+     * Deleted Requisitions visibility: Super Admin and Finance users see all; department heads
      * see their headed departments' requisitions; everyone sees their own
      * (created by them, or raised for them as the requesting employee).
      */
     public function scopeDeletedVisibleTo($query, User $user)
     {
         if ($user->isSuperAdmin()) {
+            return $query;
+        }
+
+        // Finance users (any role) see every deleted requisition, like Manage Requisitions
+        $user->loadMissing('employee.departments');
+        if (($user->employee?->departments ?? collect())->contains('name', 'Finance')) {
             return $query;
         }
 
@@ -78,7 +84,7 @@ class Requisition extends Model implements Auditable
     /**
      * Who may open Manage Requisitions (everyone else gets My Requisitions).
      * Same rule as the menu's $reqManageVis in MenuRegistrySeeder: department
-     * head, Admin in Finance, or Super Admin.
+     * head, any Finance department user (whatever their role), or Super Admin.
      */
     public static function canManageList(?User $user): bool
     {
@@ -88,7 +94,22 @@ class Requisition extends Model implements Auditable
         $ctx = \App\Support\MenuContext::build($user);
 
         return ! empty($ctx['hasDeptHead'])
-            || (! empty($ctx['isAdmin']) && ! empty($ctx['inFinance']))
+            || ! empty($ctx['inFinance'])
+            || ! empty($ctx['isSuperAdmin']);
+    }
+
+    /**
+     * Who may open Pending / Approved / Rejected Requisitions: Admins in
+     * Finance and Super Admins only. Same rule as $reqAuthVis in MenuRegistrySeeder.
+     */
+    public static function canViewAuthorizationLists(?User $user): bool
+    {
+        if (! $user) {
+            return false;
+        }
+        $ctx = \App\Support\MenuContext::build($user);
+
+        return (! empty($ctx['isAdmin']) && ! empty($ctx['inFinance']))
             || ! empty($ctx['isSuperAdmin']);
     }
 
