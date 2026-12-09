@@ -147,7 +147,7 @@
                                        <select wire:model.debounce.300ms="service_type_id" class="form-control" required>
                                            <option value="">Select Job Type</option>
                                          @foreach ($service_types as $service_type)
-                                            <option value="{{$service_type->id}}">{{$service_type->name}}{{ $service_type->inspection_services_count ? '' : ' (no checklist)' }}</option>
+                                            <option value="{{$service_type->id}}">{{$service_type->name}}{{ ($checklistCounts[$service_type->id] ?? 0) ? '' : ' (no checklist)' }}</option>
                                          @endforeach
                                        </select>
                                             @error('service_type_id') <span class="text-danger error">{{ $message }}</span>@enderror
@@ -155,9 +155,9 @@
                                                 $selectedJobType = $service_type_id ? $service_types->firstWhere('id', $service_type_id) : null;
                                             @endphp
                                             @if ($selectedJobType)
-                                                @if ($selectedJobType->inspection_services_count)
+                                                @if ($checklistCounts[$selectedJobType->id] ?? 0)
                                                     <small class="d-block" style="color: green">
-                                                        <i class="fa fa-check-square-o"></i> Checklist has {{ $selectedJobType->inspection_services_count }} item(s).
+                                                        <i class="fa fa-check-square-o"></i> Checklist has {{ $checklistCounts[$selectedJobType->id] }} item(s).
                                                         <a href="{{ route('service_types.show', $selectedJobType->id) }}" target="_blank" style="color: blue; text-decoration: underline;">View / update checklist</a>
                                                     </small>
                                                 @else

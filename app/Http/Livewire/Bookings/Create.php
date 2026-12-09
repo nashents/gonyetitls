@@ -524,6 +524,17 @@ class Create extends Component
             $this->mechanics = $department->employees()->get();
         }
 
-        return view('livewire.bookings.create');
+        // Checklist item counts per job type, read fresh each render: the
+        // withCount on the public $service_types is lost when Livewire
+        // rehydrates the collection, which made every type look empty.
+        $checklistCounts = \App\Models\InspectionService::query()
+            ->whereNotNull('service_type_id')
+            ->selectRaw('service_type_id, COUNT(*) as total')
+            ->groupBy('service_type_id')
+            ->pluck('total', 'service_type_id');
+
+        return view('livewire.bookings.create', [
+            'checklistCounts' => $checklistCounts,
+        ]);
     }
 }
