@@ -36,7 +36,7 @@ class RequisitionController extends Controller
         // Open to all; rows are scoped per user in Requisitions\Deleted
         return view('requisitions.deleted');
     }
-    // Pending / Approved / Rejected are Finance Admin + Super Admin only;
+    // Pending / Approved / Rejected are dept heads, Finance Admin + Super Admin;
     // everyone else goes to My Requisitions.
     public function rejected()
     {

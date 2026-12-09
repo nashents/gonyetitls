@@ -51,14 +51,7 @@ class Index extends Component
     {
         $this->frequency = $this->currentFrequency();
         $exchange_rate->frequency = $this->frequency;
-
-        $today = Carbon::today();
-        $expiry = match ($this->frequency) {
-            'weekly'  => $today->addWeek(),
-            'monthly' => $today->addMonth(),
-            default   => $today->addDay(),
-        };
-        $exchange_rate->expiry = $expiry->format('Y-m-d');
+        $exchange_rate->expiry = ExchangeRate::expiryFor($this->frequency);
     }
 
     private function existingRateFor($currencyId, $ignoreId = null): ?ExchangeRate

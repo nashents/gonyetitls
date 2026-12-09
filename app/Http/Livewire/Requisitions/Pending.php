@@ -90,6 +90,13 @@ class Pending extends Component
 
     public function authorize($id){
         $requisition = Requisition::find($id);
+        if (! $requisition?->canBeAuthorizedBy(Auth::user())) {
+            $this->dispatchBrowserEvent('alert', [
+                'type' => 'error',
+                'message' => "Only Finance can authorize payment requisitions.",
+            ]);
+            return;
+        }
         $this->requisition_id = $requisition->id;
         $this->requisition = $requisition;
         $this->dispatchBrowserEvent('show-authorizationModal');
@@ -104,6 +111,15 @@ class Pending extends Component
 
             $requisition = Requisition::with(['user', 'requisition_items'])
                 ->findOrFail($this->requisition_id);
+
+            if (! $requisition->canBeAuthorizedBy(Auth::user())) {
+                $this->dispatchBrowserEvent('hide-authorizationModal');
+                $this->dispatchBrowserEvent('alert', [
+                    'type' => 'error',
+                    'message' => "Only Finance can authorize payment requisitions.",
+                ]);
+                return;
+            }
 
             $company = Auth::user()->employee->company;
 

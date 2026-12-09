@@ -76,7 +76,9 @@ class Requisition extends Model implements Auditable
                 $q->orWhere('employee_id', $employeeId);
             }
             if ($headedDepartmentIds) {
-                $q->orWhereIn('department_id', $headedDepartmentIds);
+                // Dept heads: their departments' purchase requisitions only
+                $q->orWhere(fn ($d) => $d->whereIn('department_id', $headedDepartmentIds)
+                    ->where('type', 'po_requisition'));
             }
         });
     }
@@ -99,8 +101,9 @@ class Requisition extends Model implements Auditable
     }
 
     /**
-     * Who may open Pending / Approved / Rejected Requisitions: Admins in
-     * Finance and Super Admins only. Same rule as $reqAuthVis in MenuRegistrySeeder.
+     * Who may open Pending / Approved / Rejected Requisitions: department
+     * heads (rows limited to their departments), Admins in Finance and Super
+     * Admins. Same rule as $reqAuthVis in MenuRegistrySeeder.
      */
     public static function canViewAuthorizationLists(?User $user): bool
     {
@@ -109,11 +112,34 @@ class Requisition extends Model implements Auditable
         }
         $ctx = \App\Support\MenuContext::build($user);
 
-        return (! empty($ctx['isAdmin']) && ! empty($ctx['inFinance']))
+        return ! empty($ctx['hasDeptHead'])
+            || (! empty($ctx['isAdmin']) && ! empty($ctx['inFinance']))
             || ! empty($ctx['isSuperAdmin']);
     }
 
-    /** Finance and Super Admin see every requisition; others only their departments'. */
+    /**
+     * Who may approve / reject this requisition. Payment requisitions are
+     * Finance (any role) and Super Admin only; heads of department authorize
+     * purchase (PO) requisitions. Untyped legacy rows count as payment.
+     */
+    public function canBeAuthorizedBy(?User $user): bool
+    {
+        if (! $user) {
+            return false;
+        }
+
+        $user->loadMissing(['employee.departments', 'roles']);
+        $isFinanceOrSuper = ($user->employee?->departments ?? collect())->contains('name', 'Finance')
+            || $user->roles->contains('name', 'Super Admin');
+
+        if ($this->type !== 'po_requisition') {
+            return $isFinanceOrSuper;
+        }
+
+        return $isFinanceOrSuper || self::canViewAuthorizationLists($user);
+    }
+
+    /** Finance and Super Admin see every requisition; others only their departments' purchase requisitions. */
     public function scopeVisibleTo($query, ?User $user = null)
     {
         $user = $user ?? auth()->user();
@@ -129,7 +155,10 @@ class Requisition extends Model implements Auditable
             return $query;
         }
 
-        return $query->whereIn('department_id', $departments->pluck('id')->all());
+        // Everyone else (heads of department included): purchase (PO)
+        // requisitions in their departments only; payment requisitions are Finance's.
+        return $query->whereIn('department_id', $departments->pluck('id')->all())
+            ->where('type', 'po_requisition');
     }
 
     public function scopeListFilter($query, User $user, array $filters)

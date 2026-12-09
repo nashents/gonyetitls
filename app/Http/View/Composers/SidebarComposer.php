@@ -342,16 +342,16 @@ class SidebarComposer
         ->where('created_at', '<', Carbon::now()->endOfWeek())->get()->count();
         $debit_notesDeletedCount = DebitNote::onlyTrashed()
         ->whereDate('created_at', Carbon::today())->get()->count();
-        $requisitionsPendingCount = Requisition::where('authorization','pending')
+        // Badges follow the lists: non-Finance users count their departments' purchase requisitions only
+        $requisitionsPendingCount = Requisition::visibleTo($logged_in_user)->where('authorization','pending')
         ->where('created_at', '>', Carbon::now()->startOfWeek())
-        ->where('created_at', '<', Carbon::now()->endOfWeek())->get()->count();
-        // ->whereDate('created_at', Carbon::today())->get()->count();
-        $requisitionsApprovedCount = Requisition::where('authorization','approved')
+        ->where('created_at', '<', Carbon::now()->endOfWeek())->count();
+        $requisitionsApprovedCount = Requisition::visibleTo($logged_in_user)->where('authorization','approved')
         ->where('created_at', '>', Carbon::now()->startOfWeek())
-        ->where('created_at', '<', Carbon::now()->endOfWeek())->get()->count();
-        $requisitionsRejectedCount = Requisition::where('authorization','rejected')
+        ->where('created_at', '<', Carbon::now()->endOfWeek())->count();
+        $requisitionsRejectedCount = Requisition::visibleTo($logged_in_user)->where('authorization','rejected')
         ->where('created_at', '>', Carbon::now()->startOfWeek())
-        ->where('created_at', '<', Carbon::now()->endOfWeek())->get()->count();
+        ->where('created_at', '<', Carbon::now()->endOfWeek())->count();
         // Same per-user scope as the Deleted Requisitions page
         $requisitionsDeletedCount = Requisition::onlyTrashed()->deletedVisibleTo($logged_in_user)
         ->whereDate('deleted_at', Carbon::today())->count();

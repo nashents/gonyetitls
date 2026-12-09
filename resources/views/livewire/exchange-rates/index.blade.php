@@ -38,15 +38,19 @@
                                     @foreach ($exchange_rates as $exchange_rate)
                                   <tr wire:key="{{ '493fb3-38-' . ($loop->parent?->index ?? 'r') . '-' . $loop->index . '-' . ($exchange_rate->id ?? '') }}">
                                     <td>{{$exchange_rate->user ? $exchange_rate->user->name : ""}} {{$exchange_rate->user ? $exchange_rate->user->surname : ""}}</td>
-                                    <td>{{ucfirst($exchange_rate->frequency)}}</td>
-                                    @php
-                                        $expiry_date = Carbon\Carbon::parse($exchange_rate->expiry);
-                                        $now = Carbon\Carbon::now();
-                                    @endphp
+                                    <td>{{ \App\Models\ExchangeRate::FREQUENCIES[$exchange_rate->frequency] ?? ucfirst($exchange_rate->frequency) }}</td>
                                     <td>
-                                         <span class="label label-{{ $now->lt($expiry_date) ? 'success' : 'danger' }}">
-                                            {{ $expiry_date->format('Y-m-d') }}
-                                        </span>
+                                        @if ($exchange_rate->hasNoExpiry())
+                                            <span class="label label-success">No expiry</span>
+                                        @else
+                                            @php
+                                                $expiry_date = Carbon\Carbon::parse($exchange_rate->expiry);
+                                                $now = Carbon\Carbon::now();
+                                            @endphp
+                                            <span class="label label-{{ $now->lt($expiry_date) ? 'success' : 'danger' }}">
+                                                {{ $expiry_date->format('Y-m-d') }}
+                                            </span>
+                                        @endif
                                     </td>
                                     <td>{{$exchange_rate->currency ? $exchange_rate->currency->name : ""}} ({{$exchange_rate->currency ? $exchange_rate->currency->symbol : ""}})</td>
                                     <td>{{$exchange_rate->exchange_rate}}</td>
@@ -119,7 +123,7 @@
                             </div>
                         </div>
                     </div>
-                    <small class="text-muted"><i class="fa fa-clock-o"></i> Frequency: {{ ucfirst($frequency) }} (from Business Settings); the expiry date is set from it.</small>
+                    <small class="text-muted"><i class="fa fa-clock-o"></i> Frequency: {{ \App\Models\ExchangeRate::FREQUENCIES[$frequency] ?? ucfirst($frequency) }} (from Business Settings); the expiry date is set from it.</small>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
@@ -172,7 +176,7 @@
                             </select>
                             @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
-                        <small class="text-muted"><i class="fa fa-clock-o"></i> Saving applies the current Business Settings frequency ({{ ucfirst($frequency) }}) and restarts the expiry date from today.</small>
+                        <small class="text-muted"><i class="fa fa-clock-o"></i> Saving applies the current Business Settings frequency ({{ \App\Models\ExchangeRate::FREQUENCIES[$frequency] ?? ucfirst($frequency) }}){{ $frequency === 'standing' ? '; the rate will not expire.' : ' and restarts the expiry date from today.' }}</small>
                     </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">

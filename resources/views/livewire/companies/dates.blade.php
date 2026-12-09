@@ -33,11 +33,14 @@
                         <label for="vat">Exchange Rates Frequency<span class="required" style="color: red">*</span></label>
                         <select class="form-control" wire:model.debounce.300ms="frequency" required >
                             <option value="">Select Exchange Rate Frequency</option>
-                            <option value="daily">Daily</option>
-                            <option value="weekly">Weekly</option>
-                            <option value="monthly">Monthly</option>
+                            @foreach (\App\Models\ExchangeRate::FREQUENCIES as $value => $label)
+                                <option value="{{ $value }}">{{ $label }}</option>
+                            @endforeach
                         </select>
                         @error('frequency') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                        @if ($frequency === 'standing')
+                            <small class="help-block">Rates never expire; each one stays in use until it is updated.</small>
+                        @endif
                         <small style="color: blue"> <a href="{{route('exchange_rates.index')}}" target="_blank">Click me to update exchange rates</a></small>
                     </div>
                 </div>

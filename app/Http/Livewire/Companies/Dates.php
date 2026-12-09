@@ -42,7 +42,12 @@ class Dates extends Component
     }
 
     public function update(){
+        $this->validate([
+            'frequency' => 'required|in:'.implode(',', array_keys(\App\Models\ExchangeRate::FREQUENCIES)),
+        ]);
+
         $company = Company::find($this->company_id);
+        $previousFrequency = $company->exchange_rate_frequency;
         $company->rates_managed_by_finance = $this->rates_managed_by_finance;
         $company->freight_costing_managed_by_finance = (bool) $this->freight_costing_managed_by_finance;
         $company->currency_id = $this->currency_id;
@@ -52,6 +57,9 @@ class Dates extends Component
         $company->default_rate = $this->default_rate;
         $company->default_weight = $this->default_weight;
         $company->update();
+
+        // Bring existing rates in line when moving to / from Standing (no expiry)
+        \App\Models\ExchangeRate::applyFrequencyChange($previousFrequency, $this->frequency);
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',

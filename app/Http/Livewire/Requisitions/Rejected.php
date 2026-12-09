@@ -48,6 +48,13 @@ class Rejected extends Component
     }
     public function authorize($id){
         $requisition = Requisition::find($id);
+        if (! $requisition?->canBeAuthorizedBy(Auth::user())) {
+            $this->dispatchBrowserEvent('alert', [
+                'type' => 'error',
+                'message' => "Only Finance can authorize payment requisitions.",
+            ]);
+            return;
+        }
         $this->requisition_id = $requisition->id;
         $this->requisition = $requisition;
         $this->dispatchBrowserEvent('show-authorizationModal');
@@ -99,6 +106,14 @@ class Rejected extends Component
           DB::transaction(function () {
 
             $requisition = Requisition::find($this->requisition_id);
+            if (! $requisition?->canBeAuthorizedBy(Auth::user())) {
+                $this->dispatchBrowserEvent('hide-authorizationModal');
+                $this->dispatchBrowserEvent('alert', [
+                    'type' => 'error',
+                    'message' => "Only Finance can authorize payment requisitions.",
+                ]);
+                return;
+            }
             $requisition->authorized_by_id = Auth::user()->id;
             $requisition->authorization = $this->authorize;
             $requisition->authorization_date = now();

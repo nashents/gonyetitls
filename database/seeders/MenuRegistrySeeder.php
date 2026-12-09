@@ -944,8 +944,9 @@ class MenuRegistrySeeder extends Seeder
             // $all(['isAdmin','inStores']),
             $all(['isSuperAdmin']),
         ]);
-        // Keep in step with Requisition::canViewAuthorizationLists: Pending/Approved/Rejected are Finance Admin + Super Admin only
+        // Keep in step with Requisition::canViewAuthorizationLists: Pending/Approved/Rejected are dept heads, Finance Admin, Super Admin
         $reqAuthVis = $any([
+            $all(['hasDeptHead']),
             $all(['isAdmin','inFinance']),
             $all(['isSuperAdmin']),
         ]);
