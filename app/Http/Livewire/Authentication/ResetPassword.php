@@ -58,7 +58,7 @@ class ResetPassword extends Component
         $this->message = "Congratulations your password reset and sent to your email successfully!!";
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Pin reset was successful, please check your email!!"
+            'message'=>\App\Support\Localization::msg("Pin reset was successful, please check your email!!")
         ]);
         
        

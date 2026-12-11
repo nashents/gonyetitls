@@ -34,43 +34,43 @@
                     <table class="table table-striped">
                         <tbody>
                             <tr>
-                                <th>Trips</th>
+                                <th>{{ __('Trips') }}</th>
                                 <td>
                                     <small class="color-success"><i class="fa fa-arrow-right"></i> {{$horse_trips}}</small>
                                 </td>
                             </tr>
                             <tr>
-                                <th>Status</th>
+                                <th>{{ __('Status') }}</th>
                                 <td>
                                     <small class="color-success"><i class="fa fa-arrow-right"></i> <span class="badge bg-{{$horse->status == 1 ? "success" : "danger"}}">{{$horse->status == 1 ? "Active" : "Inactive"}}</span></small>
                                 </td>
                             </tr>
                               <tr>
-                                    <th><a href="#" wire:click="odometer({{$horse->id}})"><i class="fa fa-tachometer-alt color-default"></i> Mileage & Hours</a></th>
+                                    <th><a href="#" wire:click="odometer({{$horse->id}})"><i class="fa fa-tachometer-alt color-default"></i> {{ __('Mileage & Hours') }}</a></th>
                                     <td>
                                         <small class="color-success"><i class="fa fa-arrow-right"></i> {{$horse->mileage ? $horse->mileage."Kms" : ""}} {{$horse->hours ? "& ".$horse->hours." Hours" : ""}}</small>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th><a href="#" wire:click="nextService({{$horse->id}})"><i class="fa fa-wrench color-default"></i> Next Service</a></th>
+                                    <th><a href="#" wire:click="nextService({{$horse->id}})"><i class="fa fa-wrench color-default"></i> {{ __('Next Service') }}</a></th>
                                     <td>
                                         <small class="color-success"><i class="fa fa-arrow-right"></i> {{$horse->next_service ? $horse->next_service."Kms" : ""}}  {{$horse->next_service_hours ? "& ".$horse->next_service_hours." Hours" : ""}}</small>
                                     </td>
                                 </tr>
                             <tr>
-                                <th><a href="#" wire:click="fuelTankCapacity({{$horse->id}})"><i class="fas fa-gas-pump color-warning"></i> Tank Capacity</a></th>
+                                <th><a href="#" wire:click="fuelTankCapacity({{$horse->id}})"><i class="fas fa-gas-pump color-warning"></i> {{ __('Tank Capacity') }}</a></th>
                                 <td>
                                     <small class="color-success"><i class="fa fa-arrow-right"></i>  {{$horse->fuel_tank_capacity ? $horse->fuel_tank_capacity."Litres" : ""}}</small>
                                 </td>
                             </tr>
                             <tr>
-                                <th><a href="#" wire:click="fuelTank({{$horse->id}})"><i class="fas fa-gas-pump color-warning"></i> Tank Balance </a></th>
+                                <th><a href="#" wire:click="fuelTank({{$horse->id}})"><i class="fas fa-gas-pump color-warning"></i> {{ __('Tank Balance') }} </a></th>
                                 <td>
                                     <small class="color-success"><i class="fa fa-arrow-right"></i>  {{$horse->fuel_balance ? $horse->fuel_balance."Litres" : ""}}</small>
                                 </td>
                             </tr>   
                             <tr>
-                                <th>No Of Wheels</th>
+                                <th>{{ __('No Of Wheels') }}</th>
                                 <td>
                                     <small class="color-success"><i class="fa fa-arrow-right"></i> {{$horse->no_of_wheels}}</small>
                                 </td>
@@ -85,7 +85,7 @@
         <div class="panel border-primary no-border border-3-top">
             <div class="panel-heading">
                 <div class="panel-title">
-                    <h5>Horse Tags</h5>
+                    <h5>{{ __('Horse Tags') }}</h5>
                 </div>
             </div>
             <div class="panel-body p-20">
@@ -106,7 +106,7 @@
                     <div class="stat-content">
                         <span>{{$horse->mileage ? $horse->mileage."Kms" : ""}}</span>
                     </div>
-                    <span class="stat-footer"><i class="fa fa-arrow-up color-success"></i> MILEAGE</span>
+                    <span class="stat-footer"><i class="fa fa-arrow-up color-success"></i> {{ __('MILEAGE') }}</span>
                 </a>
                 <!-- /.dashboard-stat-2 -->
             </div>
@@ -115,7 +115,7 @@
                     <div class="stat-content">
                         <span>{{$horse->hours ? $horse->hours." Horse" : ""}}</span>
                     </div>
-                    <span class="stat-footer"><i class="fa fa-arrow-up color-success"></i> HOURS</span>
+                    <span class="stat-footer"><i class="fa fa-arrow-up color-success"></i> {{ __('HOURS') }}</span>
                 </a>
                 <!-- /.dashboard-stat-2 -->
             </div>
@@ -126,7 +126,7 @@
 
                         <span class="name">{{($horse->next_service ? $horse->next_service."Kms" : "")}} | {{($horse->next_service_hours ? $horse->next_service_hours."Hours" : "")}}</span>
                     </div>
-                    <span class="stat-footer"><i class="fa fa-arrow-up color-success"></i> NEXT SERVICE</span>
+                    <span class="stat-footer"><i class="fa fa-arrow-up color-success"></i> {{ __('NEXT SERVICE') }}</span>
                 </a>
                 <!-- /.dashboard-stat-2 -->
             </div>
@@ -140,7 +140,7 @@
                     <div class="stat-content">
                         <span >{{$horse->fuel_consumption}}</span>
                     </div>
-                    <span class="stat-footer"><i class="fa fa-arrow-up color-success"></i> FUEL CONSUMPTION</span>
+                    <span class="stat-footer"><i class="fa fa-arrow-up color-success"></i> {{ __('FUEL CONSUMPTION') }}</span>
                 </a>
                 <!-- /.dashboard-stat-2 -->
             </div>
@@ -153,17 +153,17 @@
         <!-- /.row -->
 
         <ul class="nav nav-tabs nav-justified" role="tablist">
-            <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Basic Details</a></li>
-            <li role="presentation" ><a href="#mechanical" aria-controls="mechanical" role="tab" data-toggle="tab">Mechanical Details</a></li>
-            <li role="presentation" ><a href="#stock_on_board" aria-controls="stock_on_board" role="tab" data-toggle="tab">Stock On Board</a></li>
-            <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">Documents</a></li>
-            <li role="presentation"><a href="#images" aria-controls="images" role="tab" data-toggle="tab">Images</a></li>
-            <li role="presentation"><a href="#fitness" aria-controls="fitness" role="tab" data-toggle="tab">Reminders</a></li>
-            <li role="presentation"><a href="#tyres" aria-controls="tyres" role="tab" data-toggle="tab">Tyres</a></li>
-            <li role="presentation"><a href="#trips" aria-controls="trips" role="tab" data-toggle="tab">Trips</a></li>
-            <li role="presentation"><a href="#orders" aria-controls="orders" role="tab" data-toggle="tab">Fuel Orders</a></li>
-            <li role="presentation"><a href="#service" aria-controls="service" role="tab" data-toggle="tab">Service History</a></li>
-            <li role="presentation"><a href="#bills" aria-controls="bills" role="tab" data-toggle="tab">Bills</a></li>
+            <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">{{ __('Basic Details') }}</a></li>
+            <li role="presentation" ><a href="#mechanical" aria-controls="mechanical" role="tab" data-toggle="tab">{{ __('Mechanical Details') }}</a></li>
+            <li role="presentation" ><a href="#stock_on_board" aria-controls="stock_on_board" role="tab" data-toggle="tab">{{ __('Stock On Board') }}</a></li>
+            <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">{{ __('Documents') }}</a></li>
+            <li role="presentation"><a href="#images" aria-controls="images" role="tab" data-toggle="tab">{{ __('Images') }}</a></li>
+            <li role="presentation"><a href="#fitness" aria-controls="fitness" role="tab" data-toggle="tab">{{ __('Reminders') }}</a></li>
+            <li role="presentation"><a href="#tyres" aria-controls="tyres" role="tab" data-toggle="tab">{{ __('Tyres') }}</a></li>
+            <li role="presentation"><a href="#trips" aria-controls="trips" role="tab" data-toggle="tab">{{ __('Trips') }}</a></li>
+            <li role="presentation"><a href="#orders" aria-controls="orders" role="tab" data-toggle="tab">{{ __('Fuel Orders') }}</a></li>
+            <li role="presentation"><a href="#service" aria-controls="service" role="tab" data-toggle="tab">{{ __('Service History') }}</a></li>
+            <li role="presentation"><a href="#bills" aria-controls="bills" role="tab" data-toggle="tab">{{ __('Bills') }}</a></li>
         </ul>
         <div class="tab-content bg-white p-15">
             <div role="tabpanel" class="tab-pane active" id="basic">
@@ -172,92 +172,92 @@
                     <tbody class="text-center line-height-35 ">
 
                         <tr>
-                            <th class="w-10 text-center line-height-35">Transporter</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Transporter') }}</th>
                             <td class="w-20 line-height-35"> {{$horse->transporter ? $horse->transporter->name : ""}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Horse#</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Horse#') }}</th>
                             <td class="w-20 line-height-35"> {{$horse->horse_number}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Fleet#</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Fleet#') }}</th>
                             <td class="w-20 line-height-35"> {{$horse->fleet_number}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Registration#</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Registration#') }}</th>
                             <td class="w-20 line-height-35"> {{$horse->registration_number}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Make</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Make') }}</th>
                             <td class="w-20 line-height-35">{{ucfirst($horse->horse_make ? $horse->horse_make->name : "")}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Model</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Model') }}</th>
                             <td class="w-20 line-height-35">{{ucfirst($horse->horse_model ? $horse->horse_model->name : "")}}</td>
                         </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Chasis#</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Chasis#') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->chasis_number}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Engine#</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Engine#') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->engine_number}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Year</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Year') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->year}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">GVM</th>
+                                <th class="w-10 text-center line-height-35">{{ __('GVM') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->gvm ? number_format($horse->gvm,2)."Kgs" : ""}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">NVM</th>
+                                <th class="w-10 text-center line-height-35">{{ __('NVM') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->nvm ? number_format($horse->nvm,2)."Kgs" : ""}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Acquisition Date</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Acquisition Date') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->start_date}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Dispose Date</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Dispose Date') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->end_date}}</td>
                             </tr>
                             
                             <tr>
-                                <th class="w-10 text-center line-height-35">Color</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Color') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->color}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">ManufaturedBy</th>
+                                <th class="w-10 text-center line-height-35">{{ __('ManufaturedBy') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->manufacturer}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Condition</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Condition') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->condition}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Fuel Consumption (Empty)</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Fuel Consumption (Empty)') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->fuel_consumption_empty_standard}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Fuel Consumption (Loaded)</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Fuel Consumption (Loaded)') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->fuel_consumption_loaded_standard}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Fuel Measurement</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Fuel Measurement') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->fuel_measurement}}</td>
                             </tr>
                          <tr>
-                                    <th class="w-10 text-center line-height-35">Fuel Type</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Fuel Type') }}</th>
                                     <td class="w-20 line-height-35">{{$horse->fuel_type}}</td>
                                 </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Horse Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Horse Type') }}</th>
                                 <td class="w-20 line-height-35"> {{$horse->horse_type ? $horse->horse_type->name : ""}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Horse Group</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Horse Group') }}</th>
                                 <td class="w-20 line-height-35"> {{$horse->horse_group ? $horse->horse_group->name : ""}}</td>
                             </tr>
 
@@ -270,128 +270,128 @@
                     <tbody class="text-center line-height-35 ">
 
                         <tr>
-                            <th class="w-10 text-center line-height-35">Engine Type</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Engine Type') }}</th>
                             <td class="w-20 line-height-35"> {{$horse->engine_type }}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Engine#</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Engine#') }}</th>
                             <td class="w-20 line-height-35"> {{$horse->engine_number}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Engine CPL</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Engine CPL') }}</th>
                             <td class="w-20 line-height-35"> {{$horse->engine_cpl}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Gearbox Type </th>
+                            <th class="w-10 text-center line-height-35">{{ __('Gearbox Type') }} </th>
                             <td class="w-20 line-height-35"> {{$horse->gearbox_type}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Differential Type</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Differential Type') }}</th>
                             <td class="w-20 line-height-35">{{$horse->differential_type}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Differential Ratio</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Differential Ratio') }}</th>
                             <td class="w-20 line-height-35">{{$horse->differential_ratio}}</td>
                         </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Comppressor Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Comppressor Type') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->compressor_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Compressor Size</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Compressor Size') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->compressor_size}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Universal J Size</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Universal J Size') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->universal_j_size}}</td>
                             </tr>
 
                             <tr>
-                                <th class="w-10 text-center line-height-35">Rear Spring Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Rear Spring Type') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->rear_spring_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Front Spring Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Front Spring Type') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->front_spring_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Flange Size</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Flange Size') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->flange_size}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Steering Box Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Steering Box Type') }}</th>
                                 <td class="w-20 line-height-35"> {{$horse->steering_box_type }}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Cab Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Cab Type') }}</th>
                                 <td class="w-20 line-height-35"> {{$horse->cab_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Air Dryer System</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Air Dryer System') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->air_dryer_system}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">5th Wheel Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('5th Wheel Type') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->fifth_wheel_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Starter Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Starter Type') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->starter_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Starter Size</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Starter Size') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->starter_size}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Alternator Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Alternator Type') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->alternator_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Alternator Size</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Alternator Size') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->alternator_size}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Fuel Filtering Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Fuel Filtering Type') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->fuel_filtering_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Kingpin Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Kingpin Type') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->king_pin_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Fan Belt Size</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Fan Belt Size') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->fan_belt_size}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Water Pump Belt Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Water Pump Belt Type') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->water_pump_belt_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Water Pump Belt Size</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Water Pump Belt Size') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->water_pump_belt_size}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Engine Mounting Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Engine Mounting Type') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->engine_mounting_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Steering Reservoir</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Steering Reservoir') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->braking_system_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Braking System Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Braking System Type') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->braking_system_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Clutch Size</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Clutch Size') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->clutch_size}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Tnak HRS</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Tnak HRS') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->tnak_hrs}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Battery Size</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Battery Size') }}</th>
                                 <td class="w-20 line-height-35">{{$horse->battery_size}}</td>
                             </tr>
 
@@ -428,23 +428,23 @@
                 <table  class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                     <thead >
                         <tr>
-                            <th class="th-sm">Order#
+                            <th class="th-sm">{{ __('Order#') }}
                             </th>
-                            <th class="th-sm">CreatedBy
+                            <th class="th-sm">{{ __('CreatedBy') }}
                             </th>
-                            <th class="th-sm">Date
+                            <th class="th-sm">{{ __('Date') }}
                             </th>
-                            <th class="th-sm">Category
+                            <th class="th-sm">{{ __('Category') }}
                             </th>
-                            <th class="th-sm">Station
+                            <th class="th-sm">{{ __('Station') }}
                             </th>
-                            <th class="th-sm">FillUp
+                            <th class="th-sm">{{ __('FillUp') }}
                             </th>
-                            <th class="th-sm">Quantity
+                            <th class="th-sm">{{ __('Quantity') }}
                             </th>
-                            <th class="th-sm">Comments
+                            <th class="th-sm">{{ __('Comments') }}
                             </th>
-                            <th class="th-sm">Action
+                            <th class="th-sm">{{ __('Action') }}
                             </th>
                       </tr>
                     </thead>
@@ -500,13 +500,13 @@
                                       <span class="caret"></span>
                                   </button>
                                   <ul class="dropdown-menu">
-                                      <li><a href="{{route('fuels.show',$fuel->id)}}"  ><i class="fa fa-eye color-default"></i>View</a></li>
+                                      <li><a href="{{route('fuels.show',$fuel->id)}}"  ><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                                       @if ($fuel->authorization == "approved")
-                                      <li><a href="{{route('fuels.preview',$fuel->id)}}"  ><i class="fa fa-file-invoice color-primary"></i>Preview</a></li>
+                                      <li><a href="{{route('fuels.preview',$fuel->id)}}"  ><i class="fa fa-file-invoice color-primary"></i>{{ __('Preview') }}</a></li>
                                       @endif
                                       @if ($fuel->authorization == "pending" || $fuel->authorization == "rejected" )
-                                      <li><a href="{{route('fuels.edit',$fuel->id)}}" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                      <li><a href="#" data-toggle="modal" data-target="#fuelDeleteModal{{ $fuel->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                      <li><a href="{{route('fuels.edit',$fuel->id)}}" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                      <li><a href="#" data-toggle="modal" data-target="#fuelDeleteModal{{ $fuel->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                       @endif
                                   </ul>
                               </div>
@@ -561,13 +561,13 @@
                                       <span class="caret"></span>
                                   </button>
                                   <ul class="dropdown-menu">
-                                    <li><a href="{{route('fuels.show',$fuel->id)}}"  ><i class="fa fa-eye color-default"></i>View</a></li>
+                                    <li><a href="{{route('fuels.show',$fuel->id)}}"  ><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                                     @if ($fuel->authorization == "approved")
-                                    <li><a href="{{route('fuels.preview',$fuel->id)}}"  ><i class="fa fa-file-invoice color-primary"></i>Preview</a></li>
+                                    <li><a href="{{route('fuels.preview',$fuel->id)}}"  ><i class="fa fa-file-invoice color-primary"></i>{{ __('Preview') }}</a></li>
                                     @endif
                                     @if ($fuel->authorization == "pending" || $fuel->authorization == "rejected" )
-                                    <li><a href="{{route('fuels.edit',$fuel->id)}}" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                    <li><a href="#" data-toggle="modal" data-target="#fuelDeleteModal{{ $fuel->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                    <li><a href="{{route('fuels.edit',$fuel->id)}}" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                    <li><a href="#" data-toggle="modal" data-target="#fuelDeleteModal{{ $fuel->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                     @endif
                                 </ul>
                               </div>
@@ -579,7 +579,7 @@
                         <tr>
                             <td colspan="9">
                                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                    No Fuel Orders Found ....
+                                    {{ __('No Fuel Orders Found ....') }}
                                 </div>
                                
                             </td>
@@ -609,23 +609,23 @@
                 <br>
                 <table class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                     <thead >
-                        <th class="th-sm">Booking#
+                        <th class="th-sm">{{ __('Booking#') }}
                         </th>
-                        <th class="th-sm">RequestedBy
+                        <th class="th-sm">{{ __('RequestedBy') }}
                         </th>
-                        <th class="th-sm">AssignedTo
+                        <th class="th-sm">{{ __('AssignedTo') }}
                         </th>
-                        <th class="th-sm">Type
+                        <th class="th-sm">{{ __('Type') }}
                         </th>
-                        <th class="th-sm">Narration
+                        <th class="th-sm">{{ __('Narration') }}
                         </th>
-                        <th class="th-sm">Date
+                        <th class="th-sm">{{ __('Date') }}
                         </th>
-                        <th class="th-sm">Station
+                        <th class="th-sm">{{ __('Station') }}
                         </th>
-                        <th class="th-sm">Mileage
+                        <th class="th-sm">{{ __('Mileage') }}
                         </th>
-                        <th class="th-sm">Status
+                        <th class="th-sm">{{ __('Status') }}
                         </th>
                       </tr>
                     </thead>
@@ -656,7 +656,7 @@
                           <tr>
                             <td colspan="9">
                                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                    No Bookings For Horse Found ....
+                                    {{ __('No Bookings For Horse Found ....') }}
                                 </div>
                                
                             </td>
@@ -685,19 +685,19 @@
                 <br>
                 <table class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                     <thead >
-                        <th class="th-sm">Bill# 
+                        <th class="th-sm">{{ __('Bill#') }} 
                         </th>
-                        <th class="th-sm">Bill Summary
+                        <th class="th-sm">{{ __('Bill Summary') }}
                         </th>
-                        <th class="th-sm">Item(s)
+                        <th class="th-sm">{{ __('Item(s)') }}
                         </th>
-                        <th class="th-sm">Date
+                        <th class="th-sm">{{ __('Date') }}
                         </th>
-                        <th class="th-sm">Currency
+                        <th class="th-sm">{{ __('Currency') }}
                         </th>
-                        <th class="th-sm">Total
+                        <th class="th-sm">{{ __('Total') }}
                         </th>
-                        <th class="th-sm">Actions
+                        <th class="th-sm">{{ __('Actions') }}
                         </th>
                       </tr>
                     </thead>
@@ -806,7 +806,7 @@
                                     <span class="caret"></span>
                                 </button>
                                 <ul class="dropdown-menu">
-                                    <li><a href="{{route('bills.show',$bill->id)}}"  ><i class="fas fa-eye color-default"></i>View</a></li>
+                                    <li><a href="{{route('bills.show',$bill->id)}}"  ><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                 </ul>
                             </div>
                     </td>
@@ -815,7 +815,7 @@
                       <tr>
                         <td colspan="10">
                             <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                No Bills Found ....
+                                {{ __('No Bills Found ....') }}
                             </div>
                            
                         </td>
@@ -838,7 +838,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="btn-group pull-right mt-10" >
-                       <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                       <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                     </div>
                 </div>
                 </div>
@@ -849,21 +849,21 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Update Fuel Tank Capacity <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Update Fuel Tank Capacity') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="updateFuelTankCapacity()" >
                 <div class="modal-body">
 
                     <div class="form-group">
-                        <label for="name">Fuel Tank Capacity in Litres<span class="required" style="color: red">*</span></label>
-                        <input type="number" step="any" min="1" class="form-control" wire:model.debounce.300ms="fuel_tank_capacity" placeholder="Enter Fuel Tank Capacity in Litres" required />
+                        <label for="name">{{ __('Fuel Tank Capacity in Litres') }}<span class="required" style="color: red">*</span></label>
+                        <input type="number" step="any" min="1" class="form-control" wire:model.debounce.300ms="fuel_tank_capacity" placeholder="{{ __('Enter Fuel Tank Capacity in Litres') }}" required />
                         @error('fuel_tank_capacity') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -875,22 +875,22 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Update Fuel Level <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Update Fuel Level') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="updateFuelTank()" >
                 <div class="modal-body">
 
                     <div class="form-group">
-                        <label for="name">Fuel Level in Litres<span class="required" style="color: red">*</span></label>
-                        <input type="number" step="any" min="1" max="{{ $horse->fuel_tank_capacity }}" class="form-control" wire:model.debounce.300ms="fuel_balance" {{ $horse->fuel_tank_capacity ? "" : "disabled" }} placeholder="Enter Fuel Level" required />
+                        <label for="name">{{ __('Fuel Level in Litres') }}<span class="required" style="color: red">*</span></label>
+                        <input type="number" step="any" min="1" max="{{ $horse->fuel_tank_capacity }}" class="form-control" wire:model.debounce.300ms="fuel_balance" {{ $horse->fuel_tank_capacity ? "" : "disabled" }} placeholder="{{ __('Enter Fuel Level') }}" required />
                         <small style="color: red">{{ $horse->fuel_tank_capacity ? "" : "Please set horse fuel tank capacity first before setting horse fuel level"  }}</small>
                         @error('fuel_balance') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -902,22 +902,22 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Update Horse Mileage & Hours <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> {{ __('Update Horse Mileage & Hours') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="updateOdometer()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6">
                              <div class="form-group">
-                                <label for="name">Horse Mileage<span class="required" style="color: red">*</span></label>
-                                <input type="number" step="any" min="1" class="form-control" wire:model.debounce.300ms="mileage" placeholder="Enter Horse Mileage" required />
+                                <label for="name">{{ __('Horse Mileage') }}<span class="required" style="color: red">*</span></label>
+                                <input type="number" step="any" min="1" class="form-control" wire:model.debounce.300ms="mileage" placeholder="{{ __('Enter Horse Mileage') }}" required />
                                 @error('mileage') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Horse Hours</label>
-                                <input type="number" step="any" min="1" class="form-control" wire:model.debounce.300ms="hours" placeholder="Enter Horse Engine Hours" />
+                                <label for="name">{{ __('Horse Hours') }}</label>
+                                <input type="number" step="any" min="1" class="form-control" wire:model.debounce.300ms="hours" placeholder="{{ __('Enter Horse Engine Hours') }}" />
                                 @error('hours') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -926,8 +926,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -939,23 +939,23 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Update Next Service Mileage <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> {{ __('Update Next Service Mileage') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="updateNextService()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6">
                              <div class="form-group">
-                                <label for="name">Next Service Mileage<span class="required" style="color: red">*</span></label>
-                               <input type="number" step="any"  min="{{ $horse->mileage }}" class="form-control" wire:model.debounce.300ms="next_service" {{ $horse->mileage ? "" : "disabled" }} placeholder="Enter Horse Next Service Mileage" required />
+                                <label for="name">{{ __('Next Service Mileage') }}<span class="required" style="color: red">*</span></label>
+                               <input type="number" step="any"  min="{{ $horse->mileage }}" class="form-control" wire:model.debounce.300ms="next_service" {{ $horse->mileage ? "" : "disabled" }} placeholder="{{ __('Enter Horse Next Service Mileage') }}" required />
                                  <small style="color: red">{{ !isset($horse->mileage) ? "Please set horse mileage first before setting horse next mileage" : ""  }}</small>
                                 @error('next_service') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Next Service Hours</label>
-                                <input type="number" step="any"  min="{{ $horse->hours }}" class="form-control" wire:model.debounce.300ms="next_service_hours" {{ $horse->hours ? "" : "disabled" }} placeholder="Enter Horse Next Service Engine Hours" />
+                                <label for="name">{{ __('Next Service Hours') }}</label>
+                                <input type="number" step="any"  min="{{ $horse->hours }}" class="form-control" wire:model.debounce.300ms="next_service_hours" {{ $horse->hours ? "" : "disabled" }} placeholder="{{ __('Enter Horse Next Service Engine Hours') }}" />
                                 <small style="color: red">{{ !isset($horse->hours) ? "Please set horse hours first before setting horse next hours" : ""  }}</small>
                                 <small style="color: red">{{ !isset($horse->hours) ? "Please set horse hours first before setting horse next hours" : ""  }}</small>
                                 @error('next_service_hours') <span class="error" style="color:red">{{ $message }}</span> @enderror
@@ -965,8 +965,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

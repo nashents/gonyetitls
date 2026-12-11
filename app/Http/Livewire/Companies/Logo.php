@@ -54,7 +54,7 @@ class Logo extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Logo Uploaded Successfully!!"
+                'message'=>\App\Support\Localization::msg("Logo Uploaded Successfully!!")
             ]);
         }
         else{

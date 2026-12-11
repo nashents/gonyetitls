@@ -65,7 +65,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-fuelAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Fuel Order Approved Already"
+                'message'=>\App\Support\Localization::msg("Fuel Order Approved Already")
             ]);
         }else {
 
@@ -156,7 +156,7 @@ class Approved extends Component
                $this->dispatchBrowserEvent('hide-fuelAuthorizationModal');
                $this->dispatchBrowserEvent('alert',[
                    'type'=>'success',
-                   'message'=>"Fuel Order Approved & Email to Station Sent Successfully"
+                   'message'=>\App\Support\Localization::msg("Fuel Order Approved & Email to Station Sent Successfully")
                ]);
                return redirect()->route('fuels.approved');
 
@@ -164,7 +164,7 @@ class Approved extends Component
                 $this->dispatchBrowserEvent('hide-fuelAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Fuel Order Approved But Email Not Sent."
+                    'message'=>\App\Support\Localization::msg("Fuel Order Approved But Email Not Sent.")
                 ]);
                 return redirect()->route('fuels.approved');
             }
@@ -174,7 +174,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-fuelAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Fuel Order Approved Successfully !!"
+                'message'=>\App\Support\Localization::msg("Fuel Order Approved Successfully !!")
             ]);
             return redirect()->route('fuels.approved');
 
@@ -190,7 +190,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-fuelAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Fuel Order Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Fuel Order Rejected Successfully")
             ]);
             return redirect()->route('fuels.rejected');
         }

@@ -32,7 +32,7 @@ class Deleted extends Component
             Driver::withTrashed()->find($driver_id)->restore();
         }
       
-        Session::flash('success','Employee Restored Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Employee Restored Successfully!!'));
         $this->dispatchBrowserEvent('hide-employeeRestoreModal');
         return redirect()->route(\App\Support\HrAccess::driversOnly() ? 'drivers.index' : 'employees.index');
     }

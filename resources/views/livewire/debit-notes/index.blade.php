@@ -11,9 +11,9 @@
                             </div>
 
                             <div class="panel-title">
-                                <a href="{{route('debit_notes.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Debit Note</a>
+                                <a href="{{route('debit_notes.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Debit Note') }}</a>
                                 @if ($this->unpostedDebitNotesCount > 0)
-                                    <a href="#" wire:click.prevent="bulkPostToLedger()" wire:loading.attr="disabled" onclick="return confirm('Post {{ $this->unpostedDebitNotesCount }} approved debit note(s) to the general ledger?')" class="btn btn-default border-danger btn-rounded btn-wide" title="Post every approved, unposted debit note to the ledger"><i class="fa fa-book"></i> Bulk Post to Ledger ({{ $this->unpostedDebitNotesCount }})</a>
+                                    <a href="#" wire:click.prevent="bulkPostToLedger()" wire:loading.attr="disabled" onclick="return confirm('Post {{ $this->unpostedDebitNotesCount }} approved debit note(s) to the general ledger?')" class="btn btn-default border-danger btn-rounded btn-wide" title="{{ __('Post every approved, unposted debit note to the ledger') }}"><i class="fa fa-book"></i> {{ __('Bulk Post to Ledger (') }}{{ $this->unpostedDebitNotesCount }})</a>
                                 @endif
                             </div>
                         </div>
@@ -24,23 +24,23 @@
                                 <thead>
                                   <tr>
 
-                                    <th class="th-sm">Debit Note#
+                                    <th class="th-sm">{{ __('Debit Note#') }}
                                     </th>
-                                    <th class="th-sm">Bill#
+                                    <th class="th-sm">{{ __('Bill#') }}
                                     </th>
-                                    <th class="th-sm">Vendor
+                                    <th class="th-sm">{{ __('Vendor') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Currency
+                                    <th class="th-sm">{{ __('Currency') }}
                                     </th>
-                                    <th class="th-sm">Total
+                                    <th class="th-sm">{{ __('Total') }}
                                     </th>
-                                    <th class="th-sm">Authorization
+                                    <th class="th-sm">{{ __('Authorization') }}
                                     </th>
-                                    <th class="th-sm">Ledger
+                                    <th class="th-sm">{{ __('Ledger') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -65,11 +65,11 @@
                                     <td><span class="badge bg-{{($debit_note->authorization == 'approved') ? 'success' : (($debit_note->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($debit_note->authorization == 'approved') ? 'approved' : (($debit_note->authorization == 'rejected') ? 'rejected' : 'pending') }}</span></td>
                                     <td>
                                         @if ($debit_note->journal_entry)
-                                            <span class="badge bg-success" title="Journal {{ $debit_note->journal_entry->journal_number }}">Posted</span>
+                                            <span class="badge bg-success" title="Journal {{ $debit_note->journal_entry->journal_number }}">{{ __('Posted') }}</span>
                                         @elseif ($debit_note->authorization == 'approved')
-                                            <span class="badge bg-danger">Not Posted</span>
+                                            <span class="badge bg-danger">{{ __('Not Posted') }}</span>
                                             <br>
-                                            <a href="#" wire:click.prevent="postToLedger({{ $debit_note->id }})" wire:loading.attr="disabled" style="color:#d9534f" title="Post to General Ledger"><i class="fa fa-book"></i> Post to Ledger</a>
+                                            <a href="#" wire:click.prevent="postToLedger({{ $debit_note->id }})" wire:loading.attr="disabled" style="color:#d9534f" title="{{ __('Post to General Ledger') }}"><i class="fa fa-book"></i> {{ __('Post to Ledger') }}</a>
                                         @else
                                             <span class="badge bg-secondary">N/A</span>
                                         @endif
@@ -81,12 +81,12 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('debit_notes.show',$debit_note->id)}}"  ><i class="fas fa-eye color-default"></i> View</a></li>
+                                                <li><a href="{{route('debit_notes.show',$debit_note->id)}}"  ><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                 @if ($debit_note->authorization == "approved")
-                                                <li><a href="{{route('debit_notes.preview',$debit_note->id)}}"  ><i class="fas fa-file-invoice color-primary"></i> Preview</a></li>
+                                                <li><a href="{{route('debit_notes.preview',$debit_note->id)}}"  ><i class="fas fa-file-invoice color-primary"></i> {{ __('Preview') }}</a></li>
                                                 @endif
-                                                <li><a href="{{route('debit_notes.edit',$debit_note->id)}}"  ><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#debit_noteDeleteModal{{ $debit_note->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="{{route('debit_notes.edit',$debit_note->id)}}"  ><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#debit_noteDeleteModal{{ $debit_note->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('debit_notes.delete')

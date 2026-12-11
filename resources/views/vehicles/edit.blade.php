@@ -33,8 +33,8 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('vehicles.index')}}"> <i class="fa fa-list"></i> Vehicles</a></li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('vehicles.index')}}"> <i class="fa fa-list"></i> {{ __('Vehicles') }}</a></li>
             							<li class="active"> <i class="fa fa-edit"></i> {{$vehicle->registration_number}} {{$vehicle->make}} {{$vehicle->model}}</li>
             						</ul>
                                 </div>

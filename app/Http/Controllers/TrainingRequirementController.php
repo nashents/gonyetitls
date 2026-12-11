@@ -83,7 +83,7 @@ class TrainingRequirementController extends Controller
     public function destroy(TrainingRequirement $trainingRequirement)
     {
         $trainingRequirement->delete();
-        Session::flash('success','Training Requirement Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Training Requirement Deleted Successfully'));
         return redirect()->back();
     }
 }

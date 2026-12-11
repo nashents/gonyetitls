@@ -48,7 +48,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Audit Template Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Audit Template Created Successfully!!")
         ]);
     }
 
@@ -62,7 +62,7 @@ class Index extends Component
         }
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Only the creator of this template or a Super Admin can edit or delete it."
+            'message'=>\App\Support\Localization::msg("Only the creator of this template or a Super Admin can edit or delete it.")
         ]);
         return false;
     }
@@ -93,7 +93,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Audit Template Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Audit Template Updated Successfully!!")
         ]);
     }
 
@@ -112,7 +112,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_audit_templateDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Audit Template Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Audit Template Deleted Successfully!!")
         ]);
     }
 

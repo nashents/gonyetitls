@@ -52,7 +52,7 @@ class Index extends Component
                 'name' => $this->name,
             ]);
 
-            Session::flash('success','Value updated successfully');
+            Session::flash('success',\App\Support\Localization::msg('Value updated successfully'));
             $this->dispatchBrowserEvent('hide-valueEditModal',['message',"Value successfully updated"]);
             return redirect()->route('values.index');
 

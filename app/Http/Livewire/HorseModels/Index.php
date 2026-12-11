@@ -51,7 +51,7 @@ class Index extends Component
                 'name' => $this->name,
             ]);
 
-            Session::flash('success','Horse model updated successfully');
+            Session::flash('success',\App\Support\Localization::msg('Horse model updated successfully'));
 
             $this->dispatchBrowserEvent('hide-horse_modelEditModal',['message',"Horse model successfully updated"]);
             return redirect()->route('horse_models.index');

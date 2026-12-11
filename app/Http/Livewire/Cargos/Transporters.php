@@ -55,7 +55,7 @@ class Transporters extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Transporter(s) Removed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Transporter(s) Removed Successfully!!")
         ]);
     }
 
@@ -69,7 +69,7 @@ class Transporters extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transporter(s) Added Successfully!!"
+                'message'=>\App\Support\Localization::msg("Transporter(s) Added Successfully!!")
             ]);
             // return redirect(request()->header('Referer'));
 
@@ -77,7 +77,7 @@ class Transporters extends Component
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while uploading transporter(s)!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while uploading transporter(s)!!")
             ]);
         }
     }

@@ -397,7 +397,7 @@ class Show extends Component
         $this->dispatchBrowserEvent('hide-paymentStatusModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip Payment Status Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trip Payment Status Updated Successfully!!")
         ]);
         return redirect(route('trips.show', $this->trip_id));
       }
@@ -854,7 +854,7 @@ class Show extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Trip & Fuel Order Approved Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Trip & Fuel Order Approved Successfully!!")
                 ]);
                return redirect()->route('trips.approved');
             }else {
@@ -862,7 +862,7 @@ class Show extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Trip Approved Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Trip Approved Successfully!!")
                 ]);
                return redirect()->route('trips.approved');
             }
@@ -873,7 +873,7 @@ class Show extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Trip & Fuel Order Rejected Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Trip & Fuel Order Rejected Successfully!!")
                 ]);
                 return redirect()->route('trips.rejected');
             }else{
@@ -882,7 +882,7 @@ class Show extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Trip Rejected Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Trip Rejected Successfully!!")
                 ]);
                 return redirect()->route('trips.rejected');
             }

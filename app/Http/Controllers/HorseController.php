@@ -348,7 +348,7 @@ class HorseController extends Controller
         $horse->service = 1;
         $horse->status = 0;
         $horse->update();
-        Session::flash('success','Horse Archived Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Horse Archived Successfully!!'));
         return redirect(route('horses.archived'));
     }
 
@@ -422,7 +422,7 @@ class HorseController extends Controller
         $horse->status = 0 ;
         $horse->deactivated_at = now();
         $horse->update();
-        Session::flash('success','Horse Deactivated Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Horse Deactivated Successfully!!'));
         return redirect(route('horses.index'));
     }
  
@@ -449,7 +449,7 @@ class HorseController extends Controller
         $horse->update();
 
 
-        Session::flash('success','Horse Ticket Closed Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Horse Ticket Closed Successfully'));
         return redirect(route('horses.index'));
     }
 
@@ -458,7 +458,7 @@ class HorseController extends Controller
         $horse->status = 1 ;
         $horse->deactivated_at = null;
         $horse->update();
-        Session::flash('success','Horse Activated Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Horse Activated Successfully!!'));
         return redirect(route('horses.index'));
     }
 
@@ -526,7 +526,7 @@ class HorseController extends Controller
     public function destroy(Horse $horse)
     {
         $horse->delete();
-        Session::flash('success','Horse deleted successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Horse deleted successfully!!'));
         return redirect()->back();
     }
 }

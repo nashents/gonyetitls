@@ -83,7 +83,7 @@ class BreakdownAssignmentController extends Controller
     public function destroy(BreakdownAssignment $breakdownAssignment)
     {
         $breakdownAssignment->delete();
-        Session::flash('success','Breakdown Assignment Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Breakdown Assignment Deleted Successfully!!'));
         return redirect()->back();
     }
 }

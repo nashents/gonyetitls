@@ -2,21 +2,21 @@
     <table  class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
         <thead >
             <tr>
-                <th class="th-sm">Expense Account
+                <th class="th-sm">{{ __('Expense Account') }}
                 </th>
-                <th class="th-sm">Item
+                <th class="th-sm">{{ __('Item') }}
                 </th>
-                <th class="th-sm">Description
+                <th class="th-sm">{{ __('Description') }}
                 </th>
-                <th class="th-sm">Qty
+                <th class="th-sm">{{ __('Qty') }}
                 </th>
-                <th class="th-sm">Price
+                <th class="th-sm">{{ __('Price') }}
                 </th>
-                <th class="th-sm">Subtotal(Excl)
+                <th class="th-sm">{{ __('Subtotal(Excl)') }}
                 </th>
-                <th class="th-sm">Tax Amt
+                <th class="th-sm">{{ __('Tax Amt') }}
                 </th>
-                <th class="th-sm">Subtotal(Incl)
+                <th class="th-sm">{{ __('Subtotal(Incl)') }}
                 </th>
             </tr>
         </thead>
@@ -67,7 +67,7 @@
                     <tr>
                         <td colspan="8">
                             <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                No Bill Items Recorded....
+                                {{ __('No Bill Items Recorded....') }}
                             </div> 
                         </td>
                     </tr>  

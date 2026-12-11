@@ -50,7 +50,7 @@ class Index extends Component
             $this->loss_categories = LossCategory::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Loss Categories Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Loss Categories Refreshed Successfully!!.")
             ]);
         }
        
@@ -68,7 +68,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Cause Group Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Cause Group Added Successfully!!")
         ]);
         
         return redirect(request()->header('Referer'));
@@ -93,7 +93,7 @@ class Index extends Component
             if ($loss_group->is_locked && $this->name !== $loss_group->name) {
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"This loss group is a core system group - its name cannot be changed."
+                    'message'=>\App\Support\Localization::msg("This loss group is a core system group - its name cannot be changed.")
                 ]);
                 return;
             }
@@ -106,7 +106,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Cause Group Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Cause Group Updated Successfully!!")
         ]);
 
         }

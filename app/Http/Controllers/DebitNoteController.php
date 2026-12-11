@@ -157,7 +157,7 @@ class DebitNoteController extends Controller
             }
         }
         $debit_note->delete();
-        Session::flash('success','Debit Note Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Debit Note Deleted Successfully!!'));
         return redirect()->back();
     }
 }

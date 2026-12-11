@@ -22,7 +22,7 @@
                                         <div class="col-lg-3" >
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    From
+                                                    {{ __('From') }}
                                                 </span>
                                                 <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                             </div>
@@ -31,7 +31,7 @@
                                         <div class="col-lg-3" >
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    To
+                                                    {{ __('To') }}
                                                 </span>
                                                 <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                             </div>
@@ -40,20 +40,20 @@
                                         <!-- /input-group -->
                                          <div class="col-md-3">
                                             <div class="input-group">
-                                                <span class="input-group-addon">Ticket Status</span>
+                                                <span class="input-group-addon">{{ __('Ticket Status') }}</span>
                                                 <select wire:model.debounce.300ms="ticket_status" class="form-control" aria-label="..." >
-                                                    <option value="all">All</option>
-                                                    <option value="0">Closed</option>
-                                                    <option value="1">Open</option>
+                                                    <option value="all">{{ __('All') }}</option>
+                                                    <option value="0">{{ __('Closed') }}</option>
+                                                    <option value="1">{{ __('Open') }}</option>
                                                 </select>
                                             </div>
                                             <!-- /input-group -->
                                         </div>
                                          <div class="col-md-3">
                                             <div class="input-group">
-                                                <span class="input-group-addon">Job Types</span>
+                                                <span class="input-group-addon">{{ __('Job Types') }}</span>
                                                 <select wire:model.debounce.300ms="service_type_id" class="form-control" aria-label="..." >
-                                                    <option value="all">Select Job Type</option>
+                                                    <option value="all">{{ __('Select Job Type') }}</option>
                                                     @foreach ($service_types as $service_type)
                                                         <option value="{{ $service_type->id }}">{{ $service_type->name }}</option>
                                                     @endforeach
@@ -66,9 +66,9 @@
                                 <div class="row">
                                     <div class="col-md-3">
                                             <div class="input-group">
-                                                <span class="input-group-addon">Stations</span>
+                                                <span class="input-group-addon">{{ __('Stations') }}</span>
                                                 <select wire:model.debounce.300ms="station_id" class="form-control" aria-label="..." >
-                                                    <option value="all">Select Station</option>
+                                                    <option value="all">{{ __('Select Station') }}</option>
                                                     @foreach ($stations as $station)
                                                         <option value="{{ $station->id }}">{{ $station->name }}</option>
                                                     @endforeach
@@ -78,9 +78,9 @@
                                         </div>
                                         <div class="col-md-3">
                                             <div class="input-group">
-                                                <span class="input-group-addon">Mechanics</span>
+                                                <span class="input-group-addon">{{ __('Mechanics') }}</span>
                                                 <select wire:model.debounce.300ms="employee_id" class="form-control" aria-label="..." >
-                                                    <option value="all">Select Mechanic</option>
+                                                    <option value="all">{{ __('Select Mechanic') }}</option>
                                                     @foreach ($employees as $employee)
                                                         <option value="{{ $employee->id }}">{{ $employee->name }} {{ $employee->surname }}</option>
                                                     @endforeach
@@ -90,13 +90,13 @@
                                         </div>
                                       <div class="col-md-3">
                                             <div class="input-group">
-                                                <span class="input-group-addon">Equipment</span>
+                                                <span class="input-group-addon">{{ __('Equipment') }}</span>
                                                 <select wire:model.debounce.300ms="filter" class="form-control" aria-label="..." >
-                                                    <option value="">Select Option</option>
-                                                    <option value="asset">Asset</option>
-                                                    <option value="horse">Horse</option>
-                                                    <option value="trailer">Trailer</option>
-                                                    <option value="vehicle">Vehicle</option>
+                                                    <option value="">{{ __('Select Option') }}</option>
+                                                    <option value="asset">{{ __('Asset') }}</option>
+                                                    <option value="horse">{{ __('Horse') }}</option>
+                                                    <option value="trailer">{{ __('Trailer') }}</option>
+                                                    <option value="vehicle">{{ __('Vehicle') }}</option>
                                                 </select>
                                             </div>
                                             <!-- /input-group -->
@@ -106,30 +106,30 @@
                                                 <div class="input-group">
                                                     @if ($filter == "horse")
                                                          <span class="input-group-addon">
-                                                            Horses
+                                                            {{ __('Horses') }}
                                                         </span>
                                                         <select wire:model.debounce.300ms="selectedHorse" class="form-control" aria-label="..." >
-                                                            <option value="">Select Horse</option>
+                                                            <option value="">{{ __('Select Horse') }}</option>
                                                             @foreach ($horses as $horse)
                                                                 <option value="{{ $horse->id }}">{{ $horse->identifier_label }}</option>
                                                             @endforeach
                                                         </select>
                                                     @elseif($filter == "vehicle")
                                                          <span class="input-group-addon">
-                                                            Horses
+                                                            {{ __('Horses') }}
                                                         </span>
                                                         <select wire:model.debounce.300ms="selectedVehicle" class="form-control" aria-label="..." >
-                                                            <option value="">Select Vehicle</option>
+                                                            <option value="">{{ __('Select Vehicle') }}</option>
                                                             @foreach ($vehicles as $vehicle)
                                                                 <option value="{{ $vehicle->id }}">{{ $vehicle->identifier_label }}</option>
                                                             @endforeach
                                                         </select>
                                                     @elseif($filter == "asset")
                                                          <span class="input-group-addon">
-                                                            Assets
+                                                            {{ __('Assets') }}
                                                         </span>
                                                         <select wire:model.debounce.300ms="selectedAsset" class="form-control" aria-label="..." >
-                                                            <option value="">Select Asset</option>
+                                                            <option value="">{{ __('Select Asset') }}</option>
                                                             @foreach ($assets as $asset)
                                                                 @if ($asset->product)
                                                                     <option value="{{ $asset->id }}">{{ $asset->product ? $asset->product->name : "" }} {{ $asset->product->identification_number ? "(".$asset->product->identification_number.")" : "" }} </option>
@@ -138,10 +138,10 @@
                                                         </select>
                                                     @elseif($filter == "trailer")
                                                          <span class="input-group-addon">
-                                                            Trailers
+                                                            {{ __('Trailers') }}
                                                         </span>
                                                         <select wire:model.debounce.300ms="selectedTrailer" class="form-control" aria-label="..." >
-                                                            <option value="">Select Trailer</option>
+                                                            <option value="">{{ __('Select Trailer') }}</option>
                                                             @foreach ($trailers as $trailer)
                                                                 <option value="{{ $trailer->id }}">{{ $trailer->identifier_label }}</option>
                                                             @endforeach
@@ -165,7 +165,7 @@
                             
                                 <div class="col-md-5" style="float: right; padding-right:2px">
                                     <div class="form-group">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search Tickets...">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search Tickets...') }}">
                                     </div>
                                 </div>
 
@@ -174,16 +174,16 @@
                                     <div class="col-lg-2" >
                                         <div class="dropdown">
                                             <button class="btn btn-default border-primary btn-rounded btn-wide dropdown-toggle" type="button" id="menu12" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-                                                <i class="fa fa-bars"></i> Bulk Actions
+                                                <i class="fa fa-bars"></i> {{ __('Bulk Actions') }}
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu bg-gray" aria-labelledby="menu12">
-                                                <li><a href="#"  wire:click="showBulkyAuthorize()"><i class="fa fa-gavel"></i>Close Ticket(s)</a></li>
+                                                <li><a href="#"  wire:click="showBulkyAuthorize()"><i class="fa fa-gavel"></i>{{ __('Close Ticket(s)') }}</a></li>
                                             </ul>
                                         </div>
                                     </div>
                                     <div class="col-lg-3" style="margin-top: 5px; margin-left: -30px;">
-                                    <span >selected {{ count($selectedRows) }} ticket(s) to close.</span>
+                                    <span >{{ __('selected') }} {{ count($selectedRows) }} ticket(s) to close.</span>
                                     </div>
                                 </div>
                                 <br>
@@ -196,23 +196,23 @@
                                             <th class="th-sm">
                                                 <input type="checkbox" wire:model.debounce.300ms="selectPageRows" >
                                             </th>
-                                        <th class="th-sm">Ticket#
+                                        <th class="th-sm">{{ __('Ticket#') }}
                                         </th>
-                                        <th class="th-sm">Inspection#
+                                        <th class="th-sm">{{ __('Inspection#') }}
                                         </th>
-                                        <th class="th-sm">TicketFor
+                                        <th class="th-sm">{{ __('TicketFor') }}
                                         </th>
-                                        <th class="th-sm">AssignedTo
+                                        <th class="th-sm">{{ __('AssignedTo') }}
                                         </th>
-                                        <th class="th-sm" style="width: 20%">Timelines
+                                        <th class="th-sm" style="width: 20%">{{ __('Timelines') }}
                                         </th>
-                                        <th class="th-sm">Narration
+                                        <th class="th-sm">{{ __('Narration') }}
                                         </th>
-                                        <th class="th-sm">Station
+                                        <th class="th-sm">{{ __('Station') }}
                                         </th>
-                                        <th class="th-sm">Status
+                                        <th class="th-sm">{{ __('Status') }}
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
                                       </tr>
                                     </thead>
@@ -254,14 +254,14 @@
                                             @endif
                                         </td>
                                         <td>
-                                            <strong>In: </strong> {{$ticket->booking->in_date}} {{$ticket->booking->in_time}} <br>
-                                            <strong>Estimate: </strong> {{$ticket->booking->estimated_out_date}} {{$ticket->booking->estimated_out_time}} <br>
-                                            <strong>Completed: </strong> {{$ticket->booking->out_date}} {{$ticket->booking->out_time}} <br>
-                                            <strong>Out: </strong> {{$ticket->booking ? $ticket->booking->workshop_out_date : ""}} {{$ticket->booking ? $ticket->booking->workshop_out_time : ""}} <br>
+                                            <strong>{{ __('In:') }} </strong> {{$ticket->booking->in_date}} {{$ticket->booking->in_time}} <br>
+                                            <strong>{{ __('Estimate:') }} </strong> {{$ticket->booking->estimated_out_date}} {{$ticket->booking->estimated_out_time}} <br>
+                                            <strong>{{ __('Completed:') }} </strong> {{$ticket->booking->out_date}} {{$ticket->booking->out_time}} <br>
+                                            <strong>{{ __('Out:') }} </strong> {{$ticket->booking ? $ticket->booking->workshop_out_date : ""}} {{$ticket->booking ? $ticket->booking->workshop_out_time : ""}} <br>
                                         </td>
                                         <td>
-                                            <strong>Job Type: </strong> {{$ticket->service_type ? $ticket->service_type->name : ""}} <br>
-                                            <small><strong>Description: </strong>{{Str::limit($ticket->booking ? $ticket->booking->description : "",100,'...')}}</small>
+                                            <strong>{{ __('Job Type:') }} </strong> {{$ticket->service_type ? $ticket->service_type->name : ""}} <br>
+                                            <small><strong>{{ __('Description:') }} </strong>{{Str::limit($ticket->booking ? $ticket->booking->description : "",100,'...')}}</small>
                                         </td>
                                         <td>{{ optional(\App\Models\Station::find($ticket->booking->station_id))->name ?? $ticket->booking->station }}</td>
                                         <td><span class="badge bg-{{$ticket->status == 1 ? "warning" : "success"}}">{{$ticket->status == 1 ? "Open" : "Closed"}}</span></td>
@@ -275,13 +275,13 @@
                                                   <li>
                                                         <a href="#"
                                                             onclick="openTicketShow('{{ route('tickets.show', $ticket->id) }}')">
-                                                            <i class="fa fa-eye color-default"></i>View
+                                                            <i class="fa fa-eye color-default"></i>{{ __('View') }}
                                                         </a>
                                                     </li>
                                                     {{-- <li><a href="{{route('tickets.preview',$ticket->id)}}"   ><i class="fas fa-file-invoice color-primary"></i> Preview</a></li> --}}
-                                                    <li><a href="{{route('tickets.jobcard',$ticket->id)}}"   ><i class="fas fa-file color-warning"></i> Preview</a></li>
+                                                    <li><a href="{{route('tickets.jobcard',$ticket->id)}}"   ><i class="fas fa-file color-warning"></i> {{ __('Preview') }}</a></li>
                                                     @if ($ticket->status == 1)
-                                                        <li><a href="#"  wire:click="showTicket({{$ticket->id}})"><i class="fa fa-window-close color-success"></i> Close Ticket</a></li>
+                                                        <li><a href="#"  wire:click="showTicket({{$ticket->id}})"><i class="fa fa-window-close color-success"></i> {{ __('Close Ticket') }}</a></li>
                                                     @endif
                                                     {{-- <li><a href="{{route('tickets.edit', $ticket->id)}}"><i class="fa fa-edit color-success"></i> Edit</a></li> --}}
                                                     {{-- <li><a href="#" data-toggle="modal" data-target="#ticketDeleteModal{{$ticket->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li> --}}
@@ -295,7 +295,7 @@
                                       <tr>
                                         <td colspan="13">
                                             <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                No Tickets Found ....
+                                                {{ __('No Tickets Found ....') }}
                                             </div>
                                            
                                         </td>
@@ -331,7 +331,7 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-window-close"></i> Close Ticket(s)<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-window-close"></i> {{ __('Close Ticket(s)') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="authorizeSelectedRows()" >
                     <div class="modal-body">
@@ -340,40 +340,40 @@
                             Close one at a time to pick items by hand.
                         </small>
                         <div class="form-group">
-                            <label for="name">Decision<span class="required" style="color: red">*</span></label>
+                            <label for="name">{{ __('Decision') }}<span class="required" style="color: red">*</span></label>
                             <select class="form-control" wire:model.debounce.300ms="status" required>
-                                <option value="">Select Decision</option>
-                                <option value="0">Close</option>
-                                <option value="1">Open</option>
+                                <option value="">{{ __('Select Decision') }}</option>
+                                <option value="0">{{ __('Close') }}</option>
+                                <option value="1">{{ __('Open') }}</option>
                             </select>
                             @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="reason">Out of workshop date<span class="required" style="color: red">*</span></label>
-                                    <input type="date" wire:model.debounce.300="out_of_workshop_date" class="form-control" placeholder="Date equipment was out of workshop" required>
+                                    <label for="reason">{{ __('Out of workshop date') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="date" wire:model.debounce.300="out_of_workshop_date" class="form-control" placeholder="{{ __('Date equipment was out of workshop') }}" required>
                                     @error('out_of_workshop_date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-6">
                                  <div class="form-group">
-                                    <label for="reason">Out of workshop time<span class="required" style="color: red">*</span></label>
-                                    <input type="time" wire:model.debounce.300="out_of_workshop_time" class="form-control" placeholder="Time equipment was out of workshop" required>
+                                    <label for="reason">{{ __('Out of workshop time') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="time" wire:model.debounce.300="out_of_workshop_time" class="form-control" placeholder="{{ __('Time equipment was out of workshop') }}" required>
                                     @error('out_of_workshop_time') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="reason">Comments</label>
+                            <label for="reason">{{ __('Comments') }}</label>
                            <textarea wire:model.debounce.300="comments" class="form-control" cols="30" rows="5"></textarea>
                             @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>
@@ -387,7 +387,7 @@
                 <div class="modal-content">
                     <div class="modal-header">
                         @if ($ticket)
-                             <h4 class="modal-title" id="modal4Label"><i class="fas fa-window-close"></i> Close Ticket {{ $ticket ? $ticket->ticket_number : "" }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                             <h4 class="modal-title" id="modal4Label"><i class="fas fa-window-close"></i> {{ __('Close Ticket') }} {{ $ticket ? $ticket->ticket_number : "" }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                             <p> Assigned to | @foreach ($ticket->employees as $employee)
                                 {{ $employee->name }} {{ $employee->surname }} @if ( !$loop->last)
                                    ,
@@ -399,32 +399,32 @@
                     <form wire:submit.prevent="closeTicket()" >
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="name">Decision<span class="required" style="color: red">*</span></label>
+                            <label for="name">{{ __('Decision') }}<span class="required" style="color: red">*</span></label>
                             <select class="form-control" wire:model.debounce.300ms="status" required>
-                                <option value="">Select Decision</option>
-                                <option value="0">Close</option>
-                                <option value="1">Open</option>
+                                <option value="">{{ __('Select Decision') }}</option>
+                                <option value="0">{{ __('Close') }}</option>
+                                <option value="1">{{ __('Open') }}</option>
                             </select>
                             @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="reason">Out of workshop date<span class="required" style="color: red">*</span></label>
-                                    <input type="date" wire:model.debounce.300="out_of_workshop_date" class="form-control" placeholder="Date equipment was out of workshop" required>
+                                    <label for="reason">{{ __('Out of workshop date') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="date" wire:model.debounce.300="out_of_workshop_date" class="form-control" placeholder="{{ __('Date equipment was out of workshop') }}" required>
                                     @error('out_of_workshop_date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-6">
                                  <div class="form-group">
-                                    <label for="reason">Out of workshop time<span class="required" style="color: red">*</span></label>
-                                    <input type="time" wire:model.debounce.300="out_of_workshop_time" class="form-control" placeholder="Time equipment was out of workshop" required>
+                                    <label for="reason">{{ __('Out of workshop time') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="time" wire:model.debounce.300="out_of_workshop_time" class="form-control" placeholder="{{ __('Time equipment was out of workshop') }}" required>
                                     @error('out_of_workshop_time') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="reason">Comments</label>
+                            <label for="reason">{{ __('Comments') }}</label>
                            <textarea wire:model.debounce.300="comments" class="form-control" cols="30" rows="5"></textarea>
                             @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
@@ -432,7 +432,7 @@
                         {{-- Maintenance Planner: tick what this job card covered (MaintenanceCompletionService) --}}
                         @if ((string) $status === '0' && $closeSchedules->count())
                             <div class="form-group" style="border-top:1px solid #eee; padding-top:10px">
-                                <label><i class="fa fa-calendar-check-o"></i> Maintenance Planner items done on this job card</label>
+                                <label><i class="fa fa-calendar-check-o"></i> {{ __('Maintenance Planner items done on this job card') }}</label>
                                 <small class="text-muted" style="display:block; margin-bottom:6px">
                                     Ticked items are marked done on the close date with this job card's hours / odometer
                                     (or the unit's current reading). Items covered by this job type are ticked for you.
@@ -445,7 +445,7 @@
                                                 <td style="width:30px"><input type="checkbox" id="close-sched-{{ $sched->id }}" wire:model.defer="done_schedule_ids" value="{{ $sched->id }}"></td>
                                                 <td>
                                                     <label for="close-sched-{{ $sched->id }}" style="font-weight:normal; margin:0">{{ $sched->scheduleFor() }}</label>
-                                                    @if (in_array($sched->id, $matchedScheduleIds)) <span class="badge bg-info" title="Covered by this job card's job type">Job type</span> @endif
+                                                    @if (in_array($sched->id, $matchedScheduleIds)) <span class="badge bg-info" title="Covered by this job card's job type">{{ __('Job type') }}</span> @endif
                                                 </td>
                                                 <td style="white-space:nowrap">
                                                     <span class="badge bg-{{ ['overdue' => 'danger', 'due_soon' => 'warning', 'ok' => 'success'][$st] ?? 'secondary' }}">{{ \App\Models\InspectionSchedule::STATUS_LABELS[$st] ?? 'No Reading' }}</span>
@@ -460,8 +460,8 @@
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

@@ -94,7 +94,7 @@ class ChecklistController extends Controller
             }
         }
         $checklist->delete();
-        Session::flash('success','Inspection Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Inspection Deleted Successfully!!'));
         return redirect()->back();
     }
 }

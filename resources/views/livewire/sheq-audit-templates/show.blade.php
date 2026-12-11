@@ -11,12 +11,12 @@
                             </div>
                             <div class="panel-title">
                                 <h4>{{$sheq_audit_template->name}} <small>{{$sheq_audit_template->standard}}</small>
-                                    <span class="label label-primary">Total Possible Marks: {{$sheq_audit_template->possibleTotal()}}</span>
+                                    <span class="label label-primary">{{ __('Total Possible Marks:') }} {{$sheq_audit_template->possibleTotal()}}</span>
                                 </h4>
                                 @if ($read_only)
-                                    <span class="label label-default"><i class="fa fa-eye"></i> View only</span>
+                                    <span class="label label-default"><i class="fa fa-eye"></i> {{ __('View only') }}</span>
                                 @else
-                                    <a href="" data-toggle="modal" data-target="#sectionModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Section</a>
+                                    <a href="" data-toggle="modal" data-target="#sectionModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Section') }}</a>
                                 @endif
                             </div>
                         </div>
@@ -26,10 +26,10 @@
                                 <div class="panel panel-default" style="margin-bottom:15px">
                                     <div class="panel-heading">
                                         <strong>{{$section->code}} {{$section->title}}</strong>
-                                        <span class="label label-default">Possible: {{$section->possibleTotal()}}</span>
+                                        <span class="label label-default">{{ __('Possible:') }} {{$section->possibleTotal()}}</span>
                                         @unless ($read_only)
                                         <span class="pull-right">
-                                            <a href="#" wire:click.prevent="addItem({{$section->id}})" class="btn btn-xs btn-default"><i class="fa fa-plus"></i> Requirement</a>
+                                            <a href="#" wire:click.prevent="addItem({{$section->id}})" class="btn btn-xs btn-default"><i class="fa fa-plus"></i> {{ __('Requirement') }}</a>
                                             <a href="#" wire:click.prevent="editSection({{$section->id}})" class="btn btn-xs btn-default"><i class="fa fa-edit color-success"></i></a>
                                             <a href="#" wire:click.prevent="deleteSection({{$section->id}})" class="btn btn-xs btn-default"><i class="fa fa-trash color-danger"></i></a>
                                         </span>
@@ -39,12 +39,12 @@
                                         <table class="table table-striped table-bordered table-sm" width="100%">
                                             <thead>
                                                 <tr>
-                                                    <th style="width:8%">Ref</th>
-                                                    <th>Requirement</th>
-                                                    <th style="width:25%">Guidance / What to check</th>
-                                                    <th style="width:8%">Possible Mark</th>
+                                                    <th style="width:8%">{{ __('Ref') }}</th>
+                                                    <th>{{ __('Requirement') }}</th>
+                                                    <th style="width:25%">{{ __('Guidance / What to check') }}</th>
+                                                    <th style="width:8%">{{ __('Possible Mark') }}</th>
                                                     @unless ($read_only)
-                                                    <th style="width:10%">Action</th>
+                                                    <th style="width:10%">{{ __('Action') }}</th>
                                                     @endunless
                                                 </tr>
                                             </thead>
@@ -63,7 +63,7 @@
                                                         @endunless
                                                     </tr>
                                                 @empty
-                                                    <tr><td colspan="{{ $read_only ? 4 : 5 }}"><center>No requirements in this section yet.</center></td></tr>
+                                                    <tr><td colspan="{{ $read_only ? 4 : 5 }}"><center>{{ __('No requirements in this section yet.') }}</center></td></tr>
                                                 @endforelse
                                             </tbody>
                                         </table>
@@ -91,13 +91,13 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                <center> <strong>Are you sure you want to delete this Section and all its requirements?</strong> </center>
+                <center> <strong>{{ __('Are you sure you want to delete this Section and all its requirements?') }}</strong> </center>
                 </div>
                 <form wire:submit.prevent="destroySection()" >
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>Delete</button>
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>{{ __('Delete') }}</button>
                     </div>
                 </div>
             </form>
@@ -109,13 +109,13 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                <center> <strong>Are you sure you want to delete this Requirement?</strong> </center>
+                <center> <strong>{{ __('Are you sure you want to delete this Requirement?') }}</strong> </center>
                 </div>
                 <form wire:submit.prevent="destroyItem()" >
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>Delete</button>
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>{{ __('Delete') }}</button>
                     </div>
                 </div>
             </form>
@@ -127,7 +127,7 @@
         <div class="modal-dialog mw-100 w-50" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><i class="fas fa-plus"></i> Add Section <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title"><i class="fas fa-plus"></i> {{ __('Add Section') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="storeSection()" >
                 <div class="modal-body">
@@ -135,8 +135,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                 </div>
             </form>
@@ -148,7 +148,7 @@
         <div class="modal-dialog mw-100 w-50" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><i class="fas fa-edit"></i> Edit Section <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title"><i class="fas fa-edit"></i> {{ __('Edit Section') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="updateSection()" >
                 <div class="modal-body">
@@ -156,8 +156,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                 </div>
             </form>
@@ -169,7 +169,7 @@
         <div class="modal-dialog mw-100 w-50" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><i class="fas fa-plus"></i> Add Requirement <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title"><i class="fas fa-plus"></i> {{ __('Add Requirement') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="storeItem()" >
                 <div class="modal-body">
@@ -177,8 +177,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                 </div>
             </form>
@@ -190,7 +190,7 @@
         <div class="modal-dialog mw-100 w-50" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><i class="fas fa-edit"></i> Edit Requirement <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title"><i class="fas fa-edit"></i> {{ __('Edit Requirement') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="updateItem()" >
                 <div class="modal-body">
@@ -198,8 +198,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                 </div>
             </form>

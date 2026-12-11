@@ -54,7 +54,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Rate Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Rate Created Successfully!!")
         ]);
     }
 
@@ -82,7 +82,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Rate Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Rate Updated Successfully!!")
         ]);
     }
 

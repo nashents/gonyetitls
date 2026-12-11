@@ -82,7 +82,7 @@ class VehicleTypeController extends Controller
     public function destroy(VehicleType $vehicleType)
     {
         $vehicleType->delete();
-        Session::flash('success','Vehicle Type Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Vehicle Type Deleted Successfully!!'));
         return redirect()->back();
     }
 }

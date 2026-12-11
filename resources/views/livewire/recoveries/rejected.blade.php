@@ -16,31 +16,31 @@
                                 <thead>
                                   <tr>
 
-                                    <th class="th-sm">Recovery#
+                                    <th class="th-sm">{{ __('Recovery#') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Driver
+                                    <th class="th-sm">{{ __('Driver') }}
                                     </th>
-                                    <th class="th-sm">Trip
+                                    <th class="th-sm">{{ __('Trip') }}
                                     </th>
-                                    <th class="th-sm">Location
+                                    <th class="th-sm">{{ __('Location') }}
                                     </th>
-                                    <th class="th-sm">Deduction
+                                    <th class="th-sm">{{ __('Deduction') }}
                                     </th>
-                                    <th class="th-sm">Currency
+                                    <th class="th-sm">{{ __('Currency') }}
                                     </th>
-                                    <th class="th-sm">Amount
+                                    <th class="th-sm">{{ __('Amount') }}
                                     </th>
-                                    <th class="th-sm">Balance
+                                    <th class="th-sm">{{ __('Balance') }}
                                     </th>
-                                    <th class="th-sm">Payment
+                                    <th class="th-sm">{{ __('Payment') }}
                                     </th>
-                                    <th class="th-sm">Progress
+                                    <th class="th-sm">{{ __('Progress') }}
                                     </th>
-                                    <th class="th-sm">Authorization
+                                    <th class="th-sm">{{ __('Authorization') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -51,7 +51,7 @@
                                     <td>{{$recovery->recovery_number}}</td>
                                     <td>{{$recovery->date}}</td>
                                     <td>{{$recovery->driver ? $recovery->driver->driver_number : ""}} {{$recovery->driver ? $recovery->driver->employee->name : ""}} {{$recovery->driver ? $recovery->driver->employee->surname : ""}}</td>
-                                    <td>{{$recovery->trip ? $recovery->trip->trip_number : ""}} <strong>From:</strong> {{$recovery->trip->loading_point ? $recovery->trip->loading_point->name : "undefined"}} <strong>To:</strong> {{$recovery->trip->offloading_point ? $recovery->trip->offloading_point->name : ""}}</td>
+                                    <td>{{$recovery->trip ? $recovery->trip->trip_number : ""}} <strong>{{ __('From:') }}</strong> {{$recovery->trip->loading_point ? $recovery->trip->loading_point->name : "undefined"}} <strong>{{ __('To:') }}</strong> {{$recovery->trip->offloading_point ? $recovery->trip->offloading_point->name : ""}}</td>
                                     <td>
                                         @if ($recovery->destination)
                                             {{$recovery->destination->country ? $recovery->destination->country->name : ""}} {{$recovery->destination ? $recovery->destination->city : ""}}        
@@ -79,7 +79,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{ route('recoveries.show', $recovery->id) }}"  ><i class="fa fa-eye color-default"></i> View</a></li>
+                                                <li><a href="{{ route('recoveries.show', $recovery->id) }}"  ><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                 
                                             </ul>
                                         </div>
@@ -90,7 +90,7 @@
                                   <tr>
                                     <td colspan="11">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Recoveries Found ....
+                                            {{ __('No Recoveries Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -124,29 +124,29 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> Authorize Recovery<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> {{ __('Authorize Recovery') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Authorize</label>
+                        <label for="name">{{ __('Authorize') }}</label>
                     <select class="form-control" wire:model.debounce.300ms="authorize" required>
-                        <option value="">Select Decision</option>
-                        <option value="approved">Approve</option>
-                        <option value="rejected">Reject</option>
+                        <option value="">{{ __('Select Decision') }}</option>
+                        <option value="approved">{{ __('Approve') }}</option>
+                        <option value="rejected">{{ __('Reject') }}</option>
                     </select>
                         @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="reason">Comments</label>
+                        <label for="reason">{{ __('Comments') }}</label>
                        <textarea wire:model.debounce.300="comments" class="form-control" cols="30" rows="5"></textarea>
                         @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

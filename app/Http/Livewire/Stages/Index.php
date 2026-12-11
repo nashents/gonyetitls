@@ -65,7 +65,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Recruitment Stage Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Recruitment Stage Created Successfully!!")
         ]);
 
    
@@ -100,7 +100,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Stage Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Stage Updated Successfully!!")
             ]);
             // return redirect()->route('stages.index');
        
@@ -124,7 +124,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Recruitment Stage Deleted Successfully!!"
+                'message'=>\App\Support\Localization::msg("Recruitment Stage Deleted Successfully!!")
             ]);
     }
 

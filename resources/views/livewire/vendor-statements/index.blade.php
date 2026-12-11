@@ -24,10 +24,10 @@
                                         <div class="row">
                                             <div class="col-lg-2">
                                                 <div class="input-group">
-                                                    <span class="input-group-addon">Statement For</span>
+                                                    <span class="input-group-addon">{{ __('Statement For') }}</span>
                                                     <select wire:model="party" class="form-control">
-                                                        <option value="vendor">Vendor</option>
-                                                        <option value="transporter">Transporter</option>
+                                                        <option value="vendor">{{ __('Vendor') }}</option>
+                                                        <option value="transporter">{{ __('Transporter') }}</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -35,17 +35,17 @@
                                             <div class="col-lg-3">
                                                 <div class="input-group">
                                                     @if ($party === 'transporter')
-                                                        <span class="input-group-addon">Transporters</span>
+                                                        <span class="input-group-addon">{{ __('Transporters') }}</span>
                                                         <select wire:model="selectedVendor" class="form-control" wire:key="party-transporter">
-                                                            <option value="">Select Transporter</option>
+                                                            <option value="">{{ __('Select Transporter') }}</option>
                                                             @foreach ($transporters as $t)
                                                                 <option value="{{ $t->id }}">{{ $t->name }}{{ $t->transporter_number ? ' ('.$t->transporter_number.')' : '' }}</option>
                                                             @endforeach
                                                         </select>
                                                     @else
-                                                        <span class="input-group-addon">Vendors</span>
+                                                        <span class="input-group-addon">{{ __('Vendors') }}</span>
                                                         <select wire:model="selectedVendor" class="form-control" wire:key="party-vendor">
-                                                            <option value="">Select Vendor</option>
+                                                            <option value="">{{ __('Select Vendor') }}</option>
                                                             @foreach ($vendors as $v)
                                                                 <option value="{{ $v->id }}">{{ $v->name }}</option>
                                                             @endforeach
@@ -56,13 +56,13 @@
 
                                             <div class="col-lg-3">
                                                 <div class="input-group">
-                                                    <span class="input-group-addon">Type</span>
+                                                    <span class="input-group-addon">{{ __('Type') }}</span>
                                                     <select wire:model="selectedType" class="form-control">
-                                                        <option value="">Select Type</option>
-                                                        <option value="Outstanding Bills">Outstanding Bills</option>
-                                                        <option value="Account Activity">Account Activity</option>
+                                                        <option value="">{{ __('Select Type') }}</option>
+                                                        <option value="Outstanding Bills">{{ __('Outstanding Bills') }}</option>
+                                                        <option value="Account Activity">{{ __('Account Activity') }}</option>
                                                         @if ($party === 'transporter')
-                                                            <option value="Trip Settlement">Trip Settlement (freight, recoverables, due)</option>
+                                                            <option value="Trip Settlement">{{ __('Trip Settlement (freight, recoverables, due)') }}</option>
                                                         @endif
                                                     </select>
                                                 </div>
@@ -71,13 +71,13 @@
                                             @if (in_array($selectedType, ['Account Activity', 'Trip Settlement']))
                                                 <div class="col-lg-2">
                                                     <div class="input-group">
-                                                        <span class="input-group-addon">From</span>
+                                                        <span class="input-group-addon">{{ __('From') }}</span>
                                                         <input type="date" wire:model="from" class="form-control">
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-2">
                                                     <div class="input-group" style="margin-left:15px;">
-                                                        <span class="input-group-addon">To</span>
+                                                        <span class="input-group-addon">{{ __('To') }}</span>
                                                         <input type="date" wire:model="to" class="form-control">
                                                     </div>
                                                 </div>
@@ -96,12 +96,12 @@
                                                             @if ($selectedVendor && $selectedType === 'Outstanding Bills')
                                                                 <a href="{{ route('vendor_statements.preview.outstanding', ['selectedVendor' => $selectedVendor, 'selectedType' => $selectedType, 'party' => $party]) }}"
                                                                    class="btn btn-default border-primary btn-wide btn-rounded">
-                                                                    <i class="fas fa-file-invoice"></i> Preview
+                                                                    <i class="fas fa-file-invoice"></i> {{ __('Preview') }}
                                                                 </a>
                                                             @elseif ($selectedVendor && in_array($selectedType, ['Account Activity', 'Trip Settlement']) && $from && $to)
                                                                 <a href="{{ route('vendor_statements.preview.account', ['selectedVendor' => $selectedVendor, 'selectedType' => $selectedType, 'from' => $from, 'to' => $to, 'party' => $party]) }}"
                                                                    class="btn btn-default border-primary btn-wide btn-rounded">
-                                                                    <i class="fas fa-file-invoice"></i> Preview
+                                                                    <i class="fas fa-file-invoice"></i> {{ __('Preview') }}
                                                                 </a>
                                                             @endif
                                                         </div>
@@ -134,19 +134,19 @@
 
                                 <table class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <caption>
-                                        Outstanding Bills for {{ $vendor?->name }}
+                                        {{ __('Outstanding Bills for') }} {{ $vendor?->name }}
                                     </caption>
                                     <thead>
                                         <tr>
-                                            <th>Bill#</th>
+                                            <th>{{ __('Bill#') }}</th>
                                             <th>{{ $party === 'transporter' ? 'Transporter' : 'Vendor' }}</th>
-                                            <th>Bill Date</th>
-                                            <th>Due Date</th>
-                                            <th>Currency</th>
-                                            <th>Bill Total</th>
-                                            <th>Amount Paid</th>
-                                            <th>Amount Due</th>
-                                            <th>Status</th>
+                                            <th>{{ __('Bill Date') }}</th>
+                                            <th>{{ __('Due Date') }}</th>
+                                            <th>{{ __('Currency') }}</th>
+                                            <th>{{ __('Bill Total') }}</th>
+                                            <th>{{ __('Amount Paid') }}</th>
+                                            <th>{{ __('Amount Due') }}</th>
+                                            <th>{{ __('Status') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -186,15 +186,15 @@
                                     @php $currency = $data['currency']; @endphp
                                     <table class="table table-striped table-bordered table-sm table-responsive" id="billsTable-{{ $currencyId }}" cellspacing="0" width="100%">
                                         <caption>
-                                            Account Activity for {{ $vendor?->name }} &mdash; {{ $currency?->fullname }} ({{ $currency?->name }})
+                                            {{ __('Account Activity for') }} {{ $vendor?->name }} &mdash; {{ $currency?->fullname }} ({{ $currency?->name }})
                                         </caption>
                                         <thead>
                                             <tr>
-                                                <th>Date</th>
-                                                <th>Item</th>
-                                                <th>Currency</th>
-                                                <th>Amount</th>
-                                                <th>Balance</th>
+                                                <th>{{ __('Date') }}</th>
+                                                <th>{{ __('Item') }}</th>
+                                                <th>{{ __('Currency') }}</th>
+                                                <th>{{ __('Amount') }}</th>
+                                                <th>{{ __('Balance') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -202,7 +202,7 @@
                                             @if ($data['opening_balance'] !== null)
                                                 <tr>
                                                     <td colspan="2"><strong>{{ \Carbon\Carbon::parse($from)->format('F j, Y') }}</strong></td>
-                                                    <td colspan="2"><strong>Opening Balance {{ $currency?->name }}</strong></td>
+                                                    <td colspan="2"><strong>{{ __('Opening Balance') }} {{ $currency?->name }}</strong></td>
                                                     <td><strong>{{ $currency?->symbol }}{{ number_format($data['opening_balance'], 2) }}</strong></td>
                                                 </tr>
                                             @endif
@@ -226,24 +226,24 @@
                                                         @elseif ($debit_note)
                                                             Debit Note# {{ $result->number }}
                                                             @if ($debit_note->bill)
-                                                                for <a href="{{ route('bills.show', $debit_note->bill->id) }}" target="_blank" style="color:blue">Bill# {{ $debit_note->bill->bill_number }}</a>
+                                                                for <a href="{{ route('bills.show', $debit_note->bill->id) }}" target="_blank" style="color:blue">{{ __('Bill#') }} {{ $debit_note->bill->bill_number }}</a>
                                                             @endif
                                                         @elseif ($bill)
                                                             <a href="{{ route('bills.show', $bill->id) }}" target="_blank" style="color:blue">
-                                                                Bill# {{ $result->number }}
+                                                                {{ __('Bill#') }} {{ $result->number }}
                                                             </a><br>
-                                                            Due {{ $bill->due_date }}
+                                                            {{ __('Due') }} {{ $bill->due_date }}
                                                         @elseif ($payment)
                                                             <a href="{{ route('payments.show', $payment->id) }}" target="_blank" style="color:blue">
                                                                 {{ $result->number }}
-                                                            </a> Payment made for
+                                                            </a> {{ __('Payment made for') }}
                                                             @if ($payment->bill)
                                                                 <a href="{{ route('bills.show', $payment->bill->id) }}" target="_blank" style="color:blue">
-                                                                    Bill# {{ $payment->bill->bill_number }}
+                                                                    {{ __('Bill#') }} {{ $payment->bill->bill_number }}
                                                                 </a>
                                                             @elseif ($payment->bill_payment?->bill)
                                                                 <a href="{{ route('bills.show', $payment->bill_payment->bill->id) }}" target="_blank" style="color:blue">
-                                                                    Bill# {{ $payment->bill_payment->bill->bill_number }}
+                                                                    {{ __('Bill#') }} {{ $payment->bill_payment->bill->bill_number }}
                                                                 </a>
                                                             @endif
                                                         @endif
@@ -254,7 +254,7 @@
                                                 </tr>
                                             @empty
                                                 <tr>
-                                                    <td colspan="5" class="text-center">No transactions found.</td>
+                                                    <td colspan="5" class="text-center">{{ __('No transactions found.') }}</td>
                                                 </tr>
                                             @endforelse
 
@@ -262,7 +262,7 @@
                                             @if ($data['closing_balance'] !== null)
                                                 <tr>
                                                     <td colspan="2"><strong>{{ \Carbon\Carbon::parse($to)->format('F j, Y') }}</strong></td>
-                                                    <td colspan="2"><strong>Closing Balance {{ $currency?->name }}</strong></td>
+                                                    <td colspan="2"><strong>{{ __('Closing Balance') }} {{ $currency?->name }}</strong></td>
                                                     <td><strong>{{ $currency?->symbol }}{{ number_format($data['closing_balance'], 2) }}</strong></td>
                                                 </tr>
                                             @endif

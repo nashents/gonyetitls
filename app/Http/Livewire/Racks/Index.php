@@ -61,7 +61,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Rack Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Rack Created Successfully!!")
         ]);
 
     }
@@ -69,7 +69,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating rack!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating rack!!")
         ]);
          }
     }
@@ -100,7 +100,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Rack Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Rack Updated Successfully!!")
             ]);
           
         }
@@ -108,7 +108,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while updating rack!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while updating rack!!")
         ]);
     }
 

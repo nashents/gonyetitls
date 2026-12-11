@@ -138,13 +138,13 @@ class Leaves extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Application Submitted Successfully!!"
+                'message'=>\App\Support\Localization::msg("Application Submitted Successfully!!")
             ]);
         }else {
             $this->dispatchBrowserEvent('hide-leaveModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"No department assigned. Failed to create Application!!"
+                'message'=>\App\Support\Localization::msg("No department assigned. Failed to create Application!!")
             ]);
         }
 //         }
@@ -199,7 +199,7 @@ class Leaves extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Application Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Application Updated Successfully!!")
                 ]);
             }
         }

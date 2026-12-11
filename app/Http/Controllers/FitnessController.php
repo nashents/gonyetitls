@@ -82,7 +82,7 @@ class FitnessController extends Controller
     public function destroy(Fitness $fitness)
     {
         $fitness->delete();
-        Session::flash('success','Reminder Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Reminder Deleted Successfully!!'));
         return redirect()->back();
     }
 }

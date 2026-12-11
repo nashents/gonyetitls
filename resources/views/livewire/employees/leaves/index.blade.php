@@ -18,10 +18,10 @@
                                 <div class="panel-title">
 
                                     {{-- @if (Auth::user()->is_admin()) --}}
-                                        <a href="#" data-toggle="modal" data-target="#enforceLeaveTypeDefaultsModal" class="btn btn-default border-danger btn-rounded btn-wide"><i class="fa fa-refresh"></i>Enforce Leave Type Defaults</a>
+                                        <a href="#" data-toggle="modal" data-target="#enforceLeaveTypeDefaultsModal" class="btn btn-default border-danger btn-rounded btn-wide"><i class="fa fa-refresh"></i>{{ __('Enforce Leave Type Defaults') }}</a>
                                     {{-- @endif --}}
-                                    <a href="#" data-toggle="modal" data-target="#leaveDiagnosticsModal" class="btn btn-default border-warning btn-rounded btn-wide"><i class="fa fa-stethoscope"></i>Leave Setup Check</a>
-                                    <a href="" data-toggle="modal" data-target="#leavesImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>Import</a>
+                                    <a href="#" data-toggle="modal" data-target="#leaveDiagnosticsModal" class="btn btn-default border-warning btn-rounded btn-wide"><i class="fa fa-stethoscope"></i>{{ __('Leave Setup Check') }}</a>
+                                    <a href="" data-toggle="modal" data-target="#leavesImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>{{ __('Import') }}</a>
                                     <a href="#" wire:click="exportEmployeesLeaveExcel()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                     <a href="#" wire:click="exportEmployeesLeaveCSV()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                     <a href="#" wire:click="exportEmployeesLeavePDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
@@ -32,22 +32,22 @@
                                 @include('includes.staff-filters', ['staffType' => true])
                                 <div class="col-md-3" style="float: right; padding-right:0px">
                                     <div class="form-group">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search employees...">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search employees...') }}">
                                     </div>
                                 </div>
                                 <table  class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
-                                        <th class="th-sm">Employee
+                                        <th class="th-sm">{{ __('Employee') }}
                                         </th>
-                                        <th class="th-sm">Leave Taken
+                                        <th class="th-sm">{{ __('Leave Taken') }}
                                         </th>
-                                        <th class="th-sm">Leave Day(s)
+                                        <th class="th-sm">{{ __('Leave Day(s)') }}
                                         </th>
-                                        <th class="th-sm">Accrual Rate
+                                        <th class="th-sm">{{ __('Accrual Rate') }}
                                         </th>
-                                        <th class="th-sm">Maximum Leave Days
+                                        <th class="th-sm">{{ __('Maximum Leave Days') }}
                                         </th>   
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
                                       </tr>
                                     </thead>
@@ -59,8 +59,8 @@
                                             <td>
                                                 <strong>{{ucfirst($employee->name)}} {{ucfirst($employee->surname)}}</strong> <br>
                                                 <small class="text-muted">
-                                                    <strong>Emp#:</strong> {{ucfirst($employee->employee_number)}} <br>
-                                                    <strong>Post: </strong>{{ucfirst($employee->post)}}
+                                                    <strong>{{ __('Emp#:') }}</strong> {{ucfirst($employee->employee_number)}} <br>
+                                                    <strong>{{ __('Post:') }} </strong>{{ucfirst($employee->post)}}
                                                 </small>
                                             </td>
                                             @php
@@ -101,7 +101,7 @@
                                                         <span class="caret"></span>
                                                     </button>
                                                     <ul class="dropdown-menu">
-                                                        <li><a href="#" wire:click.prevent="showLeave({{$employee->id}})"><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                                        <li><a href="#" wire:click.prevent="showLeave({{$employee->id}})"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
                                                     </ul>
                                                 </div>
                                         </td>
@@ -111,7 +111,7 @@
                                           <tr>
                                             <td colspan="7">
                                                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                    No Employees Found ....
+                                                    {{ __('No Employees Found ....') }}
                                                 </div>
                                                
                                             </td>
@@ -149,22 +149,22 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>Import Employee Leave Days <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>{{ __('Import Employee Leave Days') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form action="{{route('employees.leaves.import')}}" method="POST" enctype="multipart/form-data">
                         {{ csrf_field() }}
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="name">Upload Employee Leave Data Excel File</label>
+                            <label for="name">{{ __('Upload Employee Leave Data Excel File') }}</label>
                             @include('includes.import-template-link', ['url' => route('employees.leaves.import_template')])
-                            <input type="file" class="form-control" name="file" placeholder="Upload Employee File" >
+                            <input type="file" class="form-control" name="file" placeholder="{{ __('Upload Employee File') }}" >
                             @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; " class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Upload</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; " class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Upload') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>
@@ -179,7 +179,7 @@
 
                     <div class="modal-header">
                         <h4 class="modal-title" id="modal4Label">
-                            <i class="fas fa-edit"></i> Edit Leave Details
+                            <i class="fas fa-edit"></i> {{ __('Edit Leave Details') }}
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">×</span>
                             </button>
@@ -190,9 +190,9 @@
                         <div class="modal-body">
 
                             <div class="form-group">
-                                <label>Leave Type <span class="required" style="color:red">*</span></label>
+                                <label>{{ __('Leave Type') }} <span class="required" style="color:red">*</span></label>
                                 <select class="form-control" wire:model="leave_type_id" required>
-                                    <option value="">Select Leave Type</option>
+                                    <option value="">{{ __('Select Leave Type') }}</option>
                                     @foreach($leave_types as $leave_type)
                                         @if($leave_type->active)
                                             <option value="{{ $leave_type->id }}">
@@ -207,24 +207,24 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Accrual Rate <span class="required" style="color:red">*</span></label>
-                                        <input type="number" step="any" class="form-control" wire:model.defer="accrual_rate" placeholder="Enter leave accrual rate" required>
+                                        <label>{{ __('Accrual Rate') }} <span class="required" style="color:red">*</span></label>
+                                        <input type="number" step="any" class="form-control" wire:model.defer="accrual_rate" placeholder="{{ __('Enter leave accrual rate') }}" required>
                                         @error('accrual_rate') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
 
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Available Leave Days <span class="required" style="color:red">*</span></label>
-                                        <input type="number" step="any" class="form-control" wire:model.defer="leave_days" placeholder="Enter available leave days" required>
+                                        <label>{{ __('Available Leave Days') }} <span class="required" style="color:red">*</span></label>
+                                        <input type="number" step="any" class="form-control" wire:model.defer="leave_days" placeholder="{{ __('Enter available leave days') }}" required>
                                         @error('leave_days') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label>Maximum Leave Days <span class="required" style="color:red">*</span></label>
-                                <input type="number" step="any" class="form-control" wire:model.defer="maximum_leave_days" placeholder="Enter maximum leave days one can accrue" required>
+                                <label>{{ __('Maximum Leave Days') }} <span class="required" style="color:red">*</span></label>
+                                <input type="number" step="any" class="form-control" wire:model.defer="maximum_leave_days" placeholder="{{ __('Enter maximum leave days one can accrue') }}" required>
                                 @error('maximum_leave_days') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
 
@@ -233,11 +233,11 @@
                         <div class="modal-footer">
                             <div class="btn-group" role="group">
                                 <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                    <i class="fa fa-times"></i> Close
+                                    <i class="fa fa-times"></i> {{ __('Close') }}
                                 </button>
 
                                 <button type="submit" class="btn bg-success btn-wide btn-rounded">
-                                    <i class="fa fa-refresh"></i> Update
+                                    <i class="fa fa-refresh"></i> {{ __('Update') }}
                                 </button>
                             </div>
                         </div>
@@ -253,7 +253,7 @@
 
                     <div class="modal-header">
                         <h4 class="modal-title" id="enforceLeaveTypeDefaultsModalLabel">
-                            <i class="fa fa-refresh"></i> Enforce Leave Type Defaults
+                            <i class="fa fa-refresh"></i> {{ __('Enforce Leave Type Defaults') }}
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">×</span>
                             </button>
@@ -266,21 +266,21 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="enforce_staff_type">Apply To</label>
+                                    <label for="enforce_staff_type">{{ __('Apply To') }}</label>
                                     <select id="enforce_staff_type" class="form-control" wire:model="enforce_staff_type">
                                         @unless (auth()->user()->hrDriversOnly())
-                                        <option value="all">All Employees</option>
-                                        <option value="admin">Admin Employees</option>
+                                        <option value="all">{{ __('All Employees') }}</option>
+                                        <option value="admin">{{ __('Admin Employees') }}</option>
                                         @endunless
-                                        <option value="drivers">Drivers</option>
+                                        <option value="drivers">{{ __('Drivers') }}</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="enforce_branch_id">Branch</label>
+                                    <label for="enforce_branch_id">{{ __('Branch') }}</label>
                                     <select id="enforce_branch_id" class="form-control" wire:model="enforce_branch_id">
-                                        <option value="">All Branches</option>
+                                        <option value="">{{ __('All Branches') }}</option>
                                         @foreach ($this->staffFilterOptions['branches'] as $branch_option)
                                             <option value="{{ $branch_option->id }}">{{ $branch_option->name }}</option>
                                         @endforeach
@@ -291,9 +291,9 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="enforce_leave_type_id">Leave Type</label>
+                                    <label for="enforce_leave_type_id">{{ __('Leave Type') }}</label>
                                     <select id="enforce_leave_type_id" class="form-control" wire:model="enforce_leave_type_id">
-                                        <option value="">All Leave Types</option>
+                                        <option value="">{{ __('All Leave Types') }}</option>
                                         @foreach ($leave_types as $leave_type)
                                             <option value="{{ $leave_type->id }}">{{ $leave_type->name }}</option>
                                         @endforeach
@@ -304,43 +304,43 @@
 
                         <div class="checkbox">
                             <label>
-                                <input type="checkbox" wire:model="enforce_accrual_rate"> Accrual Rate
+                                <input type="checkbox" wire:model="enforce_accrual_rate"> {{ __('Accrual Rate') }}
                             </label>
                         </div>
                         <div class="checkbox">
                             <label>
-                                <input type="checkbox" wire:model="enforce_leave_days"> Entitlement (Available Leave Days)
+                                <input type="checkbox" wire:model="enforce_leave_days"> {{ __('Entitlement (Available Leave Days)') }}
                             </label>
                         </div>
                         <div class="checkbox">
                             <label>
-                                <input type="checkbox" wire:model="enforce_maximum_leave_days"> Maximum Leave Days
+                                <input type="checkbox" wire:model="enforce_maximum_leave_days"> {{ __('Maximum Leave Days') }}
                             </label>
                         </div>
 
                         @if (filled($enforce_leave_type_id))
                             <div wire:key="enforce-overrides">
                                 <hr>
-                                <p class="text-muted" style="margin-bottom:8px;">Optional: enter values to use instead of the leave type defaults (e.g. 2.5 accrual for drivers). Leave blank to use the default.</p>
+                                <p class="text-muted" style="margin-bottom:8px;">{{ __('Optional: enter values to use instead of the leave type defaults (e.g. 2.5 accrual for drivers). Leave blank to use the default.') }}</p>
                                 <div class="row">
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label for="enforce_accrual_rate_value">Accrual Rate</label>
-                                            <input type="number" step="0.01" min="0" id="enforce_accrual_rate_value" class="form-control" wire:model.defer="enforce_accrual_rate_value" placeholder="Default">
+                                            <label for="enforce_accrual_rate_value">{{ __('Accrual Rate') }}</label>
+                                            <input type="number" step="0.01" min="0" id="enforce_accrual_rate_value" class="form-control" wire:model.defer="enforce_accrual_rate_value" placeholder="{{ __('Default') }}">
                                             @error('enforce_accrual_rate_value') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label for="enforce_leave_days_value">Entitlement</label>
-                                            <input type="number" step="0.01" min="0" id="enforce_leave_days_value" class="form-control" wire:model.defer="enforce_leave_days_value" placeholder="Default">
+                                            <label for="enforce_leave_days_value">{{ __('Entitlement') }}</label>
+                                            <input type="number" step="0.01" min="0" id="enforce_leave_days_value" class="form-control" wire:model.defer="enforce_leave_days_value" placeholder="{{ __('Default') }}">
                                             @error('enforce_leave_days_value') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label for="enforce_maximum_leave_days_value">Maximum Days</label>
-                                            <input type="number" step="0.01" min="0" id="enforce_maximum_leave_days_value" class="form-control" wire:model.defer="enforce_maximum_leave_days_value" placeholder="Default">
+                                            <label for="enforce_maximum_leave_days_value">{{ __('Maximum Days') }}</label>
+                                            <input type="number" step="0.01" min="0" id="enforce_maximum_leave_days_value" class="form-control" wire:model.defer="enforce_maximum_leave_days_value" placeholder="{{ __('Default') }}">
                                             @error('enforce_maximum_leave_days_value') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
@@ -352,11 +352,11 @@
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
                             <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
 
                             <button type="button" wire:click="enforceLeaveTypeDefaults()" onclick="return confirm('This will force update the selected field(s) on the chosen employees\' leave records, overwriting any manual adjustments. Continue?')" class="btn btn-default border-danger btn-wide btn-rounded">
-                                <i class="fa fa-refresh"></i> Enforce Selected
+                                <i class="fa fa-refresh"></i> {{ __('Enforce Selected') }}
                             </button>
                         </div>
                     </div>
@@ -371,7 +371,7 @@
 
                     <div class="modal-header">
                         <h4 class="modal-title" id="leaveDiagnosticsModalLabel">
-                            <i class="fa fa-stethoscope"></i> Leave Setup Check
+                            <i class="fa fa-stethoscope"></i> {{ __('Leave Setup Check') }}
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">×</span>
                             </button>
@@ -384,9 +384,9 @@
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="diag_leave_type_id">Leave Type<span class="required" style="color: red">*</span></label>
+                                    <label for="diag_leave_type_id">{{ __('Leave Type') }}<span class="required" style="color: red">*</span></label>
                                     <select id="diag_leave_type_id" class="form-control" wire:model="diag_leave_type_id">
-                                        <option value="">Select Leave Type</option>
+                                        <option value="">{{ __('Select Leave Type') }}</option>
                                         @foreach ($leave_types as $leave_type)
                                             <option value="{{ $leave_type->id }}">{{ $leave_type->name }}</option>
                                         @endforeach
@@ -396,21 +396,21 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="diag_staff_type">Employees</label>
+                                    <label for="diag_staff_type">{{ __('Employees') }}</label>
                                     <select id="diag_staff_type" class="form-control" wire:model="diag_staff_type">
                                         @unless (auth()->user()->hrDriversOnly())
-                                        <option value="all">All Employees</option>
-                                        <option value="admin">Admin Employees</option>
+                                        <option value="all">{{ __('All Employees') }}</option>
+                                        <option value="admin">{{ __('Admin Employees') }}</option>
                                         @endunless
-                                        <option value="drivers">Drivers</option>
+                                        <option value="drivers">{{ __('Drivers') }}</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="diag_branch_id">Branch</label>
+                                    <label for="diag_branch_id">{{ __('Branch') }}</label>
                                     <select id="diag_branch_id" class="form-control" wire:model="diag_branch_id">
-                                        <option value="">All Branches</option>
+                                        <option value="">{{ __('All Branches') }}</option>
                                         @foreach ($this->staffFilterOptions['branches'] as $branch_option)
                                             <option value="{{ $branch_option->id }}">{{ $branch_option->name }}</option>
                                         @endforeach
@@ -420,13 +420,13 @@
                             <div class="col-md-3">
                                 <label>&nbsp;</label>
                                 <div class="checkbox" style="margin-top:0;">
-                                    <label><input type="checkbox" wire:model="diag_zero_as_missing"> Treat 0 as not set</label>
+                                    <label><input type="checkbox" wire:model="diag_zero_as_missing"> {{ __('Treat 0 as not set') }}</label>
                                 </div>
                             </div>
                         </div>
 
                         <button type="button" wire:click="runLeaveDiagnostics()" class="btn btn-default border-primary btn-wide btn-rounded">
-                            <i class="fa fa-search"></i> Run Check
+                            <i class="fa fa-search"></i> {{ __('Run Check') }}
                         </button>
 
                         @if ($diag_ran)
@@ -434,18 +434,18 @@
                             <div wire:key="leave-diagnostics-results" style="margin-top:15px;">
                                 @if ($diagnosticResults->isEmpty())
                                     <div class="alert alert-success" style="margin-bottom:0;">
-                                        <i class="fa fa-check"></i> All matching employees have this leave type fully set up.
+                                        <i class="fa fa-check"></i> {{ __('All matching employees have this leave type fully set up.') }}
                                     </div>
                                 @else
-                                    <p><strong>{{ $diagnosticResults->count() }}</strong> employee(s) need attention.</p>
+                                    <p><strong>{{ $diagnosticResults->count() }}</strong> {{ __('employee(s) need attention.') }}</p>
                                     <div style="max-height:400px; overflow-y:auto;">
                                         <table class="table table-striped table-bordered table-sm" width="100%">
                                             <thead>
                                                 <tr>
-                                                    <th>Employee</th>
-                                                    <th>Emp#</th>
-                                                    <th>Branch</th>
-                                                    <th>Not Set</th>
+                                                    <th>{{ __('Employee') }}</th>
+                                                    <th>{{ __('Emp#') }}</th>
+                                                    <th>{{ __('Branch') }}</th>
+                                                    <th>{{ __('Not Set') }}</th>
                                                     <th></th>
                                                 </tr>
                                             </thead>
@@ -461,11 +461,11 @@
                                                                     <span class="label label-warning">{{ $field }}</span>
                                                                 @endforeach
                                                             @else
-                                                                <span class="label label-danger">No leave record</span>
+                                                                <span class="label label-danger">{{ __('No leave record') }}</span>
                                                             @endif
                                                         </td>
                                                         <td>
-                                                            <a href="#" wire:click.prevent="fixFromDiagnostics({{ $row['employee']->id }})" class="btn btn-xs btn-default border-success"><i class="fa fa-edit color-success"></i> Fix</a>
+                                                            <a href="#" wire:click.prevent="fixFromDiagnostics({{ $row['employee']->id }})" class="btn btn-xs btn-default border-success"><i class="fa fa-edit color-success"></i> {{ __('Fix') }}</a>
                                                         </td>
                                                     </tr>
                                                 @endforeach
@@ -479,7 +479,7 @@
 
                     <div class="modal-footer">
                         <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                            <i class="fa fa-times"></i> Close
+                            <i class="fa fa-times"></i> {{ __('Close') }}
                         </button>
                     </div>
 

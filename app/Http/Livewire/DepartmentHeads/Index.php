@@ -36,7 +36,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Employee Assigned Successfully!!"
+            'message'=>\App\Support\Localization::msg("Employee Assigned Successfully!!")
         ]);
     }
    public function edit($id){
@@ -57,7 +57,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Employee Assignment Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Employee Assignment Updated Successfully!!")
         ]);
     }
 

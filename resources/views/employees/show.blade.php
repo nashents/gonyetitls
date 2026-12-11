@@ -41,9 +41,9 @@
                             <div class="row page-title-div">
                                 <div class="col-md-6">
                                     @if (isset($employee->driver))
-                                    <h4 class="title">Driver Details </h4>
+                                    <h4 class="title">{{ __('Driver Details') }} </h4>
                                     @else
-                                    <h4 class="title">Employee Details </h4>
+                                    <h4 class="title">{{ __('Employee Details') }} </h4>
                                     @endif
 
 
@@ -56,13 +56,13 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
                                         @if (isset($employee->driver))
-                                        <li><a href="{{route('drivers.index')}}"><i class="fa fa-list"></i> Drivers</a></li>
-            							<li class="active"><i class="fa fa-eye"></i> Driver Details</li>
+                                        <li><a href="{{route('drivers.index')}}"><i class="fa fa-list"></i> {{ __('Drivers') }}</a></li>
+            							<li class="active"><i class="fa fa-eye"></i> {{ __('Driver Details') }}</li>
                                         @else
-                                        <li><a href="{{route('employees.index')}}"><i class="fa fa-list"></i> Employees</a></li>
-            							<li class="active"><i class="fa fa-eye"></i> Employee Details</li>
+                                        <li><a href="{{route('employees.index')}}"><i class="fa fa-list"></i> {{ __('Employees') }}</a></li>
+            							<li class="active"><i class="fa fa-eye"></i> {{ __('Employee Details') }}</li>
                                         @endif
 
             						</ul>

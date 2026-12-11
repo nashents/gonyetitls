@@ -183,7 +183,7 @@ class TyreAssignments extends Component
         if (empty($this->selected)) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'Select the tyre(s) to unassign first.'
+                'message' => \App\Support\Localization::msg('Select the tyre(s) to unassign first.')
             ]);
             return;
         }

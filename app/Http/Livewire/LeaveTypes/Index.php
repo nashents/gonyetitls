@@ -123,12 +123,12 @@ class Index extends Component
 
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'success',
-                'message' => 'Leave Type Created Successfully!!'
+                'message' => \App\Support\Localization::msg('Leave Type Created Successfully!!')
             ]);
         } catch (\Exception $e) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'Something went wrong while creating Leave Type!!'
+                'message' => \App\Support\Localization::msg('Something went wrong while creating Leave Type!!')
             ]);
         }
     }
@@ -172,7 +172,7 @@ class Index extends Component
             if ($leave_type->is_locked && $this->name !== $leave_type->name) {
                 $this->dispatchBrowserEvent('alert', [
                     'type' => 'error',
-                    'message' => 'This leave type is a core system leave type - its name cannot be changed.'
+                    'message' => \App\Support\Localization::msg('This leave type is a core system leave type - its name cannot be changed.')
                 ]);
                 return;
             }
@@ -201,12 +201,12 @@ class Index extends Component
 
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'success',
-                'message' => 'Leave Type Updated Successfully!!'
+                'message' => \App\Support\Localization::msg('Leave Type Updated Successfully!!')
             ]);
         } catch (\Exception $e) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'Something went wrong while updating Leave Type!!'
+                'message' => \App\Support\Localization::msg('Something went wrong while updating Leave Type!!')
             ]);
         }
     }
@@ -219,7 +219,7 @@ class Index extends Component
             if ($leave_type->is_locked) {
                 $this->dispatchBrowserEvent('alert', [
                     'type' => 'error',
-                    'message' => 'This leave type is a core system leave type and cannot be deleted.'
+                    'message' => \App\Support\Localization::msg('This leave type is a core system leave type and cannot be deleted.')
                 ]);
                 return;
             }
@@ -228,12 +228,12 @@ class Index extends Component
 
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'success',
-                'message' => 'Leave Type Deleted Successfully!!'
+                'message' => \App\Support\Localization::msg('Leave Type Deleted Successfully!!')
             ]);
         } catch (\Exception $e) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'Something went wrong while deleting Leave Type!!'
+                'message' => \App\Support\Localization::msg('Something went wrong while deleting Leave Type!!')
             ]);
         }
     }

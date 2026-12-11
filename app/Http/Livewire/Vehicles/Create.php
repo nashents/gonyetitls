@@ -330,7 +330,7 @@ class Create extends Component
                    # code...
           }
 
-        Session::flash('success','Vehicle successfully created');
+        Session::flash('success',\App\Support\Localization::msg('Vehicle successfully created'));
         return redirect()->route('vehicles.index');
     }
     public function render()

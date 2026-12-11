@@ -6,11 +6,11 @@
         <br> --}}
         <table id="productsTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead >
-                <th class="th-sm">Asset#
+                <th class="th-sm">{{ __('Asset#') }}
                 </th>
-                <th class="th-sm">Serial Number
+                <th class="th-sm">{{ __('Serial Number') }}
                 </th>
-                <th class="th-sm">Actions
+                <th class="th-sm">{{ __('Actions') }}
                 </th>
               </tr>
             </thead>
@@ -26,8 +26,8 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="#" wire:click="edit({{$asset_detail->id}})"><i class="fa fa-edit color-success"></i> Edit</a></li>
-                            <li><a href="#" data-toggle="modal" data-target="#asset_detailDeleteModal{{$asset_detail->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                            <li><a href="#" wire:click="edit({{$asset_detail->id}})"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                            <li><a href="#" data-toggle="modal" data-target="#asset_detailDeleteModal{{$asset_detail->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                         </ul>
                     </div>
                     @include('asset_details.delete')
@@ -42,21 +42,21 @@
         <div class="modal-dialog" role="product">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-file"></i> Edit Serial  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-file"></i> {{ __('Edit Serial') }}  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="Product">Serial Number</label>
-                        <input type="text" step="any" min="0.01" class="form-control" wire:model.debounce.300ms="serial_number"  placeholder="Enter Serial Number ">
+                        <label for="Product">{{ __('Serial Number') }}</label>
+                        <input type="text" step="any" min="0.01" class="form-control" wire:model.debounce.300ms="serial_number"  placeholder="{{ __('Enter Serial Number') }}">
                         @error('serial_number') <span class="text-danger error">{{ $message }}</span>@enderror
                     </div>
 
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

@@ -169,7 +169,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Cargo Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Cargo Created Successfully!!")
         ]);
     });
 
@@ -220,7 +220,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Cargo Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Cargo Updated Successfully!!")
             ]);
 
         }

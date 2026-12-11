@@ -71,7 +71,7 @@ class Classic extends Component
             try {
                 Mail::to($this->email)->send(new SendingInvoiceMail($invoice, $invoice_items, $company));
             } catch (\Exception $e) {
-                $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Something went wrong while sending email!!']);
+                $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Something went wrong while sending email!!')]);
             }
         }
 

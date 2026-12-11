@@ -14,15 +14,15 @@
                         <div class="container-fluid">
                             <div class="row page-title-div">
                                 <div class="col-md-6">
-                                    <h4 class="title">Consolidation Details</h4>
+                                    <h4 class="title">{{ __('Consolidation Details') }}</h4>
                                 </div>
                             </div>
                             <!-- /.row -->
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-                                        <li><a href="{{route('freight.consolidations.index')}}"><i class="fa fa-list"></i> Consolidations</a></li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+                                        <li><a href="{{route('freight.consolidations.index')}}"><i class="fa fa-list"></i> {{ __('Consolidations') }}</a></li>
             							<li class="active"><i class="fa fa-eye"></i> {{ $consolidation->consolidation_number }}</li>
             						</ul>
                                 </div>

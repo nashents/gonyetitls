@@ -129,13 +129,13 @@ class ChargeConfig extends Component
         );
 
         $this->resetPolicyForm();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Free day policy saved.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Free day policy saved.')]);
     }
 
     public function deletePolicy($id)
     {
         ChargeFreeDayPolicy::findOrFail($id)->delete();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Free day policy removed.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Free day policy removed.')]);
     }
 
     private function resetPolicyForm()
@@ -180,13 +180,13 @@ class ChargeConfig extends Component
         );
 
         $this->resetTierForm();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Rate tier saved.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Rate tier saved.')]);
     }
 
     public function deleteTier($id)
     {
         ChargeRateTier::findOrFail($id)->delete();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Rate tier removed.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Rate tier removed.')]);
     }
 
     private function resetTierForm()
@@ -198,13 +198,13 @@ class ChargeConfig extends Component
     {
         if ($category === 'shipping_lines') {
             $this->shippingLines = ShippingLine::where('is_active', true)->orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Shipping Lines Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Shipping Lines Refreshed Successfully!!.')]);
         } elseif ($category === 'currencies') {
             $this->currencies = Currency::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Currencies Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Currencies Refreshed Successfully!!.')]);
         } elseif ($category === 'charge_types') {
             $this->chargeTypes = ContainerChargeExposure::chargeTypes();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Charge Types Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Charge Types Refreshed Successfully!!.')]);
         }
     }
 

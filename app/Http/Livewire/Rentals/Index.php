@@ -156,7 +156,7 @@ class Index extends Component
             $this->transporters = Transporter::where('authorization','approved')->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transporters Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Transporters Refreshed Successfully!!.")
             ]);
         }
         
@@ -170,7 +170,7 @@ class Index extends Component
             }
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Vehicles Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Vehicles Refreshed Successfully!!.")
             ]);
         }
         
@@ -180,7 +180,7 @@ class Index extends Component
             }
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Drivers Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Drivers Refreshed Successfully!!.")
             ]);
         }
      
@@ -188,7 +188,7 @@ class Index extends Component
             $this->customers = Customer::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Customers Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Customers Refreshed Successfully!!.")
             ]);
         }
 
@@ -279,7 +279,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Rental Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Rental Created Successfully!!")
         ]);
 
     }
@@ -356,7 +356,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Rental Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Rental Created Successfully!!")
         ]);
 
     }
@@ -372,7 +372,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-rentalDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Rental Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Rental Deleted Successfully!!")
         ]);
     }
 

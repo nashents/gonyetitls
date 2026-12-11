@@ -60,14 +60,14 @@ class Index extends Component
             $this->checklist_items = ChecklistItem::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Checklist Items Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Checklist Items Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "checklist_sub_categories"){
             $this->checklist_sub_categories = ChecklistSubCategory::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Item Groups Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Item Groups Refreshed Successfully!!.")
             ]);
         }
     }
@@ -173,7 +173,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Checklist Item Added Successfully!!"
+                'message'=>\App\Support\Localization::msg("Checklist Item Added Successfully!!")
             ]);
         }
     }
@@ -202,7 +202,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-category_checklistDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item Removed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item Removed Successfully!!")
         ]);
     }
 
@@ -219,7 +219,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>" Checklist Item Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg(" Checklist Item Updated Successfully!!")
             ]);
         }
     }

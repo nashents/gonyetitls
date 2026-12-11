@@ -10,8 +10,8 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                <a href="" data-toggle="modal" data-target="#provinceModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Province</a>
-                                <a href="" data-toggle="modal" data-target="#provincesImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>Import</a>
+                                <a href="" data-toggle="modal" data-target="#provinceModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Province') }}</a>
+                                <a href="" data-toggle="modal" data-target="#provincesImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>{{ __('Import') }}</a>
                                 <a href="#" wire:click="exportProvincesExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                 <a href="#" wire:click="exportProvincesCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                 <a href="#" wire:click="exportProvincesPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
@@ -22,11 +22,11 @@
                             <table id="provincesTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Country
+                                    <th class="th-sm">{{ __('Country') }}
                                     </th>
-                                    <th class="th-sm">Name
+                                    <th class="th-sm">{{ __('Name') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -43,8 +43,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#"  wire:click="edit({{$province->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#provinceDeleteModal{{ $province->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#"  wire:click="edit({{$province->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#provinceDeleteModal{{ $province->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('provinces.delete')
@@ -73,22 +73,22 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>Import Province <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>{{ __('Import Province') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form action="{{route('provinces.import')}}" method="POST" enctype="multipart/form-data">
                     {{ csrf_field() }}
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Upload Provinces Excel File</label>
+                        <label for="name">{{ __('Upload Provinces Excel File') }}</label>
                         @include('includes.import-template-link', ['template' => 'Provinces Import File.xlsx'])
-                        <input type="file" class="form-control" name="file" placeholder="Upload province File" >
+                        <input type="file" class="form-control" name="file" placeholder="{{ __('Upload province File') }}" >
                         @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button  onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; "  class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Upload</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button  onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; "  class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Upload') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -100,16 +100,16 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Province <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Add Province') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="exampleInputEmail13">Countries<span class="required" style="color: red">*</span></label>
+                                <label for="exampleInputEmail13">{{ __('Countries') }}<span class="required" style="color: red">*</span></label>
                                <select wire:model.debounce.300ms="country_id" class="form-control" required>
-                                   <option value=""> Select Country</option>
+                                   <option value=""> {{ __('Select Country') }}</option>
                                    @foreach ($countries as $country)
                                        <option value="{{$country->id}}">{{$country->name}}</option>
                                    @endforeach
@@ -119,8 +119,8 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Name<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Name" required>
+                                <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Name') }}" required>
                                 @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -128,8 +128,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -141,7 +141,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Province <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Edit Province') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <input type="hidden" wire:model="province_id">
@@ -150,9 +150,9 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="exampleInputEmail13">Countries<span class="required" style="color: red">*</span></label>
+                                    <label for="exampleInputEmail13">{{ __('Countries') }}<span class="required" style="color: red">*</span></label>
                                    <select wire:model.debounce.300ms="country_id" class="form-control" required>
-                                       <option value=""> Select Country</option>
+                                       <option value=""> {{ __('Select Country') }}</option>
                                        @foreach ($countries as $country)
                                            <option value="{{$country->id}}">{{$country->name}}</option>
                                        @endforeach
@@ -162,8 +162,8 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="name">Name<span class="required" style="color: red">*</span></label>
-                                    <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Name" required>
+                                    <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Name') }}" required>
                                     @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
@@ -171,8 +171,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

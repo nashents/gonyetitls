@@ -40,14 +40,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Horse Group Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Horse Group Created Successfully!!")
         ]);
         }
         catch(\Exception $e){
         $this->dispatchBrowserEvent('hide-horse_groupModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating horse group!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating horse group!!")
         ]);
     }
 
@@ -80,14 +80,14 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Horse Group Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Horse Group Updated Successfully!!")
             ]);
             }
             catch(\Exception $e){
             $this->dispatchBrowserEvent('hide-horse_groupModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating Horse group!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating Horse group!!")
             ]);
         }
         }

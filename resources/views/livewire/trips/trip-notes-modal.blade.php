@@ -25,7 +25,7 @@
                 <div class="modal-header">
                     <h4 class="modal-title">
                         <i class="fas fa-comments"></i>
-                        Trip Notes @if($trip) &mdash; {{ $trip->trip_number }} @endif
+                        {{ __('Trip Notes') }} @if($trip) &mdash; {{ $trip->trip_number }} @endif
                     </h4>
                     <button type="button" class="close" data-dismiss="modal">
                         <span aria-hidden="true">&times;</span>
@@ -55,7 +55,7 @@
                                 @endif
                             </div>
                         @empty
-                            <p class="text-muted text-center mb-0">No notes yet on this trip.</p>
+                            <p class="text-muted text-center mb-0">{{ __('No notes yet on this trip.') }}</p>
                         @endforelse
                     </div>
 
@@ -76,12 +76,12 @@
                             $refNumbers = $trip->transport_orders->pluck('transport_order_number')->filter()->implode(' / ') ?: $trip->trip_ref;
                         @endphp
                         <div class="trip-notes-context-bar">
-                            <div>Vehicle: <strong>{{ $asset->registration_number ?? '-' }}</strong></div>
-                            <div>Fleet: <strong>{{ $asset->fleet_number ?? '-' }}</strong></div>
-                            <div>Trip: <strong>{{ $tripSummary ?: '-' }}</strong></div>
-                            <div>Ref: <strong>{{ $refNumbers ?: '-' }}</strong></div>
+                            <div>{{ __('Vehicle:') }} <strong>{{ $asset->registration_number ?? '-' }}</strong></div>
+                            <div>{{ __('Fleet:') }} <strong>{{ $asset->fleet_number ?? '-' }}</strong></div>
+                            <div>{{ __('Trip:') }} <strong>{{ $tripSummary ?: '-' }}</strong></div>
+                            <div>{{ __('Ref:') }} <strong>{{ $refNumbers ?: '-' }}</strong></div>
                             <div>
-                                Location:
+                                {{ __('Location:') }}
                                 <strong>
                                     @if ($positionSnapshot)
                                         <i class="fas fa-satellite-dish text-muted"></i>
@@ -92,7 +92,7 @@
                                 </strong>
                             </div>
                             <div>
-                                Date:
+                                {{ __('Date:') }}
                                 <strong>
                                     @if ($positionSnapshot && $positionSnapshot['observed_at'])
                                         {{ \Carbon\Carbon::parse($positionSnapshot['observed_at'])->format('j M Y H:i:s') }}
@@ -113,9 +113,9 @@
                     @if ($taskType)
                         <div class="trip-notes-fields-row mb-2">
                             <div>
-                                <label class="small text-muted mb-1">Area</label>
+                                <label class="small text-muted mb-1">{{ __('Area') }}</label>
                                 <select wire:model="area" class="form-control form-control-sm">
-                                    <option value="">Select area...</option>
+                                    <option value="">{{ __('Select area...') }}</option>
                                     @foreach ($areas as $a)
                                         <option value="{{ $a->name }}">{{ $a->name }}</option>
                                     @endforeach
@@ -123,15 +123,15 @@
                             </div>
                             @if (in_array($taskType, ['to_leave','to_arrive','to_load','to_offload']))
                                 <div>
-                                    <label class="small text-muted mb-1">By</label>
+                                    <label class="small text-muted mb-1">{{ __('By') }}</label>
                                     <input type="time" wire:model="byTime" class="form-control form-control-sm">
                                 </div>
                             @endif
                             @if (in_array($taskType, ['to_leave','to_arrive','notify_on_arrival']))
                                 <div>
-                                    <label class="small text-muted mb-1">Notify</label>
+                                    <label class="small text-muted mb-1">{{ __('Notify') }}</label>
                                     <select wire:model="notify" class="form-control form-control-sm">
-                                        <option value="">Select employee...</option>
+                                        <option value="">{{ __('Select employee...') }}</option>
                                         @foreach ($employees as $employee)
                                             <option value="{{ trim($employee->name . ' ' . $employee->surname) }}">{{ trim($employee->name . ' ' . $employee->surname) }}</option>
                                         @endforeach
@@ -142,7 +142,7 @@
                     @endif
 
                     <div class="trip-notes-templates mb-2">
-                        <button type="button" class="btn btn-sm btn-default {{ !$taskType ? 'active' : '' }}" wire:click="selectTemplate(null)">Comment</button>
+                        <button type="button" class="btn btn-sm btn-default {{ !$taskType ? 'active' : '' }}" wire:click="selectTemplate(null)">{{ __('Comment') }}</button>
                         @foreach (\App\Models\TripNote::TASK_LABELS as $type => $label)
                             <button type="button" class="btn btn-sm btn-info {{ $taskType === $type ? 'active' : '' }}" wire:click="selectTemplate('{{ $type }}')">{{ $label }}</button>
                         @endforeach
@@ -150,7 +150,7 @@
 
                     <div class="text-right">
                         <button type="button" class="btn btn-primary" wire:click="store" wire:loading.attr="disabled">
-                            <i class="fas fa-paper-plane"></i> Send
+                            <i class="fas fa-paper-plane"></i> {{ __('Send') }}
                         </button>
                     </div>
 

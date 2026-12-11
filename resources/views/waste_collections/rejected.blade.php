@@ -33,9 +33,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-                                        <li><a href="{{route('waste_collections.index')}}"><i class="fa fa-list"></i> Waste Collections</a></li>
-            							<li class="active"> <i class="fa fa-ban"></i> Rejected Waste Collections</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+                                        <li><a href="{{route('waste_collections.index')}}"><i class="fa fa-list"></i> {{ __('Waste Collections') }}</a></li>
+            							<li class="active"> <i class="fa fa-ban"></i> {{ __('Rejected Waste Collections') }}</li>
             						</ul>
                                 </div>
                                 <!-- /.col-md-6 -->

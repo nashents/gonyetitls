@@ -264,7 +264,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Company Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Company Created Successfully!!")
         ]);
 
      });
@@ -346,7 +346,7 @@ class Index extends Component
                     $this->resetInputFields();
                     $this->dispatchBrowserEvent('alert',[
                         'type'=>'success',
-                        'message'=>"Company Updated Successfully!!"
+                        'message'=>\App\Support\Localization::msg("Company Updated Successfully!!")
                     ]);
 
                     return redirect(request()->header('Referer'));
@@ -366,7 +366,7 @@ class Index extends Component
         if (! $this->user->is_admin()) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => "You are not allowed to change a company's status.",
+                'message' => \App\Support\Localization::msg("You are not allowed to change a company's status."),
             ]);
             return;
         }

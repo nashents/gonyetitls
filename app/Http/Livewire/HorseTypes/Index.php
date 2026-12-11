@@ -40,14 +40,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Horse Type Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Horse Type Created Successfully!!")
         ]);
         }
         catch(\Exception $e){
         $this->dispatchBrowserEvent('hide-horse_typeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating horse type!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating horse type!!")
         ]);
     }
 
@@ -78,14 +78,14 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Horse Type Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Horse Type Updated Successfully!!")
             ]);
             }
             catch(\Exception $e){
             $this->dispatchBrowserEvent('hide-horse_typeEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while updating horse type!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while updating horse type!!")
             ]);
         }
         }

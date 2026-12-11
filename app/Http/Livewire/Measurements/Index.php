@@ -40,7 +40,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Measurement Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Measurement Created Successfully!!")
         ]);
     }
     public function edit($id){
@@ -60,7 +60,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Measurement Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Measurement Updated Successfully!!")
         ]);
     }
     public function render()

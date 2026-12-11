@@ -6,7 +6,7 @@
                 <div class="col-md-12">
                     <div class="panel">
                         <div class="panel-heading">
-                            <div class="panel-title"><i class="fa fa-cog"></i> Payroll Configuration</div>
+                            <div class="panel-title"><i class="fa fa-cog"></i> {{ __('Payroll Configuration') }}</div>
                         </div>
                         <div class="panel-body p-0">
 
@@ -14,33 +14,33 @@
                             <ul class="nav nav-tabs px-3 pt-2">
                                 <li class="{{ $activeTab === 'general' ? 'active' : '' }}">
                                     <a href="#" wire:click.prevent="$set('activeTab','general')">
-                                        <i class="fa fa-globe"></i> General
+                                        <i class="fa fa-globe"></i> {{ __('General') }}
                                     </a>
                                 </li>
                                 <li class="{{ $activeTab === 'controls' ? 'active' : '' }}">
                                     <a href="#" wire:click.prevent="$set('activeTab','controls')">
-                                        <i class="fa fa-toggle-on"></i> Controls
+                                        <i class="fa fa-toggle-on"></i> {{ __('Controls') }}
                                     </a>
                                 </li>
                                 <li class="{{ $activeTab === 'gl' ? 'active' : '' }}">
                                     <a href="#" wire:click.prevent="$set('activeTab','gl')">
-                                        <i class="fa fa-book"></i> GL Accounts
+                                        <i class="fa fa-book"></i> {{ __('GL Accounts') }}
                                     </a>
                                 </li>
                                 <li class="{{ $activeTab === 'frequencies' ? 'active' : '' }}">
                                     <a href="#" wire:click.prevent="$set('activeTab','frequencies')">
-                                        <i class="fa fa-calendar"></i> Pay Frequencies
+                                        <i class="fa fa-calendar"></i> {{ __('Pay Frequencies') }}
                                     </a>
                                 </li>
                                 <li class="{{ $activeTab === 'history' ? 'active' : '' }}">
                                     <a href="#" wire:click.prevent="$set('activeTab','history')">
-                                        <i class="fa fa-history"></i> History
+                                        <i class="fa fa-history"></i> {{ __('History') }}
                                     </a>
                                 </li>
                                 @if($isAdmin)
                                 <li class="{{ $activeTab === 'reclass' ? 'active' : '' }}">
                                     <a href="#" wire:click.prevent="$set('activeTab','reclass')">
-                                        <i class="fa fa-random"></i> Split Reclassification
+                                        <i class="fa fa-random"></i> {{ __('Split Reclassification') }}
                                     </a>
                                 </li>
                                 @endif
@@ -53,16 +53,16 @@
                                 <div class="row">
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Country Code <small class="text-muted">(ISO 2-letter)</small></label>
-                                            <input wire:model.defer="country" type="text" class="form-control @error('country') is-invalid @enderror" maxlength="2" placeholder="ZW">
+                                            <label>{{ __('Country Code') }} <small class="text-muted">{{ __('(ISO 2-letter)') }}</small></label>
+                                            <input wire:model.defer="country" type="text" class="form-control @error('country') is-invalid @enderror" maxlength="2" placeholder="{{ __('ZW') }}">
                                             @error('country') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Default Payroll Currency</label>
+                                            <label>{{ __('Default Payroll Currency') }}</label>
                                             <select wire:model.defer="selectedCurrency" class="form-control @error('selectedCurrency') is-invalid @enderror">
-                                                <option value="">Select currency</option>
+                                                <option value="">{{ __('Select currency') }}</option>
                                                 @foreach($currencies as $currency)
                                                  <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>
                                                 @endforeach
@@ -72,12 +72,12 @@
                                     </div>
                                     <div class="col-md-5">
                                         <div class="form-group">
-                                            <label>Proration Method</label>
+                                            <label>{{ __('Proration Method') }}</label>
                                             <select wire:model.defer="proration_method" class="form-control @error('proration_method') is-invalid @enderror">
-                                                <option value="calendar_days">Calendar Days (actual / days in month)</option>
-                                                <option value="working_days">Working Days (actual worked / work days)</option>
-                                                <option value="fixed_30">Fixed 30 Days (÷ 30 always)</option>
-                                                <option value="scheduled_days">Scheduled Days (per pay frequency schedule)</option>
+                                                <option value="calendar_days">{{ __('Calendar Days (actual / days in month)') }}</option>
+                                                <option value="working_days">{{ __('Working Days (actual worked / work days)') }}</option>
+                                                <option value="fixed_30">{{ __('Fixed 30 Days (÷ 30 always)') }}</option>
+                                                <option value="scheduled_days">{{ __('Scheduled Days (per pay frequency schedule)') }}</option>
                                             </select>
                                             @error('proration_method') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                         </div>
@@ -87,21 +87,21 @@
                                 <div class="row">
                                     <div class="col-md-5">
                                         <div class="form-group">
-                                            <label>Tax Authority Name</label>
-                                            <input wire:model.defer="tax_authority_name" type="text" class="form-control" placeholder="e.g. ZIMRA, SARS, ZRA">
+                                            <label>{{ __('Tax Authority Name') }}</label>
+                                            <input wire:model.defer="tax_authority_name" type="text" class="form-control" placeholder="{{ __('e.g. ZIMRA, SARS, ZRA') }}">
                                         </div>
                                     </div>
                                     <div class="col-md-5">
                                         <div class="form-group">
-                                            <label>Social Security Authority</label>
-                                            <input wire:model.defer="social_security_authority_name" type="text" class="form-control" placeholder="e.g. NSSA, NAPSA, PSPF">
+                                            <label>{{ __('Social Security Authority') }}</label>
+                                            <input wire:model.defer="social_security_authority_name" type="text" class="form-control" placeholder="{{ __('e.g. NSSA, NAPSA, PSPF') }}">
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label>Work Week Days</label>
+                                        <label>{{ __('Work Week Days') }}</label>
                                         <div class="d-flex gap-3 flex-wrap">
                                             @foreach([1=>'Mon',2=>'Tue',3=>'Wed',4=>'Thu',5=>'Fri',6=>'Sat',7=>'Sun'] as $num => $day)
                                             <div class="form-check">
@@ -150,7 +150,7 @@
                                 <div class="panel panel-default mb-3">
                                     <div class="panel-body py-2 px-3 d-flex align-items-center justify-content-between">
                                         <div>
-                                            <span>Split payroll expenses by employee type</span>
+                                            <span>{{ __('Split payroll expenses by employee type') }}</span>
                                             <div class="text-muted small">On: driver payroll cost posts separately to Cost of Goods Sold accounts, admin/office cost stays Operating Expense. Off: every employee, drivers included, posts to one shared expense line.</div>
                                         </div>
                                         <div class="toggle-switch">
@@ -162,7 +162,7 @@
                                     </div>
                                 </div>
 
-                                <h6 class="text-muted">Debit lines (expenses){{ $split_payroll_expenses_by_employee_type ? ' - Admin / Ops' : '' }}</h6>
+                                <h6 class="text-muted">{{ __('Debit lines (expenses)') }}{{ $split_payroll_expenses_by_employee_type ? ' - Admin / Ops' : '' }}</h6>
                                 <div class="row mb-3">
                                     @foreach([
                                         ['gl_wages_account_admin',                    'Wages Expense Account'.($split_payroll_expenses_by_employee_type ? ' - Admin' : ''),                    'fa-money'],
@@ -174,7 +174,7 @@
                                         <div class="form-group">
                                             <label><i class="fa {{ $icon }}"></i> {{ $label }}</label>
                                             <select wire:model.defer="{{ $field }}" class="form-control">
-                                                <option value="">- none -</option>
+                                                <option value="">{{ __('- none -') }}</option>
                                                 @foreach($accountsByGroup as $groupName => $typeGroups)
                                                 <optgroup label="{{ $groupName }}">
                                                     @foreach($typeGroups as $typeName => $accounts)
@@ -205,7 +205,7 @@
                                         <div class="form-group">
                                             <label><i class="fa {{ $icon }}"></i> {{ $label }}</label>
                                             <select wire:model.defer="{{ $field }}" class="form-control">
-                                                <option value="">- none -</option>
+                                                <option value="">{{ __('- none -') }}</option>
                                                 @foreach($accountsByGroup as $groupName => $typeGroups)
                                                 <optgroup label="{{ $groupName }}">
                                                     @foreach($typeGroups as $typeName => $accounts)
@@ -223,7 +223,7 @@
                                 </div>
                                 @endif
 
-                                <h6 class="text-muted">Credit lines (liabilities / payables)</h6>
+                                <h6 class="text-muted">{{ __('Credit lines (liabilities / payables)') }}</h6>
                                 <div class="row">
                                     @foreach([
                                         ['gl_paye_account',           'PAYE Tax Liability Account',            'fa-balance-scale'],
@@ -239,7 +239,7 @@
                                         <div class="form-group">
                                             <label><i class="fa {{ $icon }}"></i> {{ $label }}</label>
                                             <select wire:model.defer="{{ $field }}" class="form-control">
-                                                <option value="">- none -</option>
+                                                <option value="">{{ __('- none -') }}</option>
                                                 @foreach($accountsByGroup as $groupName => $typeGroups)
                                                 <optgroup label="{{ $groupName }}">
                                                     @foreach($typeGroups as $typeName => $accounts)
@@ -261,18 +261,18 @@
                                 @if($activeTab === 'frequencies')
                                 <div class="mb-3">
                                     <button wire:click="openFreqModal()" class="btn btn-default btn-sm">
-                                        <i class="fa fa-plus"></i> Add Frequency
+                                        <i class="fa fa-plus"></i> {{ __('Add Frequency') }}
                                     </button>
                                 </div>
                                 <table class="table table-striped table-sm table-bordered">
                                     <thead>
                                         <tr>
-                                            <th>Name</th>
-                                            <th>Code</th>
-                                            <th>Periods / Year</th>
-                                            <th>Days / Period</th>
-                                            <th>Status</th>
-                                            <th>Actions</th>
+                                            <th>{{ __('Name') }}</th>
+                                            <th>{{ __('Code') }}</th>
+                                            <th>{{ __('Periods / Year') }}</th>
+                                            <th>{{ __('Days / Period') }}</th>
+                                            <th>{{ __('Status') }}</th>
+                                            <th>{{ __('Actions') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -295,7 +295,7 @@
                                             </td>
                                         </tr>
                                         @empty
-                                        <tr><td colspan="6" class="text-center text-muted">No frequencies defined yet.</td></tr>
+                                        <tr><td colspan="6" class="text-center text-muted">{{ __('No frequencies defined yet.') }}</td></tr>
                                         @endforelse
                                     </tbody>
                                 </table>
@@ -308,10 +308,10 @@
                                     <table class="table table-striped table-sm table-bordered">
                                         <thead>
                                             <tr>
-                                                <th>When</th>
-                                                <th>Who</th>
-                                                <th>Event</th>
-                                                <th>Changes</th>
+                                                <th>{{ __('When') }}</th>
+                                                <th>{{ __('Who') }}</th>
+                                                <th>{{ __('Event') }}</th>
+                                                <th>{{ __('Changes') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -334,7 +334,7 @@
                                                 </td>
                                             </tr>
                                             @empty
-                                            <tr><td colspan="4" class="text-center text-muted">No changes recorded yet.</td></tr>
+                                            <tr><td colspan="4" class="text-center text-muted">{{ __('No changes recorded yet.') }}</td></tr>
                                             @endforelse
                                         </tbody>
                                     </table>
@@ -343,20 +343,20 @@
 
                                 {{-- SPLIT RECLASSIFICATION TAB (admin only) --}}
                                 @if($isAdmin && $activeTab === 'reclass')
-                                <p class="text-muted mb-2"><i class="fa fa-info-circle"></i> One-time correction for payroll runs that were posted to the ledger <strong>before</strong> split-by-employee-type accounting was turned on. Posts a single balanced adjusting entry per run, moving wages and employer statutory contributions out of the single account they were posted to: the driver share into the Drivers/COGS accounts, and the rest into the Admin/Ops accounts if it isn't there already. It never touches the original entry, PAYE/NSSA/NEC/Pension payables, or net pay - only reclassifies the expense side.</p>
+                                <p class="text-muted mb-2"><i class="fa fa-info-circle"></i> {{ __('One-time correction for payroll runs that were posted to the ledger') }} <strong>{{ __('before') }}</strong> split-by-employee-type accounting was turned on. Posts a single balanced adjusting entry per run, moving wages and employer statutory contributions out of the single account they were posted to: the driver share into the Drivers/COGS accounts, and the rest into the Admin/Ops accounts if it isn't there already. It never touches the original entry, PAYE/NSSA/NEC/Pension payables, or net pay - only reclassifies the expense side.</p>
 
                                 @if(!$split_payroll_expenses_by_employee_type)
-                                <div class="alert alert-warning"><i class="fa fa-warning"></i> Split accounting is currently OFF for this company. Turn it on (Controls tab) and save before reclassifying - otherwise there is nothing to correct.</div>
+                                <div class="alert alert-warning"><i class="fa fa-warning"></i> {{ __('Split accounting is currently OFF for this company. Turn it on (Controls tab) and save before reclassifying - otherwise there is nothing to correct.') }}</div>
                                 @endif
 
                                 <div class="table-responsive">
                                     <table class="table table-striped table-sm table-bordered">
                                         <thead>
                                             <tr>
-                                                <th>Run #</th>
-                                                <th>Company</th>
-                                                <th>Payroll Date</th>
-                                                <th>Name</th>
+                                                <th>{{ __('Run #') }}</th>
+                                                <th>{{ __('Company') }}</th>
+                                                <th>{{ __('Payroll Date') }}</th>
+                                                <th>{{ __('Name') }}</th>
                                                 <th></th>
                                             </tr>
                                         </thead>
@@ -374,12 +374,12 @@
                                                         wire:target="runReclassifySplit,runReclassifySplitAll"
                                                         onclick="return confirm('Post a reclassification entry for run #{{ $candidate['id'] }}?')"
                                                         class="btn btn-xs btn-warning">
-                                                        <i class="fa fa-random"></i> Reclassify
+                                                        <i class="fa fa-random"></i> {{ __('Reclassify') }}
                                                     </button>
                                                 </td>
                                             </tr>
                                             @empty
-                                            <tr><td colspan="5" class="text-center text-muted">No payroll runs currently need reclassification.</td></tr>
+                                            <tr><td colspan="5" class="text-center text-muted">{{ __('No payroll runs currently need reclassification.') }}</td></tr>
                                             @endforelse
                                         </tbody>
                                     </table>
@@ -393,17 +393,17 @@
                                     onclick="return confirm('Post a reclassification entry for all {{ count($reclassCandidates) }} payroll run(s) listed above?')"
                                     class="btn btn-warning mb-3">
                                     <span wire:loading wire:target="runReclassifySplitAll"><i class="fa fa-spinner fa-spin"></i></span>
-                                    <i class="fa fa-random"></i> Reclassify All ({{ count($reclassCandidates) }})
+                                    <i class="fa fa-random"></i> {{ __('Reclassify All (') }}{{ count($reclassCandidates) }})
                                 </button>
                                 @endif
 
                                 @if(!empty($reclassResults))
-                                <h6 class="text-muted mt-3">Recent results (this session)</h6>
+                                <h6 class="text-muted mt-3">{{ __('Recent results (this session)') }}</h6>
                                 <ul class="list-unstyled">
                                     @foreach($reclassResults as $result)
                                     <li>
                                         <span class="badge bg-{{ $result['ok'] ? 'success' : 'danger' }} text-white">{{ $result['ok'] ? 'OK' : 'Failed' }}</span>
-                                        Run #{{ $result['run_id'] }}: {{ $result['message'] }}
+                                        {{ __('Run #') }}{{ $result['run_id'] }}: {{ $result['message'] }}
                                     </li>
                                     @endforeach
                                 </ul>
@@ -417,7 +417,7 @@
                             <div class="panel-footer px-20 py-3">
                                 <button wire:click="saveConfig" wire:loading.attr="disabled" class="btn btn-primary">
                                     <span wire:loading wire:target="saveConfig"><i class="fa fa-spinner fa-spin"></i></span>
-                                    <i class="fa fa-save"></i> Save Configuration
+                                    <i class="fa fa-save"></i> {{ __('Save Configuration') }}
                                 </button>
                             </div>
                             @endif
@@ -441,15 +441,15 @@
                     <div class="row">
                         <div class="col-md-7">
                             <div class="form-group">
-                                <label>Name <span class="text-danger">*</span></label>
-                                <input wire:model.defer="freq_name" type="text" class="form-control @error('freq_name') is-invalid @enderror" placeholder="e.g. Monthly">
+                                <label>{{ __('Name') }} <span class="text-danger">*</span></label>
+                                <input wire:model.defer="freq_name" type="text" class="form-control @error('freq_name') is-invalid @enderror" placeholder="{{ __('e.g. Monthly') }}">
                                 @error('freq_name') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                         </div>
                         <div class="col-md-5">
                             <div class="form-group">
-                                <label>Code <span class="text-danger">*</span></label>
-                                <input wire:model.defer="freq_code" type="text" class="form-control @error('freq_code') is-invalid @enderror" placeholder="MONTHLY">
+                                <label>{{ __('Code') }} <span class="text-danger">*</span></label>
+                                <input wire:model.defer="freq_code" type="text" class="form-control @error('freq_code') is-invalid @enderror" placeholder="{{ __('MONTHLY') }}">
                                 @error('freq_code') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                         </div>
@@ -457,28 +457,28 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Periods per Year <span class="text-danger">*</span></label>
+                                <label>{{ __('Periods per Year') }} <span class="text-danger">*</span></label>
                                 <input wire:model.defer="freq_periods_per_year" type="number" class="form-control" min="1" max="365">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Days in Period</label>
-                                <input wire:model.defer="freq_days_in_period" type="number" class="form-control" placeholder="Optional">
+                                <label>{{ __('Days in Period') }}</label>
+                                <input wire:model.defer="freq_days_in_period" type="number" class="form-control" placeholder="{{ __('Optional') }}">
                             </div>
                         </div>
                     </div>
                     <div class="form-check">
                         <label class="form-check-label">
-                            <input type="checkbox" wire:model.defer="freq_active" class="form-check-input"> Active
+                            <input type="checkbox" wire:model.defer="freq_active" class="form-check-input"> {{ __('Active') }}
                         </label>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{ __('Cancel') }}</button>
                     <button class="btn btn-primary" wire:click="saveFrequency" wire:loading.attr="disabled">
                         <span wire:loading wire:target="saveFrequency"><i class="fa fa-spinner fa-spin"></i></span>
-                        Save
+                        {{ __('Save') }}
                     </button>
                 </div>
             </div>
@@ -490,20 +490,20 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Confirm: Change Payroll Expense Split</h4>
+                    <h4 class="modal-title">{{ __('Confirm: Change Payroll Expense Split') }}</h4>
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
                     <div class="alert alert-warning">
-                        <i class="fa fa-warning"></i> This company already has posted payroll for {{ now()->year }}. Changing this setting now means payroll runs before today and after today will route wages to different GL accounts, which can distort Cost of Goods Sold / Operating Expense comparisons within the same year.
+                        <i class="fa fa-warning"></i> {{ __('This company already has posted payroll for') }} {{ now()->year }}. Changing this setting now means payroll runs before today and after today will route wages to different GL accounts, which can distort Cost of Goods Sold / Operating Expense comparisons within the same year.
                     </div>
-                    <p>Do you want to save this change anyway?</p>
+                    <p>{{ __('Do you want to save this change anyway?') }}</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" wire:click="cancelSaveConfig" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-default" wire:click="cancelSaveConfig" data-dismiss="modal">{{ __('Cancel') }}</button>
                     <button type="button" class="btn btn-warning" wire:click="confirmSaveConfig" wire:loading.attr="disabled">
                         <span wire:loading wire:target="confirmSaveConfig"><i class="fa fa-spinner fa-spin"></i></span>
-                        Yes, save anyway
+                        {{ __('Yes, save anyway') }}
                     </button>
                 </div>
             </div>

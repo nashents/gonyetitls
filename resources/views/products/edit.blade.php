@@ -32,15 +32,15 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
                                         @if ($product->department == "inventory")
-                                        <li><a href="{{route('inventory_products.index')}}"><i class="fa fa-list"></i> Products</a></li>
+                                        <li><a href="{{route('inventory_products.index')}}"><i class="fa fa-list"></i> {{ __('Products') }}</a></li>
                                         @elseif ($product->department == "asset")
-                                        <li><a href="{{route('products.index')}}"><i class="fa fa-list"></i> Products</a></li>
+                                        <li><a href="{{route('products.index')}}"><i class="fa fa-list"></i> {{ __('Products') }}</a></li>
                                         @elseif ($product->department == "tyre")
-                                        <li><a href="{{route('tyre_products.index')}}"><i class="fa fa-list"></i> Products</a></li>
+                                        <li><a href="{{route('tyre_products.index')}}"><i class="fa fa-list"></i> {{ __('Products') }}</a></li>
                                         @endif
-                                        <li class="active"> <i class="fas fa-edit"></i> Products</li>
+                                        <li class="active"> <i class="fas fa-edit"></i> {{ __('Products') }}</li>
             						</ul>
                                 </div>
                                 <!-- /.col-md-6 -->

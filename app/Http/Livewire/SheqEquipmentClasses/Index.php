@@ -51,7 +51,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Equipment Class Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Equipment Class Created Successfully!!")
         ]);
     }
 
@@ -81,7 +81,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Equipment Class Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Equipment Class Updated Successfully!!")
         ]);
     }
 
@@ -98,7 +98,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_equipment_classDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Equipment Class Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Equipment Class Deleted Successfully!!")
         ]);
     }
 

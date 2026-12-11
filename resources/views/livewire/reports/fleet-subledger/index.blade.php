@@ -16,7 +16,7 @@
                                 <div class="panel">
                                     <div class="panel-heading">
                                         <div class="panel-title">
-                                            <h5>Fleet Control Accounts (Horses / Trailers / Vehicles / Drivers)</h5>
+                                            <h5>{{ __('Fleet Control Accounts (Horses / Trailers / Vehicles / Drivers)') }}</h5>
                                         </div>
                                     </div>
                                     <div class="panel-body">
@@ -45,19 +45,19 @@
                                             <form wire:submit.prevent="generateStatement()">
                                                 <div class="col-lg-2">
                                                     <div class="input-group">
-                                                        <span class="input-group-addon">From</span>
+                                                        <span class="input-group-addon">{{ __('From') }}</span>
                                                         <input type="date" wire:model.debounce.500ms="date_from" class="form-control" aria-label="...">
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-2" style="margin-left: 10px">
                                                     <div class="input-group">
-                                                        <span class="input-group-addon">To</span>
+                                                        <span class="input-group-addon">{{ __('To') }}</span>
                                                         <input type="date" wire:model.debounce.500ms="date_to" class="form-control" aria-label="...">
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-3" style="margin-left: 10px">
                                                     <div class="input-group">
-                                                        <span class="input-group-addon">Search</span>
+                                                        <span class="input-group-addon">{{ __('Search') }}</span>
                                                         <input type="text" wire:model.debounce.500ms="search" class="form-control" placeholder="Search {{ strtolower($dimensions[$dimension]['label']) }}..." aria-label="...">
                                                     </div>
                                                 </div>
@@ -79,8 +79,8 @@
                                                 <strong>{{ strtoupper($dimensions[$dimension]['label']) }}S</strong>
                                             </div>
                                             <div class="col-xs-6 p-n">
-                                                <p style="font-size: 15px;"><strong><span style="float: right">From: {{ $date_from }}</span></strong></p>
-                                                <p style="font-size: 15px;"><strong><span style="float: right">To: {{ $date_to }}</span></strong></p>
+                                                <p style="font-size: 15px;"><strong><span style="float: right">{{ __('From:') }} {{ $date_from }}</span></strong></p>
+                                                <p style="font-size: 15px;"><strong><span style="float: right">{{ __('To:') }} {{ $date_to }}</span></strong></p>
                                             </div>
                                         </div>
                                     </div>
@@ -93,9 +93,9 @@
                                                 <thead>
                                                     <tr style="background-color: #D3D3D3;">
                                                         <th style="width: 55%; font-weight: bold;">{{ $row['label'] }}</th>
-                                                        <th style="width: 15%" class="text-right">Debit</th>
-                                                        <th style="width: 15%" class="text-right">Credit</th>
-                                                        <th style="width: 15%" class="text-right">Balance</th>
+                                                        <th style="width: 15%" class="text-right">{{ __('Debit') }}</th>
+                                                        <th style="width: 15%" class="text-right">{{ __('Credit') }}</th>
+                                                        <th style="width: 15%" class="text-right">{{ __('Balance') }}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -138,7 +138,7 @@
                                             </table>
                                         @empty
                                             <p class="text-center text-muted">
-                                                No journal entries tagged to a {{ strtolower($dimensions[$dimension]['label']) }} were found for the selected period.
+                                                {{ __('No journal entries tagged to a') }} {{ strtolower($dimensions[$dimension]['label']) }} were found for the selected period.
                                             </p>
                                         @endforelse
 
@@ -146,7 +146,7 @@
                                             <table class="table table-bordered">
                                                 <tfoot>
                                                     <tr style="border-top: 3px double #333333;">
-                                                        <td style="font-weight: bold; text-transform: uppercase; width: 55%;">Grand Total</td>
+                                                        <td style="font-weight: bold; text-transform: uppercase; width: 55%;">{{ __('Grand Total') }}</td>
                                                         <td class="text-right" style="font-weight: bold; width: 15%;">{{ number_format($totals['debit'], 2) }}</td>
                                                         <td class="text-right" style="font-weight: bold; width: 15%;">{{ number_format($totals['credit'], 2) }}</td>
                                                         <td class="text-right" style="font-weight: bold; width: 15%;">

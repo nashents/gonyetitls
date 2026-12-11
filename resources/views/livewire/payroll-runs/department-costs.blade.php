@@ -8,8 +8,8 @@
                         <div class="panel-heading">
                             <div>@include('includes.messages')</div>
                             <div class="panel-title">
-                                <h5 style="display:inline-block; margin-right:15px;"><i class="fa fa-sitemap"></i> Payroll Cost by Department <small>{{ $periodLabel }}</small></h5>
-                                <button wire:click="export" class="btn btn-default btn-sm"><i class="fa fa-file-excel-o"></i> Export Excel</button>
+                                <h5 style="display:inline-block; margin-right:15px;"><i class="fa fa-sitemap"></i> {{ __('Payroll Cost by Department') }} <small>{{ $periodLabel }}</small></h5>
+                                <button wire:click="export" class="btn btn-default btn-sm"><i class="fa fa-file-excel-o"></i> {{ __('Export Excel') }}</button>
                             </div>
                         </div>
 
@@ -17,36 +17,36 @@
                             {{-- Filters --}}
                             <div class="row mb-3">
                                 <div class="col-md-2">
-                                    <label>From (period start)</label>
+                                    <label>{{ __('From (period start)') }}</label>
                                     <input wire:model="dateFrom" type="date" class="form-control" @if($payrollRunId) disabled @endif>
                                 </div>
                                 <div class="col-md-2">
-                                    <label>To</label>
+                                    <label>{{ __('To') }}</label>
                                     <input wire:model="dateTo" type="date" class="form-control" @if($payrollRunId) disabled @endif>
                                 </div>
                                 <div class="col-md-2">
-                                    <label>Payroll Run</label>
+                                    <label>{{ __('Payroll Run') }}</label>
                                     <select wire:model="payrollRunId" class="form-control">
-                                        <option value="">All runs in period</option>
+                                        <option value="">{{ __('All runs in period') }}</option>
                                         @foreach($runs as $run)
                                             <option value="{{ $run->id }}">{{ $run->name }} ({{ ucfirst($run->status) }})</option>
                                         @endforeach
                                     </select>
                                 </div>
                                 <div class="col-md-2">
-                                    <label>Department</label>
+                                    <label>{{ __('Department') }}</label>
                                     <select wire:model="departmentId" class="form-control">
-                                        <option value="">All Departments</option>
+                                        <option value="">{{ __('All Departments') }}</option>
                                         @foreach($departments as $department)
                                             <option value="{{ $department->id }}">{{ $department->name }}</option>
                                         @endforeach
-                                        <option value="none">Unassigned</option>
+                                        <option value="none">{{ __('Unassigned') }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-2">
-                                    <label>Currency</label>
+                                    <label>{{ __('Currency') }}</label>
                                     <select wire:model="currencyId" class="form-control">
-                                        <option value="">All Currencies</option>
+                                        <option value="">{{ __('All Currencies') }}</option>
                                         @foreach($currencies as $currency)
                                             <option value="{{ $currency->id }}">{{ $currency->name }}</option>
                                         @endforeach
@@ -55,17 +55,17 @@
                                 <div class="col-md-2">
                                     <label>&nbsp;</label>
                                     <div>
-                                        <button wire:click="thisMonth" class="btn btn-default btn-sm">This Month</button>
-                                        <button wire:click="lastMonth" class="btn btn-default btn-sm">Last Month</button>
+                                        <button wire:click="thisMonth" class="btn btn-default btn-sm">{{ __('This Month') }}</button>
+                                        <button wire:click="lastMonth" class="btn btn-default btn-sm">{{ __('Last Month') }}</button>
                                     </div>
                                     <label style="font-weight:normal; margin-top:6px;">
-                                        <input wire:model="includeDrafts" type="checkbox"> Include draft runs
+                                        <input wire:model="includeDrafts" type="checkbox"> {{ __('Include draft runs') }}
                                     </label>
                                 </div>
                             </div>
 
                             <p class="text-muted" style="margin-bottom:15px;">
-                                Each employee is counted once, against their <strong>default department</strong> at the time the run was built.
+                                {{ __('Each employee is counted once, against their') }} <strong>{{ __('default department') }}</strong> at the time the run was built.
                                 Approved, locked and posted runs are included; reversed runs are excluded{{ $includeDrafts ? '' : ', as are drafts' }}.
                                 Total Cost = Gross + employer NSSA/NEC/Pension. Click a department to see its employees.
                             </p>
@@ -78,17 +78,17 @@
                                         <table class="table table-bordered table-sm">
                                             <thead>
                                                 <tr>
-                                                    <th>Department</th>
-                                                    <th class="text-center">Employees</th>
-                                                    <th class="text-right">Basic</th>
-                                                    <th class="text-right">Allowances</th>
-                                                    <th class="text-right">Gross</th>
-                                                    <th class="text-right">PAYE + AIDS Levy</th>
-                                                    <th class="text-right">Employee NSSA/NEC/Pension</th>
-                                                    <th class="text-right">Other Deductions</th>
-                                                    <th class="text-right">Net Pay</th>
-                                                    <th class="text-right">Employer Contributions</th>
-                                                    <th class="text-right">Total Cost</th>
+                                                    <th>{{ __('Department') }}</th>
+                                                    <th class="text-center">{{ __('Employees') }}</th>
+                                                    <th class="text-right">{{ __('Basic') }}</th>
+                                                    <th class="text-right">{{ __('Allowances') }}</th>
+                                                    <th class="text-right">{{ __('Gross') }}</th>
+                                                    <th class="text-right">{{ __('PAYE + AIDS Levy') }}</th>
+                                                    <th class="text-right">{{ __('Employee NSSA/NEC/Pension') }}</th>
+                                                    <th class="text-right">{{ __('Other Deductions') }}</th>
+                                                    <th class="text-right">{{ __('Net Pay') }}</th>
+                                                    <th class="text-right">{{ __('Employer Contributions') }}</th>
+                                                    <th class="text-right">{{ __('Total Cost') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -135,7 +135,7 @@
                                             </tbody>
                                             <tfoot>
                                                 <tr style="font-weight:bold; background:#eef2f5;">
-                                                    <td>Total</td>
+                                                    <td>{{ __('Total') }}</td>
                                                     <td class="text-center">{{ $group['totals']['headcount'] }}</td>
                                                     <td class="text-right">{{ number_format($group['totals']['basic'], 2) }}</td>
                                                     <td class="text-right">{{ number_format($group['totals']['allowances'], 2) }}</td>
@@ -153,7 +153,7 @@
                                 </div>
                             @empty
                                 <div class="text-center text-muted" style="padding:40px;">
-                                    No payroll runs match these filters.
+                                    {{ __('No payroll runs match these filters.') }}
                                 </div>
                             @endforelse
                         </div>

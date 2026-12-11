@@ -43,7 +43,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Payment Method Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Payment Method Created Successfully!!")
         ]);
 
         }
@@ -51,7 +51,7 @@ class Index extends Component
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while creating payment method!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while creating payment method!!")
             ]);
          }
 
@@ -76,7 +76,7 @@ class Index extends Component
             if ($payment_method->is_locked && $this->name !== $payment_method->name) {
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"This payment method is a core system payment method - its name cannot be changed."
+                    'message'=>\App\Support\Localization::msg("This payment method is a core system payment method - its name cannot be changed.")
                 ]);
                 return;
             }
@@ -89,14 +89,14 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Payment Method Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Payment Method Updated Successfully!!")
             ]);
             }
                 catch(\Exception $e){
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while updating payment method!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while updating payment method!!")
                 ]);
              }
 

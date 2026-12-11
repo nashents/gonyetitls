@@ -15,7 +15,8 @@ class ProductServiceController extends Controller
      */
     public function index()
     {
-        return view('product_services.index');
+        // Bare index: default to the Sales list (the view needs a category)
+        return view('product_services.index')->with('category', 'invoices');
     }
     public function all($category)
     {

@@ -346,7 +346,7 @@ class Edit extends Component
 
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Fuel Order Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Fuel Order Updated Successfully!!")
             ]);
             // 'fuels.manage' isn't a registered route (only fuels.index/edit/etc
             // exist from the resource route) — redirecting to it 500'd after every

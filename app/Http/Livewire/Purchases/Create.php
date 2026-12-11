@@ -87,7 +87,7 @@ class Create extends Component
 
 
     }
-    public function mount($category){
+    public function mount($category = null){
         $this->department = $category;
         $this->products = collect();
         $this->purchases = Purchase::latest()->get();
@@ -149,7 +149,7 @@ class Create extends Component
           return redirect(route('purchases.index'));
           $this->dispatchBrowserEvent('alert',[
               'type'=>'success',
-              'message'=>"Purchase Order Created Successfully!!"
+              'message'=>\App\Support\Localization::msg("Purchase Order Created Successfully!!")
           ]);
     }
     public function render()

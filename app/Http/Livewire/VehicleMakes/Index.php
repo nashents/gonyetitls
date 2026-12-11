@@ -81,7 +81,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Vehicle Make & Model(s) Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Vehicle Make & Model(s) Created Successfully!!")
             ]);
             return redirect(request()->header('Referer'));
     }
@@ -116,7 +116,7 @@ class Index extends Component
             // $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Vehicle Make Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Vehicle Make Updated Successfully!!")
             ]);
 
         }
@@ -133,7 +133,7 @@ class Index extends Component
             // $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Vehicle Model Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Vehicle Model Updated Successfully!!")
             ]);
 
         }

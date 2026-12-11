@@ -18,9 +18,9 @@
         <div class="row breadcrumb-div">
             <div class="col-md-6">
                 <ul class="breadcrumb">
-                    <li><a href="{{ route('dashboard.index') }}"><i class="fa fa-home"></i> Home</a></li>
-                    <li>Human Resources</li>
-                    <li class="active"><i class="fa fa-cog"></i> Human Resources Config</li>
+                    <li><a href="{{ route('dashboard.index') }}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+                    <li>{{ __('Human Resources') }}</li>
+                    <li class="active"><i class="fa fa-cog"></i> {{ __('Human Resources Config') }}</li>
                 </ul>
             </div>
         </div>

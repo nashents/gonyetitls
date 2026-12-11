@@ -40,7 +40,7 @@ class Deleted extends Component
         $this->dispatchBrowserEvent('hide-productRestoreModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Product Restored Successfully!!"
+            'message'=>\App\Support\Localization::msg("Product Restored Successfully!!")
         ]);
     }
 

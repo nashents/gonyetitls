@@ -3,16 +3,16 @@
         <x-loading/>
         <div class="toolbar hidden-print">
             <div class="text-end">
-                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color:black"></i> Back</button>
+                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color:black"></i> {{ __('Back') }}</button>
                 {{-- <a href="#" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-envelope" style="color:red"></i> Send</a> --}}
                 @if (isset($selectedVendor) && (isset($selectedType) && $selectedType == "Outstanding Bills"))
-                <a href="{{route('vendor_statements.print.outstanding',['selectedVendor' => $selectedVendor, 'selectedType' => $selectedType, 'party' => $party])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> Print</a>
-                <a href="{{route('vendor_statements.pdf.outstanding',['selectedVendor' => $selectedVendor, 'selectedType' => $selectedType, 'party' => $party])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> Export as PDF</a>
-                <a href="{{route('vendor_statements.email.outstanding',['selectedVendor' => $selectedVendor, 'selectedType' => $selectedType, 'party' => $party])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-envelope" style="color:red"></i> Send Email</a>
+                <a href="{{route('vendor_statements.print.outstanding',['selectedVendor' => $selectedVendor, 'selectedType' => $selectedType, 'party' => $party])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> {{ __('Print') }}</a>
+                <a href="{{route('vendor_statements.pdf.outstanding',['selectedVendor' => $selectedVendor, 'selectedType' => $selectedType, 'party' => $party])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> {{ __('Export as PDF') }}</a>
+                <a href="{{route('vendor_statements.email.outstanding',['selectedVendor' => $selectedVendor, 'selectedType' => $selectedType, 'party' => $party])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-envelope" style="color:red"></i> {{ __('Send Email') }}</a>
                 @elseif(isset($selectedVendor) && (isset($selectedType) && in_array($selectedType, ["Account Activity", "Trip Settlement"])) && isset($from) && isset($to))
-                <a href="{{route('vendor_statements.print.account',['selectedVendor' => $selectedVendor, 'selectedType' => $selectedType, 'from' => $from, 'to' => $to, 'party' => $party])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> Print</a>
-                <a href="{{route('vendor_statements.pdf.account',['selectedVendor' => $selectedVendor, 'selectedType' => $selectedType, 'from' => $from, 'to' => $to, 'party' => $party])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> Export as PDF</a>
-                <a href="{{route('vendor_statements.email.account',['selectedVendor' => $selectedVendor, 'selectedType' => $selectedType, 'from' => $from, 'to' => $to, 'party' => $party])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-envelope" style="color:red"></i> Send Email</a>
+                <a href="{{route('vendor_statements.print.account',['selectedVendor' => $selectedVendor, 'selectedType' => $selectedType, 'from' => $from, 'to' => $to, 'party' => $party])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> {{ __('Print') }}</a>
+                <a href="{{route('vendor_statements.pdf.account',['selectedVendor' => $selectedVendor, 'selectedType' => $selectedType, 'from' => $from, 'to' => $to, 'party' => $party])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> {{ __('Export as PDF') }}</a>
+                <a href="{{route('vendor_statements.email.account',['selectedVendor' => $selectedVendor, 'selectedType' => $selectedType, 'from' => $from, 'to' => $to, 'party' => $party])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-envelope" style="color:red"></i> {{ __('Send Email') }}</a>
                 @endif
             </div>
             <hr>
@@ -63,7 +63,7 @@
                                 @endif
                             </div>
                             <br>
-                            <h4 class="to" >Statement Of Account</h4>
+                            <h4 class="to" >{{ __('Statement Of Account') }}</h4>
                             <div> <strong>{{$selectedType}}</strong></div>
                             <br>
                         </div>
@@ -74,7 +74,7 @@
                     $billed_currencies = App\Models\Bill::where($partyColumn ?? 'vendor_id',$vendor->id)->where('authorization','approved')->get()->pluck('currency_id')->toArray();
                 @endphp
                 @if ($selectedType == "Trip Settlement")
-                    <div style="margin-bottom:6px;"><span class="text-gray-light">TRANSPORTER:</span> <strong>{{ $vendor->name }}</strong></div>
+                    <div style="margin-bottom:6px;"><span class="text-gray-light">{{ __('TRANSPORTER:') }}</span> <strong>{{ $vendor->name }}</strong></div>
                     @include('vendor_statements._transporter_settlement', ['settlement' => $settlement, 'links' => true])
                 @else
                 @foreach ($currencies as $currency)
@@ -85,7 +85,7 @@
                 <main>
                     <div class="row contacts">
                         <div class="col invoice-to" >
-                            <div class="text-gray-light">BILL TO:</div>
+                            <div class="text-gray-light">{{ __('BILL TO:') }}</div>
                             <h5 class="to">{{$vendor->name}}</h5>
                             <div class="address" >
                                 {{$vendor->street_address}}
@@ -99,7 +99,7 @@
                         </div>
                         <div class="col invoice-details">
                             <h5 class="to" >{{$currency->fullname}} {{$currency->name}}</h5>
-                            <div class="date" style="padding-bottom: 3px"> <strong>As of {{date('F j, Y')}}</strong> </div>
+                            <div class="date" style="padding-bottom: 3px"> <strong>{{ __('As of') }} {{date('F j, Y')}}</strong> </div>
                           
                             @php
                                 $balance = App\Models\Bill::where($partyColumn ?? 'vendor_id',$vendor->id)->where('currency_id',$currency->id)
@@ -112,20 +112,20 @@
                             @endphp
 
                             @if (isset($balance))
-                            <div class="date" style="padding-bottom: 3px" ><strong>Outstanding Balance ({{$currency->name}})</strong> {{$currency->symbol}}{{$balance}}</div>
+                            <div class="date" style="padding-bottom: 3px" ><strong>{{ __('Outstanding Balance (') }}{{$currency->name}})</strong> {{$currency->symbol}}{{$balance}}</div>
                             @endif
                         </div>
                     </div> 
                     <table>
                         <thead>
                             <tr>
-                                <th class="text-center"><strong>Bill#</strong></th>
-                                <th class="text-center"><strong>Bill Date</strong></th>
-                                <th class="text-center"><strong>Due Date</strong></th>
-                                <th class="text-center"><strong>Currency</strong></th>
-                                <th class="text-center"><strong>Total</strong></th>
-                                <th class="text-center"><strong>Paid</strong></th>
-                                <th class="text-center"><strong>Due</strong></th>
+                                <th class="text-center"><strong>{{ __('Bill#') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Bill Date') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Due Date') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Currency') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Total') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Paid') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Due') }}</strong></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -177,7 +177,7 @@
                          @if (isset($balance))
                          <tr>
                              <td colspan="3" ></td>
-                             <td colspan="3" class="text-center">Outstanding Balance ({{$currency->name}})</td>
+                             <td colspan="3" class="text-center">{{ __('Outstanding Balance (') }}{{$currency->name}})</td>
                              <td class="text-center">  {{$currency->symbol}}{{number_format($balance,2)}}</td>
                          </tr>
                          @endif
@@ -195,7 +195,7 @@
                 <main>
                     <div class="row contacts">
                         <div class="col invoice-to" >
-                            <div class="text-gray-light">BILL TO:</div>
+                            <div class="text-gray-light">{{ __('BILL TO:') }}</div>
                             <h4 class="to">{{$vendor->name}}</h4>
                             <div class="address" >
                                 {{$vendor->street_address}}
@@ -209,15 +209,15 @@
                         </div>
                         <div class="col invoice-details">
                             <h5 class="to" >{{$currency->fullname}} {{$currency->name}}</h5>
-                            <div class="date" style="padding-bottom: 3px"> <strong>From: </strong>{{ date('F j, Y', strtotime($from)) }}</div>
-                            <div class="date" style="padding-bottom: 3px"> <strong>To: </strong>{{ date('F j, Y', strtotime($to)) }}</div>
+                            <div class="date" style="padding-bottom: 3px"> <strong>{{ __('From:') }} </strong>{{ date('F j, Y', strtotime($from)) }}</div>
+                            <div class="date" style="padding-bottom: 3px"> <strong>{{ __('To:') }} </strong>{{ date('F j, Y', strtotime($to)) }}</div>
                             <hr>
-                                    <div class="date" style="padding-bottom: 3px" ><strong>Opening Balance({{$currency->name}}) on {{ date('F j, Y', strtotime($from)) }}</strong> {{$currency->symbol}}{{ number_format($data['opening_balance'],2) }}</div>
+                                    <div class="date" style="padding-bottom: 3px" ><strong>{{ __('Opening Balance(') }}{{$currency->name}}) on {{ date('F j, Y', strtotime($from)) }}</strong> {{$currency->symbol}}{{ number_format($data['opening_balance'],2) }}</div>
 
-                                    <div class="date" style="padding-bottom: 3px" ><strong>Billed({{$currency->name}})</strong> {{$currency->symbol}}{{ number_format($data['total_billed'],2) }}</div>
-                                    <div class="date" style="padding-bottom: 3px" ><strong>Paid({{$currency->name}})</strong> {{$currency->symbol}}{{ number_format($data['total_paid'],2) }}</div>
+                                    <div class="date" style="padding-bottom: 3px" ><strong>{{ __('Billed(') }}{{$currency->name}})</strong> {{$currency->symbol}}{{ number_format($data['total_billed'],2) }}</div>
+                                    <div class="date" style="padding-bottom: 3px" ><strong>{{ __('Paid(') }}{{$currency->name}})</strong> {{$currency->symbol}}{{ number_format($data['total_paid'],2) }}</div>
 
-                                        <div class="date" style="padding-bottom: 3px" ><strong>Closing Balance({{$currency->name}}) on {{ date('F j, Y', strtotime($to)) }}</strong> {{$currency->symbol}}{{ number_format($data['closing_balance'],2) }}</div>
+                                        <div class="date" style="padding-bottom: 3px" ><strong>{{ __('Closing Balance(') }}{{$currency->name}}) on {{ date('F j, Y', strtotime($to)) }}</strong> {{$currency->symbol}}{{ number_format($data['closing_balance'],2) }}</div>
 
                         </div>
                     </div>
@@ -225,16 +225,16 @@
                         <thead>
                             <tr>
                                 <td colspan="2"  class="text-center"><strong>{{ date('F j, Y', strtotime($from)) }}</strong></td>
-                                <td colspan="3" class="text-center"><strong>Opening Balance {{ $currency->name }}</strong></td>
+                                <td colspan="3" class="text-center"><strong>{{ __('Opening Balance') }} {{ $currency->name }}</strong></td>
                                 <td  class="text-center"><strong>{{ $currency->symbol }}{{  number_format($data['opening_balance'],2) }}</strong></td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>Date</strong></th>
-                                <th class="text-center"> <strong>Item</strong></th>
-                                <th class="text-center"> <strong>Currency</strong></th>
-                                <th class="text-center"> <strong>Amount</strong></th>
-                                <th class="text-center"><strong>Bill Bal</strong></th>
-                                <th class="text-center"><strong>Accrual Balance</strong></th>
+                                <th class="text-center"><strong>{{ __('Date') }}</strong></th>
+                                <th class="text-center"> <strong>{{ __('Item') }}</strong></th>
+                                <th class="text-center"> <strong>{{ __('Currency') }}</strong></th>
+                                <th class="text-center"> <strong>{{ __('Amount') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Bill Bal') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Accrual Balance') }}</strong></th>
                         </thead>
                         <tbody>
                             @foreach ($data['results'] as $result)
@@ -263,26 +263,26 @@
                                                 @elseif ($result->transaction_type === 'customer_settlement')
                                                     @include('vendor_statements._customer_settlement_row', ['result' => $result])
                                                 @elseif ($result->transaction_type === 'bill')
-                                                    <a href="{{ route('bills.show',$bill->id) }}" target="_blank" rel="noopener noreferrer" style="color: blue">Bill# {{ $result->number }} </a><br>
-                                                    Due {{ $bill->due_date }}
+                                                    <a href="{{ route('bills.show',$bill->id) }}" target="_blank" rel="noopener noreferrer" style="color: blue">{{ __('Bill#') }} {{ $result->number }} </a><br>
+                                                    {{ __('Due') }} {{ $bill->due_date }}
                                                 @elseif ($result->transaction_type === 'debit_note' && isset($debit_note))
                                                     Debit Note# {{ $result->number }}
                                                     @if ($debit_note->bill)
                                                         for
                                                         <a href="{{ route('bills.show', $debit_note->bill->id) }}"
                                                            target="_blank" rel="noopener noreferrer" style="color: blue">
-                                                            Bill# {{ $debit_note->bill->bill_number }}
+                                                            {{ __('Bill#') }} {{ $debit_note->bill->bill_number }}
                                                         </a>
                                                     @endif
                                                 @elseif ($result->transaction_type === 'payment')
-                                                <a href="{{ route('payments.show',$payment->id) }}" target="_blank" rel="noopener noreferrer" style="color: blue">{{ $result->number }}</a> Payment
+                                                <a href="{{ route('payments.show',$payment->id) }}" target="_blank" rel="noopener noreferrer" style="color: blue">{{ $result->number }}</a> {{ __('Payment') }}
                                                 @if (isset($payment->bill))
-                                                    made for <a href="{{ route('bills.show',$payment->bill->id) }}" target="_blank" rel="noopener noreferrer" style="color: blue">Bill# {{ $payment->bill ? $payment->bill->bill_number : "" }} </a>
+                                                    made for <a href="{{ route('bills.show',$payment->bill->id) }}" target="_blank" rel="noopener noreferrer" style="color: blue">{{ __('Bill#') }} {{ $payment->bill ? $payment->bill->bill_number : "" }} </a>
                                                 @else
                                                     @if ($payment->bill_payments->count()> 0)
                                                             made for
                                                             @foreach ($payment->bill_payments as $bill_payment)
-                                                                <a href="{{ route('bills.show',$bill_payment->bill->id) }}" target="_blank" rel="noopener noreferrer" style="color: blue">Bill# {{ $bill_payment->bill ? $bill_payment->bill->bill_number : "" }} </a>
+                                                                <a href="{{ route('bills.show',$bill_payment->bill->id) }}" target="_blank" rel="noopener noreferrer" style="color: blue">{{ __('Bill#') }} {{ $bill_payment->bill ? $bill_payment->bill->bill_number : "" }} </a>
                                                                 @if (!$loop->last)
                                                                     ,
                                                                 @endif
@@ -303,7 +303,7 @@
 
                                 <tr>
                                     <td colspan="2"  class="text-center"><strong>{{ date('F j, Y', strtotime($to)) }}</strong></td>
-                                    <td colspan="3" class="text-center"><strong>Closing Balance {{ $currency->name }}</strong></td>
+                                    <td colspan="3" class="text-center"><strong>{{ __('Closing Balance') }} {{ $currency->name }}</strong></td>
                                     <td  class="text-center"><strong>{{ $currency->symbol }}{{  number_format($data['closing_balance'],2) }}</strong></td>
                                 </tr>
 

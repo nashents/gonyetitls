@@ -155,6 +155,7 @@ class Customer extends Authenticatable implements Auditable
         'status',
         'street_address',
         'password',
+        'portal_pin',
         'portal_enabled',
         // Sage Intacct sync state (see SyncsToSageIntacct trait)
         'sage_intacct_id',
@@ -165,10 +166,32 @@ class Customer extends Authenticatable implements Auditable
 
     protected $hidden = [
         'password',
+        'portal_pin',
         'remember_token',
     ];
 
     protected $casts = [
         'portal_enabled' => 'boolean',
+        'portal_pin' => 'encrypted',
     ];
+
+    // Never write portal credentials into the audit log.
+    protected $auditExclude = [
+        'password',
+        'portal_pin',
+        'remember_token',
+    ];
+
+    /**
+     * Decrypted portal PIN for the Show page, or null when none is stored
+     * (generated before portal_pin existed) or it can't be decrypted.
+     */
+    public function viewablePortalPin(): ?string
+    {
+        try {
+            return $this->portal_pin ?: null;
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
 }

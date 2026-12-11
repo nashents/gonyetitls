@@ -11,8 +11,8 @@
                             </div>
 
                             <div class="panel-title">
-                                <a href="#" data-toggle="modal" data-target="#borderModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Border</a>
-                                <a href="#" data-toggle="modal" data-target="#bordersImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>Import</a>
+                                <a href="#" data-toggle="modal" data-target="#borderModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Border') }}</a>
+                                <a href="#" data-toggle="modal" data-target="#bordersImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>{{ __('Import') }}</a>
                                 <a href="#" wire:click="exportBordersExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                 <a href="#" wire:click="exportBordersCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                 <a href="#" wire:click="exportBordersPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
@@ -21,21 +21,21 @@
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                             <div class="col-md-5" style="float: right; padding-right:2px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search borders...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search borders...') }}">
                                 </div>
                             </div>
                             <table class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Country A
+                                    <th class="th-sm">{{ __('Country A') }}
                                     </th>
-                                    <th class="th-sm">Country B
+                                    <th class="th-sm">{{ __('Country B') }}
                                     </th>
-                                    <th class="th-sm">Name
+                                    <th class="th-sm">{{ __('Name') }}
                                     </th>
-                                    <th class="th-sm" title="Coordinates used for Trip Location Alerts">Location
+                                    <th class="th-sm" title="{{ __('Coordinates used for Trip Location Alerts') }}">{{ __('Location') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -52,9 +52,9 @@
                                     <td>
                                         @if ($border->hasCoordinates())
                                             <a href="https://www.google.com/maps?q={{ $border->lat }},{{ $border->long }}" target="_blank"><i class="fa fa-map-marker"></i> {{ $border->lat }}, {{ $border->long }}</a>
-                                            <br><small class="text-muted">Alert radius {{ number_format($border->radius_m ?: \App\Services\Trips\TripGeofenceService::DEFAULT_RADIUS['border']) }} m</small>
+                                            <br><small class="text-muted">{{ __('Alert radius') }} {{ number_format($border->radius_m ?: \App\Services\Trips\TripGeofenceService::DEFAULT_RADIUS['border']) }} m</small>
                                         @else
-                                            <span class="badge bg-warning">No coordinates</span>
+                                            <span class="badge bg-warning">{{ __('No coordinates') }}</span>
                                         @endif
                                     </td>
                                     <td class="w-10 line-height-35 table-dropdown">
@@ -64,8 +64,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#"  wire:click="edit({{$border->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#borderDeleteModal{{ $border->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#"  wire:click="edit({{$border->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#borderDeleteModal{{ $border->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('borders.delete')
@@ -75,7 +75,7 @@
                                   <tr>
                                     <td colspan="5">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Borders Found ....
+                                            {{ __('No Borders Found ....') }}
                                         </div>
                                     </td>
                                   </tr>
@@ -103,23 +103,23 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>Import Borders <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>{{ __('Import Borders') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form action="{{route('borders.import')}}" method="POST" enctype="multipart/form-data">
                     {{ csrf_field() }}
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="file">Upload Border(s) Excel File</label>
+                        <label for="file">{{ __('Upload Border(s) Excel File') }}</label>
                         @include('includes.import-template-link', ['template' => 'Borders Import File.xlsx'])
-                        <input type="file" class="form-control" name="file" placeholder="Upload Border File" >
+                        <input type="file" class="form-control" name="file" placeholder="{{ __('Upload Border File') }}" >
                         @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                        <small class="text-muted">Columns: name, country_a, country_b (country names). Borders that already exist (same name) are updated. Rows whose name starts with # are skipped.</small>
+                        <small class="text-muted">{{ __('Columns: name, country_a, country_b (country names). Borders that already exist (same name) are updated. Rows whose name starts with # are skipped.') }}</small>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button  onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; "  class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Upload</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button  onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; "  class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Upload') }}</button>
                     </div>
                 </div>
             </form>
@@ -130,16 +130,16 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Border <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Add Border') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="from">Country A<span class="required" style="color: red">*</span></label>
+                                <label for="from">{{ __('Country A') }}<span class="required" style="color: red">*</span></label>
                                <select wire:model.debounce.300ms="country_a" class="form-control" required >
-                                   <option value="">Select From Location</option>
+                                   <option value="">{{ __('Select From Location') }}</option>
                                    @foreach ($countries as $country)
                                         <option value="{{ $country->id }}">{{ $country->name }}</option>
                                    @endforeach
@@ -149,9 +149,9 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="from">Country B<span class="required" style="color: red">*</span></label>
+                                <label for="from">{{ __('Country B') }}<span class="required" style="color: red">*</span></label>
                                <select wire:model.debounce.300ms="country_b" class="form-control" required >
-                                   <option value="">Select From Location</option>
+                                   <option value="">{{ __('Select From Location') }}</option>
                                    @foreach ($countries as $country)
                                         <option value="{{ $country->id }}">{{ $country->name }}</option>
                                    @endforeach
@@ -162,16 +162,16 @@
                    
                     </div>
                     <div class="form-group">
-                        <label for="name">Name<span class="required" style="color: red">*</span></label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Name" required />
+                        <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Name') }}" required />
                         @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     @include('partials.map-location-fields', ['searchId' => 'autocomplete', 'defaultRadius' => \App\Services\Trips\TripGeofenceService::DEFAULT_RADIUS['border']])
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -183,7 +183,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit border <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Edit border') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
 
@@ -191,9 +191,9 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="from">Country A<span class="required" style="color: red">*</span></label>
+                                <label for="from">{{ __('Country A') }}<span class="required" style="color: red">*</span></label>
                                <select wire:model.debounce.300ms="country_a" class="form-control" required >
-                                   <option value="">Select From Location</option>
+                                   <option value="">{{ __('Select From Location') }}</option>
                                    @foreach ($countries as $country)
                                         <option value="{{ $country->id }}">{{ $country->name }}</option>
                                    @endforeach
@@ -203,9 +203,9 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="from">Country B<span class="required" style="color: red">*</span></label>
+                                <label for="from">{{ __('Country B') }}<span class="required" style="color: red">*</span></label>
                                <select wire:model.debounce.300ms="country_b" class="form-control" required >
-                                   <option value="">Select From Location</option>
+                                   <option value="">{{ __('Select From Location') }}</option>
                                    @foreach ($countries as $country)
                                         <option value="{{ $country->id }}">{{ $country->name }}</option>
                                    @endforeach
@@ -216,16 +216,16 @@
                    
                     </div>
                     <div class="form-group">
-                        <label for="name">Name<span class="required" style="color: red">*</span></label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Name" required />
+                        <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Name') }}" required />
                         @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     @include('partials.map-location-fields', ['searchId' => 'autocomplete-edit', 'defaultRadius' => \App\Services\Trips\TripGeofenceService::DEFAULT_RADIUS['border']])
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

@@ -14,29 +14,29 @@
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                     <tr>
-                                        <th class="th-sm">Purchase#
+                                        <th class="th-sm">{{ __('Purchase#') }}
                                         </th>
-                                        <th class="th-sm">Order Date
+                                        <th class="th-sm">{{ __('Order Date') }}
                                         </th>
-                                        <th class="th-sm">Expiry Date
+                                        <th class="th-sm">{{ __('Expiry Date') }}
                                         </th>
-                                        <th class="th-sm">Vendor
+                                        <th class="th-sm">{{ __('Vendor') }}
                                         </th>
-                                        <th class="th-sm">Notes
+                                        <th class="th-sm">{{ __('Notes') }}
                                         </th>
-                                        <th class="th-sm">Products
+                                        <th class="th-sm">{{ __('Products') }}
                                         </th>
-                                        <th class="th-sm">Currency
+                                        <th class="th-sm">{{ __('Currency') }}
                                         </th>
-                                        <th class="th-sm">Subtotal
+                                        <th class="th-sm">{{ __('Subtotal') }}
                                         </th>
-                                        <th class="th-sm">Tax Amt
+                                        <th class="th-sm">{{ __('Tax Amt') }}
                                         </th>
-                                        <th class="th-sm">Total
+                                        <th class="th-sm">{{ __('Total') }}
                                         </th>
-                                        <th class="th-sm">Authorization
+                                        <th class="th-sm">{{ __('Authorization') }}
                                         </th>
-                                        <th class="th-sm">Action
+                                        <th class="th-sm">{{ __('Action') }}
                                         </th>
                                       </tr>
                                 </thead>
@@ -66,7 +66,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="#" wire:click.prevent="showRestore({{$purchase->id}})" ><i class="fa fa-refresh color-default"></i>Restore</a></li>
+                                                    <li><a href="#" wire:click.prevent="showRestore({{$purchase->id}})" ><i class="fa fa-refresh color-default"></i>{{ __('Restore') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('purchases.delete')
@@ -76,7 +76,7 @@
                                   <tr>
                                     <td colspan="12">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Purchase Orders Found ....
+                                            {{ __('No Purchase Orders Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -112,13 +112,13 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                   <center> <strong>Are you sure you want to restore this Purchase Order?</strong> </center>
+                   <center> <strong>{{ __('Are you sure you want to restore this Purchase Order?') }}</strong> </center>
                 </div>
                 <form wire:submit.prevent="update()">
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i> Restore</button>
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i> {{ __('Restore') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

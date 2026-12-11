@@ -5,13 +5,13 @@
     <br>
     <table id="salary_itemsTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
         <thead >
-            <th class="th-sm">Type
+            <th class="th-sm">{{ __('Type') }}
             </th>
-            <th class="th-sm">Item
+            <th class="th-sm">{{ __('Item') }}
             </th>
-            <th class="th-sm">Currency
+            <th class="th-sm">{{ __('Currency') }}
             </th>
-            <th class="th-sm">Amount
+            <th class="th-sm">{{ __('Amount') }}
             </th>
          
           </tr>

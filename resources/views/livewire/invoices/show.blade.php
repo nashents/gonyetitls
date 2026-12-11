@@ -2,9 +2,9 @@
     <div class="row mt-30">
         <div class="col-md-10 col-md-offset-1" >
             <ul class="nav nav-tabs nav-justified" role="tablist">
-                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Invoice Details</a></li>
-                <li role="presentation"><a href="#invoice_items" aria-controls="invoice_items" role="tab" data-toggle="tab">Invoice Items</a></li>
-                <li role="presentation"><a href="#payments" aria-controls="payments" role="tab" data-toggle="tab">Payments</a></li>
+                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">{{ __('Invoice Details') }}</a></li>
+                <li role="presentation"><a href="#invoice_items" aria-controls="invoice_items" role="tab" data-toggle="tab">{{ __('Invoice Items') }}</a></li>
+                <li role="presentation"><a href="#payments" aria-controls="payments" role="tab" data-toggle="tab">{{ __('Payments') }}</a></li>
             </ul>
             <div class="tab-content bg-white p-15">
                 <div role="tabpanel" class="tab-pane active" id="basic">
@@ -12,15 +12,15 @@
 
                         <tbody class="text-center line-height-35 ">
                             <tr>
-                                <th class="w-10 text-center line-height-35">Invoice#</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Invoice#') }}</th>
                                 <td class="w-20 line-height-35">{{$invoice->invoice_number}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">CreatedBy</th>
+                                <th class="w-10 text-center line-height-35">{{ __('CreatedBy') }}</th>
                                 <td class="w-20 line-height-35">{{$invoice->user ? $invoice->user->name : ""}} {{$invoice->user ? $invoice->user->surname : ""}} </td>
                             </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Invoice To</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Invoice To') }}</th>
                                     <td class="w-20 line-height-35">
                                         @if ($invoice->customer)
                                             {{$invoice->customer->name}}
@@ -30,26 +30,26 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Invoice Date</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Invoice Date') }}</th>
                                     <td class="w-20 line-height-35">{{$invoice->date}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Payment Due</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Payment Due') }}</th>
                                     <td class="w-20 line-height-35"> <span class="label label-{{$this->checkExpiry($invoice->expiry) ? 'success' : 'danger' }}">{{$invoice->expiry}}</span></td>
                                 </tr>
                               
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Currency</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Currency') }}</th>
                                     <td class="w-20 line-height-35">{{$invoice->currency ? $invoice->currency->name : ""}}</td>
                                 </tr>
                                 @if ($invoice->exchange_rate)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Currency conversion:</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Currency conversion:') }}</th>
                                     <td class="w-20 line-height-35"> {{ Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->name : "" }} {{ Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->symbol : "" }}{{ number_format($invoice->exchange_amount,2)}} @ {{ $invoice->exchange_rate}} </td>
                                 </tr> 
                                 @endif
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Subtotal</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Subtotal') }}</th>
                                     <td class="w-20 line-height-35">
                                         @if ($invoice->subtotal)
                                         {{$invoice->currency ? $invoice->currency->symbol : ""}}{{number_format($invoice->subtotal,2)}}
@@ -57,14 +57,14 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Tax Amount</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Tax Amount') }}</th>
                                     <td class="w-20 line-height-35">
                                         {{$invoice->currency ? $invoice->currency->symbol : ""}}{{number_format($invoice->tax_amount ? $invoice->tax_amount : 0,2)}}
                                     </td>
                                 </tr>
                                 @if ($invoice->discount)
                                     <tr>
-                                        <th class="w-10 text-center line-height-35">Discount</th>
+                                        <th class="w-10 text-center line-height-35">{{ __('Discount') }}</th>
                                         <td class="w-20 line-height-35">
                                             {{$invoice->discount->description}}
                                             @if ($invoice->discount->unit == "currency")
@@ -78,7 +78,7 @@
                                
                               
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Total</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Total') }}</th>
                                     <td class="w-20 line-height-35">
                                         @if ($invoice->total)
                                         {{$invoice->currency ? $invoice->currency->symbol : ""}}{{number_format($invoice->total,2)}}
@@ -87,29 +87,29 @@
                                 </tr>
                                 @if ($invoice->exchange_amount)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Total in {{ Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->name : "" }}</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Total in') }} {{ Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->name : "" }}</th>
                                     <td class="w-20 line-height-35">{{ Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->symbol : "" }}{{$invoice->exchange_amount}}</td>
                                 </tr> 
                                 @endif
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Authorization</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Authorization') }}</th>
                                     <td class="w-20 line-height-35"><span class="badge bg-{{($invoice->authorization == 'approved') ? 'success' : (($invoice->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($invoice->authorization == 'approved') ? 'approved' : (($invoice->authorization == 'rejected') ? 'rejected' : 'pending') }}</span></td>
                                 </tr>
                                 @if ($invoice->comments)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Authorization Comments</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Authorization Comments') }}</th>
                                     <td class="w-20 line-height-35">{{$invoice->comments}}</td>
                                 </tr>
                                 @endif
                                 @if ($invoice->memo)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Memo</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Memo') }}</th>
                                     <td class="w-20 line-height-35">{{$invoice->memo}}</td>
                                 </tr>   
                                 @endif
                                 @if ($invoice->footer)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Footer</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Footer') }}</th>
                                     <td class="w-20 line-height-35">{{$invoice->footer}}</td>
                                 </tr>
                                 @endif
@@ -123,17 +123,17 @@
                   
                           <table  class="table  table-spaymented table-bordered table-sm table-responsive" cellspacing="0" width="100%" style=" width:100%; height:100%;">
                             <thead>
-                                <th class="th-sm">Payment#
+                                <th class="th-sm">{{ __('Payment#') }}
                                 </th>
-                                <th class="th-sm">MOP
+                                <th class="th-sm">{{ __('MOP') }}
                                 </th>
-                                <th class="th-sm">Ccy
+                                <th class="th-sm">{{ __('Ccy') }}
                                 </th>
-                                <th class="th-sm">Amt
+                                <th class="th-sm">{{ __('Amt') }}
                                 </th>
-                                <th class="th-sm">Bal
+                                <th class="th-sm">{{ __('Bal') }}
                                 </th>
-                                <th class="th-sm">Actions
+                                <th class="th-sm">{{ __('Actions') }}
                                 </th>
                               </tr>
                             </thead>
@@ -160,9 +160,9 @@
                                             <span class="caret"></span>
                                         </button>
                                         <ul class="dropdown-menu">
-                                            <li><a href="{{route('payments.show', $payment->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                            <li><a href="{{route('payments.show', $payment->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                            @if ($payment->receipt)
-                                           <li><a href="{{route('receipts.preview',$payment->receipt->id)}}"  ><i class="fas fa-receipt color-primary"></i> Receipt</a></li>
+                                           <li><a href="{{route('receipts.preview',$payment->receipt->id)}}"  ><i class="fas fa-receipt color-primary"></i> {{ __('Receipt') }}</a></li>
                                            @endif     
                                         </ul>
                                     </div>
@@ -172,7 +172,7 @@
                                   <tr>
                                     <td colspan="6">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Invoice Payments Recorded....
+                                            {{ __('No Invoice Payments Recorded....') }}
                                         </div>
                                        
                                     </td>
@@ -198,10 +198,10 @@
                             @endphp
                             @if ($fuel_allocations->count() > 0)
                             <div style="clear: both"></div>
-                            <h5>Customer Supplied Fuel Applied</h5>
+                            <h5>{{ __('Customer Supplied Fuel Applied') }}</h5>
                             <table class="table table-bordered table-sm" cellspacing="0" width="100%">
                                 <thead>
-                                    <tr><th>Supply#</th><th>Date</th><th>Details</th><th>Applied</th></tr>
+                                    <tr><th>{{ __('Supply#') }}</th><th>{{ __('Date') }}</th><th>{{ __('Details') }}</th><th>{{ __('Applied') }}</th></tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($fuel_allocations as $fuel_allocation)
@@ -223,10 +223,10 @@
                             @endphp
                             @if ($journal_allocations->count() > 0)
                             <div style="clear: both"></div>
-                            <h5>Debtors Journal Credits Applied</h5>
+                            <h5>{{ __('Debtors Journal Credits Applied') }}</h5>
                             <table class="table table-bordered table-sm" cellspacing="0" width="100%">
                                 <thead>
-                                    <tr><th>Journal#</th><th>Date</th><th>Details</th><th>Applied</th></tr>
+                                    <tr><th>{{ __('Journal#') }}</th><th>{{ __('Date') }}</th><th>{{ __('Details') }}</th><th>{{ __('Applied') }}</th></tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($journal_allocations as $journal_allocation)
@@ -244,7 +244,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="btn-group pull-right mt-10" >
-                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                         </div>
                     </div>
                 </div>

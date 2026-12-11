@@ -81,7 +81,7 @@ class DemoData extends Component
             $plan = $service->rollback($batch, Auth::user());
         } catch (DemoDataRollbackBlocked $e) {
             $this->plan = ['delete' => [], 'keep' => [], 'blockers' => $e->reasons];
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Rollback stopped - see the reasons on the page.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Rollback stopped - see the reasons on the page.')]);
             return;
         } catch (\Throwable $e) {
             report($e);

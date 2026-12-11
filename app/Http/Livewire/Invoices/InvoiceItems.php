@@ -164,7 +164,7 @@ class InvoiceItems extends Component
         if (!$this->tripIsInvoiceable($trip)) {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"This trip is not eligible to be linked (it must be approved and not cancelled)."
+                'message'=>\App\Support\Localization::msg("This trip is not eligible to be linked (it must be approved and not cancelled).")
             ]);
             return;
         }
@@ -172,7 +172,7 @@ class InvoiceItems extends Component
         if (InvoiceItem::where('invoice_id', $this->invoice->id)->where('trip_id', $trip->id)->exists()) {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Trip #{$trip->trip_number} is already linked to this invoice."
+                'message'=>\App\Support\Localization::msg('Trip #:p1 is already linked to this invoice.', ['p1' => $trip->trip_number])
             ]);
             return;
         }
@@ -192,7 +192,7 @@ class InvoiceItems extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip #{$trip->trip_number} linked to this invoice successfully!!"
+            'message'=>\App\Support\Localization::msg('Trip #:p1 linked to this invoice successfully!!', ['p1' => $trip->trip_number])
         ]);
     }
 
@@ -247,7 +247,7 @@ class InvoiceItems extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Item Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Item Created Successfully!!")
             ]);
     
             }
@@ -255,7 +255,7 @@ class InvoiceItems extends Component
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while creating item!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while creating item!!")
                 ]);
              }
         }
@@ -306,7 +306,7 @@ class InvoiceItems extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Item Added Successfully!!"
+                'message'=>\App\Support\Localization::msg("Item Added Successfully!!")
             ]);
     
     }
@@ -342,7 +342,7 @@ class InvoiceItems extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item Deleted Successfully!!")
         ]);
 
    
@@ -416,7 +416,7 @@ class InvoiceItems extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item Updated Successfully!!")
         ]);
     }
 

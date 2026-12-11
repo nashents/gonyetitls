@@ -28,9 +28,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('inventories.index')}}"><i class="fa fa-list"></i> Inventory</a></li>
-            							<li><a href="{{route('stock_adjustments.index')}}"><i class="fa fa-clipboard"></i> Stock Adjustments</a></li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('inventories.index')}}"><i class="fa fa-list"></i> {{ __('Inventory') }}</a></li>
+            							<li><a href="{{route('stock_adjustments.index')}}"><i class="fa fa-clipboard"></i> {{ __('Stock Adjustments') }}</a></li>
             							<li class="active"> {{ $adjustment->adjustment_number }}</li>
             						</ul>
                                 </div>

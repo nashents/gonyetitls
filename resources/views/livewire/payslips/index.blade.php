@@ -14,11 +14,11 @@
                             <table id="payroll_salariesTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Month
+                                    <th class="th-sm">{{ __('Month') }}
                                     </th>
-                                    <th class="th-sm">Year
+                                    <th class="th-sm">{{ __('Year') }}
                                     </th>
-                                    <th class="th-sm">Actions
+                                    <th class="th-sm">{{ __('Actions') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -41,9 +41,9 @@
                                             @endphp
                                             <ul class="dropdown-menu">
                                                 @if ($isReleased)
-                                                    <li><a href="{{ route('payslips.preview', $payroll_salary->id) }}"><i class="fa fa-eye color-success"></i> Preview</a></li>
+                                                    <li><a href="{{ route('payslips.preview', $payroll_salary->id) }}"><i class="fa fa-eye color-success"></i> {{ __('Preview') }}</a></li>
                                                 @else
-                                                    <li><span class="dropdown-item-text text-muted px-3">Not yet approved</span></li>
+                                                    <li><span class="dropdown-item-text text-muted px-3">{{ __('Not yet approved') }}</span></li>
                                                 @endif
                                             </ul>
                                         </div>

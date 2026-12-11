@@ -88,7 +88,7 @@ class BrokerController extends Controller
         $user = $broker->user;
         $user->delete();
         $broker->delete();
-        Session::flash('success','Broker deleted successfully');
+        Session::flash('success',\App\Support\Localization::msg('Broker deleted successfully'));
         return redirect()->back();
     }
 }

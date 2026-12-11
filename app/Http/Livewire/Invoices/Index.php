@@ -575,7 +575,7 @@ class Index extends Component
             $this->accounts = Account::where('account_type_id',1)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Accounts Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Accounts Refreshed Successfully!!.")
             ]);
         }
     }
@@ -603,7 +603,7 @@ class Index extends Component
         if (blank($this->selectedCustomer) || blank($this->selectedCurrency) || empty($lines)) {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Add at least one line saying which payment pays which invoice."
+                'message'=>\App\Support\Localization::msg("Add at least one line saying which payment pays which invoice.")
             ]);
             return;
         }
@@ -707,7 +707,7 @@ class Index extends Component
         if (! Auth::user()->is_admin()) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'Only administrators can bulk delete invoices.',
+                'message' => \App\Support\Localization::msg('Only administrators can bulk delete invoices.'),
             ]);
             return;
         }
@@ -908,7 +908,7 @@ class Index extends Component
           $this->dispatchBrowserEvent('hide-bulkInvoicesModal');
           $this->dispatchBrowserEvent('alert',[
               'type'=>'success',
-              'message'=>"Invoices Created Successfully!!"
+              'message'=>\App\Support\Localization::msg("Invoices Created Successfully!!")
           ]);
 
           return redirect(request()->header('Referer'));
@@ -1145,7 +1145,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-paymentModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Payment Recorded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Payment Recorded Successfully!!")
         ]);
         return redirect()->route('payments.index');
 
@@ -1194,7 +1194,7 @@ class Index extends Component
         if (strcasecmp((string) $invoice->authorization, 'approved') !== 0) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'warning',
-                'message' => 'Only authorized (approved) invoices can be synced to Sage.',
+                'message' => \App\Support\Localization::msg('Only authorized (approved) invoices can be synced to Sage.'),
             ]);
             return;
         }
@@ -1210,7 +1210,7 @@ class Index extends Component
             ]);
         } catch (\Throwable $e) {
             Log::warning('Sage invoice manual push failed: ' . $e->getMessage());
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Sage sync failed for this invoice.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Sage sync failed for this invoice.')]);
         }
     }
 
@@ -1249,7 +1249,7 @@ class Index extends Component
         if (!Auth::user()->is_admin()) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'danger',
-                'message' => 'You are not authorized to run this fix.',
+                'message' => \App\Support\Localization::msg('You are not authorized to run this fix.'),
             ]);
             return;
         }
@@ -1351,7 +1351,7 @@ class Index extends Component
         if (strcasecmp((string) $invoice->authorization, 'approved') !== 0) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'warning',
-                'message' => 'Only authorized (approved) invoices can be posted to the ledger.',
+                'message' => \App\Support\Localization::msg('Only authorized (approved) invoices can be posted to the ledger.'),
             ]);
             return;
         }
@@ -1361,7 +1361,7 @@ class Index extends Component
             app(\App\Services\Accounting\InvoiceTripFreightSyncService::class)->syncApprovedFreightUpdates($invoice);
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'success',
-                'message' => 'Invoice posted to the general ledger.',
+                'message' => \App\Support\Localization::msg('Invoice posted to the general ledger.'),
             ]);
         } catch (\Throwable $e) {
             Log::warning('Manual invoice ledger post failed: ' . $e->getMessage());
@@ -1394,7 +1394,7 @@ class Index extends Component
             app(\App\Services\Accounting\LedgerResyncService::class)->resyncInvoice($invoice, null, force: true);
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'success',
-                'message' => 'Invoice resynced to the general ledger.',
+                'message' => \App\Support\Localization::msg('Invoice resynced to the general ledger.'),
             ]);
         } catch (\Throwable $e) {
             Log::warning('Invoice ledger resync failed: ' . $e->getMessage());

@@ -63,7 +63,7 @@ class Dates extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Company Settings Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Company Settings Updated Successfully!!")
         ]);
         return redirect(request()->header('Referer'));
     }

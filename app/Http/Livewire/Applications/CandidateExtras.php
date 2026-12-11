@@ -47,7 +47,7 @@ class CandidateExtras extends Component
     {
         $candidate = RecruitmentCandidate::find($id);
         if (!$candidate) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Candidate not found.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Candidate not found.')]);
             return false;
         }
         $this->candidate_id = $candidate->id;
@@ -133,7 +133,7 @@ class CandidateExtras extends Component
     {
         $reminder = RecruitmentReminder::where('candidate_id', $this->candidate_id)->find($id);
         if (!$this->canManage($reminder)) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Only the person who set it or HR can edit this reminder.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Only the person who set it or HR can edit this reminder.')]);
             return;
         }
 
@@ -174,7 +174,7 @@ class CandidateExtras extends Component
             : new RecruitmentReminder(['candidate_id' => $candidate->id, 'company_id' => $candidate->company_id, 'user_id' => Auth::id(), 'status' => 'open']);
 
         if ($this->reminder_id && !$this->canManage($reminder)) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Only the person who set it or HR can edit this reminder.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Only the person who set it or HR can edit this reminder.')]);
             return;
         }
 
@@ -215,7 +215,7 @@ class CandidateExtras extends Component
         $user = Auth::user();
         $involved = (int) $reminder->user_id === (int) $user->id || in_array((int) $user->id, array_map('intval', (array) $reminder->staff_user_ids), true);
         if (!$involved && !RecruitmentReminder::seesAll($user)) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'You are not on this reminder.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('You are not on this reminder.')]);
             return;
         }
 
@@ -237,7 +237,7 @@ class CandidateExtras extends Component
     {
         $reminder = RecruitmentReminder::where('candidate_id', $this->candidate_id)->find($id);
         if (!$this->canManage($reminder)) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Only the person who set it or HR can delete this reminder.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Only the person who set it or HR can delete this reminder.')]);
             return;
         }
         $reminder->delete();

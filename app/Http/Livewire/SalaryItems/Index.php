@@ -62,7 +62,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'percentage'=>'success',
-            'message'=>"Salary Item Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Salary Item Created Successfully!!")
         ]);
 
         // return redirect()->route('salary_items.index');
@@ -72,7 +72,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'percentage'=>'error',
-            'message'=>"Something goes wrong while creating salary item!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating salary item!!")
         ]);
     }
     }
@@ -110,7 +110,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'percentage'=>'success',
-                'message'=>"Salary Item Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Salary Item Updated Successfully!!")
             ]);
 
 
@@ -120,7 +120,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-salary_itemEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'percentage'=>'error',
-                'message'=>"Something goes wrong while creating salary item!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating salary item!!")
             ]);
           }
         }

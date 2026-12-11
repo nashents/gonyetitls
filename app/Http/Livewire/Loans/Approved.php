@@ -42,7 +42,7 @@ class Approved extends Component
         $loan->authorization = $this->authorize;
         $loan->reason = $this->comments;
         $loan->update();
-        Session::flash('success','Authorization decision effected successfully');
+        Session::flash('success',\App\Support\Localization::msg('Authorization decision effected successfully'));
         $this->dispatchBrowserEvent('hide-authorizationModal');
         if ($this->authorize == 'approved') {
             return redirect()->route('loans.approved');

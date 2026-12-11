@@ -11,8 +11,8 @@
                             </div>
 
                             <div class="panel-title">
-                                <a href="#" data-toggle="modal" data-target="#cargoModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Cargo</a>
-                                <a href="" data-toggle="modal" data-target="#cargosImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>Import</a>
+                                <a href="#" data-toggle="modal" data-target="#cargoModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Cargo') }}</a>
+                                <a href="" data-toggle="modal" data-target="#cargosImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>{{ __('Import') }}</a>
                                 <a href="#" wire:click="exportCargosExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                 <a href="#" wire:click="exportCargosCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                 <a href="#" wire:click="exportCargosPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
@@ -21,15 +21,15 @@
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                              <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search cargos...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search cargos...') }}">
                                 </div>
                             </div>
                             <div class="col-md-2" style="float: right;">
                                 <div class="form-group">
                                     <select wire:model="statusFilter" class="form-control">
-                                        <option value="">All cargos</option>
-                                        <option value="active">Active only</option>
-                                        <option value="inactive">Inactive only</option>
+                                        <option value="">{{ __('All cargos') }}</option>
+                                        <option value="active">{{ __('Active only') }}</option>
+                                        <option value="inactive">{{ __('Inactive only') }}</option>
                                     </select>
                                 </div>
                             </div>
@@ -37,21 +37,21 @@
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Type
+                                    <th class="th-sm">{{ __('Type') }}
                                     </th>
-                                    <th class="th-sm">Group
+                                    <th class="th-sm">{{ __('Group') }}
                                     </th>
-                                    <th class="th-sm">Name
+                                    <th class="th-sm">{{ __('Name') }}
                                     </th>
-                                    <th class="th-sm">SKU/Ref
+                                    <th class="th-sm">{{ __('SKU/Ref') }}
                                     </th>
-                                    <th class="th-sm">UOM
+                                    <th class="th-sm">{{ __('UOM') }}
                                     </th>
-                                    <th class="th-sm">Risk
+                                    <th class="th-sm">{{ __('Risk') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -67,9 +67,9 @@
                                     <td>{{$cargo->risk}}</td>
                                     <td>
                                         @if ($cargo->status ?? true)
-                                            <span class="label label-success">Active</span>
+                                            <span class="label label-success">{{ __('Active') }}</span>
                                         @else
-                                            <span class="label label-default">Inactive</span>
+                                            <span class="label label-default">{{ __('Inactive') }}</span>
                                         @endif
                                     </td>
                                     <td class="w-10 line-height-35 table-dropdown">
@@ -79,10 +79,10 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{ route('cargos.show', $cargo->id) }}" ><i class="fa fa-eye color-default"></i> View</a></li>
-                                                <li><a href="#"  wire:click="edit({{$cargo->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                                <li><a href="{{ route('cargos.show', $cargo->id) }}" ><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
+                                                <li><a href="#"  wire:click="edit({{$cargo->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
                                                 <li><a href="#" wire:click.prevent="toggleStatus({{ $cargo->id }})"><i class="fa {{ ($cargo->status ?? true) ? 'fa-toggle-off color-danger' : 'fa-toggle-on color-success' }}"></i> {{ ($cargo->status ?? true) ? 'Deactivate' : 'Activate' }}</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#cargoDeleteModal{{ $cargo->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#cargoDeleteModal{{ $cargo->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('cargos.delete')
@@ -92,7 +92,7 @@
                                   <tr>
                                     <td colspan="8">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Cargos Found ....
+                                            {{ __('No Cargos Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -128,22 +128,22 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>Import Cargos <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>{{ __('Import Cargos') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form action="{{route('cargos.import')}}" method="POST" enctype="multipart/form-data">
                     {{ csrf_field() }}
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Upload Cargos(s) Excel File</label>
+                        <label for="name">{{ __('Upload Cargos(s) Excel File') }}</label>
                         @include('includes.import-template-link', ['template' => 'Cargos Import File.xlsx'])
-                        <input type="file" class="form-control" name="file" placeholder="Upload Cargo File" >
+                        <input type="file" class="form-control" name="file" placeholder="{{ __('Upload Cargo File') }}" >
                         @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button  onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; "  class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Upload</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button  onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; "  class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Upload') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -155,22 +155,22 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Cargo <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Add Cargo') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Name<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Name" required />
+                                <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Name') }}" required />
                                 @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">SKU / Ref</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="sku" placeholder="Enter SKU/Ref"/>
+                                <label for="name">{{ __('SKU / Ref') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="sku" placeholder="{{ __('Enter SKU/Ref') }}"/>
                                 @error('sku') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -178,28 +178,28 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Cargo Types<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Cargo Types') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="type" class="form-control" required >
-                                    <option value="">Select Cargo Type</option>
-                                    <option value="Liquid">Liquid</option>
-                                    <option value="Solid">Solid</option>
+                                    <option value="">{{ __('Select Cargo Type') }}</option>
+                                    <option value="Liquid">{{ __('Liquid') }}</option>
+                                    <option value="Solid">{{ __('Solid') }}</option>
                                 </select>
                                 @error('type') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                              <div class="form-group">
-                                <label for="country">Cargo Groups<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Cargo Groups') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="group" class="form-control" required >
-                                    <option value="">Select Cargo Group</option>
-                                    <option value="Crop">Crop</option>
-                                    <option value="Fertilizer">Fertilizer</option>
-                                    <option value="Food & Drinks">Food & Drinks</option>
-                                    <option value="Fuel">Fuel</option>
-                                    <option value="Furniture">Furniture</option>
-                                    <option value="Mineral">Mineral</option>
-                                    <option value="Seed">Seed</option>
-                                    <option value="Other">Other</option>
+                                    <option value="">{{ __('Select Cargo Group') }}</option>
+                                    <option value="Crop">{{ __('Crop') }}</option>
+                                    <option value="Fertilizer">{{ __('Fertilizer') }}</option>
+                                    <option value="Food & Drinks">{{ __('Food & Drinks') }}</option>
+                                    <option value="Fuel">{{ __('Fuel') }}</option>
+                                    <option value="Furniture">{{ __('Furniture') }}</option>
+                                    <option value="Mineral">{{ __('Mineral') }}</option>
+                                    <option value="Seed">{{ __('Seed') }}</option>
+                                    <option value="Other">{{ __('Other') }}</option>
                                 </select>
                                 @error('group') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -208,9 +208,9 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Unit Of Measure<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Unit Of Measure') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="measurement" class="form-control" required>
-                                    <option value="">Select UOM</option>
+                                    <option value="">{{ __('Select UOM') }}</option>
                                     @foreach ($measurements as $measurement)
                                         <option value="{{$measurement->name}}">{{$measurement->name}}</option>
                                     @endforeach
@@ -220,12 +220,12 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Risk Level(s)</label>
+                                <label for="country">{{ __('Risk Level(s)') }}</label>
                                 <select wire:model.debounce.300ms="risk" class="form-control" >
-                                    <option value="">Select Risk Level</option>
-                                    <option value="High">High</option>
-                                    <option value="Medium">Medium</option>
-                                    <option value="Low">Low</option>
+                                    <option value="">{{ __('Select Risk Level') }}</option>
+                                    <option value="High">{{ __('High') }}</option>
+                                    <option value="Medium">{{ __('Medium') }}</option>
+                                    <option value="Low">{{ __('Low') }}</option>
                                 </select>
                                 @error('risk') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -239,7 +239,7 @@
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%"  style="height: 400px">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Add Transporters<span class="required" style="color: red">*</span></th>
+                                    <th class="th-sm">{{ __('Add Transporters') }}<span class="required" style="color: red">*</span></th>
                                   </tr>
                                 </thead>
                                 @if ($transporters->count()>0)
@@ -271,8 +271,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -284,7 +284,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Cargo <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Edit Cargo') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
 
@@ -293,15 +293,15 @@
                       <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Name<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Name" required />
+                                <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Name') }}" required />
                                 @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">SKU / Ref</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="sku" placeholder="Enter SKU/Ref"/>
+                                <label for="name">{{ __('SKU / Ref') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="sku" placeholder="{{ __('Enter SKU/Ref') }}"/>
                                 @error('sku') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -309,28 +309,28 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Cargo Types<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Cargo Types') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="type" class="form-control" required >
-                                    <option value="">Select Cargo Type</option>
-                                    <option value="Liquid">Liquid</option>
-                                    <option value="Solid">Solid</option>
+                                    <option value="">{{ __('Select Cargo Type') }}</option>
+                                    <option value="Liquid">{{ __('Liquid') }}</option>
+                                    <option value="Solid">{{ __('Solid') }}</option>
                                 </select>
                                 @error('type') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                              <div class="form-group">
-                                <label for="country">Cargo Groups<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Cargo Groups') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="group" class="form-control" required >
-                                    <option value="">Select Cargo Group</option>
-                                    <option value="Crop">Crop</option>
-                                    <option value="Fertilizer">Fertilizer</option>
-                                    <option value="Food & Drinks">Food & Drinks</option>
-                                    <option value="Fuel">Fuel</option>
-                                    <option value="Furniture">Furniture</option>
-                                    <option value="Mineral">Mineral</option>
-                                    <option value="Seed">Seed</option>
-                                    <option value="Other">Other</option>
+                                    <option value="">{{ __('Select Cargo Group') }}</option>
+                                    <option value="Crop">{{ __('Crop') }}</option>
+                                    <option value="Fertilizer">{{ __('Fertilizer') }}</option>
+                                    <option value="Food & Drinks">{{ __('Food & Drinks') }}</option>
+                                    <option value="Fuel">{{ __('Fuel') }}</option>
+                                    <option value="Furniture">{{ __('Furniture') }}</option>
+                                    <option value="Mineral">{{ __('Mineral') }}</option>
+                                    <option value="Seed">{{ __('Seed') }}</option>
+                                    <option value="Other">{{ __('Other') }}</option>
                                 </select>
                                 @error('group') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -339,9 +339,9 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Unit Of Measure<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Unit Of Measure') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="measurement" class="form-control" required>
-                                    <option value="">Select UOM</option>
+                                    <option value="">{{ __('Select UOM') }}</option>
                                     @foreach ($measurements as $measurement)
                                         <option value="{{$measurement->name}}">{{$measurement->name}}</option>
                                     @endforeach
@@ -351,12 +351,12 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Risk Level(s)</label>
+                                <label for="country">{{ __('Risk Level(s)') }}</label>
                                 <select wire:model.debounce.300ms="risk" class="form-control" >
-                                    <option value="">Select Risk Level</option>
-                                    <option value="High">High</option>
-                                    <option value="Medium">Medium</option>
-                                    <option value="Low">Low</option>
+                                    <option value="">{{ __('Select Risk Level') }}</option>
+                                    <option value="High">{{ __('High') }}</option>
+                                    <option value="Medium">{{ __('Medium') }}</option>
+                                    <option value="Low">{{ __('Low') }}</option>
                                 </select>
                                 @error('risk') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -365,8 +365,8 @@
                     @include('livewire.cargos._loss_rates')
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

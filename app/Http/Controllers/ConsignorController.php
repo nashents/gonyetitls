@@ -99,7 +99,7 @@ class ConsignorController extends Controller
 
             $consignor->delete();
         });
-        Session::flash('success','Consignor Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Consignor Deleted Successfully!!'));
         return redirect()->back();
     }
 }

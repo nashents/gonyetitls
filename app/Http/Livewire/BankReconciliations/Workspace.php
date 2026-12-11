@@ -38,7 +38,7 @@ class Workspace extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Auto-matched {$result['matched']} of {$result['statement_lines']} unmatched line(s).",
+            'message' => \App\Support\Localization::msg('Auto-matched :p1 of :p2 unmatched line(s).', ['p1' => $result['matched'], 'p2' => $result['statement_lines']]),
         ]);
     }
 
@@ -57,7 +57,7 @@ class Workspace extends Component
         $this->authorize('update', $this->reconciliation);
 
         if (!$this->selectedStatementLineId || !$this->selectedBookLineId) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Select one statement line and one book line to match.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Select one statement line and one book line to match.')]);
             return;
         }
 
@@ -67,7 +67,7 @@ class Workspace extends Component
                 BankStatementLine::findOrFail($this->selectedStatementLineId),
                 JournalEntryLine::findOrFail($this->selectedBookLineId)
             );
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Matched.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Matched.')]);
         } catch (\Throwable $e) {
             $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => $e->getMessage()]);
         }
@@ -82,7 +82,7 @@ class Workspace extends Component
 
         try {
             app(ReconciliationService::class)->unmatch(BankStatementLine::findOrFail($statementLineId));
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Unmatched.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Unmatched.')]);
         } catch (\Throwable $e) {
             $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => $e->getMessage()]);
         }
@@ -112,7 +112,7 @@ class Workspace extends Component
                 $this->adjustmentDescription
             );
             $this->dispatchBrowserEvent('hide-adjustmentModal');
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Adjustment entry recorded and matched.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Adjustment entry recorded and matched.')]);
         } catch (\Throwable $e) {
             $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => $e->getMessage()]);
         }
@@ -124,7 +124,7 @@ class Workspace extends Component
 
         try {
             $this->reconciliation = app(ReconciliationService::class)->complete($this->reconciliation);
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Reconciliation completed.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Reconciliation completed.')]);
         } catch (\Throwable $e) {
             $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => $e->getMessage()]);
         }
@@ -136,7 +136,7 @@ class Workspace extends Component
 
         app(ReconciliationService::class)->reopen($this->reconciliation);
         $this->reconciliation->refresh();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Reconciliation reopened.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Reconciliation reopened.')]);
     }
 
     public function render()

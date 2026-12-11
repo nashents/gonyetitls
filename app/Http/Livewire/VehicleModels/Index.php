@@ -59,7 +59,7 @@ class Index extends Component
                 'name' => $this->name,
             ]);
 
-            Session::flash('success','Vehicle model updated successfully');
+            Session::flash('success',\App\Support\Localization::msg('Vehicle model updated successfully'));
 
             $this->dispatchBrowserEvent('hide-vehicleModelEditModal',['message',"Vehicle model successfully updated"]);
             return redirect()->route('vehicle_models.index');

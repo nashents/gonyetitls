@@ -83,7 +83,7 @@ class ComplianceController extends Controller
     public function destroy(Compliance $compliance)
     {
         $compliance->delete();
-        Session::flash('success','Compliance Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Compliance Deleted Successfully!!'));
         return redirect()->back();
     }
 }

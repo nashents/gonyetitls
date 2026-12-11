@@ -15,17 +15,17 @@
                             <table id="debit_notesTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Debit Note#
+                                    <th class="th-sm">{{ __('Debit Note#') }}
                                     </th>
-                                    <th class="th-sm">Bill#
+                                    <th class="th-sm">{{ __('Bill#') }}
                                     </th>
-                                    <th class="th-sm">Vendor
+                                    <th class="th-sm">{{ __('Vendor') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Currency
+                                    <th class="th-sm">{{ __('Currency') }}
                                     </th>
-                                    <th class="th-sm">Total
+                                    <th class="th-sm">{{ __('Total') }}
                                     </th>
                                   </tr>
                                 </thead>

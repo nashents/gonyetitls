@@ -394,7 +394,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('hide-saveModal');
         $this->resetInputFields();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Schedule Created Successfully!!']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Schedule Created Successfully!!')]);
     }
 
     public function edit($id)
@@ -442,7 +442,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('hide-updateModal');
         $this->resetInputFields();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Schedule Updated Successfully!!']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Schedule Updated Successfully!!')]);
     }
 
     public function confirmDelete($id)
@@ -456,7 +456,7 @@ class Index extends Component
         optional(InspectionSchedule::find($this->delete_id))->delete();
         $this->delete_id = null;
         $this->dispatchBrowserEvent('hide-deleteModal');
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Schedule Deleted Successfully!!']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Schedule Deleted Successfully!!')]);
     }
 
     // ---------------------------------------------------------------
@@ -649,7 +649,7 @@ class Index extends Component
         );
 
         $this->dispatchBrowserEvent('hide-doneModal');
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Schedule marked done - next due recalculated.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Schedule marked done - next due recalculated.')]);
     }
 
     // ---------------------------------------------------------------

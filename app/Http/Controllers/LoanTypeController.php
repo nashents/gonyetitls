@@ -83,7 +83,7 @@ class LoanTypeController extends Controller
     public function destroy(LoanType $loanType)
     {
         $loanType->delete();
-        Session::flash('success','Loan Type Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Loan Type Deleted Successfully'));
         return redirect()->back();
     }
 }

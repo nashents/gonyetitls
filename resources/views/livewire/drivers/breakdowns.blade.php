@@ -11,30 +11,30 @@
                             @include('includes.messages')
                         </div>
                         <div class="panel-title">
-                            <button type="button" wire:click="openAdd" class="btn btn-default"><i class="fa fa-plus-square-o"></i> Report Incident/Defect</button>
+                            <button type="button" wire:click="openAdd" class="btn btn-default"><i class="fa fa-plus-square-o"></i> {{ __('Report Incident/Defect') }}</button>
                         </div>
                     </div>
                     <div class="panel-body p-20" style="overflow-x:auto; width:100%; height:100%;">
                         <div class="col-md-3" style="float: right; padding-right:0px">
                             <div class="form-group">
-                                <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search reports...">
+                                <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search reports...') }}">
                             </div>
                         </div>
                         <table class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
-                            <caption>Incident/Defect Reports</caption>
+                            <caption>{{ __('Incident/Defect Reports') }}</caption>
                             <thead>
                                 <tr>
-                                    <th class="th-sm">Report#</th>
-                                    <th class="th-sm">Date</th>
-                                    <th class="th-sm">Category</th>
-                                    <th class="th-sm">Unit</th>
-                                    <th class="th-sm">Trip</th>
-                                    <th class="th-sm">Location</th>
-                                    <th class="th-sm">Details</th>
-                                    <th class="th-sm">Status</th>
-                                    <th class="th-sm">Booking</th>
-                                    <th class="th-sm">Photos</th>
-                                    <th class="th-sm">Actions</th>
+                                    <th class="th-sm">{{ __('Report#') }}</th>
+                                    <th class="th-sm">{{ __('Date') }}</th>
+                                    <th class="th-sm">{{ __('Category') }}</th>
+                                    <th class="th-sm">{{ __('Unit') }}</th>
+                                    <th class="th-sm">{{ __('Trip') }}</th>
+                                    <th class="th-sm">{{ __('Location') }}</th>
+                                    <th class="th-sm">{{ __('Details') }}</th>
+                                    <th class="th-sm">{{ __('Status') }}</th>
+                                    <th class="th-sm">{{ __('Booking') }}</th>
+                                    <th class="th-sm">{{ __('Photos') }}</th>
+                                    <th class="th-sm">{{ __('Actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -65,8 +65,8 @@
                                                         <span class="caret"></span>
                                                     </button>
                                                     <ul class="dropdown-menu">
-                                                        <li><a href="#" wire:click.prevent="edit({{ $breakdown->id }})"><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                        <li><a href="#" wire:click.prevent="confirmCancel({{ $breakdown->id }})"><i class="fa fa-ban color-danger"></i> Cancel</a></li>
+                                                        <li><a href="#" wire:click.prevent="edit({{ $breakdown->id }})"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                        <li><a href="#" wire:click.prevent="confirmCancel({{ $breakdown->id }})"><i class="fa fa-ban color-danger"></i> {{ __('Cancel') }}</a></li>
                                                     </ul>
                                                 </div>
                                             @endif
@@ -76,7 +76,7 @@
                                     <tr>
                                         <td colspan="11">
                                             <div style="text-align:center; color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                No Incident/Defect Reports Recorded ....
+                                                {{ __('No Incident/Defect Reports Recorded ....') }}
                                             </div>
                                         </td>
                                     </tr>
@@ -105,7 +105,7 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Category<span class="required" style="color: red">*</span></label>
+                            <label>{{ __('Category') }}<span class="required" style="color: red">*</span></label>
                             <select class="form-control" wire:model="category" required>
                                 @foreach (\App\Models\Breakdown::CATEGORIES as $cat)
                                     <option value="{{ $cat }}">{{ $cat }}</option>
@@ -115,14 +115,14 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <label>Unit<span class="required" style="color: red">*</span></label>
+                        <label>{{ __('Unit') }}<span class="required" style="color: red">*</span></label>
                         <div class="mb-10">
                             <input type="radio" wire:model="unit_type" value="Horse" class="line-style"/>
-                            <label class="radio-label">Horse</label>
+                            <label class="radio-label">{{ __('Horse') }}</label>
                             <input type="radio" wire:model="unit_type" value="Trailer" class="line-style"/>
-                            <label class="radio-label">Trailer</label>
+                            <label class="radio-label">{{ __('Trailer') }}</label>
                             <input type="radio" wire:model="unit_type" value="Vehicle" class="line-style"/>
-                            <label class="radio-label">Vehicle</label>
+                            <label class="radio-label">{{ __('Vehicle') }}</label>
                         </div>
                     </div>
                 </div>
@@ -131,7 +131,7 @@
                     @php $unitField = ['Horse' => 'selectedHorse', 'Trailer' => 'selectedTrailer', 'Vehicle' => 'selectedVehicle'][$unit_type] ?? 'selectedHorse'; @endphp
                     <label>{{ $unit_type }}<span class="required" style="color: red">*</span></label>
                     <select class="form-control" wire:model="{{ $unitField }}" required>
-                        <option value="">Select {{ $unit_type }}</option>
+                        <option value="">{{ __('Select') }} {{ $unit_type }}</option>
                         @foreach ($units as $unit)
                             <option value="{{ $unit->id }}">{{ $unit->identifier_label }}</option>
                         @endforeach
@@ -140,9 +140,9 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Trip <small class="text-muted">(optional)</small></label>
+                    <label>{{ __('Trip') }} <small class="text-muted">{{ __('(optional)') }}</small></label>
                     <select class="form-control" wire:model.defer="trip_id" size="5">
-                        <option value="">No trip</option>
+                        <option value="">{{ __('No trip') }}</option>
                         @foreach ($trips as $trip)
                             <option value="{{ $trip->id }}">{{ $trip->trip_number }}{{ $trip->trip_ref ? '/' . $trip->trip_ref : '' }} {{ $trip->start_date }} {{ $trip->customer?->name }} | {{ $trip->loading_point?->name }} to {{ $trip->offloading_point?->name }}</option>
                         @endforeach
@@ -153,15 +153,15 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Date & Time<span class="required" style="color: red">*</span></label>
+                            <label>{{ __('Date & Time') }}<span class="required" style="color: red">*</span></label>
                             <input type="datetime-local" class="form-control" wire:model.defer="date" required>
                             @error('date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Location<span class="required" style="color: red">*</span></label>
-                            <input type="text" class="form-control" wire:model.defer="location" placeholder="Where did it happen?" required>
+                            <label>{{ __('Location') }}<span class="required" style="color: red">*</span></label>
+                            <input type="text" class="form-control" wire:model.defer="location" placeholder="{{ __('Where did it happen?') }}" required>
                             @error('location') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
@@ -169,9 +169,9 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Problem Category</label>
+                            <label>{{ __('Problem Category') }}</label>
                             <select class="form-control" wire:model.defer="problem_category_id">
-                                <option value="">Select Problem Category</option>
+                                <option value="">{{ __('Select Problem Category') }}</option>
                                 @foreach ($problem_categories as $pc)
                                     <option value="{{ $pc->id }}">{{ $pc->name }}</option>
                                 @endforeach
@@ -180,14 +180,14 @@
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Mileage</label>
-                            <input type="number" step="any" min="0" class="form-control" wire:model.defer="mileage" placeholder="Current mileage">
+                            <label>{{ __('Mileage') }}</label>
+                            <input type="number" step="any" min="0" class="form-control" wire:model.defer="mileage" placeholder="{{ __('Current mileage') }}">
                             @error('mileage') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>Details<span class="required" style="color: red">*</span></label>
+                    <label>{{ __('Details') }}<span class="required" style="color: red">*</span></label>
                     <textarea wire:model.defer="description" cols="30" rows="5" class="form-control" placeholder="What happened or what is wrong..." required></textarea>
                     @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                 </div>
@@ -195,8 +195,8 @@
             </div>
             <div class="modal-footer">
                 <div class="btn-group" role="group">
-                    <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                    <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="attachments,save"><i class="fa fa-save"></i>Save</button>
+                    <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                    <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="attachments,save"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                 </div>
             </div>
             </form>
@@ -208,20 +208,20 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><i class="fa fa-ban"></i> Cancel Report <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                <h4 class="modal-title"><i class="fa fa-ban"></i> {{ __('Cancel Report') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
             </div>
             <form wire:submit.prevent="cancel">
                 <div class="modal-body">
                     <div class="form-group">
-                        <label>Reason<span class="required" style="color: red">*</span></label>
+                        <label>{{ __('Reason') }}<span class="required" style="color: red">*</span></label>
                         <textarea wire:model.defer="cancel_comment" class="form-control" rows="3" placeholder="e.g. Reported in error, already fixed..." required></textarea>
                         @error('cancel_comment') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Back</button>
-                        <button type="submit" class="btn btn-danger btn-wide btn-rounded"><i class="fa fa-ban"></i>Cancel Report</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Back') }}</button>
+                        <button type="submit" class="btn btn-danger btn-wide btn-rounded"><i class="fa fa-ban"></i>{{ __('Cancel Report') }}</button>
                     </div>
                 </div>
             </form>

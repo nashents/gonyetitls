@@ -40,14 +40,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Vehicle Group Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Vehicle Group Created Successfully!!")
         ]);
         }
         catch(\Exception $e){
         $this->dispatchBrowserEvent('hide-vehicle_groupModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating vehicle group!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating vehicle group!!")
         ]);
     }
 
@@ -80,14 +80,14 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Vehicle Group Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Vehicle Group Updated Successfully!!")
             ]);
             }
             catch(\Exception $e){
             $this->dispatchBrowserEvent('hide-vehicle_groupModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating vehicle group!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating vehicle group!!")
             ]);
         }
         }

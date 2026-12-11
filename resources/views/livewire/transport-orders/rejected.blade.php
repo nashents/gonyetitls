@@ -13,16 +13,16 @@
                     
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                              <div class="panel-title">
-                                    <h5>Date range</h5>
+                                    <h5>{{ __('Date range') }}</h5>
                                     <div class="row">
                                         <div class="col-lg-3">
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    Filter By
+                                                    {{ __('Filter By') }}
                                                 </span>
                                                 <select wire:model.debounce.300ms="transport_order_filter" class="form-control" aria-label="..." >
-                                                    <option value="created_at">Created At</option>
-                                                    <option value="start_date">Start Date</option>
+                                                    <option value="created_at">{{ __('Created At') }}</option>
+                                                    <option value="start_date">{{ __('Start Date') }}</option>
                                                 </select>
                                             </div>
                                             <!-- /input-group -->
@@ -30,7 +30,7 @@
                                         <div class="col-lg-3" >
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    From
+                                                    {{ __('From') }}
                                                 </span>
                                                 <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                             </div>
@@ -39,7 +39,7 @@
                                         <div class="col-lg-3" >
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    To
+                                                    {{ __('To') }}
                                                 </span>
                                                 <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                             </div>
@@ -55,23 +55,23 @@
                                         <div class="col-lg-2" >
                                             <div class="dropdown">
                                                 <button class="btn btn-default border-primary btn-rounded btn-wide dropdown-toggle" type="button" id="menu12" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-                                                    <i class="fa fa-bars"></i> Bulk Actions
+                                                    <i class="fa fa-bars"></i> {{ __('Bulk Actions') }}
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu bg-gray" aria-labelledby="menu12">
-                                                    <li><a href="#"  wire:click="showBulkyAuthorize()"><i class="fa fa-gavel"></i>Authorize Transport Orders</a></li>
+                                                    <li><a href="#"  wire:click="showBulkyAuthorize()"><i class="fa fa-gavel"></i>{{ __('Authorize Transport Orders') }}</a></li>
                                                 </ul>
                                             </div>
                                         </div>
                                         <div class="col-lg-3" style="margin-top: 5px; margin-left: -30px;">
-                                        <span >selected {{ count($selectedRows) }} bill(s) to authorize.</span>
+                                        <span >{{ __('selected') }} {{ count($selectedRows) }} bill(s) to authorize.</span>
                                         </div>
                                     </div>
                                     <br>
                                 @endif
                                 <div class="col-md-5" style="float: right; padding-right:0px">
                                     <div class="form-group">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search transport orders">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search transport orders') }}">
                                     </div>
                                 </div>
                             @php
@@ -112,23 +112,23 @@
                                                 <th class="th-sm">
                                                     <input type="checkbox" wire:model.debounce.300ms="selectPageRows" >
                                                 </th>
-                                                <th>Order#<hr style="margin-top:2px; margin-bottom:2px">Type</th>
-                                                <th>Date</th>
-                                                <th>Cargo</th>
-                                                <th>Customer<hr style="margin-top:2px; margin-bottom:2px">Consignee</th>
-                                                <th>From</th>
-                                                <th>To</th>
-                                                <th>Status</th>
+                                                <th>{{ __('Order#') }}<hr style="margin-top:2px; margin-bottom:2px">{{ __('Type') }}</th>
+                                                <th>{{ __('Date') }}</th>
+                                                <th>{{ __('Cargo') }}</th>
+                                                <th>{{ __('Customer') }}<hr style="margin-top:2px; margin-bottom:2px">{{ __('Consignee') }}</th>
+                                                <th>{{ __('From') }}</th>
+                                                <th>{{ __('To') }}</th>
+                                                <th>{{ __('Status') }}</th>
                                                 @if($showFreight)
                                                     <th>
-                                                        Rate
+                                                        {{ __('Rate') }}
                                                         <hr style="margin-top:2px; margin-bottom:2px">
-                                                        Freight
+                                                        {{ __('Freight') }}
                                                     </th>
                                                 @endif
-                                                <th>Invoice</th>
+                                                <th>{{ __('Invoice') }}</th>
                                                 <th>Auth</th>
-                                                <th>Actions</th>
+                                                <th>{{ __('Actions') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -143,8 +143,8 @@
                                                     <strong>{{ $transport_order->transport_order_number }}@if($transport_order->transport_order_ref)/{{ $transport_order->transport_order_ref }}@endif</strong>
                                                     <br>
                                                     <small>
-                                                        <strong>CreatedBy:</strong>  {{ $transport_order->user?->name }} {{ $transport_order->user?->surname }} <br>
-                                                        <strong>CreatedOn:</strong> {{ $transport_order->created_at }}
+                                                        <strong>{{ __('CreatedBy:') }}</strong>  {{ $transport_order->user?->name }} {{ $transport_order->user?->surname }} <br>
+                                                        <strong>{{ __('CreatedOn:') }}</strong> {{ $transport_order->created_at }}
                                                     </small>
                                                     <hr class="my-1">
                                                     {{ $transport_order->trip_type?->name }}
@@ -156,9 +156,9 @@
                                                 <td>
                                                      {{ ucfirst($transport_order->cargo?->name ?? '') }} <br>
                                                     <small class="text-muted">
-                                                        <strong>Weight: </strong>{{$transport_order->weight}} <br>
-                                                        <strong>Qty: </strong>{{$transport_order->quantity}} {{$transport_order->units_of_measure?->name}} <br>
-                                                        <strong>AddInfo:</strong> {{$transport_order->cargo_details}} <br>
+                                                        <strong>{{ __('Weight:') }} </strong>{{$transport_order->weight}} <br>
+                                                        <strong>{{ __('Qty:') }} </strong>{{$transport_order->quantity}} {{$transport_order->units_of_measure?->name}} <br>
+                                                        <strong>{{ __('AddInfo:') }}</strong> {{$transport_order->cargo_details}} <br>
                                                     </small>
                                                 </td>
                                                 <td>
@@ -301,15 +301,15 @@
 
                                                 <td>
                                                     @if($transport_order->invoices?->count())
-                                                        <span class="label label-success">issued</span>
+                                                        <span class="label label-success">{{ __('issued') }}</span>
                                                         <small>
-                                                            <strong>Invoice#(s):</strong>
+                                                            <strong>{{ __('Invoice#(s):') }}</strong>
                                                             @foreach($transport_order->invoices as $invoice)
                                                                 {{ $invoice->invoice_number }}@if(!$loop->last),@endif
                                                             @endforeach
                                                         </small>
                                                     @else
-                                                        <span class="label label-warning">pending</span>
+                                                        <span class="label label-warning">{{ __('pending') }}</span>
                                                     @endif
                                                 </td>
 
@@ -321,13 +321,13 @@
                                                     <span class="label label-{{ $authClass }}">{{ $authText }}</span>
 
                                                     @if($transport_order->authorization_date)
-                                                        <br><small><strong style="background-color: orange">AuthorizedOn: {{ $transport_order->authorization_date }}</strong></small>
+                                                        <br><small><strong style="background-color: orange">{{ __('AuthorizedOn:') }} {{ $transport_order->authorization_date }}</strong></small>
                                                     @endif
                                                     @if($transport_order->authorized_by_id)
-                                                        <br><small><strong style="background-color: orange">AuthorizedBy: {{ $this->getAuthorizer($transport_order->authorized_by_id) }}</strong></small>
+                                                        <br><small><strong style="background-color: orange">{{ __('AuthorizedBy:') }} {{ $this->getAuthorizer($transport_order->authorized_by_id) }}</strong></small>
                                                     @endif
                                                     @if($transport_order->reason)
-                                                        <br><small><strong style="background-color: orange">Comments: {{ $transport_order->reason }}</strong></small>
+                                                        <br><small><strong style="background-color: orange">{{ __('Comments:') }} {{ $transport_order->reason }}</strong></small>
                                                     @endif
                                                 </td>
                                                 <td class="w-10 line-height-35 table-dropdown">
@@ -339,7 +339,7 @@
                                                         <ul class="dropdown-menu">
                                                             <li>
                                                                 <a href="{{ route('transport_orders.show',$transport_order->id)}}">
-                                                                    <i class="fas fa-eye color-default"></i> View
+                                                                    <i class="fas fa-eye color-default"></i> {{ __('View') }}
                                                                 </a>
                                                             </li>
                                                              {{-- <li><a href="#" wire:click="authorize({{$transport_order->id}})"><i class="fas fa-gavel color-success"></i> Authorization</a></li> --}}
@@ -351,7 +351,7 @@
                                         @empty
                                             <tr>
                                                 <td colspan="15" class="text-center text-muted" style="padding: 12px; font-size: 17px;">
-                                                    No Rejected Transport Orders Found ....
+                                                    {{ __('No Rejected Transport Orders Found ....') }}
                                                 </td>
                                             </tr>
                                         @endforelse
@@ -384,29 +384,29 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> Authorize Transport Order<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> {{ __('Authorize Transport Order') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="update()" >
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="name">Authorize<span class="required" style="color: red">*</span></label>
+                            <label for="name">{{ __('Authorize') }}<span class="required" style="color: red">*</span></label>
                         <select class="form-control" wire:model.debounce.300ms="authorize" required>
-                            <option value="">Select Decision</option>
-                            <option value="approved">Approve</option>
-                            <option value="rejected">Reject</option>
+                            <option value="">{{ __('Select Decision') }}</option>
+                            <option value="approved">{{ __('Approve') }}</option>
+                            <option value="rejected">{{ __('Reject') }}</option>
                         </select>
                             @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="reason">Comments</label>
+                            <label for="reason">{{ __('Comments') }}</label>
                            <textarea wire:model.debounce.300="comments" class="form-control" cols="30" rows="5"></textarea>
                             @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

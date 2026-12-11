@@ -100,7 +100,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Category Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Category Created Successfully!!")
         ]);
         return redirect(request()->header('Referer'));
     }
@@ -124,7 +124,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Value Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Value Created Successfully!!")
             ]);
         }
     public function editValue($id){
@@ -152,7 +152,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Value Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Value Updated Successfully!!")
             ]);
 
             }
@@ -183,7 +183,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Category Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Category Updated Successfully!!")
         ]);
 
         }

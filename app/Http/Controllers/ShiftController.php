@@ -126,7 +126,7 @@ class ShiftController extends Controller
                 $trip->delete();
             }
         }
-        Session::flash('success','Shift Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Shift Deleted Successfully'));
         return redirect()->back();
     }
 }

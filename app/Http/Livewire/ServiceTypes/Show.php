@@ -77,7 +77,7 @@ class Show extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item Removed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item Removed Successfully!!")
         ]);
        
     }
@@ -144,7 +144,7 @@ class Show extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Item(s) Added To Checklist Successfully!!"
+                'message'=>\App\Support\Localization::msg("Item(s) Added To Checklist Successfully!!")
             ]);
         }
     }
@@ -155,14 +155,14 @@ class Show extends Component
             $this->inspection_types = InspectionType::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Items Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Items Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "inspection_groups"){
             $this->inspection_groups = InspectionGroup::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Item Groups Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Item Groups Refreshed Successfully!!.")
             ]);
         }
     }
@@ -191,7 +191,7 @@ class Show extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Checklist Item Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Checklist Item Updated Successfully!!")
         ]);
 
     }

@@ -129,7 +129,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Destination Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Destination Created Successfully!!")
         ]);
 
     }
@@ -137,7 +137,7 @@ class Index extends Component
     // Set Flash Message
     $this->dispatchBrowserEvent('alert',[
         'type'=>'error',
-        'message'=>"Something goes wrong while creating destination!!"
+        'message'=>\App\Support\Localization::msg("Something goes wrong while creating destination!!")
     ]);
      }
     }
@@ -191,7 +191,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Destination Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Destination Updated Successfully!!")
             ]);
 
        

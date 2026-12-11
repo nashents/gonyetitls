@@ -5,9 +5,9 @@
             <x-loading/>
             <div class="toolbar hidden-print">
                 <div class="text-end">
-                    <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color: black"></i> Back</button>
-                    <a href="javascript:void(0)" onclick="printSection()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color: black"></i> Print</a>
-                    <a href="{{route('quotations.pdf', $isSalesOrder ? ['quotation' => $quotation->id, 'document' => 'sales_order'] : $quotation->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color: red"></i> Export as PDF</a>
+                    <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color: black"></i> {{ __('Back') }}</button>
+                    <a href="javascript:void(0)" onclick="printSection()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color: black"></i> {{ __('Print') }}</a>
+                    <a href="{{route('quotations.pdf', $isSalesOrder ? ['quotation' => $quotation->id, 'document' => 'sales_order'] : $quotation->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color: red"></i> {{ __('Export as PDF') }}</a>
                 </div>
                 <hr>
             </div>
@@ -63,11 +63,11 @@
                     <main>
                         <div class="row contacts" >
                             <div class="col invoice-to" >
-                                <div class="text-gray-light">BILL TO:</div>
-                                <h6 class="to"> <strong>Customer Name: </strong> {{$quotation->customer ? $quotation->customer->name : ""}}</h6>
+                                <div class="text-gray-light">{{ __('BILL TO:') }}</div>
+                                <h6 class="to"> <strong>{{ __('Customer Name:') }} </strong> {{$quotation->customer ? $quotation->customer->name : ""}}</h6>
                             
                                 <div class="address" >
-                                    <strong>Customer Address: </strong>
+                                    <strong>{{ __('Customer Address:') }} </strong>
                                     @if (isset($quotation->customer->street_address) || isset($quotation->customer->suburb))
                                     {{$quotation->customer ? $quotation->customer->street_address : ""}} {{$quotation->customer ? $quotation->customer->suburb : ""}}, <br>  
                                     @endif
@@ -76,42 +76,42 @@
                             
                                 @if (isset($quotation->customer->email))
                                 <div class="email">
-                                    <strong>Customer Email: </strong> {{$quotation->customer->email}}
+                                    <strong>{{ __('Customer Email:') }} </strong> {{$quotation->customer->email}}
                                 </div>
                                 @endif
                                 @if (isset($quotation->customer->email))
                                 <div class="email">
-                                    <strong>Customer Phonenumber: </strong>{{$quotation->customer->phonenumber}}
+                                    <strong>{{ __('Customer Phonenumber:') }} </strong>{{$quotation->customer->phonenumber}}
                                 </div>
                                 @endif
                                 <div class="email">
                                 
-                                    <strong>Customer VAT No:</strong> {{$quotation->customer ? $quotation->customer->vat_number : ""}}
+                                    <strong>{{ __('Customer VAT No:') }}</strong> {{$quotation->customer ? $quotation->customer->vat_number : ""}}
                                 
                                 </div>
                                 <div class="email">
                                 
-                                    <strong>Customer TIN No:</strong> {{$quotation->customer ? $quotation->customer->tin_number : ""}}
+                                    <strong>{{ __('Customer TIN No:') }}</strong> {{$quotation->customer ? $quotation->customer->tin_number : ""}}
                                 
                                 </div>
                             </div>
                             <div class="col invoice-details">
                                 @if ($isSalesOrder)
-                                    <div class="date" style="padding-bottom: 3px"> <strong>Sales Order No.:</strong> {{$quotation->sales_order_number}}</div>
+                                    <div class="date" style="padding-bottom: 3px"> <strong>{{ __('Sales Order No.:') }}</strong> {{$quotation->sales_order_number}}</div>
                                     @if ($quotation->sales_order_ref)
-                                        <div class="date" style="padding-bottom: 3px"><strong>Reference:</strong> {{$quotation->sales_order_ref}}</div>
+                                        <div class="date" style="padding-bottom: 3px"><strong>{{ __('Reference:') }}</strong> {{$quotation->sales_order_ref}}</div>
                                     @endif
-                                    <div class="date" style="padding-bottom: 3px"><strong>Quotation No.:</strong> {{$quotation->quotation_number}}</div>
-                                    <div class="date" style="padding-bottom: 3px"><strong>Date:</strong> {{$quotation->sales_order_date}}</div>
+                                    <div class="date" style="padding-bottom: 3px"><strong>{{ __('Quotation No.:') }}</strong> {{$quotation->quotation_number}}</div>
+                                    <div class="date" style="padding-bottom: 3px"><strong>{{ __('Date:') }}</strong> {{$quotation->sales_order_date}}</div>
                                 @else
-                                    <div class="date" style="padding-bottom: 3px"> <strong>Document No.:</strong> {{$quotation->quotation_number}}</div>
+                                    <div class="date" style="padding-bottom: 3px"> <strong>{{ __('Document No.:') }}</strong> {{$quotation->quotation_number}}</div>
                                     @if ($quotation->custom_ref)
-                                        <div class="date" style="padding-bottom: 3px"><strong>Reference:</strong> {{$quotation->custom_ref}}</div>
+                                        <div class="date" style="padding-bottom: 3px"><strong>{{ __('Reference:') }}</strong> {{$quotation->custom_ref}}</div>
                                     @endif
-                                    <div class="date" style="padding-bottom: 3px"><strong>Date:</strong> {{$quotation->date}}</div>
-                                    <div class="date" style="padding-bottom: 3px"><strong>Valid Until:</strong> {{$quotation->expiry}}</div>
+                                    <div class="date" style="padding-bottom: 3px"><strong>{{ __('Date:') }}</strong> {{$quotation->date}}</div>
+                                    <div class="date" style="padding-bottom: 3px"><strong>{{ __('Valid Until:') }}</strong> {{$quotation->expiry}}</div>
                                 @endif
-                                <div class="date" style="padding-bottom: 3px"><strong>Currency:</strong> {{$quotation->currency ? $quotation->currency->name : ""}}</div>
+                                <div class="date" style="padding-bottom: 3px"><strong>{{ __('Currency:') }}</strong> {{$quotation->currency ? $quotation->currency->name : ""}}</div>
                             </div>
                         </div>
                         <table class="table table-bordered invoice-table">
@@ -126,13 +126,13 @@
                             </colgroup>
                             <thead>
                                 <tr class="shaded-row">
-                                    <th class="text-left"><strong>HS Code</strong></th>
-                                    <th class="text-left"><strong>Description</strong></th>
-                                    <th class="text-center"><strong>Qty</strong></th>
-                                    <th class="text-center"><strong>Unit Price</strong></th>
-                                    <th class="text-center"><strong>Total(Excl)</strong></th>
-                                    <th class="text-center"><strong>VAT Amount</strong></th>
-                                    <th class="text-center"><strong>Total(Incl)</strong></th>
+                                    <th class="text-left"><strong>{{ __('HS Code') }}</strong></th>
+                                    <th class="text-left"><strong>{{ __('Description') }}</strong></th>
+                                    <th class="text-center"><strong>{{ __('Qty') }}</strong></th>
+                                    <th class="text-center"><strong>{{ __('Unit Price') }}</strong></th>
+                                    <th class="text-center"><strong>{{ __('Total(Excl)') }}</strong></th>
+                                    <th class="text-center"><strong>{{ __('VAT Amount') }}</strong></th>
+                                    <th class="text-center"><strong>{{ __('Total(Incl)') }}</strong></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -174,7 +174,7 @@
                             <tfoot >
                                 <tr >
                                     <td colspan="4"></td>
-                                    <td colspan="2">SUB-TOTAL {{ $quotation->currency ? $quotation->currency->name : "" }} <small>(Excl)</small></td>
+                                    <td colspan="2">{{ __('SUB-TOTAL') }} {{ $quotation->currency ? $quotation->currency->name : "" }} <small>{{ __('(Excl)') }}</small></td>
                                     <td class="">  
                                         @if ($quotation->subtotal)
                                             {{ $quotation->currency ? $quotation->currency->symbol : "" }}{{number_format($quotation->subtotal,2)}}  
@@ -183,13 +183,13 @@
                                 </tr>
                                 <tr>
                                     <td colspan="4"></td>
-                                    <td colspan="2"> VAT TOTAL</td>
+                                    <td colspan="2"> {{ __('VAT TOTAL') }}</td>
                                     <td>{{ $quotation->currency ? $quotation->currency->symbol : "" }}{{number_format($quotation->tax_amount ? $quotation->tax_amount : 0,2)}}</td>
                                 </tr>
                             @if ($quotation->discount)
                                     <tr>
                                         <td colspan="4"></td>
-                                        <td colspan="2">DISCOUNT {{$quotation->discount->description}}</td>
+                                        <td colspan="2">{{ __('DISCOUNT') }} {{$quotation->discount->description}}</td>
                                         
                                         <td>
                                             @if ($quotation->discount->unit == "currency")
@@ -203,7 +203,7 @@
                                 @if ($quotation->additional_costs->count()>0)
                                     @foreach ($quotation->additional_costs as $additional_cost)
                                         <tr>
-                                            <td colspan="4">ADD COST(s)</td>
+                                            <td colspan="4">{{ __('ADD COST(s)') }}</td>
                                             <td colspan="2">{{$additional_cost->cost_item ? strtoupper($additional_cost->cost_item->name) : ""}}</td>
                                             <td>{{ $quotation->currency ? $quotation->currency->symbol : "" }}{{number_format($additional_cost->total ? $additional_cost->total : 0,2)}}</td>
                                         </tr> 
@@ -223,7 +223,7 @@
                     
                         @if ($quotation->memo)
                         <div class="notices">
-                            <div><strong>Notes / Terms & Conditions</strong></div>
+                            <div><strong>{{ __('Notes / Terms & Conditions') }}</strong></div>
                             <div class="notice">{{$quotation->memo}}</div>
                         </div>
                         @endif
@@ -234,7 +234,7 @@
                                 <table>
                                     <thead>
                                         <tr>
-                                            <th class="text-left" style="background-color: white;"><strong>BANKING DETAILS</strong></th>      
+                                            <th class="text-left" style="background-color: white;"><strong>{{ __('BANKING DETAILS') }}</strong></th>      
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -243,25 +243,25 @@
                                             @foreach ($quotation->bank_accounts as $bank_account)
                                             <td class="text-left "  scope="col" >
                                                 @if (isset($bank_account->name))
-                                                    <strong>Bank: </strong>{{ $bank_account->name }} <br>
+                                                    <strong>{{ __('Bank:') }} </strong>{{ $bank_account->name }} <br>
                                                 @endif
                                                 @if (isset($bank_account->branch))
-                                                    <strong>Branch: </strong>{{ $bank_account->branch }} <br>
+                                                    <strong>{{ __('Branch:') }} </strong>{{ $bank_account->branch }} <br>
                                                 @endif
                                                 @if (isset($bank_account->branch_code))
-                                                    <strong>Branch Code: </strong> {{ $bank_account->branch_code }} <br>
+                                                    <strong>{{ __('Branch Code:') }} </strong> {{ $bank_account->branch_code }} <br>
                                                 @endif
                                                 @if (isset($bank_account->swift_code))
-                                                    <strong>Swift Code: </strong> {{ $bank_account->swift_code }} <br>
+                                                    <strong>{{ __('Swift Code:') }} </strong> {{ $bank_account->swift_code }} <br>
                                                 @endif
                                                 @if (isset($bank_account->type))
-                                                    <strong>Account Type: </strong> {{ $bank_account->type }} <br>
+                                                    <strong>{{ __('Account Type:') }} </strong> {{ $bank_account->type }} <br>
                                                 @endif
                                                 @if ($bank_account->account_name)
-                                                <strong>Account Name: </strong> {{ $bank_account->account_name }} <br>
+                                                <strong>{{ __('Account Name:') }} </strong> {{ $bank_account->account_name }} <br>
                                                 @endif
                                                 @if (isset($bank_account->account_number))
-                                                    <strong>Account Number: </strong> {{ $bank_account->account_number }} <br>
+                                                    <strong>{{ __('Account Number:') }} </strong> {{ $bank_account->account_number }} <br>
                                                 @endif
                                             
                                             
@@ -280,7 +280,7 @@
                             {{$quotation->footer}}
                             @if ($company->show_branding ?? true)
                                 <br>
-                                <strong style="font-size: 18px;">Powered By</strong> <img src="{{asset('images/logo.png')}}" alt="" style="width: 20%; height:20%">
+                                <strong style="font-size: 18px;">{{ __('Powered By') }}</strong> <img src="{{asset('images/logo.png')}}" alt="" style="width: 20%; height:20%">
                             @endif
                         </footer>
                     </center>  

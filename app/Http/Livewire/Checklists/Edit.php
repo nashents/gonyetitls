@@ -195,7 +195,7 @@ class Edit extends Component
             $this->checklist_categories = ChecklistCategory::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Checklist Categories Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Checklist Categories Refreshed Successfully!!.")
             ]);
         }
        
@@ -316,7 +316,7 @@ class Edit extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Checklist Completed Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Checklist Completed Successfully!!")
                 ]);
 
                 return redirect(route('checklists.index'));

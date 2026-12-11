@@ -10,8 +10,8 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                <a href="" data-toggle="modal" data-target="#rackModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Rack</a>
-                                <a href="" data-toggle="modal" data-target="#racksImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>Import</a>
+                                <a href="" data-toggle="modal" data-target="#rackModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Rack') }}</a>
+                                <a href="" data-toggle="modal" data-target="#racksImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>{{ __('Import') }}</a>
                                 <a href="#" wire:click="exportRacksExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                 <a href="#" wire:click="exportRacksCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                 <a href="#" wire:click="exportRacksPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
@@ -22,13 +22,13 @@
                             <table id="racksTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Name
+                                    <th class="th-sm">{{ __('Name') }}
                                     </th>
-                                    <th class="th-sm">Rack#
+                                    <th class="th-sm">{{ __('Rack#') }}
                                     </th>
-                                    <th class="th-sm">Description
+                                    <th class="th-sm">{{ __('Description') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -46,8 +46,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#"  wire:click="edit({{$rack->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#rackDeleteModal{{ $rack->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#"  wire:click="edit({{$rack->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#rackDeleteModal{{ $rack->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('racks.delete')
@@ -75,22 +75,22 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>Import Racks <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>{{ __('Import Racks') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form action="{{route('racks.import')}}" method="POST" enctype="multipart/form-data">
                     {{ csrf_field() }}
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Upload Racks Excel File</label>
+                        <label for="name">{{ __('Upload Racks Excel File') }}</label>
                         @include('includes.import-template-link', ['template' => 'Racks Import File.xlsx'])
-                        <input type="file" class="form-control" name="file" placeholder="Upload Rack File" >
+                        <input type="file" class="form-control" name="file" placeholder="{{ __('Upload Rack File') }}" >
                         @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button  onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; "  class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Upload</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button  onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; "  class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Upload') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -102,28 +102,28 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Rack <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Add Rack') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6">
                              <div class="form-group">
-                                <label for="name">Name</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Rack Name">
+                                <label for="name">{{ __('Name') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Rack Name') }}">
                                 @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="rack_number">Rack Number<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="rack_number" placeholder="Enter Rack Number" required>
+                                <label for="rack_number">{{ __('Rack Number') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="rack_number" placeholder="{{ __('Enter Rack Number') }}" required>
                                 @error('rack_number') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                     </div>               
                     <div class="form-group">
-                        <label for="name">Description</label>
+                        <label for="name">{{ __('Description') }}</label>
                         <textarea class="form-control" wire:model.debounce.300ms="description" cols="30" rows="4"></textarea>
                         @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
@@ -131,8 +131,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -144,7 +144,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Rack <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Edit Rack') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <input type="hidden" wire:model="rack_id">
@@ -152,29 +152,29 @@
                              <div class="row">
                         <div class="col-md-6">
                              <div class="form-group">
-                                <label for="name">Name</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Rack Name">
+                                <label for="name">{{ __('Name') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Rack Name') }}">
                                 @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="rack_number">Rack Number<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="rack_number" placeholder="Enter Rack Number" required>
+                                <label for="rack_number">{{ __('Rack Number') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="rack_number" placeholder="{{ __('Enter Rack Number') }}" required>
                                 @error('rack_number') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                     </div>               
                     <div class="form-group">
-                        <label for="name">Description</label>
+                        <label for="name">{{ __('Description') }}</label>
                         <textarea class="form-control" wire:model.debounce.300ms="description" cols="30" rows="4"></textarea>
                         @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

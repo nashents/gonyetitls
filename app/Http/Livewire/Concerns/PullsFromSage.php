@@ -24,7 +24,7 @@ trait PullsFromSage
         if (! $companyId) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'warning',
-                'message' => 'No company context for the Sage import.',
+                'message' => \App\Support\Localization::msg('No company context for the Sage import.'),
             ]);
             return;
         }

@@ -76,7 +76,7 @@
 
   @if ($skipped->isNotEmpty())
     <div class="skipped">
-      <strong>Left off the schedule ({{ $skipped->count() }}):</strong> only approved fuel orders go to a station.
+      <strong>{{ __('Left off the schedule (') }}{{ $skipped->count() }}):</strong> {{ __('only approved fuel orders go to a station.') }}
       {{ $skipped->map(fn ($fuel) => $fuel->order_number.' ('.($fuel->authorization ?: 'pending').')')->implode(', ') }}
     </div>
   @endif
@@ -96,21 +96,21 @@
       ])
 
       <div class="notice compact">
-        Each truck has its own fuel order number. Please record the <strong>Order #</strong> against each fill-up and quote it on your invoice or statement.
+        {{ __('Each truck has its own fuel order number. Please record the') }} <strong>{{ __('Order #') }}</strong> {{ __('against each fill-up and quote it on your invoice or statement.') }}
       </div>
 
       <table class="tbl schedule" aria-label="Fuel Orders" style="margin-top: 10px">
         <thead>
           <tr>
             <th class="center" style="width: 4%">#</th>
-            <th style="width: 13%">Order #</th>
-            <th style="width: 12%">Date</th>
-            <th>Truck / Unit</th>
-            <th>Driver</th>
-            <th style="width: 8%">Fuel</th>
-            <th class="right" style="width: 9%">Qty</th>
-            <th class="center" style="width: 6%">Full</th>
-            <th style="width: 15%">Driver Sign</th>
+            <th style="width: 13%">{{ __('Order #') }}</th>
+            <th style="width: 12%">{{ __('Date') }}</th>
+            <th>{{ __('Truck / Unit') }}</th>
+            <th>{{ __('Driver') }}</th>
+            <th style="width: 8%">{{ __('Fuel') }}</th>
+            <th class="right" style="width: 9%">{{ __('Qty') }}</th>
+            <th class="center" style="width: 6%">{{ __('Full') }}</th>
+            <th style="width: 15%">{{ __('Driver Sign') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -176,11 +176,11 @@
 
       <section class="signatures once">
         <div class="sig">
-          <div class="label">Prepared By: {{ $preparedBy }} (Sign)</div>
+          <div class="label">{{ __('Prepared By:') }} {{ $preparedBy }} (Sign)</div>
           <div class="line"></div>
         </div>
         <div class="sig">
-          <div class="label">Authorised By{{ $authorisers ? ': '.$authorisers : '' }} (Sign)</div>
+          <div class="label">{{ __('Authorised By') }}{{ $authorisers ? ': '.$authorisers : '' }} (Sign)</div>
           <div class="line"></div>
         </div>
         @if ($multiStation)
@@ -198,7 +198,7 @@
 
       <footer class="footer">
         <div>{{ ucfirst($company->name) }} - Fuel Order Schedule</div>
-        <div>Generated: {{ now()->format('Y-m-d H:i') }}</div>
+        <div>{{ __('Generated:') }} {{ now()->format('Y-m-d H:i') }}</div>
       </footer>
     </section>
   @endif

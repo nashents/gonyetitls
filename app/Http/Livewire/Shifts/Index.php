@@ -489,7 +489,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-closeShiftModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Shift Closed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Shift Closed Successfully!!")
         ]);
         
     }
@@ -569,7 +569,7 @@ class Index extends Component
             $this->transporters = Transporter::with('vehicles:id,registration_number','vehicles.vehicle_make:id,name','vehicles.vehicle_model:id,name','horses:id,registration_number','horses.horse_make:id,name','horses.horse_model:id,name','cargos:id,name','trailers:id,registration_number,make,model','drivers:id','drivers.employee:id,name,surname')->where('authorization','approved')->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transporters Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Transporters Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'horses'){
@@ -586,7 +586,7 @@ class Index extends Component
             }
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Horses Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Horses Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'vehicles'){
@@ -607,7 +607,7 @@ class Index extends Component
             }
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Vehicles Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Vehicles Refreshed Successfully!!.")
             ]);
         }
         
@@ -636,7 +636,7 @@ class Index extends Component
             }
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Drivers Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Drivers Refreshed Successfully!!.")
             ]);
         }
      
@@ -644,7 +644,7 @@ class Index extends Component
             $this->customers = Customer::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Customers Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Customers Refreshed Successfully!!.")
             ]);
         }
       
@@ -653,21 +653,21 @@ class Index extends Component
            $this->destinations = Destination::with('country')->get()->sortBy('city')->sortBy('country.name');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Destinations Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Destinations Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'loading_points'){
             $this->loading_points = LoadingPoint::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Loading Points Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Loading Points Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'offloading_points'){
             $this->offloading_points = OffloadingPoint::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Offloading Points Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Offloading Points Refreshed Successfully!!.")
             ]);
         }
  
@@ -680,7 +680,7 @@ class Index extends Component
             }
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Cargos Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Cargos Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'measurements'){
@@ -689,28 +689,28 @@ class Index extends Component
             $this->solid_measurements = Measurement::where('cargo_type','Solid')->get(); 
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Measurements Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Measurements Refreshed Successfully!!.")
             ]);
         }
           elseif($category == "works"){
             $this->works = Work::where('status',1)->orderBy('description','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Work Descriptions Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Work Descriptions Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "locations"){
             $this->locations = Location::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Locations Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Locations Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "teams"){
             $this->teams = Team::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Teams Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Teams Refreshed Successfully!!.")
             ]);
         }
      
@@ -934,7 +934,7 @@ class Index extends Component
                 $this->dispatchBrowserEvent('hide-quickFuelBalanceModal');
                 $this->dispatchBrowserEvent('alert', [
                     'type' => 'success',
-                    'message' => 'Truck Fuel Balance Updated Successfully!!',
+                    'message' => \App\Support\Localization::msg('Truck Fuel Balance Updated Successfully!!'),
                 ]);
             }
 
@@ -1188,7 +1188,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-shiftsImportModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Shift(s) Imported Successfully!!"
+            'message'=>\App\Support\Localization::msg("Shift(s) Imported Successfully!!")
         ]);
 
         return redirect(request()->header('Referer'));
@@ -1216,18 +1216,18 @@ class Index extends Component
 
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'success',
-                'message' => "Shift Trip(s) Imported Successfully!"
+                'message' => \App\Support\Localization::msg("Shift Trip(s) Imported Successfully!")
             ]);
         } catch (NoFilePathGivenException $e) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => "No file was received. Please upload a file first."
+                'message' => \App\Support\Localization::msg("No file was received. Please upload a file first.")
             ]);
         } catch (ValidationException $e) {
             $failures = $e->failures();
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => "Import failed due to validation errors in the file."
+                'message' => \App\Support\Localization::msg("Import failed due to validation errors in the file.")
             ]);
             // Optionally, handle and log $failures
         } catch (\Exception $e) {
@@ -2253,7 +2253,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Shift Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Shift Created Successfully!!")
         ]);
 
     });
@@ -2273,7 +2273,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trip Deleted Successfully!!")
         ]);
        
 
@@ -2293,7 +2293,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-removeRehandlingModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Rehandle Item Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Rehandle Item Deleted Successfully!!")
         ]);
        
 
@@ -2589,7 +2589,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Shift Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Shift Updated Successfully!!")
             ]);
 
         }

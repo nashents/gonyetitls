@@ -59,7 +59,7 @@ class Images extends Component
             $this->dispatchBrowserEvent('hide-imageModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Image(s) Uploaded Successfully!!"
+                'message'=>\App\Support\Localization::msg("Image(s) Uploaded Successfully!!")
             ]);
         }
    
@@ -83,7 +83,7 @@ class Images extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Image deleted successfully.'
+            'message' => \App\Support\Localization::msg('Image deleted successfully.')
         ]);
     }
 

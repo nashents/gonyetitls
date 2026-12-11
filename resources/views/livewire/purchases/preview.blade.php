@@ -4,9 +4,9 @@
         <x-loading/>
         <div class="toolbar hidden-print">
             <div class="text-end">
-                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color:black"></i> Back</button>
-               <a href="javascript:void(0)" onclick="printSection()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color: black"></i> Print</a>
-                <a href="{{route('purchases.pdf', $purchase->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> Export as PDF</a>
+                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color:black"></i> {{ __('Back') }}</button>
+               <a href="javascript:void(0)" onclick="printSection()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color: black"></i> {{ __('Print') }}</a>
+                <a href="{{route('purchases.pdf', $purchase->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> {{ __('Export as PDF') }}</a>
             </div>
             <hr>
         </div>
@@ -49,12 +49,12 @@
                             @endif
                             <div>
                              
-                                    VAT No.: {{$company->vat_number}}
+                                    {{ __('VAT No.:') }} {{$company->vat_number}}
                                
                             </div>
                             <div>
                               
-                                    TIN.: {{$company->tin_number}}
+                                    {{ __('TIN.:') }} {{$company->tin_number}}
                                
                             </div>
                         </div>
@@ -64,7 +64,7 @@
                 <main>
                     <div class="row contacts">
                         <div class="col invoice-to" >
-                            <div class="text-gray-light">BILL TO:</div>
+                            <div class="text-gray-light">{{ __('BILL TO:') }}</div>
                             <h4 class="to">{{$purchase->vendor ? $purchase->vendor->name : ""}}</h4>
                           
                             <div class="address" >
@@ -80,20 +80,20 @@
                             
                             <div class="email">
                              
-                                    VAT No.: {{$purchase->vendor ? $purchase->vendor->vat_number : ""}}
+                                    {{ __('VAT No.:') }} {{$purchase->vendor ? $purchase->vendor->vat_number : ""}}
                               
                             </div>
                             <div class="email">
                               
-                                    TIN.: {{$purchase->vendor ? $purchase->vendor->tin_number : ""}}
+                                    {{ __('TIN.:') }} {{$purchase->vendor ? $purchase->vendor->tin_number : ""}}
                                
                             </div>
                         </div>
                         <div class="col invoice-details">
-                            <div class="date" style="padding-bottom: 3px"> <strong>Purchase Order No.:</strong> {{$purchase->purchase_number}}</div>
-                            <div class="date" style="padding-bottom: 3px"><strong>Order Date:</strong> {{$purchase->date}}</div>
-                            <div class="date" style="padding-bottom: 3px"><strong>Order Expiry:</strong> {{$purchase->expiry}}</div>
-                            <div class="date" style="padding-bottom: 3px"><strong>Currency:</strong> {{$purchase->currency ? $purchase->currency->name : ""}}</div>
+                            <div class="date" style="padding-bottom: 3px"> <strong>{{ __('Purchase Order No.:') }}</strong> {{$purchase->purchase_number}}</div>
+                            <div class="date" style="padding-bottom: 3px"><strong>{{ __('Order Date:') }}</strong> {{$purchase->date}}</div>
+                            <div class="date" style="padding-bottom: 3px"><strong>{{ __('Order Expiry:') }}</strong> {{$purchase->expiry}}</div>
+                            <div class="date" style="padding-bottom: 3px"><strong>{{ __('Currency:') }}</strong> {{$purchase->currency ? $purchase->currency->name : ""}}</div>
                             
                         </div>
                     </div>
@@ -101,12 +101,12 @@
                     <table>
                         <thead>
                             <tr class="text-center">
-                                <th class="text-center"> <strong>Description</strong></th>
-                                <th class="text-center"><strong>Qty</strong></th>
-                                <th class="text-center"><strong>Price</strong></th>
-                                <th class="text-center"><strong>Total</strong><small>(Excl)</small></th>
-                                <th class="text-center"><strong>VAT AMT</strong></th>
-                                <th class="text-center"><strong>Total</strong><small>(Incl)</small></th>
+                                <th class="text-center"> <strong>{{ __('Description') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Qty') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Price') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Total') }}</strong><small>{{ __('(Excl)') }}</small></th>
+                                <th class="text-center"><strong>{{ __('VAT AMT') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Total') }}</strong><small>{{ __('(Incl)') }}</small></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -172,7 +172,7 @@
 
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">SUB-TOTAL {{ $purchase->currency ? $purchase->currency->name : "" }} <small>(Excl)</small></td>
+                                <td colspan="2">{{ __('SUB-TOTAL') }} {{ $purchase->currency ? $purchase->currency->name : "" }} <small>{{ __('(Excl)') }}</small></td>
                                 <td class="text-center">  
                                     @if (isset($purchase->purchase_products))
                                         {{ $purchase->currency ? $purchase->currency->symbol : "" }}{{number_format($purchase->purchase_products->where('subtotal','!=',Null)->where('subtotal','!=','')->sum('subtotal'),2)}}  
@@ -182,7 +182,7 @@
                           
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">VAT TOTAL</td>
+                                <td colspan="2">{{ __('VAT TOTAL') }}</td>
                                  
                                 <td class="text-center">
                                     @if (isset($purchase->tax_amount) && $purchase->tax_amount > 0) 
@@ -194,7 +194,7 @@
                             </tr>
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">PURCHASE ORDER TOTAL {{ $purchase->currency ? $purchase->currency->name : "" }} </td>
+                                <td colspan="2">{{ __('PURCHASE ORDER TOTAL') }} {{ $purchase->currency ? $purchase->currency->name : "" }} </td>
                                 <td class="text-center">
                                     @if ($purchase->total)
                                           {{ $purchase->currency ? $purchase->currency->symbol : "" }}{{number_format($purchase->total,2)}}
@@ -210,7 +210,7 @@
                     <footer style=" bottom: 0px; left: 0px; right: 0px; ">
                         @if ($company->show_branding ?? true)
                             <br>
-                            <strong style="font-size: 18px;">Powered By</strong> <img src="{{asset('images/logo.png')}}" alt="" style="width: 20%; height:20%">
+                            <strong style="font-size: 18px;">{{ __('Powered By') }}</strong> <img src="{{asset('images/logo.png')}}" alt="" style="width: 20%; height:20%">
                         @endif
                     </footer>
                 </center>  

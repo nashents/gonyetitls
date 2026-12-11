@@ -9,7 +9,7 @@
                         <div class="panel-heading">
                             <div class="panel-title">
                                 <a href="" data-toggle="modal" data-target="#leaveTypeModal" class="btn btn-default">
-                                    <i class="fa fa-plus-square-o"></i> Leave Type
+                                    <i class="fa fa-plus-square-o"></i> {{ __('Leave Type') }}
                                 </a>
                             </div>
                         </div>
@@ -18,19 +18,19 @@
                             <table id="leave_typesTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                     <tr>
-                                        <th>Name</th>
-                                        <th>Code</th>
-                                        <th>Entitlement</th>
-                                        <th>Accrual</th>
-                                        <th>Paid</th>
-                                        <th>Carry Forward</th>
-                                        <th>Max Consecutive</th>
-                                        <th>Max Balance</th>
-                                        <th>Medical Report</th>
-                                        <th>Attachment</th>
-                                        <th>Approvals</th>
-                                        <th>Status</th>
-                                        <th>Action</th>
+                                        <th>{{ __('Name') }}</th>
+                                        <th>{{ __('Code') }}</th>
+                                        <th>{{ __('Entitlement') }}</th>
+                                        <th>{{ __('Accrual') }}</th>
+                                        <th>{{ __('Paid') }}</th>
+                                        <th>{{ __('Carry Forward') }}</th>
+                                        <th>{{ __('Max Consecutive') }}</th>
+                                        <th>{{ __('Max Balance') }}</th>
+                                        <th>{{ __('Medical Report') }}</th>
+                                        <th>{{ __('Attachment') }}</th>
+                                        <th>{{ __('Approvals') }}</th>
+                                        <th>{{ __('Status') }}</th>
+                                        <th>{{ __('Action') }}</th>
                                     </tr>
                                 </thead>
 
@@ -45,10 +45,10 @@
                                                 </td>
                                                 <td>
                                                     @if($leave_type->is_accruable)
-                                                        <span class="badge bg-success">Yes</span><br>
+                                                        <span class="badge bg-success">{{ __('Yes') }}</span><br>
                                                         <small>{{ $leave_type->monthly_accrual_rate }} / Month</small>
                                                     @else
-                                                        <span class="badge bg-danger">No</span>
+                                                        <span class="badge bg-danger">{{ __('No') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>
@@ -58,10 +58,10 @@
                                                 </td>
                                                 <td>
                                                     @if($leave_type->carry_forward_allowed)
-                                                        <span class="badge bg-success">Yes</span><br>
-                                                        <small>Max: {{ $leave_type->max_carry_forward_days }} Days</small>
+                                                        <span class="badge bg-success">{{ __('Yes') }}</span><br>
+                                                        <small>{{ __('Max:') }} {{ $leave_type->max_carry_forward_days }} Days</small>
                                                     @else
-                                                        <span class="badge bg-danger">No</span>
+                                                        <span class="badge bg-danger">{{ __('No') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>
@@ -82,12 +82,12 @@
                                                 </td>
                                                 <td>
                                                     <small>
-                                                        HOD:
+                                                        {{ __('HOD:') }}
                                                         <strong>{{ $leave_type->requires_hod_approval ? 'Yes' : 'No' }}</strong>
                                                     </small>
                                                     <br>
                                                     <small>
-                                                        Management:
+                                                        {{ __('Management:') }}
                                                         <strong>{{ $leave_type->requires_management_approval ? 'Yes' : 'No' }}</strong>
                                                     </small>
                                                 </td>
@@ -105,12 +105,12 @@
                                                         <ul class="dropdown-menu">
                                                             <li>
                                                                 <a href="#" wire:click.prevent="edit({{ $leave_type->id }})">
-                                                                    <i class="fa fa-edit color-success"></i> Edit
+                                                                    <i class="fa fa-edit color-success"></i> {{ __('Edit') }}
                                                                 </a>
                                                             </li>
                                                             <li>
                                                                 <a href="#" data-toggle="modal" data-target="#leaveTypeDeleteModal{{ $leave_type->id }}">
-                                                                    <i class="fa fa-trash color-danger"></i> Delete
+                                                                    <i class="fa fa-trash color-danger"></i> {{ __('Delete') }}
                                                                 </a>
                                                             </li>
                                                         </ul>
@@ -121,7 +121,7 @@
                                                             <div class="modal-content">
                                                                 <div class="modal-header">
                                                                     <h4 class="modal-title">
-                                                                        <i class="fa fa-trash"></i> Delete Leave Type
+                                                                        <i class="fa fa-trash"></i> {{ __('Delete Leave Type') }}
                                                                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                                                             <span aria-hidden="true">×</span>
                                                                         </button>
@@ -129,16 +129,16 @@
                                                                 </div>
                                                                 <div class="modal-body">
                                                                     <p>
-                                                                        Are you sure you want to delete
+                                                                        {{ __('Are you sure you want to delete') }}
                                                                         <strong>{{ $leave_type->name }}</strong>?
                                                                     </p>
                                                                 </div>
                                                                 <div class="modal-footer">
                                                                     <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                                                        <i class="fa fa-times"></i> Close
+                                                                        <i class="fa fa-times"></i> {{ __('Close') }}
                                                                     </button>
                                                                     <button wire:click.prevent="delete({{ $leave_type->id }})" data-dismiss="modal" class="btn btn-danger btn-wide btn-rounded">
-                                                                        <i class="fa fa-trash"></i> Delete
+                                                                        <i class="fa fa-trash"></i> {{ __('Delete') }}
                                                                     </button>
                                                                 </div>
                                                             </div>
@@ -165,7 +165,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title">
-                        <i class="fa fa-plus"></i> Add Leave Type
+                        <i class="fa fa-plus"></i> {{ __('Add Leave Type') }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
@@ -178,10 +178,10 @@
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
                             <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
                             <button wire:click.prevent="store()" class="btn bg-success btn-wide btn-rounded">
-                                <i class="fa fa-save"></i> Create
+                                <i class="fa fa-save"></i> {{ __('Create') }}
                             </button>
                         </div>
                     </div>
@@ -196,7 +196,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title">
-                        <i class="fa fa-edit"></i> Edit Leave Type
+                        <i class="fa fa-edit"></i> {{ __('Edit Leave Type') }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
@@ -211,10 +211,10 @@
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
                             <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
                             <button wire:click.prevent="update()" class="btn bg-success btn-wide btn-rounded">
-                                <i class="fa fa-refresh"></i> Update
+                                <i class="fa fa-refresh"></i> {{ __('Update') }}
                             </button>
                         </div>
                     </div>

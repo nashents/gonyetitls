@@ -83,7 +83,7 @@ class TeamController extends Controller
     public function destroy(Team $team)
     {
         $team->delete();
-        Session::flash('success','Team Deleted Successfully!! ');
+        Session::flash('success',\App\Support\Localization::msg('Team Deleted Successfully!! '));
         return redirect()->back();
     }
 }

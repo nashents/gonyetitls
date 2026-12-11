@@ -231,7 +231,7 @@ class Create extends Component
         return redirect(route('inventory_products.index'));
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Product Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Product Created Successfully!!")
         ]);
     }
     }

@@ -83,7 +83,7 @@ class JobTypeController extends Controller
     public function destroy(JobType $jobType)
     {
         $jobType->delete();
-        Session::flash('success','Job Type Successfully Deleted');
+        Session::flash('success',\App\Support\Localization::msg('Job Type Successfully Deleted'));
         return redirect()->back();
     }
 }

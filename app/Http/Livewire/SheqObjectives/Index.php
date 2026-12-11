@@ -97,7 +97,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Objective Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Objective Created Successfully!!")
         ]);
     }
 
@@ -139,7 +139,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Objective Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Objective Updated Successfully!!")
         ]);
     }
 
@@ -176,7 +176,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Progress Recorded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Progress Recorded Successfully!!")
         ]);
     }
 
@@ -193,7 +193,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_objectiveDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Objective Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Objective Deleted Successfully!!")
         ]);
     }
 

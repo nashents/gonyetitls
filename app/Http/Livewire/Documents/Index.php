@@ -437,7 +437,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Document Deleted Successfully!!',
+            'message' => \App\Support\Localization::msg('Document Deleted Successfully!!'),
         ]);
         $this->dispatchBrowserEvent('hide-documentDeleteModal');
     }
@@ -454,7 +454,7 @@ class Index extends Component
         if ($this->folder && $this->folder->is_locked) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'This folder is a core system folder and cannot be deleted.',
+                'message' => \App\Support\Localization::msg('This folder is a core system folder and cannot be deleted.'),
             ]);
             $this->dispatchBrowserEvent('hide-folderDeleteModal');
             return;
@@ -471,7 +471,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Folder Deleted Successfully!!',
+            'message' => \App\Support\Localization::msg('Folder Deleted Successfully!!'),
         ]);
         $this->dispatchBrowserEvent('hide-folderDeleteModal');
     }
@@ -486,7 +486,7 @@ class Index extends Component
         if ($this->category === 'all') {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'Folders can only be created from a specific module.',
+                'message' => \App\Support\Localization::msg('Folders can only be created from a specific module.'),
             ]);
             return;
         }
@@ -508,7 +508,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Folder Created Successfully!!',
+            'message' => \App\Support\Localization::msg('Folder Created Successfully!!'),
         ]);
     }
 
@@ -542,7 +542,7 @@ class Index extends Component
         if ($folder->is_locked && $this->folder_title !== $folder->title) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'This folder is a core system folder - its name cannot be changed.',
+                'message' => \App\Support\Localization::msg('This folder is a core system folder - its name cannot be changed.'),
             ]);
             return;
         }
@@ -559,7 +559,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Folder Updated Successfully!!',
+            'message' => \App\Support\Localization::msg('Folder Updated Successfully!!'),
         ]);
     }
 
@@ -568,7 +568,7 @@ class Index extends Component
         if ($this->category === 'all') {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'Documents can only be uploaded from a specific module.',
+                'message' => \App\Support\Localization::msg('Documents can only be uploaded from a specific module.'),
             ]);
             return;
         }
@@ -600,7 +600,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Document(s) Uploaded Successfully!!',
+            'message' => \App\Support\Localization::msg('Document(s) Uploaded Successfully!!'),
         ]);
     }
 
@@ -674,12 +674,12 @@ class Index extends Component
 
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'success',
-                'message' => 'Document Updated Successfully!!',
+                'message' => \App\Support\Localization::msg('Document Updated Successfully!!'),
             ]);
         } catch (\Throwable $e) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'Something went wrong while updating document(s)!!',
+                'message' => \App\Support\Localization::msg('Something went wrong while updating document(s)!!'),
             ]);
         }
     }
@@ -701,7 +701,7 @@ class Index extends Component
         if ($document->renewed_by_id) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'This document has already been renewed. Open its history to see the current version.',
+                'message' => \App\Support\Localization::msg('This document has already been renewed. Open its history to see the current version.'),
             ]);
             return;
         }
@@ -766,7 +766,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-documentRenewModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Document renewed. The previous version is kept in its history and a reminder is set for the new expiry date.',
+            'message' => \App\Support\Localization::msg('Document renewed. The previous version is kept in its history and a reminder is set for the new expiry date.'),
         ]);
     }
 

@@ -5,32 +5,32 @@
         <td>
             {{$i++}}) {{$employee->name}} {{$employee->surname}}  <small><strong>{{$employee->post ? "(".$employee->post.")" : ""}}</strong></small>
             @if ($employee->driver)
-                <span class="label label-info">Driver</span>
+                <span class="label label-info">{{ __('Driver') }}</span>
             @endif
             @if (!empty($otherKindRecords[$employee->id]))
-                <span class="label label-warning" title="This person seems to have two records: one as an employee and one as a driver. Fix the records in HR.">{{ $otherKindRecords[$employee->id] }}</span>
+                <span class="label label-warning" title="{{ __('This person seems to have two records: one as an employee and one as a driver. Fix the records in HR.') }}">{{ $otherKindRecords[$employee->id] }}</span>
             @endif
         </td>
         <td>
             <select class="form-control" wire:model.debounce.300ms="status.{{$employee->id}}" wire:key="{{ $prefix }}-status-{{ $employee->id }}" >
-                <option value="">Select Option</option>
-                <option value="absent">Absent</option>
-                <option value="annual_leave">Annual Leave</option>
-                <option value="compassionate_leave">Compassionate Leave</option>
-                <option value="off">Off</option>
-                <option value="present">Present</option>
-                <option value="public_holiday">Public Holiday</option>
-                <option value="sick_leave">Sick Leave</option>
-                <option value="suspension">Suspension</option>
-                <option value="training">Training</option>
-                <option value="unpaid_leave">Unpaid Leave</option>
+                <option value="">{{ __('Select Option') }}</option>
+                <option value="absent">{{ __('Absent') }}</option>
+                <option value="annual_leave">{{ __('Annual Leave') }}</option>
+                <option value="compassionate_leave">{{ __('Compassionate Leave') }}</option>
+                <option value="off">{{ __('Off') }}</option>
+                <option value="present">{{ __('Present') }}</option>
+                <option value="public_holiday">{{ __('Public Holiday') }}</option>
+                <option value="sick_leave">{{ __('Sick Leave') }}</option>
+                <option value="suspension">{{ __('Suspension') }}</option>
+                <option value="training">{{ __('Training') }}</option>
+                <option value="unpaid_leave">{{ __('Unpaid Leave') }}</option>
             </select>
         </td>
         <td>
             <select class="form-control" wire:model.debounce.300ms="shift.{{$employee->id}}" wire:key="{{ $prefix }}-shift-{{ $employee->id }}">
-                <option value="">Select Option</option>
-                <option value="day">Day</option>
-                <option value="night">Night</option>
+                <option value="">{{ __('Select Option') }}</option>
+                <option value="day">{{ __('Day') }}</option>
+                <option value="night">{{ __('Night') }}</option>
             </select>
         </td>
         <td>
@@ -41,11 +41,11 @@
         </td>
         <td>
             <select class="form-control" wire:model.debounce.300ms="notes.{{$employee->id}}" wire:key="{{ $prefix }}-notes-{{ $employee->id }}">
-                <option value="">Select Option</option>
-                <option value="early_arrival">Early Arrival</option>
-                <option value="on_time">On time</option>
-                <option value="slightly_late">Slightly Late</option>
-                <option value="late_arrival">Late Arrival</option>
+                <option value="">{{ __('Select Option') }}</option>
+                <option value="early_arrival">{{ __('Early Arrival') }}</option>
+                <option value="on_time">{{ __('On time') }}</option>
+                <option value="slightly_late">{{ __('Slightly Late') }}</option>
+                <option value="late_arrival">{{ __('Late Arrival') }}</option>
             </select>
         </td>
     </tr>

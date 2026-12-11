@@ -51,13 +51,13 @@ class Index extends Component
                 $this->dispatchBrowserEvent('hide-asset_detailsEditModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Serial Number Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Serial Number Updated Successfully!!")
                 ]);
             }catch(\Exception $e){
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while updating serial number!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while updating serial number!!")
                 ]);
             }
 

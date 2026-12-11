@@ -4,18 +4,18 @@
             <div class="col-md-12">
                 <div class="alert alert-{{ $job->authorization === 'rejected' ? 'danger' : 'warning' }}" style="margin-bottom:0">
                     @if ($job->authorization === 'rejected')
-                        <i class="fa fa-ban"></i> <strong>This freight job was rejected</strong>
+                        <i class="fa fa-ban"></i> <strong>{{ __('This freight job was rejected') }}</strong>
                         {{ $job->authorized_by ? 'by ' . $job->authorized_by->name . ' ' . $job->authorized_by->surname : '' }}
                         {{ $job->authorization_date ? 'on ' . $job->authorization_date->format('d M Y H:i') : '' }}.
                         @if ($job->authorization_comments) Reason: {{ $job->authorization_comments }}. @endif
                         Edit the job and save it to send it for authorization again.
                     @else
-                        <i class="fa fa-gavel"></i> <strong>This freight job is waiting for authorization.</strong>
+                        <i class="fa fa-gavel"></i> <strong>{{ __('This freight job is waiting for authorization.') }}</strong>
                         It stays in Draft and can't raise bills or invoices until it is approved.
                     @endif
                     {{-- Like Trips: pending and rejected items can be authorized from their own page. --}}
                     @if ($this->canAuthorize)
-                        <a href="#" wire:click.prevent="authorizeJob({{ $job->id }})" class="btn btn-xs btn-primary" style="margin-left:10px"><i class="fas fa-gavel"></i> Authorization</a>
+                        <a href="#" wire:click.prevent="authorizeJob({{ $job->id }})" class="btn btn-xs btn-primary" style="margin-left:10px"><i class="fas fa-gavel"></i> {{ __('Authorization') }}</a>
                     @endif
                 </div>
             </div>
@@ -29,41 +29,41 @@
                         <h5>{{ $job->job_number }}</h5>
                     </div>
                     <div class="mt-10">
-                        <a href="{{ route('freight.jobs.edit', $job->id) }}" class="btn btn-xs btn-default"><i class="fa fa-edit"></i> Edit</a>
-                        <a href="{{ route('freight.jobs.sheet', $job->id) }}" target="_blank" class="btn btn-xs btn-default"><i class="fa fa-file-text"></i> Job Sheet</a>
-                        <a href="{{ route('freight.jobs.bill_of_lading', $job->id) }}" target="_blank" class="btn btn-xs btn-default"><i class="fa fa-file-text-o"></i> Bill of Lading</a>
+                        <a href="{{ route('freight.jobs.edit', $job->id) }}" class="btn btn-xs btn-default"><i class="fa fa-edit"></i> {{ __('Edit') }}</a>
+                        <a href="{{ route('freight.jobs.sheet', $job->id) }}" target="_blank" class="btn btn-xs btn-default"><i class="fa fa-file-text"></i> {{ __('Job Sheet') }}</a>
+                        <a href="{{ route('freight.jobs.bill_of_lading', $job->id) }}" target="_blank" class="btn btn-xs btn-default"><i class="fa fa-file-text-o"></i> {{ __('Bill of Lading') }}</a>
                     </div>
                 </div>
                 <div class="panel-body">
                     <table class="table table-striped">
                         <tbody>
                             <tr>
-                                <th>Customer</th>
+                                <th>{{ __('Customer') }}</th>
                                 <td>{{ $job->customer_label }}</td>
                             </tr>
                             <tr>
-                                <th>Service Type</th>
+                                <th>{{ __('Service Type') }}</th>
                                 <td>{{ $job->freight_service_type?->name }}</td>
                             </tr>
                             <tr>
-                                <th>Status</th>
+                                <th>{{ __('Status') }}</th>
                                 <td><span class="badge bg-info">{{ ucwords(str_replace('_', ' ', $job->status)) }}</span></td>
                             </tr>
                             <tr>
-                                <th>Authorization</th>
+                                <th>{{ __('Authorization') }}</th>
                                 <td>
                                     <span class="badge bg-{{ ['pending' => 'warning', 'approved' => 'success', 'rejected' => 'danger'][$job->authorization] ?? 'default' }}">{{ ucfirst($job->authorization) }}</span>
                                     @if ($job->authorized_by)
-                                        <br><small class="text-muted">by {{ $job->authorized_by->name }} {{ $job->authorized_by->surname }}{{ $job->authorization_date ? ', ' . $job->authorization_date->format('d M Y') : '' }}</small>
+                                        <br><small class="text-muted">{{ __('by') }} {{ $job->authorized_by->name }} {{ $job->authorized_by->surname }}{{ $job->authorization_date ? ', ' . $job->authorization_date->format('d M Y') : '' }}</small>
                                     @endif
                                 </td>
                             </tr>
                             <tr>
-                                <th>Mode</th>
+                                <th>{{ __('Mode') }}</th>
                                 <td>{{ ucfirst($job->primary_transport_mode ?? '') }}</td>
                             </tr>
                             <tr>
-                                <th>Route</th>
+                                <th>{{ __('Route') }}</th>
                                 <td>
                                     @if ($job->fromDestination || $job->toDestination)
                                         {{ $job->fromDestination ? trim(($job->fromDestination->country->name ?? '') . ' ' . $job->fromDestination->city) : '-' }}
@@ -75,7 +75,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th>Opened</th>
+                                <th>{{ __('Opened') }}</th>
                                 <td>{{ $job->opened_at?->format('d M Y') }}</td>
                             </tr>
                         </tbody>
@@ -89,20 +89,20 @@
             {{-- Business Settings "Freight Costing Managed By Finance": costing + estimates for Finance / Super Admin only. --}}
             @php $showCosting = \App\Models\Company::freightCostingVisibleTo(); @endphp
             <ul class="nav nav-tabs nav-justified" role="tablist">
-                <li role="presentation" class="active" wire:ignore.self><a href="#overview" aria-controls="overview" role="tab" data-toggle="tab">Overview</a></li>
-                <li role="presentation" wire:ignore.self><a href="#shipment" aria-controls="shipment" role="tab" data-toggle="tab">Shipment</a></li>
-                <li role="presentation" wire:ignore.self><a href="#cargo" aria-controls="cargo" role="tab" data-toggle="tab">Cargo</a></li>
-                <li role="presentation" wire:ignore.self><a href="#parties" aria-controls="parties" role="tab" data-toggle="tab">Parties</a></li>
-                <li role="presentation" wire:ignore.self><a href="#containers" aria-controls="containers" role="tab" data-toggle="tab">Containers</a></li>
-                <li role="presentation" wire:ignore.self><a href="#transport" aria-controls="transport" role="tab" data-toggle="tab">Transport</a></li>
-                <li role="presentation" wire:ignore.self><a href="#transport-documents" aria-controls="transport-documents" role="tab" data-toggle="tab">Transport Documents</a></li>
-                <li role="presentation" wire:ignore.self><a href="#customs" aria-controls="customs" role="tab" data-toggle="tab">Customs</a></li>
+                <li role="presentation" class="active" wire:ignore.self><a href="#overview" aria-controls="overview" role="tab" data-toggle="tab">{{ __('Overview') }}</a></li>
+                <li role="presentation" wire:ignore.self><a href="#shipment" aria-controls="shipment" role="tab" data-toggle="tab">{{ __('Shipment') }}</a></li>
+                <li role="presentation" wire:ignore.self><a href="#cargo" aria-controls="cargo" role="tab" data-toggle="tab">{{ __('Cargo') }}</a></li>
+                <li role="presentation" wire:ignore.self><a href="#parties" aria-controls="parties" role="tab" data-toggle="tab">{{ __('Parties') }}</a></li>
+                <li role="presentation" wire:ignore.self><a href="#containers" aria-controls="containers" role="tab" data-toggle="tab">{{ __('Containers') }}</a></li>
+                <li role="presentation" wire:ignore.self><a href="#transport" aria-controls="transport" role="tab" data-toggle="tab">{{ __('Transport') }}</a></li>
+                <li role="presentation" wire:ignore.self><a href="#transport-documents" aria-controls="transport-documents" role="tab" data-toggle="tab">{{ __('Transport Documents') }}</a></li>
+                <li role="presentation" wire:ignore.self><a href="#customs" aria-controls="customs" role="tab" data-toggle="tab">{{ __('Customs') }}</a></li>
                 @if ($showCosting)
-                <li role="presentation" wire:ignore.self><a href="#costing" aria-controls="costing" role="tab" data-toggle="tab">Costing</a></li>
+                <li role="presentation" wire:ignore.self><a href="#costing" aria-controls="costing" role="tab" data-toggle="tab">{{ __('Costing') }}</a></li>
                 @endif
-                <li role="presentation" wire:ignore.self><a href="#timeline" aria-controls="timeline" role="tab" data-toggle="tab">Timeline</a></li>
-                <li role="presentation" wire:ignore.self><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">Documents</a></li>
-                <li role="presentation" wire:ignore.self><a href="#reminders" aria-controls="reminders" role="tab" data-toggle="tab">Reminders
+                <li role="presentation" wire:ignore.self><a href="#timeline" aria-controls="timeline" role="tab" data-toggle="tab">{{ __('Timeline') }}</a></li>
+                <li role="presentation" wire:ignore.self><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">{{ __('Documents') }}</a></li>
+                <li role="presentation" wire:ignore.self><a href="#reminders" aria-controls="reminders" role="tab" data-toggle="tab">{{ __('Reminders') }}
                     @if ($openReminders = $job->reminders()->open()->count())<span class="badge" style="background:#d35400">{{ $openReminders }}</span>@endif</a></li>
             </ul>
             <div class="tab-content bg-white p-15">
@@ -111,57 +111,57 @@
                     <table class="table table-striped">
                         <tbody class="line-height-35">
                             <tr>
-                                <th class="w-20">Customer Reference</th>
+                                <th class="w-20">{{ __('Customer Reference') }}</th>
                                 <td>{{ $job->customer_reference }}</td>
                             </tr>
                             <tr>
-                                <th>Incoterm</th>
+                                <th>{{ __('Incoterm') }}</th>
                                 <td>{{ \App\Models\FreightJob::INCOTERMS[$job->incoterm] ?? $job->incoterm }}</td>
                             </tr>
                             <tr>
-                                <th>Currency</th>
-                                <td>{{ $job->currency?->name }}</td>
+                                <th>{{ __('Currency') }}</th>
+                                <td>{{ $job->currency ? $job->currency->name . " (" . $job->currency->symbol . ") " . $job->currency->fullname : "" }}</td>
                             </tr>
                             <tr>
-                                <th>Import/Export</th>
+                                <th>{{ __('Import/Export') }}</th>
                                 <td>{{ ucfirst($job->import_export_type ?? '') }}</td>
                             </tr>
                             <tr>
-                                <th>Origin Country</th>
+                                <th>{{ __('Origin Country') }}</th>
                                 <td>{{ $job->fromDestination?->country?->name ?? $job->origin_country?->name }}</td>
                             </tr>
                             <tr>
-                                <th>Destination Country</th>
+                                <th>{{ __('Destination Country') }}</th>
                                 <td>{{ $job->toDestination?->country?->name ?? $job->destination_country?->name }}</td>
                             </tr>
                             <tr>
-                                <th>Salesperson</th>
+                                <th>{{ __('Salesperson') }}</th>
                                 <td>{{ $job->salesperson?->name }} {{ $job->salesperson?->surname }}</td>
                             </tr>
                             <tr>
-                                <th>Operations Officer</th>
+                                <th>{{ __('Operations Officer') }}</th>
                                 <td>{{ $job->operations_officer?->name }} {{ $job->operations_officer?->surname }}</td>
                             </tr>
                             <tr>
-                                <th>Clearing Officer</th>
+                                <th>{{ __('Clearing Officer') }}</th>
                                 <td>{{ $job->clearing_officer?->name }} {{ $job->clearing_officer?->surname }}</td>
                             </tr>
                             <tr>
-                                <th>Quotation</th>
+                                <th>{{ __('Quotation') }}</th>
                                 <td>{{ $job->quotation?->quotation_number }}</td>
                             </tr>
                             @if ($showCosting)
                             <tr>
-                                <th>Estimated Revenue</th>
+                                <th>{{ __('Estimated Revenue') }}</th>
                                 <td>{{ $job->currency?->symbol }}{{ number_format($job->estimated_revenue ?? 0, 2) }}</td>
                             </tr>
                             <tr>
-                                <th>Estimated Cost</th>
+                                <th>{{ __('Estimated Cost') }}</th>
                                 <td>{{ $job->currency?->symbol }}{{ number_format($job->estimated_cost ?? 0, 2) }}</td>
                             </tr>
                             @endif
                             <tr>
-                                <th>Notes</th>
+                                <th>{{ __('Notes') }}</th>
                                 <td>{{ $job->notes }}</td>
                             </tr>
                         </tbody>
@@ -183,27 +183,27 @@
                                 <table class="table table-striped">
                                     <tbody>
                                         <tr>
-                                            <th class="w-20">Loading Point</th>
+                                            <th class="w-20">{{ __('Loading Point') }}</th>
                                             <td>{{ $shipment->loading_point?->name ?? $shipment->port_of_loading?->name }}</td>
                                         </tr>
                                         <tr>
-                                            <th>Offloading Point</th>
+                                            <th>{{ __('Offloading Point') }}</th>
                                             <td>{{ $shipment->offloading_point?->name ?? $shipment->port_of_discharge?->name }}</td>
                                         </tr>
                                         <tr>
-                                            <th>ETD</th>
+                                            <th>{{ __('ETD') }}</th>
                                             <td>{{ $shipment->etd?->format('d M Y H:i') }}</td>
                                         </tr>
                                         <tr>
-                                            <th>ETA</th>
+                                            <th>{{ __('ETA') }}</th>
                                             <td>{{ $shipment->eta?->format('d M Y H:i') }}</td>
                                         </tr>
                                         <tr>
-                                            <th>Booking Reference</th>
+                                            <th>{{ __('Booking Reference') }}</th>
                                             <td>{{ $shipment->booking_reference }}</td>
                                         </tr>
                                         <tr>
-                                            <th>Status</th>
+                                            <th>{{ __('Status') }}</th>
                                             <td><span class="label label-info label-wide">{{ ucwords(str_replace('_', ' ', $shipment->status)) }}</span></td>
                                         </tr>
                                     </tbody>
@@ -212,7 +212,7 @@
                             </div>
                         </div>
                     @empty
-                        <p class="text-center">No shipments recorded for this job yet.</p>
+                        <p class="text-center">{{ __('No shipments recorded for this job yet.') }}</p>
                     @endforelse
                 </div>
 
@@ -220,14 +220,15 @@
                     <table class="table table-striped table-bordered">
                         <thead>
                             <tr>
-                                <th>Shipment</th>
-                                <th>Commodity</th>
-                                <th>HS Code</th>
-                                <th>Qty</th>
-                                <th>Packages</th>
-                                <th>Gross Wt</th>
-                                <th>CBM</th>
-                                <th>DG</th>
+                                <th>{{ __('Shipment') }}</th>
+                                <th>{{ __('Commodity') }}</th>
+                                <th>{{ __('HS Code') }}</th>
+                                <th>{{ __('Qty') }}</th>
+                                <th>{{ __('Packages') }}</th>
+                                <th>{{ __('Gross Wt') }}</th>
+                                <th>{{ __('CBM') }}</th>
+                                <th>{{ __('Chargeable Wt') }}</th>
+                                <th>{{ __('DG') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -241,10 +242,11 @@
                                         <td>{{ $cargoItem->packages }}</td>
                                         <td>{{ $cargoItem->gross_weight }}</td>
                                         <td>{{ $cargoItem->cbm }}</td>
+                                        <td>{{ $cargoItem->chargeable_weight }}</td>
                                         <td>{{ $cargoItem->is_dangerous_goods ? 'Yes' : 'No' }}</td>
                                     </tr>
                             @empty
-                                <tr><td colspan="8" class="text-center">No cargo recorded for this job yet.</td></tr>
+                                <tr><td colspan="9" class="text-center">{{ __('No cargo recorded for this job yet.') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -255,10 +257,10 @@
                     <table class="table table-striped table-bordered">
                         <thead>
                             <tr>
-                                <th>Shipment</th>
-                                <th>Role</th>
-                                <th>Party Type</th>
-                                <th>Party</th>
+                                <th>{{ __('Shipment') }}</th>
+                                <th>{{ __('Role') }}</th>
+                                <th>{{ __('System List') }}</th>
+                                <th>{{ __('Party') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -267,11 +269,11 @@
                                     <tr>
                                         <td>{{ $shipment->shipment_number }}</td>
                                         <td>{{ ucwords(str_replace('_', ' ', $party->role)) }}</td>
-                                        <td>{{ ucwords(str_replace('_', ' ', $party->party_type)) }}</td>
+                                        <td>{{ \Illuminate\Support\Str::plural(ucwords(str_replace('_', ' ', $party->party_type))) }}</td>
                                         <td>{{ $party->party()?->name }}</td>
                                     </tr>
                             @empty
-                                <tr><td colspan="4" class="text-center">No parties recorded for this job yet.</td></tr>
+                                <tr><td colspan="4" class="text-center">{{ __('No parties recorded for this job yet.') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -284,7 +286,7 @@
                         <h6 class="underline mt-10 mb-10"><strong>{{ $shipment->shipment_number }}</strong></h6>
                         @livewire('freight.shipments.containers', ['shipmentId' => $shipment->id], key('containers-'.$shipment->id))
                     @empty
-                        <p class="text-center">No shipments recorded for this job yet.</p>
+                        <p class="text-center">{{ __('No shipments recorded for this job yet.') }}</p>
                     @endforelse
                 </div>
 
@@ -293,7 +295,7 @@
                         <h6 class="underline mt-10 mb-10"><strong>{{ $shipment->shipment_number }}</strong></h6>
                         @livewire('freight.shipments.legs', ['shipmentId' => $shipment->id], key('legs-'.$shipment->id))
                     @empty
-                        <p class="text-center">No shipments recorded for this job yet.</p>
+                        <p class="text-center">{{ __('No shipments recorded for this job yet.') }}</p>
                     @endforelse
                 </div>
 
@@ -302,7 +304,7 @@
                         <h6 class="underline mt-10 mb-10"><strong>{{ $shipment->shipment_number }}</strong></h6>
                         @livewire('freight.shipments.transport-documents', ['shipmentId' => $shipment->id], key('transport-documents-'.$shipment->id))
                     @empty
-                        <p class="text-center">No shipments recorded for this job yet.</p>
+                        <p class="text-center">{{ __('No shipments recorded for this job yet.') }}</p>
                     @endforelse
                 </div>
 
@@ -311,7 +313,7 @@
                         <h6 class="underline mt-10 mb-10"><strong>{{ $shipment->shipment_number }}</strong></h6>
                         @livewire('freight.shipments.customs-declarations', ['shipmentId' => $shipment->id], key('customs-declarations-'.$shipment->id))
                     @empty
-                        <p class="text-center">No shipments recorded for this job yet.</p>
+                        <p class="text-center">{{ __('No shipments recorded for this job yet.') }}</p>
                     @endforelse
                 </div>
 
@@ -337,7 +339,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="btn-group pull-right mt-10">
-                            <a href="{{ route('freight.jobs.index') }}" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i> Back</a>
+                            <a href="{{ route('freight.jobs.index') }}" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i> {{ __('Back') }}</a>
                         </div>
                     </div>
                 </div>

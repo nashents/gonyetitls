@@ -46,7 +46,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Inspection Group Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Inspection Group Created Successfully!!")
         ]);
 
 
@@ -55,7 +55,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating inspection group!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating inspection group!!")
         ]);
     }
     }
@@ -82,7 +82,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Inspection Group Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Inspection Group Updated Successfully!!")
             ]);
 
             }
@@ -90,7 +90,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-checklist_sub_categoryEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating inspection group!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating inspection group!!")
             ]);
           }
         }

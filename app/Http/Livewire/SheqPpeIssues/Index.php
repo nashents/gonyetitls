@@ -63,7 +63,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"PPE Issue Recorded Successfully!!"
+            'message'=>\App\Support\Localization::msg("PPE Issue Recorded Successfully!!")
         ]);
     }
 
@@ -101,7 +101,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"PPE Issue Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("PPE Issue Updated Successfully!!")
         ]);
     }
 
@@ -118,7 +118,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_ppe_issueDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"PPE Issue Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("PPE Issue Deleted Successfully!!")
         ]);
     }
 

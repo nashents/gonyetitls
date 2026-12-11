@@ -3,7 +3,7 @@
         <x-loading/>
         <div class="toolbar hidden-print">
             <div class="text-end">
-                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color:black"></i> Back</button>
+                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color:black"></i> {{ __('Back') }}</button>
                 {{-- <a href="{{route('horses.statement.print',['selectedHorse' => $selectedHorse, 'from' => $from, 'to' => $to])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> Print</a> --}}
                 {{-- <a href="{{route('horses.statement.pdf',['selectedHorse' => $selectedHorse, 'from' => $from, 'to' => $to])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> Export as PDF</a> --}}
             </div>
@@ -18,7 +18,7 @@
                         </div>
                         <div class="col company-details">
                             <h4 class="name" >
-                                <a target="_blank" href="javascript:;" style="color:  {{Auth::user()->employee->company ? Auth::user()->employee->company->color : Auth::user()->company->color }}">
+                                <a target="_blank" href="javascript:;" style="color:  {{ $company->color }}">
                                     {{$company->name}}
                                 </a>
                             </h4>
@@ -44,7 +44,7 @@
                             <br>
                             @endif
                             
-                            <h5 class="to" >Shift Reports</h5>
+                            <h5 class="to" >{{ __('Shift Reports') }}</h5>
                             {{-- <div> <strong>{{$selected_horse->registraion_number}}</strong></div> --}}
                             <br>
                         </div>
@@ -65,8 +65,8 @@
                             </h6>
                         </div> --}}
                         <div class="col invoice-details">
-                            <div class="date" style="padding-bottom: 3px"><strong>From: </strong> {{Carbon\Carbon::parse($from)->format('d F Y')}} </div> 
-                            <div class="date" style="padding-bottom: 3px"><strong>To: </strong> {{Carbon\Carbon::parse($to)->format('d F Y')}} </div> 
+                            <div class="date" style="padding-bottom: 3px"><strong>{{ __('From:') }} </strong> {{Carbon\Carbon::parse($from)->format('d F Y')}} </div> 
+                            <div class="date" style="padding-bottom: 3px"><strong>{{ __('To:') }} </strong> {{Carbon\Carbon::parse($to)->format('d F Y')}} </div> 
                         </div>
                     </div> 
                     <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">   
@@ -76,8 +76,8 @@
                                 <div class="panel-heading">
                                     <div class="panel-title" >
                                         <div class="col-xs-5 p-n">
-                                            <div class="text-gray-light">Total Trip(s): <strong>{{$shift->sum('total_loads')}}</strong></div>
-                                            <div class="text-gray-light">Total Fuel Usage: <strong>{{$shift->sum('total_fuel')}}</strong></div>
+                                            <div class="text-gray-light">{{ __('Total Trip(s):') }} <strong>{{ $shifts->sum('total_loads') }}</strong></div>
+                                            <div class="text-gray-light">{{ __('Total Fuel Usage:') }} <strong>{{ $shifts->sum('total_fuel') }}</strong></div>
                                             {{-- <div class="text-gray-light">AVG Fuel Consumption: <strong>{{$total_fuel ? $total_fuel." Litres" : ""}}</strong></div> --}}
                                         </div>
                                     </div>

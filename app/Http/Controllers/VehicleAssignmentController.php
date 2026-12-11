@@ -83,7 +83,7 @@ class VehicleAssignmentController extends Controller
     public function destroy(VehicleAssignment $vehicleAssignment)
     {
         $vehicleAssignment->delete();
-        Session::flash('success','Employee Vehicle Assignment Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Employee Vehicle Assignment Deleted Successfully!!'));
         return redirect()->back();
     }
 }

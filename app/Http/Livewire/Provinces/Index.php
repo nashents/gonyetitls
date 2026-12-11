@@ -58,7 +58,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"province Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("province Created Successfully!!")
         ]);
 
     }
@@ -66,7 +66,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating province!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating province!!")
         ]);
          }
     }
@@ -96,7 +96,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Province Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Province Updated Successfully!!")
             ]);
             // return redirect()->route('provinces.index');
         }
@@ -104,7 +104,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while updating province!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while updating province!!")
         ]);
     }
 

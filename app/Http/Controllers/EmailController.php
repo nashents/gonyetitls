@@ -83,7 +83,7 @@ class EmailController extends Controller
     public function destroy(Email $email)
     {
         $email->delete();
-        Session::flash('success','Email Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Email Deleted Successfully!!'));
         return redirect()->back();
     }
 }

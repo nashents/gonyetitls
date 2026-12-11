@@ -17,7 +17,7 @@
                                         <div class="col-lg-3" >
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    From
+                                                    {{ __('From') }}
                                                 </span>
                                                 <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                             </div>
@@ -26,7 +26,7 @@
                                         <div class="col-lg-3" >
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    To
+                                                    {{ __('To') }}
                                                 </span>
                                                 <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                             </div>
@@ -38,7 +38,7 @@
                                 <br>
                                 <div class="col-md-5" style="float: right; padding-right:0px">
                                     <div class="form-group">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search TTOs...">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search TTOs...') }}">
                                     </div>
                                 </div>
                             @php
@@ -72,22 +72,22 @@
                                     <table class="table  table-striped table-bordered table-sm table-responsive sortable" cellspacing="0" width="100%" style=" width:100%; height:100%;  font-size: 13px;">
                                         <thead>
                                             <tr>
-                                                <th>TTO#<hr style="margin-top:2px; margin-bottom:2px">Type</th>
-                                                <th>Date</th>
-                                                <th>Cargo</th>
-                                                <th>Customer<hr style="margin-top:2px; margin-bottom:2px">Consignee</th>
-                                                <th>From</th>
-                                                <th>To</th>
+                                                <th>{{ __('TTO#') }}<hr style="margin-top:2px; margin-bottom:2px">{{ __('Type') }}</th>
+                                                <th>{{ __('Date') }}</th>
+                                                <th>{{ __('Cargo') }}</th>
+                                                <th>{{ __('Customer') }}<hr style="margin-top:2px; margin-bottom:2px">{{ __('Consignee') }}</th>
+                                                <th>{{ __('From') }}</th>
+                                                <th>{{ __('To') }}</th>
                                                 @if($showFreight)
                                                     <th>
-                                                        Rate
+                                                        {{ __('Rate') }}
                                                         <hr style="margin-top:2px; margin-bottom:2px">
-                                                        Freight
+                                                        {{ __('Freight') }}
                                                     </th>
                                                 @endif
-                                                <th>Invoice(s)</th>
-                                                <th>Bill Of Entry#</th>
-                                                <th>Actions</th>
+                                                <th>{{ __('Invoice(s)') }}</th>
+                                                <th>{{ __('Bill Of Entry#') }}</th>
+                                                <th>{{ __('Actions') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -101,8 +101,8 @@
                                                     <strong>{{ $tto->tto_number }}</strong>
                                                     <br>
                                                     <small>
-                                                        <strong>CreatedBy:</strong>  {{ $tto->user?->name }} {{ $tto->user?->surname }} <br>
-                                                        <strong>CreatedOn:</strong> {{ $tto->created_at }}
+                                                        <strong>{{ __('CreatedBy:') }}</strong>  {{ $tto->user?->name }} {{ $tto->user?->surname }} <br>
+                                                        <strong>{{ __('CreatedOn:') }}</strong> {{ $tto->created_at }}
                                                     </small>
                                                     <hr class="my-1">
                                                     {{ $transport_order->trip_type?->name }}
@@ -114,9 +114,9 @@
                                                 <td>
                                                      {{ ucfirst($transport_order->cargo?->name ?? '') }} <br>
                                                     <small class="text-muted">
-                                                        <strong>Weight: </strong>{{$transport_order->weight}} <br>
-                                                        <strong>Qty: </strong>{{$tto->allocated_quantity}} {{$transport_order->allocated_units_of_measure?->name}} <br>
-                                                        <strong>AddInfo:</strong> {{$transport_order->cargo_details}} <br>
+                                                        <strong>{{ __('Weight:') }} </strong>{{$transport_order->weight}} <br>
+                                                        <strong>{{ __('Qty:') }} </strong>{{$tto->allocated_quantity}} {{$transport_order->allocated_units_of_measure?->name}} <br>
+                                                        <strong>{{ __('AddInfo:') }}</strong> {{$transport_order->cargo_details}} <br>
                                                     </small>
                                                 </td>
                                                 <td>
@@ -167,15 +167,15 @@
 
                                                 <td>
                                                     @if($transport_order->invoices?->count())
-                                                        <span class="label label-success">issued</span>
+                                                        <span class="label label-success">{{ __('issued') }}</span>
                                                         <small>
-                                                            <strong>Invoice#(s):</strong>
+                                                            <strong>{{ __('Invoice#(s):') }}</strong>
                                                             @foreach($transport_order->invoices as $invoice)
                                                                 {{ $invoice->invoice_number }}@if(!$loop->last),@endif
                                                             @endforeach
                                                         </small>
                                                     @else
-                                                        <span class="label label-warning">pending</span>
+                                                        <span class="label label-warning">{{ __('pending') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>
@@ -190,7 +190,7 @@
                                                         <ul class="dropdown-menu">
                                                             <li>
                                                                 <a href="{{ route('trip_transport_orders.show',$tto->id)}}">
-                                                                    <i class="fas fa-eye color-default"></i> View
+                                                                    <i class="fas fa-eye color-default"></i> {{ __('View') }}
                                                                 </a>
                                                             </li>
                                                        
@@ -201,7 +201,7 @@
                                         @empty
                                             <tr>
                                                 <td colspan="15" class="text-center text-muted" style="padding: 12px; font-size: 17px;">
-                                                    No TTos Found ....
+                                                    {{ __('No TTos Found ....') }}
                                                 </td>
                                             </tr>
                                         @endforelse

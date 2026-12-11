@@ -177,7 +177,7 @@ class Index extends Component
           $this->resetInputFields();
           $this->dispatchBrowserEvent('alert',[
               'type'=>'success',
-              'message'=>"Waste disposal Record Created Successfully!!"
+              'message'=>\App\Support\Localization::msg("Waste disposal Record Created Successfully!!")
           ]);
 
      });
@@ -212,7 +212,7 @@ class Index extends Component
             $this->waste_types = WasteType::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Waste Types Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Waste Types Refreshed Successfully!!.")
             ]);
         }
      }
@@ -266,7 +266,7 @@ class Index extends Component
           $this->resetInputFields();
           $this->dispatchBrowserEvent('alert',[
               'type'=>'success',
-              'message'=>"Waste disposal Record Updated Successfully!!"
+              'message'=>\App\Support\Localization::msg("Waste disposal Record Updated Successfully!!")
           ]);
 
      });
@@ -291,7 +291,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-waste_disposalDeleteModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Waste Disposal Record Deleted Successfully!!"
+                'message'=>\App\Support\Localization::msg("Waste Disposal Record Deleted Successfully!!")
             ]);
         }
     }

@@ -114,7 +114,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Inventory Item Disposed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Inventory Item Disposed Successfully!!")
         ]);
         return redirect()->route('disposes.index');
     }

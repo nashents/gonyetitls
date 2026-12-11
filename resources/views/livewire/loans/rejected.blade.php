@@ -16,31 +16,31 @@
                             <table class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Loan#
+                                    <th class="th-sm">{{ __('Loan#') }}
                                     </th>
-                                    <th class="th-sm">Movement
+                                    <th class="th-sm">{{ __('Movement') }}
                                     </th>
-                                    <th class="th-sm">Employee
+                                    <th class="th-sm">{{ __('Employee') }}
                                     </th>
-                                    <th class="th-sm">Vendor
+                                    <th class="th-sm">{{ __('Vendor') }}
                                     </th>
-                                    <th class="th-sm">Account
+                                    <th class="th-sm">{{ __('Account') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">PBP
+                                    <th class="th-sm">{{ __('PBP') }}
                                     </th>
-                                    <th class="th-sm">Total
+                                    <th class="th-sm">{{ __('Total') }}
                                     </th>
-                                    <th class="th-sm">Instal
+                                    <th class="th-sm">{{ __('Instal') }}
                                     </th>
-                                    <th class="th-sm">Bal
+                                    <th class="th-sm">{{ __('Bal') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
                                     <th class="th-sm">Auth
                                     </th>
-                                    <th class="th-sm">Actions
+                                    <th class="th-sm">{{ __('Actions') }}
                                     </th>
 
                                   </tr>
@@ -90,8 +90,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('loans.show',$loan->id)}}"  ><i class="fas fa-eye color-default"></i> View</a></li>
-                                                <li><a href="#" wire:click="authorize({{$loan->id}})"><i class="fas fa-gavel color-success"></i> Authorization</a></li>
+                                                <li><a href="{{route('loans.show',$loan->id)}}"  ><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
+                                                <li><a href="#" wire:click="authorize({{$loan->id}})"><i class="fas fa-gavel color-success"></i> {{ __('Authorization') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('loans.delete')
@@ -101,7 +101,7 @@
                                   <tr>
                                     <td colspan="13">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Loans Found ....
+                                            {{ __('No Loans Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -134,21 +134,21 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-money"></i> Authorize Loan <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-money"></i> {{ __('Authorize Loan') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Authorize</label>
+                        <label for="name">{{ __('Authorize') }}</label>
                     <select class="form-control" wire:model.debounce.300ms="authorize">
-                        <option value="">Select Decision</option>
-                        <option value="approved">Approve</option>
-                        <option value="rejected">Reject</option>
+                        <option value="">{{ __('Select Decision') }}</option>
+                        <option value="approved">{{ __('Approve') }}</option>
+                        <option value="rejected">{{ __('Reject') }}</option>
                     </select>
                         @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="comment">Comment</label>
+                        <label for="comment">{{ __('Comment') }}</label>
                         <textarea class="form-control" wire:model.debounce.300ms="comments" cols="30" rows="3"></textarea>
                         @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
@@ -156,8 +156,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

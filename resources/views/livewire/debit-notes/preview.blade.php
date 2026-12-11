@@ -4,9 +4,9 @@
         <x-loading/>
         <div class="toolbar hidden-print">
             <div class="text-end">
-                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color:black"></i> Back</button>
-               <a href="javascript:void(0)" onclick="printSection()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color: black"></i> Print</a>
-                <a href="{{route('debit_notes.pdf', $debit_note->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> Export as PDF</a>
+                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color:black"></i> {{ __('Back') }}</button>
+               <a href="javascript:void(0)" onclick="printSection()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color: black"></i> {{ __('Print') }}</a>
+                <a href="{{route('debit_notes.pdf', $debit_note->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> {{ __('Export as PDF') }}</a>
             </div>
             <hr>
         </div>
@@ -47,28 +47,28 @@
                             <br>
                             @endif
                             <div>
-                                VAT No.: {{$company->vat_number}}
+                                {{ __('VAT No.:') }} {{$company->vat_number}}
                             </div>
                             <div>
-                                TIN.: {{$company->tin_number}}
+                                {{ __('TIN.:') }} {{$company->tin_number}}
                             </div>
 
                         </div>
                     </div>
 
                     <div style="padding-top: 25px; padding-bottom:15px">
-                        <center><h2>DEBIT NOTE</h2></center>
+                        <center><h2>{{ __('DEBIT NOTE') }}</h2></center>
                     </div>
 
                 </header>
                 <main>
                     <div class="row contacts">
                         <div class="col invoice-to" >
-                            <div class="text-gray-light">BILL TO:</div>
-                            <h6 class="to"> <strong>Vendor Name: </strong> {{$debit_note->vendor ? $debit_note->vendor->name : ""}}</h6>
+                            <div class="text-gray-light">{{ __('BILL TO:') }}</div>
+                            <h6 class="to"> <strong>{{ __('Vendor Name:') }} </strong> {{$debit_note->vendor ? $debit_note->vendor->name : ""}}</h6>
 
                             <div class="address" >
-                                <strong>Vendor Address: </strong>
+                                <strong>{{ __('Vendor Address:') }} </strong>
                                 @if (isset($debit_note->vendor->street_address) || isset($debit_note->vendor->suburb))
                                  {{$debit_note->vendor ? $debit_note->vendor->street_address : ""}} {{$debit_note->vendor ? $debit_note->vendor->suburb : ""}}, <br>
                                 @endif
@@ -77,32 +77,32 @@
 
                             @if (isset($debit_note->vendor->email))
                             <div class="email">
-                                <strong>Vendor Email: </strong><a href="mailto:{{$debit_note->vendor->email}}">{{$debit_note->vendor->email}}</a>
+                                <strong>{{ __('Vendor Email:') }} </strong><a href="mailto:{{$debit_note->vendor->email}}">{{$debit_note->vendor->email}}</a>
                             </div>
                             @endif
                             @if (isset($debit_note->vendor->phonenumber))
                             <div class="email">
-                                <strong>Vendor Phonenumber: </strong>{{$debit_note->vendor->phonenumber}}
+                                <strong>{{ __('Vendor Phonenumber:') }} </strong>{{$debit_note->vendor->phonenumber}}
                             </div>
                             @endif
                         </div>
                         <div class="col invoice-details">
-                            <div class="date" style="padding-bottom: 3px"> <strong>Debit Note No.:</strong> {{$debit_note->debit_note_number}}</div>
-                            <div class="date" style="padding-bottom: 3px"> <strong>Reference No.:</strong> {{$debit_note->bill ? $debit_note->bill->bill_number : ""}}</div>
+                            <div class="date" style="padding-bottom: 3px"> <strong>{{ __('Debit Note No.:') }}</strong> {{$debit_note->debit_note_number}}</div>
+                            <div class="date" style="padding-bottom: 3px"> <strong>{{ __('Reference No.:') }}</strong> {{$debit_note->bill ? $debit_note->bill->bill_number : ""}}</div>
 
-                            <div class="date" style="padding-bottom: 3px"><strong>Date:</strong> {{$debit_note->date}}</div>
+                            <div class="date" style="padding-bottom: 3px"><strong>{{ __('Date:') }}</strong> {{$debit_note->date}}</div>
 
-                            <div class="date" style="padding-bottom: 3px"><strong>Currency:</strong> {{$debit_note->currency ? $debit_note->currency->name : ""}}</div>
+                            <div class="date" style="padding-bottom: 3px"><strong>{{ __('Currency:') }}</strong> {{$debit_note->currency ? $debit_note->currency->name : ""}}</div>
                         </div>
                     </div>
 
                       <table>
                         <thead>
                             <tr >
-                                <th class="text-center"> <strong>Description</strong></th>
-                                <th class="text-right"><strong>Qty</strong></th>
-                                <th class="text-right"><strong>Amount</strong></th>
-                                <th class="text-right"><strong>Subtotal</strong></th>
+                                <th class="text-center"> <strong>{{ __('Description') }}</strong></th>
+                                <th class="text-right"><strong>{{ __('Qty') }}</strong></th>
+                                <th class="text-right"><strong>{{ __('Amount') }}</strong></th>
+                                <th class="text-right"><strong>{{ __('Subtotal') }}</strong></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -125,24 +125,24 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="4" class="text-center">No items</td></tr>
+                                <tr><td colspan="4" class="text-center">{{ __('No items') }}</td></tr>
                             @endforelse
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="3">SUB-TOTAL {{ $debit_note->currency ? $debit_note->currency->name : "" }} <small>(Excl)</small></td>
+                                <td colspan="3">{{ __('SUB-TOTAL') }} {{ $debit_note->currency ? $debit_note->currency->name : "" }} <small>{{ __('(Excl)') }}</small></td>
                                 <td>
                                     {{ $debit_note->currency ? $debit_note->currency->symbol : "" }}{{number_format($debit_note->subtotal,2)}}
                                 </td>
                             </tr>
                             <tr>
-                                <td colspan="3">VAT TOTAL</td>
+                                <td colspan="3">{{ __('VAT TOTAL') }}</td>
                                 <td>
                                     {{ $debit_note->currency ? $debit_note->currency->symbol : "" }}{{number_format($debit_note->tax_amount ?: 0,2)}}
                                 </td>
                             </tr>
                             <tr>
-                                <td colspan="3">DEBIT NOTE TOTAL {{ $debit_note->currency ? $debit_note->currency->name : "" }} </td>
+                                <td colspan="3">{{ __('DEBIT NOTE TOTAL') }} {{ $debit_note->currency ? $debit_note->currency->name : "" }} </td>
                                 <td>
                                     @if ($debit_note->total)
                                           {{ $debit_note->currency ? $debit_note->currency->symbol : "" }}{{number_format($debit_note->total,2)}}
@@ -154,12 +154,12 @@
                     <br>
                     @if ($debit_note->debit_note_reason)
                         <div class="notices">
-                        <strong>REASON FOR DEBIT: </strong>{{$debit_note->debit_note_reason}}
+                        <strong>{{ __('REASON FOR DEBIT:') }} </strong>{{$debit_note->debit_note_reason}}
                         </div>
                     @endif
                     @if ($debit_note->memo)
                         <div class="notices">
-                            <div><strong>Notes / Terms & Conditions</strong></div>
+                            <div><strong>{{ __('Notes / Terms & Conditions') }}</strong></div>
                             <div class="notice">{{$debit_note->memo}}</div>
                         </div>
                     @endif
@@ -173,7 +173,7 @@
                         {{$debit_note->footer}}
                         @if ($company->show_branding ?? true)
                             <br>
-                            <strong style="font-size: 18px;">Powered By</strong> <img src="{{asset('images/logo.png')}}" alt="" style="width: 20%; height:20%">
+                            <strong style="font-size: 18px;">{{ __('Powered By') }}</strong> <img src="{{asset('images/logo.png')}}" alt="" style="width: 20%; height:20%">
                         @endif
                     </footer>
                 </center>

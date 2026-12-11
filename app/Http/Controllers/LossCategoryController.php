@@ -83,7 +83,7 @@ class LossCategoryController extends Controller
     public function destroy(LossCategory $lossCategory)
     {
         if ($lossCategory->is_locked) {
-            Session::flash('error', 'This loss category is a core system category required by the application and cannot be deleted.');
+            Session::flash('error', \App\Support\Localization::msg('This loss category is a core system category required by the application and cannot be deleted.'));
             return redirect()->back();
         }
 
@@ -102,7 +102,7 @@ class LossCategoryController extends Controller
         }
         
         $lossCategory->delete();
-        Session::flash('success','Loss Cause Category Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Loss Cause Category Deleted Successfully'));
         return redirect()->back();
     }
 }

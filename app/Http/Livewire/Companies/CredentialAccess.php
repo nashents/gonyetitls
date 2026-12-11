@@ -44,7 +44,7 @@ class CredentialAccess extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Credentials Access Updated Successfully!!',
+            'message' => \App\Support\Localization::msg('Credentials Access Updated Successfully!!'),
         ]);
     }
 

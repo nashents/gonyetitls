@@ -15,7 +15,7 @@
                                     $isHR      = $deptNames->contains('Human Resources') || $roleNames->contains('Super Admin') || $roleNames->contains('Admin');
                                 @endphp
                                 @if($isHR)
-                                <a href="#" data-toggle="modal" data-target="#createRunModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>New Payroll Run</a>
+                                <a href="#" data-toggle="modal" data-target="#createRunModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('New Payroll Run') }}</a>
                                 @endif
                             </div>
                         </div>
@@ -24,11 +24,11 @@
                             {{-- Filters --}}
                             <div class="row mb-3">
                                 <div class="col-md-4">
-                                    <input wire:model.debounce.300ms="search" type="text" class="form-control" placeholder="Search runs...">
+                                    <input wire:model.debounce.300ms="search" type="text" class="form-control" placeholder="{{ __('Search runs...') }}">
                                 </div>
                                 <div class="col-md-3">
                                     <select wire:model="filterStatus" class="form-control">
-                                        <option value="">All Statuses</option>
+                                        <option value="">{{ __('All Statuses') }}</option>
                                         @foreach(['draft','approved','locked','posted','reversed'] as $s)
                                         <option value="{{ $s }}">{{ ucfirst($s) }}</option>
                                         @endforeach
@@ -41,16 +41,16 @@
                                 <table class="table table-striped table-bordered table-sm">
                                     <thead>
                                         <tr>
-                                            <th>Run Name</th>
-                                            <th>Period</th>
-                                            <th>Frequency</th>
-                                            <th>Currency</th>
-                                            <th>Employees</th>
-                                            <th>Total Gross</th>
-                                            <th>Total Net</th>
-                                            <th>Status</th>
-                                            <th>Created By</th>
-                                            <th>Actions</th>
+                                            <th>{{ __('Run Name') }}</th>
+                                            <th>{{ __('Period') }}</th>
+                                            <th>{{ __('Frequency') }}</th>
+                                            <th>{{ __('Currency') }}</th>
+                                            <th>{{ __('Employees') }}</th>
+                                            <th>{{ __('Total Gross') }}</th>
+                                            <th>{{ __('Total Net') }}</th>
+                                            <th>{{ __('Status') }}</th>
+                                            <th>{{ __('Created By') }}</th>
+                                            <th>{{ __('Actions') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -87,14 +87,14 @@
                                                     <ul class="dropdown-menu dropdown-menu-right">
                                                         <li>
                                                             <a href="{{ route('payroll-runs.show', $run->id) }}">
-                                                                <i class="fa fa-eye color-default"></i> View Detail
+                                                                <i class="fa fa-eye color-default"></i> {{ __('View Detail') }}
                                                             </a>
                                                         </li>
 
                                                         @if($run->status === 'draft' && ($deptNames->contains('Finance') || $deptNames->contains('Management') || $roleNames->contains('Super Admin') || $roleNames->contains('Admin')) && ($run->created_by !== Auth::id() || $roleNames->contains('Super Admin')))
                                                         <li>
                                                             <a href="#" wire:click.prevent="confirmLifecycle({{ $run->id }}, 'approve')">
-                                                                <i class="fa fa-check color-success"></i> Approve
+                                                                <i class="fa fa-check color-success"></i> {{ __('Approve') }}
                                                             </a>
                                                         </li>
                                                         @endif
@@ -102,7 +102,7 @@
                                                         @if($run->status === 'approved' && $isHR)
                                                         <li>
                                                             <a href="#" wire:click.prevent="confirmLifecycle({{ $run->id }}, 'lock')">
-                                                                <i class="fa fa-lock color-warning"></i> Lock
+                                                                <i class="fa fa-lock color-warning"></i> {{ __('Lock') }}
                                                             </a>
                                                         </li>
                                                         @endif
@@ -110,7 +110,7 @@
                                                         @if($run->status === 'locked' && $isHR)
                                                         <li>
                                                             <a href="#" wire:click.prevent="confirmLifecycle({{ $run->id }}, 'post')">
-                                                                <i class="fa fa-book color-info"></i> Post to GL
+                                                                <i class="fa fa-book color-info"></i> {{ __('Post to GL') }}
                                                             </a>
                                                         </li>
                                                         @endif
@@ -119,7 +119,7 @@
                                                         <li class="divider"></li>
                                                         <li>
                                                             <a href="#" wire:click.prevent="confirmLifecycle({{ $run->id }}, 'reverse')" class="text-danger">
-                                                                <i class="fa fa-undo color-danger"></i> Reverse
+                                                                <i class="fa fa-undo color-danger"></i> {{ __('Reverse') }}
                                                             </a>
                                                         </li>
                                                         @endif
@@ -131,7 +131,7 @@
                                         <tr>
                                             <td colspan="10" class="text-center py-4">
                                                 <img src="{{ asset('images/nodata.png') }}" style="max-width:200px;" alt="No data">
-                                                <p class="text-muted mt-2">No payroll runs found.</p>
+                                                <p class="text-muted mt-2">{{ __('No payroll runs found.') }}</p>
                                             </td>
                                         </tr>
                                         @endforelse
@@ -152,26 +152,26 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><i class="fa fa-plus-square-o"></i> New Payroll Run</h4>
+                    <h4 class="modal-title"><i class="fa fa-plus-square-o"></i> {{ __('New Payroll Run') }}</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
                 </div>
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-8">
                             <div class="form-group">
-                                <label>Run Name <span class="text-danger">*</span></label>
-                                <input wire:model.defer="name" type="text" class="form-control @error('name') is-invalid @enderror" placeholder="e.g. June 2026 Monthly Payroll">
+                                <label>{{ __('Run Name') }} <span class="text-danger">*</span></label>
+                                <input wire:model.defer="name" type="text" class="form-control @error('name') is-invalid @enderror" placeholder="{{ __('e.g. June 2026 Monthly Payroll') }}">
                                 @error('name') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label>Frequency <span class="text-danger">*</span></label>
+                                <label>{{ __('Frequency') }} <span class="text-danger">*</span></label>
                                 <select wire:model.defer="selectedFrequency" class="form-control @error('selectedFrequency') is-invalid @enderror" disabled>
                                     @forelse($frequencies as $freq)
                                     <option value="{{ $freq->id }}">{{ $freq->name }}</option>
                                     @empty
-                                    <option value="">No active frequency configured</option>
+                                    <option value="">{{ __('No active frequency configured') }}</option>
                                     @endforelse
                                 </select>
                                 <small class="text-muted">Set in Payroll Config &rarr; Pay Frequencies.</small>
@@ -183,14 +183,14 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Period Start <span class="text-danger">*</span></label>
+                                <label>{{ __('Period Start') }} <span class="text-danger">*</span></label>
                                 <input wire:model.defer="period_start" type="date" class="form-control @error('period_start') is-invalid @enderror">
                                 @error('period_start') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Period End <span class="text-danger">*</span></label>
+                                <label>{{ __('Period End') }} <span class="text-danger">*</span></label>
                                 <input wire:model.defer="period_end" type="date" class="form-control @error('period_end') is-invalid @enderror">
                                 @error('period_end') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
@@ -200,20 +200,20 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label>Payroll Date <span class="text-danger">*</span></label>
+                                <label>{{ __('Payroll Date') }} <span class="text-danger">*</span></label>
                                 <input wire:model.defer="payroll_date" type="date" class="form-control @error('payroll_date') is-invalid @enderror">
                                 @error('payroll_date') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label>Payment Date</label>
+                                <label>{{ __('Payment Date') }}</label>
                                 <input wire:model.defer="payment_date" type="date" class="form-control">
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label>Currency <span class="text-danger">*</span></label>
+                                <label>{{ __('Currency') }} <span class="text-danger">*</span></label>
                                 <select wire:model.defer="selectedCurrency" class="form-control">
                                     @foreach($currencies as $currency)
                                      <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>                                      
@@ -226,28 +226,28 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Proration Method</label>
+                                <label>{{ __('Proration Method') }}</label>
                                 <select wire:model.defer="proration_method" class="form-control">
-                                    <option value="calendar_days">Calendar Days</option>
-                                    <option value="working_days">Working Days</option>
-                                    <option value="fixed_divisor">Fixed Divisor</option>
-                                    <option value="none">None (full month)</option>
+                                    <option value="calendar_days">{{ __('Calendar Days') }}</option>
+                                    <option value="working_days">{{ __('Working Days') }}</option>
+                                    <option value="fixed_divisor">{{ __('Fixed Divisor') }}</option>
+                                    <option value="none">{{ __('None (full month)') }}</option>
                                 </select>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Notes</label>
+                                <label>{{ __('Notes') }}</label>
                                 <textarea wire:model.defer="notes" class="form-control" rows="2" placeholder="Optional notes..."></textarea>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                   <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Cancel</button>
+                   <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Cancel') }}</button>
                     <button type="button" class="btn bg-success btn-wide btn-rounded" wire:click="store" wire:loading.attr="disabled">
                         <span wire:loading wire:target="store"><i class="fa fa-spinner fa-spin"></i></span>
-                        Create Run
+                        {{ __('Create Run') }}
                     </button>
                 </div>
             </div>
@@ -260,24 +260,24 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Confirm Action</h4>
+                    <h4 class="modal-title">{{ __('Confirm Action') }}</h4>
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
-                    <p>Are you sure you want to <strong>{{ $confirmAction }}</strong> this payroll run?</p>
+                    <p>{{ __('Are you sure you want to') }} <strong>{{ $confirmAction }}</strong> {{ __('this payroll run?') }}</p>
                     @if($confirmAction === 'reverse')
                     <div class="form-group mt-3">
-                        <label>Reason for reversal <span class="text-danger">*</span></label>
+                        <label>{{ __('Reason for reversal') }} <span class="text-danger">*</span></label>
                         <textarea wire:model.defer="confirmReason" class="form-control" rows="3" placeholder="Required for audit trail..."></textarea>
                     </div>
                     @endif
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{ __('Cancel') }}</button>
                     <button type="button" class="btn btn-{{ $confirmAction === 'reverse' ? 'danger' : 'primary' }}"
                             wire:click="executeLifecycle" wire:loading.attr="disabled">
                         <span wire:loading wire:target="executeLifecycle"><i class="fa fa-spinner fa-spin"></i></span>
-                        Confirm
+                        {{ __('Confirm') }}
                     </button>
                 </div>
             </div>

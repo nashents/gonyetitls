@@ -14,11 +14,11 @@
                                     <div class="col-lg-3">
                                         <div class="input-group">
                                             <span class="input-group-addon">
-                                                Filter By
+                                                {{ __('Filter By') }}
                                             </span>
                                             <select wire:model.debounce.300ms="dispatch_filter" class="form-control" aria-label="..." >
-                                                <option value="created_at">Dispatch Created At</option>
-                                                <option value="date">Dispatch Date</option>
+                                                <option value="created_at">{{ __('Dispatch Created At') }}</option>
+                                                <option value="date">{{ __('Dispatch Date') }}</option>
                                             </select>
                                         </div>
                                         <!-- /input-group -->
@@ -28,7 +28,7 @@
                                     <div class="col-lg-2" >
                                         <div class="input-group">
                                             <span class="input-group-addon">
-                                                From
+                                                {{ __('From') }}
                                             </span>
                                             <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                         </div>
@@ -37,7 +37,7 @@
                                     <div class="col-lg-2" >
                                         <div class="input-group">
                                             <span class="input-group-addon">
-                                                To
+                                                {{ __('To') }}
                                             </span>
                                             <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                         </div>
@@ -50,34 +50,34 @@
                             @include('includes.bulk-authorize-bar', ['label' => 'dispatch(es)'])
                              <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search dispatches...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search dispatches...') }}">
                                 </div>
                             </div>
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm"><input type="checkbox" wire:model="selectPageRows" title="Select all on this page"></th>
-                                    <th class="th-sm">Dispatch#
+                                    <th class="th-sm"><input type="checkbox" wire:model="selectPageRows" title="{{ __('Select all on this page') }}"></th>
+                                    <th class="th-sm">{{ __('Dispatch#') }}
                                     </th>
-                                    <th class="th-sm">DispatchedBy
+                                    <th class="th-sm">{{ __('DispatchedBy') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">RequestedBy
+                                    <th class="th-sm">{{ __('RequestedBy') }}
                                     </th>
-                                    <th class="th-sm">Narration
+                                    <th class="th-sm">{{ __('Narration') }}
                                     </th>
-                                    <th class="th-sm">Items
+                                    <th class="th-sm">{{ __('Items') }}
                                     </th>
-                                    <th class="th-sm">Qty
+                                    <th class="th-sm">{{ __('Qty') }}
                                     </th>
-                                    <th class="th-sm">Ccy
+                                    <th class="th-sm">{{ __('Ccy') }}
                                     </th>
-                                    <th class="th-sm">Total
+                                    <th class="th-sm">{{ __('Total') }}
                                     </th>
                                     <th class="th-sm">Auth
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -99,35 +99,35 @@
                                     </td>
                                      <td>
                                         @if ($dispatch->ticket)
-                                           <strong>Ticket#: </strong><a href="">{{$dispatch->ticket ? $dispatch->ticket->ticket_number : ""}}</a>
+                                           <strong>{{ __('Ticket#:') }} </strong><a href="">{{$dispatch->ticket ? $dispatch->ticket->ticket_number : ""}}</a>
                                         @endif
                                         @if ($dispatch->horse)
-                                           <strong>Horse: </strong><a href="">{{$dispatch->horse ? $dispatch->horse->identifier_label : ""}}
+                                           <strong>{{ __('Horse:') }} </strong><a href="">{{$dispatch->horse ? $dispatch->horse->identifier_label : ""}}
                                             @if ($dispatch->horse->horse_make)
                                                 {{$dispatch->horse->horse_make ? $dispatch->horse->horse_make->name : ""}} {{$dispatch->horse->horse_model ? $dispatch->horse->horse_model->name : ""}}
                                            @endif
                                         </a>
                                         @endif
                                         @if ($dispatch->vehicle)
-                                            <strong>Vehicle: </strong><a href="">{{$dispatch->vehicle ? $dispatch->vehicle->identifier_label : ""}}</a>
+                                            <strong>{{ __('Vehicle:') }} </strong><a href="">{{$dispatch->vehicle ? $dispatch->vehicle->identifier_label : ""}}</a>
                                         @endif
                                         @if ($dispatch->trailer)
-                                           <strong></strong>  Trailer:<a href="">{{$dispatch->trailer ? $dispatch->trailer->identifier_label : ""}}</a>
+                                           <strong></strong>  {{ __('Trailer:') }}<a href="">{{$dispatch->trailer ? $dispatch->trailer->identifier_label : ""}}</a>
                                         @endif
                                                 @if ($dispatch->employee)
-                                                    <strong>Employee:</strong> {{$dispatch->employee ? $dispatch->employee->name : ""}} {{$dispatch->employee ? $dispatch->employee->surname : ""}} <br>
+                                                    <strong>{{ __('Employee:') }}</strong> {{$dispatch->employee ? $dispatch->employee->name : ""}} {{$dispatch->employee ? $dispatch->employee->surname : ""}} <br>
                                                 @php
                                                     $asset_department = App\Models\Department::find($dispatch->department_id);
                                                 @endphp
                                                 @if ( $asset_department )
-                                                    <strong>Department:</strong> {{ $asset_department->name}} <br>
+                                                    <strong>{{ __('Department:') }}</strong> {{ $asset_department->name}} <br>
                                                 @endif
                                                 @if ($dispatch->branch)
-                                                    <strong>Branch:</strong> {{$dispatch->branch ? $dispatch->branch->name : ""}}
+                                                    <strong>{{ __('Branch:') }}</strong> {{$dispatch->branch ? $dispatch->branch->name : ""}}
                                                 @endif
                                         @endif
                                          @if ($dispatch->vendor)
-                                            <strong>Vendor: </strong>{{$dispatch->vendor ? $dispatch->vendor->name : ""}}
+                                            <strong>{{ __('Vendor:') }} </strong>{{$dispatch->vendor ? $dispatch->vendor->name : ""}}
                                         @endif
                                     </td>
                                     <td>
@@ -171,11 +171,11 @@
                                         @endif
                                         @if ($dispatch->authorization_date)
                                             <br>
-                                         <strong>AuthorizedOn:</strong> {{Carbon\Carbon::parse($dispatch->authorization_date)->format('Y-m-d')}}
+                                         <strong>{{ __('AuthorizedOn:') }}</strong> {{Carbon\Carbon::parse($dispatch->authorization_date)->format('Y-m-d')}}
                                         @endif
                                         @if ($dispatch->authorization_comments)
                                             <br>
-                                         <strong>Comments:</strong> {{$dispatch->authorization_comments}}
+                                         <strong>{{ __('Comments:') }}</strong> {{$dispatch->authorization_comments}}
                                         @endif
                                         </small>
                                     </td>
@@ -186,8 +186,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                               <li><a href="{{route('dispatches.show',$dispatch->id)}}"  ><i class="fas fa-eye color-default"></i> View</a></li>
-                                                <li><a href="#" wire:click="authorize({{$dispatch->id}})"><i class="fas fa-gavel color-success"></i> Authorization</a></li>
+                                               <li><a href="{{route('dispatches.show',$dispatch->id)}}"  ><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
+                                                <li><a href="#" wire:click="authorize({{$dispatch->id}})"><i class="fas fa-gavel color-success"></i> {{ __('Authorization') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('dispatches.delete')
@@ -197,7 +197,7 @@
                                   <tr>
                                     <td colspan="12">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Pending Dispatches Found ....
+                                            {{ __('No Pending Dispatches Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -234,31 +234,31 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> Authorize Dispatch <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> {{ __('Authorize Dispatch') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Authorize</label>
+                        <label for="name">{{ __('Authorize') }}</label>
                     <select class="form-control" wire:model.debounce.300ms="authorize">
-                        <option value="">Select Decision</option>
-                        <option value="approved">Approve</option>
-                        <option value="rejected">Reject</option>
+                        <option value="">{{ __('Select Decision') }}</option>
+                        <option value="approved">{{ __('Approve') }}</option>
+                        <option value="rejected">{{ __('Reject') }}</option>
                     </select>
                         @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="comment">Comment</label>
+                        <label for="comment">{{ __('Comment') }}</label>
                         <textarea class="form-control" wire:model.debounce.300ms="comments" cols="30" rows="3"></textarea>
                         @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
 
                     @if (!empty($fitments) && $authorize == "approved")
-                        <h6>Tyre Fitment <small>({{ $serialRequired ? "Serial# is required where none is recorded." : "Serial# is optional where none is recorded." }} Fitment is optional: tyres with an axle and position are fitted on approval and any tyre already there is taken off; the rest are assigned to the ticket's unit without a position on a ticket dispatch, otherwise they leave stores unfitted; set positions later in Tyres &gt; Edit)</small></h6>
+                        <h6>{{ __('Tyre Fitment') }} <small>({{ $serialRequired ? "Serial# is required where none is recorded." : "Serial# is optional where none is recorded." }} Fitment is optional: tyres with an axle and position are fitted on approval and any tyre already there is taken off; the rest are assigned to the ticket's unit without a position on a ticket dispatch, otherwise they leave stores unfitted; set positions later in Tyres &gt; Edit)</small></h6>
                         <div class="table-responsive">
                             <table class="table table-sm table-bordered">
                                 <thead>
-                                    <tr><th>Tyre</th><th>Serial#</th><th>Fit To</th><th>Axle</th><th>Position</th></tr>
+                                    <tr><th>{{ __('Tyre') }}</th><th>{{ __('Serial#') }}</th><th>{{ __('Fit To') }}</th><th>{{ __('Axle') }}</th><th>{{ __('Position') }}</th></tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($fitments as $itemId => $fitment)
@@ -268,12 +268,12 @@
                                                 @if (!empty($fitment['needs_serial']))
                                                     <input type="text" class="form-control" wire:model.defer="fitments.{{ $itemId }}.serial" placeholder="{{ $serialRequired ? "Required: none recorded" : "Optional: none recorded" }}" @if ($serialRequired) required @endif>
                                                 @else
-                                                    <span class="text-muted">recorded</span>
+                                                    <span class="text-muted">{{ __('recorded') }}</span>
                                                 @endif
                                             </td>
                                             <td>
                                                 <select class="form-control" wire:model="fitments.{{ $itemId }}.fit_type">
-                                                    <option value="">Select Unit</option>
+                                                    <option value="">{{ __('Select Unit') }}</option>
                                                     @foreach ($fitUnitOptions as $type => $label)
                                                         <option value="{{ $type }}">{{ $label }}</option>
                                                     @endforeach
@@ -281,7 +281,7 @@
                                             </td>
                                             <td>
                                                 <select class="form-control" wire:model="fitments.{{ $itemId }}.axle">
-                                                    <option value="">Select Axle</option>
+                                                    <option value="">{{ __('Select Axle') }}</option>
                                                     @foreach (\App\Models\TyreAssignment::AXLES as $axle)
                                                         <option value="{{ $axle }}">{{ $axle }}</option>
                                                     @endforeach
@@ -289,7 +289,7 @@
                                             </td>
                                             <td>
                                                 <select class="form-control" wire:model="fitments.{{ $itemId }}.position">
-                                                    <option value="">Select Position</option>
+                                                    <option value="">{{ __('Select Position') }}</option>
                                                     @foreach (\App\Models\TyreAssignment::POSITIONS as $value => $label)
                                                         <option value="{{ $value }}">{{ $label }}</option>
                                                     @endforeach
@@ -301,7 +301,7 @@
                             </table>
                         </div>
                         @if (empty($fitUnitOptions))
-                            <p style="color: #a94442">This dispatch has no horse, trailer or vehicle, so its tyres can only be approved unfitted.</p>
+                            <p style="color: #a94442">{{ __('This dispatch has no horse, trailer or vehicle, so its tyres can only be approved unfitted.') }}</p>
                         @endif
                     @endif
 
@@ -312,8 +312,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

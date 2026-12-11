@@ -134,7 +134,7 @@ class Index extends Component
             if ($existing && ! $existing->trashed()) {
                 $this->dispatchBrowserEvent('alert', [
                     'type'    => 'error',
-                    'message' => 'This provider is already integrated for your company!',
+                    'message' => \App\Support\Localization::msg('This provider is already integrated for your company!'),
                 ]);
                 return;
             }
@@ -144,7 +144,7 @@ class Index extends Component
             if (empty($this->company_id)) {
                 $this->dispatchBrowserEvent('alert', [
                     'type'    => 'error',
-                    'message' => 'No company context - reload the page from your company profile and try again.',
+                    'message' => \App\Support\Localization::msg('No company context - reload the page from your company profile and try again.'),
                 ]);
                 return;
             }
@@ -152,7 +152,7 @@ class Index extends Component
             if ($this->status === 'active' && ($clash = $this->otherActiveFiscal($this->integration_provider_id))) {
                 $this->dispatchBrowserEvent('alert', [
                     'type'    => 'error',
-                    'message' => "{$clash} is already the active fiscal provider. Deactivate it first - only one fiscal provider can be active.",
+                    'message' => \App\Support\Localization::msg(':p1 is already the active fiscal provider. Deactivate it first - only one fiscal provider can be active.', ['p1' => $clash]),
                 ]);
                 return;
             }
@@ -179,7 +179,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'success',
-                'message' => 'Integration created successfully!',
+                'message' => \App\Support\Localization::msg('Integration created successfully!'),
             ]);
         } catch (\Exception $e) {
             // Log the real cause so failures aren't silently swallowed.
@@ -219,7 +219,7 @@ class Index extends Component
         if ($this->status === 'active' && ($clash = $this->otherActiveFiscal($integration->integration_provider_id, $integration->id))) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'error',
-                'message' => "{$clash} is already the active fiscal provider. Deactivate it first - only one fiscal provider can be active.",
+                'message' => \App\Support\Localization::msg(':p1 is already the active fiscal provider. Deactivate it first - only one fiscal provider can be active.', ['p1' => $clash]),
             ]);
             return;
         }
@@ -234,7 +234,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert', [
             'type'    => 'success',
-            'message' => 'Integration updated successfully!',
+            'message' => \App\Support\Localization::msg('Integration updated successfully!'),
         ]);
     }
 
@@ -244,7 +244,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type'    => 'success',
-            'message' => 'Integration deleted successfully!',
+            'message' => \App\Support\Localization::msg('Integration deleted successfully!'),
         ]);
     }
 

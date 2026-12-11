@@ -97,7 +97,7 @@ class Index extends Component
         } else {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Employees Imported Successfully!!"
+                'message'=>\App\Support\Localization::msg("Employees Imported Successfully!!")
             ]);
         }
 
@@ -123,21 +123,21 @@ class Index extends Component
             $this->job_titles = JobTitle::orderBy('title','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Jop Titles Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Jop Titles Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "grades"){
             $this->grades = Grade::orderBy('grade_name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Grades Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Grades Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "branches"){
             $this->branches = Branch::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Branches Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Branches Refreshed Successfully!!.")
             ]);
         }
        
@@ -156,7 +156,7 @@ class Index extends Component
         }
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Credentials sent to {$sent} employee(s) successfully!!"
+            'message'=>\App\Support\Localization::msg('Credentials sent to :p1 employee(s) successfully!!', ['p1' => $sent])
         ]);
 
     }
@@ -311,7 +311,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Employee Position Changed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Employee Position Changed Successfully!!")
         ]);
 
       }
@@ -340,7 +340,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Usernames set successfully!!"
+            'message'=>\App\Support\Localization::msg("Usernames set successfully!!")
         ]);
 
        

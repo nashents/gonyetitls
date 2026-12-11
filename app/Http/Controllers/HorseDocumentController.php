@@ -82,7 +82,7 @@ class HorseDocumentController extends Controller
     public function destroy(HorseDocument $horseDocument)
     {
         $horseDocument->delete();
-        Session::flash('success','Document Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Document Deleted Successfully!!'));
         return redirect()->back();
     }
 }

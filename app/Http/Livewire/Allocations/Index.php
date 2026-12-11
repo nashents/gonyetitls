@@ -197,14 +197,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Allocation Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Allocation Created Successfully!!")
         ]);
     }
     catch(\Exception $e){
     // Set Flash Message
     $this->dispatchBrowserEvent('alert',[
         'type'=>'error',
-        'message'=>"Something went wrong while creating agent!!"
+        'message'=>\App\Support\Localization::msg("Something went wrong while creating agent!!")
     ]);
 }
 
@@ -250,7 +250,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-allocationEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Allocation Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Allocation Updated Successfully!!")
             ]);
 
 

@@ -1,7 +1,7 @@
 @extends('layouts.customer_portal')
 
-@section('title', 'My Freight Jobs')
+@section('title', 'Overview')
 
 @section('content')
-    @livewire('portal.dashboard')
+    @livewire('portal.overview')
 @endsection

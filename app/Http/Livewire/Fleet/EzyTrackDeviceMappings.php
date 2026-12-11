@@ -130,7 +130,7 @@ class EzyTrackDeviceMappings extends Component
         if (! $this->companyIntegrationId) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'error',
-                'message' => 'Enable EzyTrack under Integrations for your company first.',
+                'message' => \App\Support\Localization::msg('Enable EzyTrack under Integrations for your company first.'),
             ]);
             return;
         }
@@ -178,7 +178,7 @@ class EzyTrackDeviceMappings extends Component
         if (! $this->companyIntegrationId) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'error',
-                'message' => 'Enable EzyTrack under Integrations for your company first.',
+                'message' => \App\Support\Localization::msg('Enable EzyTrack under Integrations for your company first.'),
             ]);
             return;
         }
@@ -219,7 +219,7 @@ class EzyTrackDeviceMappings extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type'    => 'success',
-            'message' => 'Mapping removed.',
+            'message' => \App\Support\Localization::msg('Mapping removed.'),
         ]);
     }
 

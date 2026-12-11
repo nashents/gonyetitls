@@ -84,7 +84,7 @@ class BinController extends Controller
     public function destroy(Bin $bin)
     {
         $bin->delete();
-        Session::flash('success','Bin Deleted Successffully!!');
+        Session::flash('success',\App\Support\Localization::msg('Bin Deleted Successffully!!'));
         return redirect()->back();
     }
 }

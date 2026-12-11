@@ -22,7 +22,7 @@ class Archived extends Component
             $transporter->archive = 0;
             $transporter->status  = 1;
             $transporter->save();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Transporter restored.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Transporter restored.')]);
         }
     }
 

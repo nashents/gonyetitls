@@ -7,22 +7,22 @@
     <br> --}}
         <table id="tripsTable" class="table  table-striped table-bordered table-sm table-responsive sortable" cellspacing="0" width="100%" style=" width:100%; height:100%;">
             <thead >
-                <th class="th-sm">Trip#
+                <th class="th-sm">{{ __('Trip#') }}
                 </th>
-                <th class="th-sm">Departure
+                <th class="th-sm">{{ __('Departure') }}
                 </th>
-                <th class="th-sm">Customer
+                <th class="th-sm">{{ __('Customer') }}
                 </th>
-                <th class="th-sm">Transporter
+                <th class="th-sm">{{ __('Transporter') }}
                 </th>
-                <th class="th-sm">From
+                <th class="th-sm">{{ __('From') }}
                 </th>
-                <th class="th-sm">To
+                <th class="th-sm">{{ __('To') }}
                 </th>
-                <th class="th-sm">Status
+                <th class="th-sm">{{ __('Status') }}
                 </th>
               
-                <th class="th-sm">Actions
+                <th class="th-sm">{{ __('Actions') }}
                 </th>
     
               </tr>
@@ -120,7 +120,7 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                         </ul>
                     </div>
                   
@@ -213,7 +213,7 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                         </ul>
                     </div>
                   
@@ -312,7 +312,7 @@
                         <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu">
-                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                     </ul>
                 </div>
               
@@ -412,7 +412,7 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                         </ul>
                     </div>
                   
@@ -513,7 +513,7 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                           
                         </ul>
                     </div>
@@ -615,7 +615,7 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                          
                            
     
@@ -715,7 +715,7 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                         </ul>
                     </div>
                   

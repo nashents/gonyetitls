@@ -82,7 +82,7 @@ class HorseTypeController extends Controller
     public function destroy(HorseType $horseType)
     {
         $horseType->delete();
-        Session::flash('success','Horse Type Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Horse Type Deleted Successfully!!'));
         return redirect()->back();
     }
 }

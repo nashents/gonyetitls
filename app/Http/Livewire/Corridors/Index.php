@@ -62,7 +62,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Corridor Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Corridor Created Successfully!!")
         ]);
 
         // return redirect()->corridor('corridors.index');
@@ -72,7 +72,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something went wrong while creating Corridor!!"
+            'message'=>\App\Support\Localization::msg("Something went wrong while creating Corridor!!")
         ]);
     }
     }
@@ -105,7 +105,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Corridor Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Corridor Updated Successfully!!")
             ]);
 
 
@@ -115,7 +115,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-corridorEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while creating Corridor!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while creating Corridor!!")
             ]);
           }
         }

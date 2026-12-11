@@ -58,7 +58,7 @@ class Milestones extends Component
         $this->is_customer_visible = true;
         $this->refreshJob();
         $this->dispatchBrowserEvent('hide-addMilestoneModal-' . $this->job->id);
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Milestone recorded.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Milestone recorded.')]);
     }
 
     public function complete($milestoneId, ShipmentMilestoneService $service)
@@ -67,7 +67,7 @@ class Milestones extends Component
         $service->complete($milestone);
 
         $this->refreshJob();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Milestone marked complete.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Milestone marked complete.')]);
     }
 
     public function toggleVisibility($milestoneId)

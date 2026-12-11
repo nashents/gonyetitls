@@ -41,8 +41,8 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.third_parties')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li class="active"> <i class="fas fa-list"></i> Manage Trips</li>
+            							<li><a href="{{route('dashboard.third_parties')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li class="active"> <i class="fas fa-list"></i> {{ __('Manage Trips') }}</li>
             						</ul>
                                 </div>
                                 <!-- /.col-md-6 -->

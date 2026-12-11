@@ -245,7 +245,7 @@ class Index extends Component
 
         $attendance = Attendance::find($id);
         if (!$this->canManage($attendance) || !$attendance->isDraft()) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Only draft registers can be edited. Use "Mark Unmarked" on a final register.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Only draft registers can be edited. Use "Mark Unmarked" on a final register.')]);
             return;
         }
         $this->resetInputFields();
@@ -279,7 +279,7 @@ class Index extends Component
         $attendance = Attendance::find($this->attendance_id);
         if (!$this->canManage($attendance) || !$attendance->isDraft()) {
             $this->dispatchBrowserEvent('hide-attendanceEditModal');
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'This register is final and can no longer be edited.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('This register is final and can no longer be edited.')]);
             return;
         }
 

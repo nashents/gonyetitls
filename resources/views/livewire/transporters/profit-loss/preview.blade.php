@@ -13,12 +13,12 @@
                 <div class="text-end">
                     <button type="button" onclick="goBack()"
                             class="btn btn-default border-primary btn-wide btn-rounded">
-                        <i class="fa fa-arrow-left" style="color:black"></i> Back
+                        <i class="fa fa-arrow-left" style="color:black"></i> {{ __('Back') }}
                     </button>
 
                     <a href="javascript:void(0)" onclick="printSection()"
                        class="btn btn-default border-primary btn-wide btn-rounded">
-                        <i class="fa fa-print" style="color: black"></i> Print
+                        <i class="fa fa-print" style="color: black"></i> {{ __('Print') }}
                     </a>
 
                 </div>
@@ -67,7 +67,7 @@
                                 @endif
 
                                 <br>
-                                <h5 class="to">Statement of Comprehensive Income</h5>
+                                <h5 class="to">{{ __('Statement of Comprehensive Income') }}</h5>
                                 <div><strong>{{ $selected_transporter?->name ?? '-' }}</strong></div>
                                 <div><small>{{ $basis === 'cash' ? 'Cash Basis (trip payments by payment date, paid bills)' : 'Accrual Basis' }}</small></div>
                                 <br>
@@ -79,15 +79,15 @@
                         {{-- Statement meta --}}
                         <div class="row contacts">
                             <div class="col invoice-to">
-                                <div class="text-gray-light">Statement For:</div>
+                                <div class="text-gray-light">{{ __('Statement For:') }}</div>
 
                                 <h6 class="to">
-                                    Transporter: {{ $selected_transporter?->name ?? '-' }}
+                                    {{ __('Transporter:') }} {{ $selected_transporter?->name ?? '-' }}
                                     {{ $selected_transporter?->transport_number ? '('.$selected_transporter->transport_number.')' : '' }}
                                 </h6>
 
                                 <h6 class="to">
-                                    Trucks in Fleet: {{ $total_trucks ?? 0 }}
+                                    {{ __('Trucks in Fleet:') }} {{ $total_trucks ?? 0 }}
                                 </h6>
                             </div>
 
@@ -99,11 +99,11 @@
                                 </h5>
 
                                 <div class="date" style="padding-bottom:3px;">
-                                    <strong>From:</strong> {{ \Carbon\Carbon::parse($from)->format('d F Y') }}
+                                    <strong>{{ __('From:') }}</strong> {{ \Carbon\Carbon::parse($from)->format('d F Y') }}
                                 </div>
 
                                 <div class="date" style="padding-bottom:3px;">
-                                    <strong>To:</strong> {{ \Carbon\Carbon::parse($to)->format('d F Y') }}
+                                    <strong>{{ __('To:') }}</strong> {{ \Carbon\Carbon::parse($to)->format('d F Y') }}
                                 </div>
                             </div>
                         </div>
@@ -117,16 +117,16 @@
                                         <div class="panel-title">
                                             <div class="col-xs-12 p-n">
                                                 <div class="text-gray-light">
-                                                    Total Truck(s): <strong>{{ $total_trucks ?? 0 }}</strong>
+                                                    {{ __('Total Truck(s):') }} <strong>{{ $total_trucks ?? 0 }}</strong>
                                                 </div>
                                                 <div class="text-gray-light">
-                                                    Total Trip(s): <strong>{{ $total_trips ?? 0 }}</strong>
+                                                    {{ __('Total Trip(s):') }} <strong>{{ $total_trips ?? 0 }}</strong>
                                                 </div>
                                                 <div class="text-gray-light">
-                                                    Total Fuel Order(s): <strong>{{ $total_fuel_orders ?? 0 }}</strong>
+                                                    {{ __('Total Fuel Order(s):') }} <strong>{{ $total_fuel_orders ?? 0 }}</strong>
                                                 </div>
                                                 <div class="text-gray-light">
-                                                    Total Fuel Usage:
+                                                    {{ __('Total Fuel Usage:') }}
                                                     <strong>{{ isset($total_fuel) ? number_format($total_fuel, 2) . ' Litres' : '0.00 Litres' }}</strong>
                                                 </div>
                                             </div>
@@ -140,7 +140,7 @@
                                         {{-- ===================== INCOME ===================== --}}
                                         <div class="col-xs-12 p-n" style="background-color:#D3D3D3">
                                             <div class="col-xs-12 p-n">
-                                                <strong><span style="margin-left:5px">Income</span></strong>
+                                                <strong><span style="margin-left:5px">{{ __('Income') }}</span></strong>
                                             </div>
                                         </div>
 
@@ -148,7 +148,7 @@
 
                                         <div class="col-xs-12 p-n">
                                             <div class="col-xs-12 p-n">
-                                                <span style="margin-left:5px">Freight Income</span>
+                                                <span style="margin-left:5px">{{ __('Freight Income') }}</span>
                                                 <span style="float:right; padding-right:5px;">
                                                     {{ $default_currency?->name }} {{ $default_currency?->symbol }}
                                                     {{ number_format((float)($total_income ?? 0), 2) }}
@@ -160,7 +160,7 @@
 
                                         <div class="col-xs-12 p-n">
                                             <div class="col-xs-12 p-n">
-                                                <strong><span style="margin-left:5px">Total Income</span></strong>
+                                                <strong><span style="margin-left:5px">{{ __('Total Income') }}</span></strong>
                                                 <span style="float:right; padding-right:5px;">
                                                     {{ $default_currency?->name }} {{ $default_currency?->symbol }}
                                                     {{ number_format((float)($total_income ?? 0), 2) }}
@@ -173,7 +173,7 @@
                                         {{-- ===================== COGS (SUMMARY BY ACCOUNT) ===================== --}}
                                         <div class="col-xs-12 p-n" style="background-color:#D3D3D3">
                                             <div class="col-xs-12 p-n">
-                                                <strong><span style="margin-left:5px">Cost of Goods Sold</span></strong>
+                                                <strong><span style="margin-left:5px">{{ __('Cost of Goods Sold') }}</span></strong>
                                             </div>
                                         </div>
 
@@ -195,7 +195,7 @@
                                         @else
                                             <div class="col-xs-12 p-n">
                                                 <div class="col-xs-12 p-n">
-                                                    <span style="margin-left:5px">No COGS posted for this period</span>
+                                                    <span style="margin-left:5px">{{ __('No COGS posted for this period') }}</span>
                                                     <span style="float:right; padding-right:5px;">
                                                         {{ $default_currency?->name }} {{ $default_currency?->symbol }}0.00
                                                     </span>
@@ -206,7 +206,7 @@
 
                                         <div class="col-xs-12 p-n">
                                             <div class="col-xs-12 p-n">
-                                                <strong><span style="margin-left:5px">Total Cost of Goods Sold</span></strong>
+                                                <strong><span style="margin-left:5px">{{ __('Total Cost of Goods Sold') }}</span></strong>
                                                 <span style="float:right; padding-right:5px;">
                                                     {{ $default_currency?->name }} {{ $default_currency?->symbol }}
                                                     {{ number_format((float)($total_cost_of_goods_sold ?? 0), 2) }}
@@ -219,8 +219,8 @@
                                         {{-- ===================== GROSS PROFIT ===================== --}}
                                         <div class="col-xs-12 p-n" style="background-color:#D3D3D3">
                                             <div class="col-xs-6 p-n" style="margin-top:10px; margin-bottom:-10px;">
-                                                <strong><span style="margin-left:5px">GROSS PROFIT</span></strong>
-                                                <p style="margin-left:5px">As a percentage of Total Income</p>
+                                                <strong><span style="margin-left:5px">{{ __('GROSS PROFIT') }}</span></strong>
+                                                <p style="margin-left:5px">{{ __('As a percentage of Total Income') }}</p>
                                             </div>
 
                                             <div class="col-xs-6 p-n">
@@ -246,7 +246,7 @@
                                              Expense, Loss On Foreign Exchange, and any other type under Expenses. --}}
                                         <div class="col-xs-12 p-n" style="background-color:#D3D3D3">
                                             <div class="col-xs-12 p-n">
-                                                <strong><span style="margin-left:5px">Operating Expenses</span></strong>
+                                                <strong><span style="margin-left:5px">{{ __('Operating Expenses') }}</span></strong>
                                             </div>
                                         </div>
 
@@ -291,7 +291,7 @@
                                         @else
                                             <div class="col-xs-12 p-n">
                                                 <div class="col-xs-12 p-n">
-                                                    <span style="margin-left:5px">No Operating Expenses posted for this period</span>
+                                                    <span style="margin-left:5px">{{ __('No Operating Expenses posted for this period') }}</span>
                                                     <span style="float:right; padding-right:5px;">
                                                         {{ $default_currency?->name }} {{ $default_currency?->symbol }}0.00
                                                     </span>
@@ -302,7 +302,7 @@
 
                                         <div class="col-xs-12 p-n">
                                             <div class="col-xs-12 p-n">
-                                                <strong><span style="margin-left:5px">Total Operating Expenses</span></strong>
+                                                <strong><span style="margin-left:5px">{{ __('Total Operating Expenses') }}</span></strong>
                                                 <span style="float:right; padding-right:5px;">
                                                     {{ $default_currency?->name }} {{ $default_currency?->symbol }}
                                                     {{ number_format((float)($total_operating_expenses ?? 0), 2) }}
@@ -315,8 +315,8 @@
                                         {{-- ===================== NET PROFIT ===================== --}}
                                         <div class="col-xs-12 p-n" style="background-color:#D3D3D3">
                                             <div class="col-xs-6 p-n" style="margin-top:10px; margin-bottom:-10px;">
-                                                <strong><span style="margin-left:5px">NET PROFIT</span></strong>
-                                                <p style="margin-left:5px">As a percentage of Total Income</p>
+                                                <strong><span style="margin-left:5px">{{ __('NET PROFIT') }}</span></strong>
+                                                <p style="margin-left:5px">{{ __('As a percentage of Total Income') }}</p>
                                             </div>
 
                                             <div class="col-xs-6 p-n">
@@ -343,7 +343,7 @@
 
                                         <div class="col-xs-12 p-n" style="background-color:#D3D3D3">
                                             <div class="col-xs-12 p-n">
-                                                <strong><span style="margin-left:5px">Expenses by Resource</span></strong>
+                                                <strong><span style="margin-left:5px">{{ __('Expenses by Resource') }}</span></strong>
                                             </div>
                                         </div>
 
@@ -351,7 +351,7 @@
 
                                         <div class="col-xs-12 p-n">
                                             <div class="col-xs-12 p-n">
-                                                <span style="margin-left:5px">Truck Expenses</span>
+                                                <span style="margin-left:5px">{{ __('Truck Expenses') }}</span>
                                                 <span style="float:right; padding-right:5px;">
                                                     {{ $default_currency?->name }} {{ $default_currency?->symbol }}
                                                     {{ number_format((float)($total_truck_expenses ?? 0), 2) }}
@@ -362,7 +362,7 @@
 
                                         <div class="col-xs-12 p-n">
                                             <div class="col-xs-12 p-n">
-                                                <span style="margin-left:5px">Trailer Expenses</span>
+                                                <span style="margin-left:5px">{{ __('Trailer Expenses') }}</span>
                                                 <span style="float:right; padding-right:5px;">
                                                     {{ $default_currency?->name }} {{ $default_currency?->symbol }}
                                                     {{ number_format((float)($total_trailer_expenses ?? 0), 2) }}
@@ -373,7 +373,7 @@
 
                                         <div class="col-xs-12 p-n">
                                             <div class="col-xs-12 p-n">
-                                                <span style="margin-left:5px">Driver Expenses</span>
+                                                <span style="margin-left:5px">{{ __('Driver Expenses') }}</span>
                                                 <span style="float:right; padding-right:5px;">
                                                     {{ $default_currency?->name }} {{ $default_currency?->symbol }}
                                                     {{ number_format((float)($total_driver_expenses ?? 0), 2) }}
@@ -384,7 +384,7 @@
 
                                         <div class="col-xs-12 p-n">
                                             <div class="col-xs-12 p-n">
-                                                <span style="margin-left:5px">Other Expenses</span>
+                                                <span style="margin-left:5px">{{ __('Other Expenses') }}</span>
                                                 <span style="float:right; padding-right:5px;">
                                                     {{ $default_currency?->name }} {{ $default_currency?->symbol }}
                                                     {{ number_format((float)($total_other_expenses ?? 0), 2) }}
@@ -397,19 +397,19 @@
                                         <br><br>
                                         <hr style="width:100%;" size="3" color="black">
 
-                                        <h5 style="margin-left:5px;"><strong>COGS Line Items</strong></h5>
+                                        <h5 style="margin-left:5px;"><strong>{{ __('COGS Line Items') }}</strong></h5>
                                         <div class="table-responsive">
                                             <table class="table table-bordered table-striped">
                                                 <thead>
                                                     <tr>
-                                                        <th style="width:110px;">Date</th>
-                                                        <th style="width:140px;">Bill #</th>
-                                                        <th style="width:140px;">Trip</th>
-                                                        <th style="width:180px;">Account</th>
-                                                        <th>Item</th>
-                                                        <th style="width:150px;">Resource</th>
-                                                        <th style="width:170px;">Original Amount</th>
-                                                        <th style="width:190px;" class="text-right">Amount ({{ $default_currency->name ?? '' }})</th>
+                                                        <th style="width:110px;">{{ __('Date') }}</th>
+                                                        <th style="width:140px;">{{ __('Bill #') }}</th>
+                                                        <th style="width:140px;">{{ __('Trip') }}</th>
+                                                        <th style="width:180px;">{{ __('Account') }}</th>
+                                                        <th>{{ __('Item') }}</th>
+                                                        <th style="width:150px;">{{ __('Resource') }}</th>
+                                                        <th style="width:170px;">{{ __('Original Amount') }}</th>
+                                                        <th style="width:190px;" class="text-right">{{ __('Amount (') }}{{ $default_currency->name ?? '' }})</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -426,7 +426,7 @@
                                                         </tr>
                                                     @empty
                                                         <tr>
-                                                            <td colspan="8" class="text-center">No COGS line items for this period.</td>
+                                                            <td colspan="8" class="text-center">{{ __('No COGS line items for this period.') }}</td>
                                                         </tr>
                                                     @endforelse
                                                 </tbody>
@@ -434,19 +434,19 @@
                                         </div>
 
                                         <br>
-                                        <h5 style="margin-left:5px;"><strong>Operating Expense Line Items</strong></h5>
+                                        <h5 style="margin-left:5px;"><strong>{{ __('Operating Expense Line Items') }}</strong></h5>
                                         <div class="table-responsive">
                                             <table class="table table-bordered table-striped">
                                                 <thead>
                                                     <tr>
-                                                        <th style="width:110px;">Date</th>
-                                                        <th style="width:140px;">Bill #</th>
-                                                        <th style="width:140px;">Trip</th>
-                                                        <th style="width:180px;">Account</th>
-                                                        <th>Item</th>
-                                                        <th style="width:150px;">Resource</th>
-                                                        <th style="width:170px;">Original Amount</th>
-                                                        <th style="width:190px;" class="text-right">Amount ({{ $default_currency->name ?? '' }})</th>
+                                                        <th style="width:110px;">{{ __('Date') }}</th>
+                                                        <th style="width:140px;">{{ __('Bill #') }}</th>
+                                                        <th style="width:140px;">{{ __('Trip') }}</th>
+                                                        <th style="width:180px;">{{ __('Account') }}</th>
+                                                        <th>{{ __('Item') }}</th>
+                                                        <th style="width:150px;">{{ __('Resource') }}</th>
+                                                        <th style="width:170px;">{{ __('Original Amount') }}</th>
+                                                        <th style="width:190px;" class="text-right">{{ __('Amount (') }}{{ $default_currency->name ?? '' }})</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -463,7 +463,7 @@
                                                         </tr>
                                                     @empty
                                                         <tr>
-                                                            <td colspan="8" class="text-center">No Operating Expense line items for this period.</td>
+                                                            <td colspan="8" class="text-center">{{ __('No Operating Expense line items for this period.') }}</td>
                                                         </tr>
                                                     @endforelse
                                                 </tbody>

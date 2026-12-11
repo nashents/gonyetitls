@@ -83,7 +83,7 @@ class SalaryItemController extends Controller
     public function destroy(SalaryItem $salaryItem)
     {
         $salaryItem->delete();
-        Session::flash('success','Salary Item Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Salary Item Deleted Successfully!!'));
         return redirect()->back();
     }
 }

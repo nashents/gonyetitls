@@ -55,7 +55,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Country Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Country Created Successfully!!")
         ]);
 
     }
@@ -63,7 +63,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating country!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating country!!")
         ]);
          }
     }
@@ -92,7 +92,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Country Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Country Updated Successfully!!")
             ]);
             // return redirect()->route('countries.index');
         }
@@ -100,7 +100,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while updating country!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while updating country!!")
         ]);
     }
 

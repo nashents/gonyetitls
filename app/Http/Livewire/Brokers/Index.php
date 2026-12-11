@@ -278,7 +278,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Broker Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Broker Created Successfully!!")
         ]);
     //     }
     //     catch(\Exception $e){
@@ -329,7 +329,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Broker Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Broker Updated Successfully!!")
             ]);
               }catch(\Exception $e){
                 // Set Flash Message
@@ -337,7 +337,7 @@ class Index extends Component
                 $this->dispatchBrowserEvent('alert',[
 
                     'type'=>'error',
-                    'message'=>"Something went wrong while updating broker!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while updating broker!!")
                 ]);
             }
         }

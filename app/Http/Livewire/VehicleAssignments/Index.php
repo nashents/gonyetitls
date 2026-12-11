@@ -115,7 +115,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Employee - Vehicle Assigned Successful!!"
+            'message'=>\App\Support\Localization::msg("Employee - Vehicle Assigned Successful!!")
         ]);
       
 
@@ -186,7 +186,7 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Employee - Vehicle Assignment Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Employee - Vehicle Assignment Updated Successfully!!")
                 ]);
 
             }else {
@@ -194,7 +194,7 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Assignment not found!!"
+                    'message'=>\App\Support\Localization::msg("Assignment not found!!")
                 ]);
             }
         }
@@ -216,7 +216,7 @@ class Index extends Component
            $this->resetInputFields();
            $this->dispatchBrowserEvent('alert',[
                'type'=>'success',
-               'message'=>"Employee - Vehicle UnAssignment Successful!!"
+               'message'=>\App\Support\Localization::msg("Employee - Vehicle UnAssignment Successful!!")
            ]);
         }
 

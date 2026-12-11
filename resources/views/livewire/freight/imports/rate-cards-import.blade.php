@@ -7,27 +7,27 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Import Rate Cards</h5>
-                                <small style="color: green">Bulk-upload buy/sell rate cards from Excel. Unresolvable vendors/customers/currencies are skipped and reported below, not silently dropped.</small>
+                                <h5>{{ __('Import Rate Cards') }}</h5>
+                                <small style="color: green">{{ __('Bulk-upload buy/sell rate cards from Excel. Unresolvable vendors/customers/currencies are skipped and reported below, not silently dropped.') }}</small>
                             </div>
                         </div>
                         <div class="panel-body">
-                            <a href="#" wire:click.prevent="downloadTemplate" class="btn btn-default border-primary btn-rounded mb-20" style="font-size:15px; padding:8px 18px;"><i class="fa fa-download"></i> Download Template</a>
+                            <a href="#" wire:click.prevent="downloadTemplate" class="btn btn-default border-primary btn-rounded mb-20" style="font-size:15px; padding:8px 18px;"><i class="fa fa-download"></i> {{ __('Download Template') }}</a>
 
                             <form wire:submit.prevent="import">
                                 <div class="row">
                                     <div class="col-md-8">
                                         <div class="form-group">
-                                            <label>Excel File (.xls, .xlsx)</label>
+                                            <label>{{ __('Excel File (.xls, .xlsx)') }}</label>
                                             <input type="file" class="form-control" wire:model="file">
                                             @error('file') <span class="text-danger error">{{ $message }}</span> @enderror
-                                            <div wire:loading wire:target="file">Uploading...</div>
+                                            <div wire:loading wire:target="file">{{ __('Uploading...') }}</div>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <label>&nbsp;</label>
                                         <button type="submit" class="btn btn-primary btn-block" wire:loading.attr="disabled" wire:target="import">
-                                            <i class="fa fa-upload"></i> Import
+                                            <i class="fa fa-upload"></i> {{ __('Import') }}
                                         </button>
                                     </div>
                                 </div>
@@ -40,10 +40,10 @@
                             @endif
 
                             @if (!empty($skippedRows))
-                                <h6 class="underline mt-20 mb-10"><strong>Skipped Rows</strong></h6>
+                                <h6 class="underline mt-20 mb-10"><strong>{{ __('Skipped Rows') }}</strong></h6>
                                 <table class="table table-condensed table-bordered">
                                     <thead>
-                                        <tr><th>Row</th><th>Reason</th><th>Details</th></tr>
+                                        <tr><th>{{ __('Row') }}</th><th>{{ __('Reason') }}</th><th>{{ __('Details') }}</th></tr>
                                     </thead>
                                     <tbody>
                                         @foreach ($skippedRows as $skipped)
@@ -57,10 +57,10 @@
                                 </table>
                             @endif
 
-                            <h6 class="underline mt-20 mb-10"><strong>Recent Imports</strong></h6>
+                            <h6 class="underline mt-20 mb-10"><strong>{{ __('Recent Imports') }}</strong></h6>
                             <table class="table table-condensed table-bordered">
                                 <thead>
-                                    <tr><th>File</th><th>By</th><th>Created</th><th>Skipped</th><th>Status</th><th>When</th></tr>
+                                    <tr><th>{{ __('File') }}</th><th>{{ __('By') }}</th><th>{{ __('Created') }}</th><th>{{ __('Skipped') }}</th><th>{{ __('Status') }}</th><th>{{ __('When') }}</th></tr>
                                 </thead>
                                 <tbody>
                                     @forelse ($recentLogs as $log)
@@ -73,7 +73,7 @@
                                             <td>{{ $log->created_at->format('d M Y H:i') }}</td>
                                         </tr>
                                     @empty
-                                        <tr><td colspan="6" class="text-center">No imports run yet.</td></tr>
+                                        <tr><td colspan="6" class="text-center">{{ __('No imports run yet.') }}</td></tr>
                                     @endforelse
                                 </tbody>
                             </table>

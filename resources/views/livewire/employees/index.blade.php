@@ -16,16 +16,16 @@
                                 </div>
                                 
                                 <div class="panel-title">
-                                    <a href="{{route('employees.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Employee</a>
-                                    <a href="" data-toggle="modal" data-target="#importModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>Import</a>
+                                    <a href="{{route('employees.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Employee') }}</a>
+                                    <a href="" data-toggle="modal" data-target="#importModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>{{ __('Import') }}</a>
                                     <a href="#" wire:click="exportEmployeesExcel()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                     <a href="#" wire:click="exportEmployeesCSV()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                     <a href="#" wire:click="exportEmployeesPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
                                     @if (Auth::user()->canShareCredentials())
-                                    <a href="#" wire:click.prevent="bulkSendCredentials()" onclick="confirm('Email login credentials to ALL active employees?') || event.stopImmediatePropagation()" class="btn btn-default border-primary btn-rounded btn-wide" style="float: right"><i class="fa fa-send-o"></i>Bulk Send Credentials</a>
+                                    <a href="#" wire:click.prevent="bulkSendCredentials()" onclick="confirm('Email login credentials to ALL active employees?') || event.stopImmediatePropagation()" class="btn btn-default border-primary btn-rounded btn-wide" style="float: right"><i class="fa fa-send-o"></i>{{ __('Bulk Send Credentials') }}</a>
                                     @endif
                                     @if (Auth::user()->is_admin())
-                                    <a href="#" wire:click="setUsernames()" class="btn btn-default border-primary btn-rounded btn-wide" style="float: right"><i class="fa fa-key"></i>Set Usernames</a> 
+                                    <a href="#" wire:click="setUsernames()" class="btn btn-default border-primary btn-rounded btn-wide" style="float: right"><i class="fa fa-key"></i>{{ __('Set Usernames') }}</a> 
                                     @endif
                                    
                                 </div>
@@ -35,28 +35,28 @@
                                 @include('includes.staff-filters')
                                 <div class="col-md-3" style="float: right; padding-right:0px">
                                     <div class="form-group">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search employees...">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search employees...') }}">
                                     </div>
                                 </div>
                             @include('partials.dashboard-drilldown')
                                 <table class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
                                         <th class="th-sm" style="width:10%">
-                                            Profile
+                                            {{ __('Profile') }}
                                         </th>
-                                        <th class="th-sm">Fullname
+                                        <th class="th-sm">{{ __('Fullname') }}
                                         </th>
-                                        <th class="th-sm">Gender
+                                        <th class="th-sm">{{ __('Gender') }}
                                         </th>
-                                        <th class="th-sm" style="width: 15%">Contact
+                                        <th class="th-sm" style="width: 15%">{{ __('Contact') }}
                                         </th>
-                                        <th class="th-sm">Work Details
+                                        <th class="th-sm">{{ __('Work Details') }}
                                         </th>
-                                        <th class="th-sm">Account
+                                        <th class="th-sm">{{ __('Account') }}
                                         </th>
-                                         <th class="th-sm">Last Login
+                                         <th class="th-sm">{{ __('Last Login') }}
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
 
                                       </tr>
@@ -109,12 +109,12 @@
                                                     {{ucfirst($employee->name)}} {{ucfirst($employee->surname)}}
                                                     <br>
                                                     <small>
-                                                        <strong>Emp#: </strong> {{ucfirst($employee->employee_number)}}
+                                                        <strong>{{ __('Emp#:') }} </strong> {{ucfirst($employee->employee_number)}}
                                                     </small>
                                                     @if ($employee->custom_ref)
                                                         <br>
                                                         <small>
-                                                            <strong>CustomRef#: </strong> {{ucfirst($employee->custom_ref)}}
+                                                            <strong>{{ __('CustomRef#:') }} </strong> {{ucfirst($employee->custom_ref)}}
                                                         </small>
                                                     @endif 
                                                 </td>
@@ -133,22 +133,22 @@
                                                     @php
                                                         $defaultDepartment = $employee->departments->firstWhere('pivot.is_default', true) ?? $employee->departments->first();
                                                     @endphp
-                                                    <strong>Department:</strong>
+                                                    <strong>{{ __('Department:') }}</strong>
                                                     @if ($defaultDepartment)
-                                                        <span class="label label-success" title="Default department">{{ $defaultDepartment->name }}</span>
+                                                        <span class="label label-success" title="{{ __('Default department') }}">{{ $defaultDepartment->name }}</span>
                                                     @endif
                                                     {{-- The department filter matches ANY membership, so list the others too. --}}
                                                     @foreach ($employee->departments->where('id', '!=', $defaultDepartment?->id) as $otherDepartment)
-                                                        <span class="label label-default" title="Additional department">{{ $otherDepartment->name }}</span>
+                                                        <span class="label label-default" title="{{ __('Additional department') }}">{{ $otherDepartment->name }}</span>
                                                     @endforeach
                                                     <br>
-                                                    <strong>Post: </strong>{{$employee->post}} <br>
+                                                    <strong>{{ __('Post:') }} </strong>{{$employee->post}} <br>
                                                     @if ($employee->department_head)
-                                                        <strong>HOD: </strong>{{ $employee->department_head?->department?->name }} <br>
+                                                        <strong>{{ __('HOD:') }} </strong>{{ $employee->department_head?->department?->name }} <br>
                                                     @endif
-                                                    <strong>Branch: </strong>{{$employee->branch ? $employee->branch->name : ""}} <br>
-                                                    <strong>Rank: </strong>{{ $employee->ranks?->first()?->name }} <br>
-                                                    <strong>Role(s):</strong> 
+                                                    <strong>{{ __('Branch:') }} </strong>{{$employee->branch ? $employee->branch->name : ""}} <br>
+                                                    <strong>{{ __('Rank:') }} </strong>{{ $employee->ranks?->first()?->name }} <br>
+                                                    <strong>{{ __('Role(s):') }}</strong> 
                                                         @if ($employee->user && $employee->user->roles)
                                                             @foreach ($employee->user->roles as $role)
                                                                 {{$role->name}} @if (!$loop->last),@endif
@@ -163,7 +163,7 @@
                                                         @endif
                                                         <span class="badge bg-{{$employee->user->active == 1 ? "success" : "danger"}}">{{$employee->user->active == 1 ? "Active" : "Inactive"}}</span> <br>
                                                         <small>
-                                                            <strong>Created: </strong>   {{Carbon\Carbon::parse($employee->created_at)->format('d-m-y')}}
+                                                            <strong>{{ __('Created:') }} </strong>   {{Carbon\Carbon::parse($employee->created_at)->format('d-m-y')}}
                                                         </small> 
                                                         @if ($canShareCredentials && !empty($employee->email) && filter_var($employee->email, FILTER_VALIDATE_EMAIL))
                                                                 <br>
@@ -172,11 +172,11 @@
                                                         <br>
                                                         @if ($canShareCredentials && $whatsappLink)
                                                             <a  href="{{ $whatsappLink }}" target="_blank" wire:click="logWhatsappShare({{$employee->id}})" class="btn btn-default btn-rounded btn-xs mt-5">
-                                                                📲 Send via WhatsApp
+                                                                {{ __('📲 Send via WhatsApp') }}
                                                             </a>
                                                         @endif
                                                     @else
-                                                    <span class="badge bg-danger">Deleted</span>
+                                                    <span class="badge bg-danger">{{ __('Deleted') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>
@@ -199,16 +199,16 @@
                                                             <span class="caret"></span>
                                                         </button>
                                                         <ul class="dropdown-menu">
-                                                            <li><a href="{{route('employees.show', $employee->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
-                                                            <li><a href="{{route('employees.edit', $employee->id)}}"><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                            <li><a href="#" wire:click.prevent="changePosition({{$employee->id}})"><i class="fa fa-edit color-success"></i> Change Position</a></li>
-                                                            <li><a href="#" data-toggle="modal" data-target="#employeeDeleteModal{{$employee->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                            <li><a href="{{route('employees.show', $employee->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                            <li><a href="{{route('employees.edit', $employee->id)}}"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                            <li><a href="#" wire:click.prevent="changePosition({{$employee->id}})"><i class="fa fa-edit color-success"></i> {{ __('Change Position') }}</a></li>
+                                                            <li><a href="#" data-toggle="modal" data-target="#employeeDeleteModal{{$employee->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                         @if ($employee->user)
                                                         @if ($employee->user->active == 1)
-                                                        <li><a href="{{route('employees.deactivate', $employee->id)}}"  ><i class="fa fa-ban color-danger"></i>Suspend</a></li>
+                                                        <li><a href="{{route('employees.deactivate', $employee->id)}}"  ><i class="fa fa-ban color-danger"></i>{{ __('Suspend') }}</a></li>
                                                         @else
-                                                        <li><a href="{{route('employees.activate', $employee->id)}}"  ><i class="fa fa-toggle-off color-success"></i>Unsuspend</a></li>
-                                                        <li><a href="{{route('employees.archive', $employee->id)}}"  ><i class="fa fa-archive color-primary"></i>Archive</a></li>
+                                                        <li><a href="{{route('employees.activate', $employee->id)}}"  ><i class="fa fa-toggle-off color-success"></i>{{ __('Unsuspend') }}</a></li>
+                                                        <li><a href="{{route('employees.archive', $employee->id)}}"  ><i class="fa fa-archive color-primary"></i>{{ __('Archive') }}</a></li>
                                                         @endif
                                                         @endif
         
@@ -224,7 +224,7 @@
                                   <tr>
                                     <td colspan="10">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Employees Found ....
+                                            {{ __('No Employees Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -261,26 +261,26 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>Import Employees <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>{{ __('Import Employees') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="importEmployees()">
                         <div class="modal-body">
                             <div class="form-group">
-                                <label for="name">Upload Employee(s) Excel File<span class="required" style="color: red">*</span></label>
+                                <label for="name">{{ __('Upload Employee(s) Excel File') }}<span class="required" style="color: red">*</span></label>
                                 @include('includes.import-template-link', ['url' => route('import_templates.people', 'employees')])
-                                <input type="file" class="form-control" wire:model.debounce.3300ms="importFile" placeholder="Upload Employee File" required>
+                                <input type="file" class="form-control" wire:model.debounce.3300ms="importFile" placeholder="{{ __('Upload Employee File') }}" required>
                                 @error('importFile') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                             <div class="mb-10">
                                 <input type="checkbox" wire:model.debounce.300ms="send_creds" class="line-style" />
-                                <label for="one" class="radio-label">Send credential emails to employees</label>
+                                <label for="one" class="radio-label">{{ __('Send credential emails to employees') }}</label>
                                 @error('send_creds') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         </div>
                         <div class="modal-footer">
                             <div class="btn-group" role="group">
-                                <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                                <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Upload</button>
+                                <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                                <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Upload') }}</button>
                             </div>
                             <!-- /.btn-group -->
                         </div>
@@ -295,7 +295,7 @@
         <div class="modal-dialog mw-100 w-50" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Change 
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Change') }} 
                         @if (isset($selected_employee))
                             {{$selected_employee ? $selected_employee->name : ""}} {{$selected_employee ? $selected_employee->surname."` " : ""}}
                         @endif
@@ -310,27 +310,27 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="exampleInputEmail13">Job Titles<span class="required" style="color: red">*</span></label>
+                                <label for="exampleInputEmail13">{{ __('Job Titles') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="job_title_id" class="form-control" required>
-                                    <option value="" selected > Select Job Title</option>
+                                    <option value="" selected > {{ __('Select Job Title') }}</option>
                                     @foreach ($job_titles as $job_title)
                                         <option value="{{$job_title->id}}">{{$job_title->title}}</option>
                                     @endforeach
                                 </select>
-                                <small><a href="{{ route('job_titles.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Job Title</a></small> <a href="#" wire:click.prevent="refresh('job_titles')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                                <small><a href="{{ route('job_titles.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Job Title') }}</a></small> <a href="#" wire:click.prevent="refresh('job_titles')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 @error('job_title_id') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="title">Grades</label>
+                                <label for="title">{{ __('Grades') }}</label>
                                 <select class="form-control" wire:model.debounce.300ms="grade_id" >
-                                    <option value="">Select Grade</option>
+                                    <option value="">{{ __('Select Grade') }}</option>
                                     @foreach ($grades as $grade)
                                         <option value="{{ $grade->id }}">{{ $grade->grade_code }} {{ $grade->grade_name }}</option>
                                     @endforeach
                                 </select>
-                                 <small><a href="{{ route('grades.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Grade</a></small> <a href="#" wire:click.prevent="refresh('grades')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                                 <small><a href="{{ route('grades.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Grade') }}</a></small> <a href="#" wire:click.prevent="refresh('grades')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 @error('grade_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -339,9 +339,9 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="title">Ranks</label>
+                                <label for="title">{{ __('Ranks') }}</label>
                                 <select class="form-control" wire:model.debounce.300ms="rank_id" >
-                                    <option value="">Select Rank</option>
+                                    <option value="">{{ __('Select Rank') }}</option>
                                     @foreach ($ranks as $rank)
                                         <option value="{{ $rank->id }}">{{ $rank->name }}</option>
                                     @endforeach
@@ -351,14 +351,14 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="title">Branches</label>
+                                <label for="title">{{ __('Branches') }}</label>
                                 <select class="form-control" wire:model.debounce.300ms="branch_id" >
-                                    <option value="">Select Branch</option>
+                                    <option value="">{{ __('Select Branch') }}</option>
                                     @foreach ($branches as $branch)
                                         <option value="{{ $branch->id }}"> {{$branch->name }} </option>
                                     @endforeach
                                 </select>
-                                 <small><a href="{{ route('branches.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Branch</a></small> <a href="#" wire:click.prevent="refresh('branches')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                                 <small><a href="{{ route('branches.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Branch') }}</a></small> <a href="#" wire:click.prevent="refresh('branches')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 @error('branch_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -367,15 +367,15 @@
                     <div class="row">
                          <div class="col-md-6">
                             <div class="form-group">
-                                <label for="start_date">End Date</label>
-                                <input type="date" class="form-control" wire:model.debounce.300ms="end_date" placeholder="Previous position end date"/>
+                                <label for="start_date">{{ __('End Date') }}</label>
+                                <input type="date" class="form-control" wire:model.debounce.300ms="end_date" placeholder="{{ __('Previous position end date') }}"/>
                                 @error('end_date') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="start_date">Start Date</label>
-                                <input type="date" class="form-control" wire:model.debounce.300ms="start_date" placeholder="New position start date"/>
+                                <label for="start_date">{{ __('Start Date') }}</label>
+                                <input type="date" class="form-control" wire:model.debounce.300ms="start_date" placeholder="{{ __('New position start date') }}"/>
                                 @error('start_date') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         </div>
@@ -383,22 +383,22 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Change Reason<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Change Reason') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="change_reason" class="form-control" required>
-                                    <option value="">Select Option</option>
-                                    <option value="Acting">Acting</option>
-                                    <option value="Appointment">Appointment</option>
-                                    <option value="Demotion">Demotion</option>
-                                    <option value="Update">Information Update</option>
-                                    <option value="Promotion">Promotion</option>
-                                    <option value="Transfer">Transfer</option>
+                                    <option value="">{{ __('Select Option') }}</option>
+                                    <option value="Acting">{{ __('Acting') }}</option>
+                                    <option value="Appointment">{{ __('Appointment') }}</option>
+                                    <option value="Demotion">{{ __('Demotion') }}</option>
+                                    <option value="Update">{{ __('Information Update') }}</option>
+                                    <option value="Promotion">{{ __('Promotion') }}</option>
+                                    <option value="Transfer">{{ __('Transfer') }}</option>
                                 </select>
                                 @error('change_reason') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Remarks</label>
+                                <label for="country">{{ __('Remarks') }}</label>
                                 <textarea wire:model.debounce.300ms="remarks" class="form-control" cols="30" rows="3"></textarea>
                                 @error('remarks') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -406,8 +406,8 @@
                     </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

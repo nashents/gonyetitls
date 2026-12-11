@@ -83,7 +83,7 @@ class RateCardController extends Controller
     public function destroy(RateCard $rateCard)
     {
         $rateCard->delete();
-        Session::flash('success','Rate Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Rate Deleted Successfully!!'));
         return redirect()->back();
     }
 }

@@ -62,14 +62,14 @@ class Pending extends Component
             $this->dispatchBrowserEvent('hide-credit_noteAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Credit Note Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Credit Note Approved Successfully")
             ]);
             return $this->redirectOrStay('credit_notes.approved');
         }else {
             $this->dispatchBrowserEvent('hide-credit_noteAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Credit Note Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Credit Note Rejected Successfully")
             ]);
             return $this->redirectOrStay('credit_notes.rejected');
         }

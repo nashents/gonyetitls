@@ -11,9 +11,9 @@
                             </div>
 
                             <div class="panel-title">
-                                <a href="{{route('credit_notes.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Credit Note</a>
+                                <a href="{{route('credit_notes.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Credit Note') }}</a>
                                 @if ($this->unpostedCreditNotesCount > 0)
-                                    <a href="#" wire:click.prevent="bulkPostToLedger()" wire:loading.attr="disabled" onclick="return confirm('Post {{ $this->unpostedCreditNotesCount }} approved credit note(s) to the general ledger?')" class="btn btn-default border-danger btn-rounded btn-wide" title="Post every approved, unposted credit note to the ledger"><i class="fa fa-book"></i> Bulk Post to Ledger ({{ $this->unpostedCreditNotesCount }})</a>
+                                    <a href="#" wire:click.prevent="bulkPostToLedger()" wire:loading.attr="disabled" onclick="return confirm('Post {{ $this->unpostedCreditNotesCount }} approved credit note(s) to the general ledger?')" class="btn btn-default border-danger btn-rounded btn-wide" title="{{ __('Post every approved, unposted credit note to the ledger') }}"><i class="fa fa-book"></i> {{ __('Bulk Post to Ledger (') }}{{ $this->unpostedCreditNotesCount }})</a>
                                 @endif
                             </div>
                         </div>
@@ -24,23 +24,23 @@
                                 <thead>
                                   <tr>
 
-                                    <th class="th-sm">Credit Note#
+                                    <th class="th-sm">{{ __('Credit Note#') }}
                                     </th>
-                                    <th class="th-sm">Invoice#
+                                    <th class="th-sm">{{ __('Invoice#') }}
                                     </th>
-                                    <th class="th-sm">Customer
+                                    <th class="th-sm">{{ __('Customer') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Currency
+                                    <th class="th-sm">{{ __('Currency') }}
                                     </th>
-                                    <th class="th-sm">Total
+                                    <th class="th-sm">{{ __('Total') }}
                                     </th>
-                                    <th class="th-sm">Authorization
+                                    <th class="th-sm">{{ __('Authorization') }}
                                     </th>
-                                    <th class="th-sm">Ledger
+                                    <th class="th-sm">{{ __('Ledger') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -65,13 +65,13 @@
                                     <td><span class="badge bg-{{($credit_note->authorization == 'approved') ? 'success' : (($credit_note->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($credit_note->authorization == 'approved') ? 'approved' : (($credit_note->authorization == 'rejected') ? 'rejected' : 'pending') }}</span></td>
                                     <td>
                                         @if ($credit_note->journal_entry)
-                                            <span class="badge bg-success" title="Journal {{ $credit_note->journal_entry->journal_number }}">Posted</span>
+                                            <span class="badge bg-success" title="Journal {{ $credit_note->journal_entry->journal_number }}">{{ __('Posted') }}</span>
                                             <br>
-                                            <a href="#" wire:click.prevent="resyncLedger({{ $credit_note->id }})" wire:loading.attr="disabled" onclick="return confirm('Reverse the existing journal entry and repost this credit note using its current figures? Use this after correcting a mistake (e.g. exchange rate) on an already-posted credit note.')" style="color:#337ab7" title="Reverse and repost using this credit note's current figures"><i class="fa fa-refresh"></i> Resync to Ledger</a>
+                                            <a href="#" wire:click.prevent="resyncLedger({{ $credit_note->id }})" wire:loading.attr="disabled" onclick="return confirm('Reverse the existing journal entry and repost this credit note using its current figures? Use this after correcting a mistake (e.g. exchange rate) on an already-posted credit note.')" style="color:#337ab7" title="Reverse and repost using this credit note's current figures"><i class="fa fa-refresh"></i> {{ __('Resync to Ledger') }}</a>
                                         @elseif ($credit_note->authorization == 'approved')
-                                            <span class="badge bg-danger">Not Posted</span>
+                                            <span class="badge bg-danger">{{ __('Not Posted') }}</span>
                                             <br>
-                                            <a href="#" wire:click.prevent="postToLedger({{ $credit_note->id }})" wire:loading.attr="disabled" style="color:#d9534f" title="Post to General Ledger"><i class="fa fa-book"></i> Post to Ledger</a>
+                                            <a href="#" wire:click.prevent="postToLedger({{ $credit_note->id }})" wire:loading.attr="disabled" style="color:#d9534f" title="{{ __('Post to General Ledger') }}"><i class="fa fa-book"></i> {{ __('Post to Ledger') }}</a>
                                         @else
                                             <span class="badge bg-secondary">N/A</span>
                                         @endif
@@ -83,12 +83,12 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('credit_notes.show',$credit_note->id)}}"  ><i class="fas fa-eye color-default"></i> View</a></li>
+                                                <li><a href="{{route('credit_notes.show',$credit_note->id)}}"  ><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                 @if ($credit_note->authorization == "approved")
-                                                <li><a href="{{route('credit_notes.preview',$credit_note->id)}}"  ><i class="fas fa-file-invoice color-primary"></i> Preview</a></li>
+                                                <li><a href="{{route('credit_notes.preview',$credit_note->id)}}"  ><i class="fas fa-file-invoice color-primary"></i> {{ __('Preview') }}</a></li>
                                                 @endif
-                                                <li><a href="{{route('credit_notes.edit',$credit_note->id)}}"  ><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#credit_noteDeleteModal{{ $credit_note->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="{{route('credit_notes.edit',$credit_note->id)}}"  ><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#credit_noteDeleteModal{{ $credit_note->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('credit_notes.delete')
@@ -124,35 +124,35 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-receipt"></i> Add Payment Receipt <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-receipt"></i> {{ __('Add Payment Receipt') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="storeReceipt()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="form-group">
-                                <label for="name">credit_note Number<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="credit_note_number" placeholder="Enter Receipt Number" required disabled>
+                                <label for="name">{{ __('credit_note Number') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="credit_note_number" placeholder="{{ __('Enter Receipt Number') }}" required disabled>
                                 @error('credit_note_number') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-sm-6">
                             <div class="form-group">
-                                <label for="name">Receipt Number<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="receipt_number" placeholder="Enter Receipt Number" required disabled >
+                                <label for="name">{{ __('Receipt Number') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="receipt_number" placeholder="{{ __('Enter Receipt Number') }}" required disabled >
                                 @error('receipt_number') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="name">Payment Date<span class="required" style="color: red">*</span></label>
-                        <input type="date" class="form-control" wire:model.debounce.300ms="date" placeholder="Enter Payment Date" required >
+                        <label for="name">{{ __('Payment Date') }}<span class="required" style="color: red">*</span></label>
+                        <input type="date" class="form-control" wire:model.debounce.300ms="date" placeholder="{{ __('Enter Payment Date') }}" required >
                         @error('date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="country">Currencies<span class="required" style="color: red">*</span></label>
+                        <label for="country">{{ __('Currencies') }}<span class="required" style="color: red">*</span></label>
                        <select wire:model.debounce.300ms="currency_id" class="form-control" required required >
-                           <option value="">Select Currency</option>
+                           <option value="">{{ __('Select Currency') }}</option>
                           @foreach ($currencies as $currency)
                           <option value="{{$currency->id}}">{{$currency->name}}</option>
                           @endforeach
@@ -160,20 +160,20 @@
                         @error('currency_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="name">Amount<span class="required" style="color: red">*</span></label>
-                        <input type="number" step="any" class="form-control" wire:model.debounce.300ms="amount" placeholder="Enter Amount" required>
+                        <label for="name">{{ __('Amount') }}<span class="required" style="color: red">*</span></label>
+                        <input type="number" step="any" class="form-control" wire:model.debounce.300ms="amount" placeholder="{{ __('Enter Amount') }}" required>
                         @error('amount') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="name">Upload Receipt</label>
-                        <input type="file" class="form-control" wire:model.debounce.300ms="receipt" placeholder="Upload Receipt">
+                        <label for="name">{{ __('Upload Receipt') }}</label>
+                        <input type="file" class="form-control" wire:model.debounce.300ms="receipt" placeholder="{{ __('Upload Receipt') }}">
                         @error('receipt') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

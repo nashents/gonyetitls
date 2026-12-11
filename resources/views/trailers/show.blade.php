@@ -31,7 +31,7 @@
                         <div class="container-fluid">
                             <div class="row page-title-div">
                                 <div class="col-md-6">
-                                    <h4 class="title">Trailer Details </h4>
+                                    <h4 class="title">{{ __('Trailer Details') }} </h4>
 
                                 </div>
                                 <!-- /.col-md-6 -->
@@ -42,9 +42,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('trailers.index')}}"><i class="fas fa-list"></i> Trailers</a></li>
-            							<li class="active"><i class="fas fa-eye"></i>Trailer Details</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('trailers.index')}}"><i class="fas fa-list"></i> {{ __('Trailers') }}</a></li>
+            							<li class="active"><i class="fas fa-eye"></i>{{ __('Trailer Details') }}</li>
             						</ul>
                                 </div>
                                 <!-- /.col-md-6 -->

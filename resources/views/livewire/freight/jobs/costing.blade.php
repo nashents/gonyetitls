@@ -1,32 +1,32 @@
 <div>
-    <h6 class="underline mt-10 mb-10"><strong>Job Costing Summary</strong></h6>
+    <h6 class="underline mt-10 mb-10"><strong>{{ __('Job Costing Summary') }}</strong></h6>
     <table class="table table-striped table-bordered">
         <thead>
             <tr>
                 <th></th>
-                <th>Revenue</th>
-                <th>Cost</th>
-                <th>Gross Profit</th>
-                <th>Margin %</th>
+                <th>{{ __('Revenue') }}</th>
+                <th>{{ __('Cost') }}</th>
+                <th>{{ __('Gross Profit') }}</th>
+                <th>{{ __('Margin %') }}</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <th>Estimated</th>
+                <th>{{ __('Estimated') }}</th>
                 <td>{{ $job->currency?->symbol }}{{ number_format($job->estimated_revenue ?? 0, 2) }}</td>
                 <td>{{ $job->currency?->symbol }}{{ number_format($job->estimated_cost ?? 0, 2) }}</td>
                 <td>{{ $job->currency?->symbol }}{{ number_format($job->estimated_margin ?? 0, 2) }}</td>
                 <td>{{ $estimatedMarginPercent !== null ? $estimatedMarginPercent.'%' : '-' }}</td>
             </tr>
             <tr>
-                <th>Actual</th>
+                <th>{{ __('Actual') }}</th>
                 <td>{{ $job->currency?->symbol }}{{ number_format($job->actual_revenue ?? 0, 2) }}</td>
                 <td>{{ $job->currency?->symbol }}{{ number_format($job->actual_cost ?? 0, 2) }}</td>
                 <td>{{ $job->currency?->symbol }}{{ number_format($job->actual_margin ?? 0, 2) }}</td>
                 <td>{{ $actualMarginPercent !== null ? $actualMarginPercent.'%' : '-' }}</td>
             </tr>
             <tr>
-                <th>Variance</th>
+                <th>{{ __('Variance') }}</th>
                 <td>{{ $job->currency?->symbol }}{{ number_format(($job->actual_revenue ?? 0) - ($job->estimated_revenue ?? 0), 2) }}</td>
                 <td>{{ $job->currency?->symbol }}{{ number_format(($job->actual_cost ?? 0) - ($job->estimated_cost ?? 0), 2) }}</td>
                 <td>{{ $job->currency?->symbol }}{{ number_format(($job->actual_margin ?? 0) - ($job->estimated_margin ?? 0), 2) }}</td>
@@ -40,9 +40,9 @@
                 </tr>
             @endif
             <tr class="warning">
-                <th>Accrued (Unverified) Cost</th>
+                <th>{{ __('Accrued (Unverified) Cost') }}</th>
                 <td colspan="3">{{ $job->currency?->symbol }}{{ number_format($accruedCost, 2) }}</td>
-                <td><small>Not yet in Actual Cost</small></td>
+                <td><small>{{ __('Not yet in Actual Cost') }}</small></td>
             </tr>
         </tbody>
     </table>
@@ -50,29 +50,29 @@
     <form wire:submit.prevent="saveEstimates" class="row mb-20">
         <div class="col-md-3">
             <div class="form-group">
-                <label>Estimated Revenue</label>
+                <label>{{ __('Estimated Revenue') }}</label>
                 <input type="number" step="any" class="form-control" wire:model="estimated_revenue">
             </div>
         </div>
         <div class="col-md-3">
             <div class="form-group">
-                <label>Estimated Cost</label>
+                <label>{{ __('Estimated Cost') }}</label>
                 <input type="number" step="any" class="form-control" wire:model="estimated_cost">
             </div>
         </div>
         <div class="col-md-2">
             <label>&nbsp;</label>
-            <button type="submit" class="btn btn-primary btn-block">Save Estimates</button>
+            <button type="submit" class="btn btn-primary btn-block">{{ __('Save Estimates') }}</button>
         </div>
     </form>
 
-    <h6 class="underline mt-20 mb-10"><strong>Freight Costs (Supplier)</strong></h6>
-    <a href="#" wire:click.prevent="showAddCost" class="btn btn-xs btn-info mb-10" data-toggle="modal" data-target="#costModal{{ $job->id }}"><i class="fa fa-plus"></i> Add Cost</a>
-    <a href="#" wire:click.prevent="generateBills" wire:confirm="Generate Bills for all verified/approved, not-yet-billed cost lines?" class="btn btn-xs btn-success mb-10"><i class="fa fa-file-invoice-dollar"></i> Generate Bills from Approved Costs</a>
+    <h6 class="underline mt-20 mb-10"><strong>{{ __('Freight Costs (Supplier)') }}</strong></h6>
+    <a href="#" wire:click.prevent="showAddCost" class="btn btn-xs btn-info mb-10" data-toggle="modal" data-target="#costModal{{ $job->id }}"><i class="fa fa-plus"></i> {{ __('Add Cost') }}</a>
+    <a href="#" wire:click.prevent="generateBills" wire:confirm="Generate Bills for all verified/approved, not-yet-billed cost lines?" class="btn btn-xs btn-success mb-10"><i class="fa fa-file-invoice-dollar"></i> {{ __('Generate Bills from Approved Costs') }}</a>
     <table class="table table-striped table-bordered">
         <thead>
             <tr>
-                <th>Charge Type</th><th>Supplier</th><th>Amount</th><th>Verification</th><th>Bill</th><th></th>
+                <th>{{ __('Charge Type') }}</th><th>{{ __('Supplier') }}</th><th>{{ __('Amount') }}</th><th>{{ __('Verification') }}</th><th>{{ __('Bill') }}</th><th></th>
             </tr>
         </thead>
         <tbody>
@@ -91,8 +91,8 @@
                     <td style="white-space:nowrap">
                         @unless ($cost->statusLocked())
                             <div class="btn-group">
-                                <button type="button" class="btn btn-xs btn-info dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Update verification status">
-                                    <i class="fa fa-exchange"></i> Status <span class="caret"></span>
+                                <button type="button" class="btn btn-xs btn-info dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="{{ __('Update verification status') }}">
+                                    <i class="fa fa-exchange"></i> {{ __('Status') }} <span class="caret"></span>
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-right">
                                     @foreach ($verificationStatuses as $code => $label)
@@ -100,7 +100,7 @@
                                             <li>
                                                 <a href="#" wire:click.prevent="transitionCost({{ $cost->id }}, '{{ $code }}')">
                                                     <span class="label" style="background-color: {{ \App\Models\FreightCost::VERIFICATION_COLORS[$code] }};">&nbsp;</span>
-                                                    Mark as {{ $label }}@if (in_array($code, \App\Models\FreightCost::REASON_STATUSES)) &hellip;@endif
+                                                    {{ __('Mark as') }} {{ $label }}@if (in_array($code, \App\Models\FreightCost::REASON_STATUSES)) &hellip;@endif
                                                 </a>
                                             </li>
                                         @endif
@@ -108,9 +108,9 @@
                                 </ul>
                             </div>
                         @endunless
-                        <a href="#" wire:click.prevent="toggleExpandCost({{ $cost->id }})" class="btn btn-xs btn-default" title="Details"><i class="fa fa-eye"></i></a>
-                        <a href="#" wire:click.prevent="editCost({{ $cost->id }})" class="btn btn-xs btn-default" title="Edit"><i class="fa fa-edit"></i></a>
-                        <a href="#" wire:click.prevent="deleteCost({{ $cost->id }})" wire:confirm="Remove this cost line?" class="btn btn-xs btn-danger" title="Delete"><i class="fa fa-trash"></i></a>
+                        <a href="#" wire:click.prevent="toggleExpandCost({{ $cost->id }})" class="btn btn-xs btn-default" title="{{ __('Details') }}"><i class="fa fa-eye"></i></a>
+                        <a href="#" wire:click.prevent="editCost({{ $cost->id }})" class="btn btn-xs btn-default" title="{{ __('Edit') }}"><i class="fa fa-edit"></i></a>
+                        <a href="#" wire:click.prevent="deleteCost({{ $cost->id }})" wire:confirm="Remove this cost line?" class="btn btn-xs btn-danger" title="{{ __('Delete') }}"><i class="fa fa-trash"></i></a>
                     </td>
                 </tr>
                 @if ($expanded_cost_id == $cost->id)
@@ -120,27 +120,27 @@
                                 <p><strong>{{ $cost->statusLabel() }} reason:</strong> {{ $cost->dispute_reason ?: '-' }}</p>
                             @endif
                             @if ($cost->verified_at)
-                                <p class="mb-10"><small>Verified {{ $cost->verified_at->format('d M Y H:i') }}</small></p>
+                                <p class="mb-10"><small>{{ __('Verified') }} {{ $cost->verified_at->format('d M Y H:i') }}</small></p>
                             @endif
-                            <h6 class="underline mt-10 mb-10"><strong>Documents</strong></h6>
+                            <h6 class="underline mt-10 mb-10"><strong>{{ __('Documents') }}</strong></h6>
                             @livewire('documents.index', ['id' => $cost->id, 'category' => 'freight_cost'], key('cost-docs-'.$cost->id))
                         </td>
                     </tr>
                 @endif
             @empty
-                <tr><td colspan="6" class="text-center">No cost lines recorded for this job yet.</td></tr>
+                <tr><td colspan="6" class="text-center">{{ __('No cost lines recorded for this job yet.') }}</td></tr>
             @endforelse
         </tbody>
     </table>
     @include('livewire.freight.partials.pagination', ['paginator' => $costRows])
 
-    <h6 class="underline mt-20 mb-10"><strong>Freight Charges (Customer)</strong></h6>
-    <a href="#" wire:click.prevent="showAddCharge" class="btn btn-xs btn-info mb-10" data-toggle="modal" data-target="#chargeModal{{ $job->id }}"><i class="fa fa-plus"></i> Add Charge</a>
-    <a href="#" wire:click.prevent="generateInvoices" wire:confirm="Generate Invoices for all approved, not-yet-invoiced charge lines?" class="btn btn-xs btn-success mb-10"><i class="fa fa-file-invoice-dollar"></i> Generate Invoices from Approved Charges</a>
+    <h6 class="underline mt-20 mb-10"><strong>{{ __('Freight Charges (Customer)') }}</strong></h6>
+    <a href="#" wire:click.prevent="showAddCharge" class="btn btn-xs btn-info mb-10" data-toggle="modal" data-target="#chargeModal{{ $job->id }}"><i class="fa fa-plus"></i> {{ __('Add Charge') }}</a>
+    <a href="#" wire:click.prevent="generateInvoices" wire:confirm="Generate Invoices for all approved, not-yet-invoiced charge lines?" class="btn btn-xs btn-success mb-10"><i class="fa fa-file-invoice-dollar"></i> {{ __('Generate Invoices from Approved Charges') }}</a>
     <table class="table table-striped table-bordered">
         <thead>
             <tr>
-                <th>Charge Type</th><th>Customer</th><th>Amount</th><th>Status</th><th>Invoice</th><th></th>
+                <th>{{ __('Charge Type') }}</th><th>{{ __('Customer') }}</th><th>{{ __('Amount') }}</th><th>{{ __('Status') }}</th><th>{{ __('Invoice') }}</th><th></th>
             </tr>
         </thead>
         <tbody>
@@ -154,15 +154,15 @@
                     <td style="white-space:nowrap">
                         @unless ($charge->statusLocked())
                             <div class="btn-group">
-                                <button type="button" class="btn btn-xs btn-info dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Update status">
-                                    <i class="fa fa-exchange"></i> Status <span class="caret"></span>
+                                <button type="button" class="btn btn-xs btn-info dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="{{ __('Update status') }}">
+                                    <i class="fa fa-exchange"></i> {{ __('Status') }} <span class="caret"></span>
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-right">
                                     @foreach ($chargeStatuses as $code => $label)
                                         @if ($code !== $charge->status)
                                             <li>
                                                 <a href="#" wire:click.prevent="transitionCharge({{ $charge->id }}, '{{ $code }}')">
-                                                    <span class="label" style="background-color: {{ \App\Models\FreightCharge::STATUS_COLORS[$code] }};">&nbsp;</span> Mark as {{ $label }}
+                                                    <span class="label" style="background-color: {{ \App\Models\FreightCharge::STATUS_COLORS[$code] }};">&nbsp;</span> {{ __('Mark as') }} {{ $label }}
                                                 </a>
                                             </li>
                                         @endif
@@ -170,21 +170,21 @@
                                 </ul>
                             </div>
                         @endunless
-                        <a href="#" wire:click.prevent="toggleExpandCharge({{ $charge->id }})" class="btn btn-xs btn-default" title="Details"><i class="fa fa-eye"></i></a>
-                        <a href="#" wire:click.prevent="editCharge({{ $charge->id }})" class="btn btn-xs btn-default" title="Edit"><i class="fa fa-edit"></i></a>
-                        <a href="#" wire:click.prevent="deleteCharge({{ $charge->id }})" wire:confirm="Remove this charge line?" class="btn btn-xs btn-danger" title="Delete"><i class="fa fa-trash"></i></a>
+                        <a href="#" wire:click.prevent="toggleExpandCharge({{ $charge->id }})" class="btn btn-xs btn-default" title="{{ __('Details') }}"><i class="fa fa-eye"></i></a>
+                        <a href="#" wire:click.prevent="editCharge({{ $charge->id }})" class="btn btn-xs btn-default" title="{{ __('Edit') }}"><i class="fa fa-edit"></i></a>
+                        <a href="#" wire:click.prevent="deleteCharge({{ $charge->id }})" wire:confirm="Remove this charge line?" class="btn btn-xs btn-danger" title="{{ __('Delete') }}"><i class="fa fa-trash"></i></a>
                     </td>
                 </tr>
                 @if ($expanded_charge_id == $charge->id)
                     <tr>
                         <td colspan="6" style="background-color:#f9f9f9;">
-                            <h6 class="underline mt-10 mb-10"><strong>Documents</strong></h6>
+                            <h6 class="underline mt-10 mb-10"><strong>{{ __('Documents') }}</strong></h6>
                             @livewire('documents.index', ['id' => $charge->id, 'category' => 'freight_charge'], key('charge-docs-'.$charge->id))
                         </td>
                     </tr>
                 @endif
             @empty
-                <tr><td colspan="6" class="text-center">No charge lines recorded for this job yet.</td></tr>
+                <tr><td colspan="6" class="text-center">{{ __('No charge lines recorded for this job yet.') }}</td></tr>
             @endforelse
         </tbody>
     </table>
@@ -203,33 +203,33 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Charge Type</label>
+                                    <label>{{ __('Charge Type') }}</label>
                                     <select class="form-control" wire:model="cost_charge_type_id">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($chargeTypes as $type)
                                             <option value="{{ $type->id }}">{{ $type->name }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('freight.settings.charge-types') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New</a></small>
+                                    <small><a href="{{ route('freight.settings.charge-types') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('charge_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Supplier</label>
+                                    <label>{{ __('Supplier') }}</label>
                                     <select class="form-control" wire:model="cost_vendor_id">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($vendors as $vendor)
                                             <option value="{{ $vendor->id }}">{{ $vendor->name }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('vendors.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Vendor</a></small>
+                                    <small><a href="{{ route('vendors.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Vendor') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('vendors')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Supplier Invoice Ref</label>
+                                    <label>{{ __('Supplier Invoice Ref') }}</label>
                                     <input type="text" class="form-control" wire:model="cost_supplier_invoice_reference">
                                 </div>
                             </div>
@@ -237,9 +237,9 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Shipment</label>
+                                    <label>{{ __('Shipment') }}</label>
                                     <select class="form-control" wire:model="cost_shipment_id">
-                                        <option value="">None</option>
+                                        <option value="">{{ __('None') }}</option>
                                         @foreach ($job->shipments as $shipment)
                                             <option value="{{ $shipment->id }}">{{ $shipment->shipment_number }}</option>
                                         @endforeach
@@ -248,20 +248,20 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Date Received</label>
+                                    <label>{{ __('Date Received') }}</label>
                                     <input type="date" class="form-control" wire:model="cost_date_received">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Currency</label>
+                                    <label>{{ __('Currency') }}</label>
                                     <select class="form-control" wire:model="cost_currency_id">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($currencies as $currency)
-                                            <option value="{{ $currency->id }}">{{ $currency->name }}</option>
+                                            <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('currencies.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Currency</a></small>
+                                    <small><a href="{{ route('currencies.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Currency') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('currencies')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
@@ -269,46 +269,46 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Qty</label>
+                                    <label>{{ __('Qty') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="cost_quantity">
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Chargeable Days</label>
+                                    <label>{{ __('Chargeable Days') }}</label>
                                     <input type="number" class="form-control" wire:model="cost_chargeable_days">
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Rate</label>
+                                    <label>{{ __('Rate') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="cost_rate">
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Amount <span class="required text-danger">*</span></label>
-                                    <input type="number" step="any" class="form-control" wire:model="cost_amount" @if(is_numeric($cost_rate)) readonly title="Rate x Qty x Chargeable Days - clear the Rate to type an amount" @endif>
-                                    @if(is_numeric($cost_rate))<small class="text-muted">Rate x Qty x Days</small>@endif
+                                    <label>{{ __('Amount') }} <span class="required text-danger">*</span></label>
+                                    <input type="number" step="any" class="form-control" wire:model="cost_amount" @if(is_numeric($cost_rate)) readonly title="{{ __('Rate x Qty x Chargeable Days - clear the Rate to type an amount') }}" @endif>
+                                    @if(is_numeric($cost_rate))<small class="text-muted">{{ __('Rate x Qty x Days') }}</small>@endif
                                     @error('cost_amount') <span class="text-danger error">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Exch. Rate</label>
+                                    <label>{{ __('Exch. Rate') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="cost_exchange_rate">
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Tax</label>
+                                    <label>{{ __('Tax') }}</label>
                                     <select class="form-control" wire:model="cost_tax_id">
-                                        <option value="">None</option>
+                                        <option value="">{{ __('None') }}</option>
                                         @foreach ($taxes as $tax)
                                             <option value="{{ $tax->id }}">{{ $tax->name }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('taxes.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New</a></small>
+                                    <small><a href="{{ route('taxes.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('taxes')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
@@ -318,20 +318,20 @@
                                 <small style="color: {{ $cost_rate_card_id ? 'green' : '#c77a00' }}"><i class="fa fa-tag"></i> {{ $cost_rate_card_note }}</small>
                             @endif
                             @if ($cost_charge_type_id)
-                                <a href="#" wire:click.prevent="applyCostRateCard" class="btn btn-xs btn-default" style="margin-left: 6px;"><i class="fa fa-tag"></i> Apply rate card</a>
+                                <a href="#" wire:click.prevent="applyCostRateCard" class="btn btn-xs btn-default" style="margin-left: 6px;"><i class="fa fa-tag"></i> {{ __('Apply rate card') }}</a>
                             @endif
                         </p>
                         <div class="checkbox">
-                            <label><input type="checkbox" wire:model="cost_recoverable"> Recoverable Disbursement</label>
+                            <label><input type="checkbox" wire:model="cost_recoverable"> {{ __('Recoverable Disbursement') }}</label>
                         </div>
                         <div class="checkbox">
-                            <label><input type="checkbox" wire:model="cost_customer_billable"> Customer Billable</label>
+                            <label><input type="checkbox" wire:model="cost_customer_billable"> {{ __('Customer Billable') }}</label>
                         </div>
                         @php $costLocked = $cost_id && optional($job->costs->firstWhere('id', $cost_id))->statusLocked(); @endphp
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Verification Status <span class="required text-danger">*</span></label>
+                                    <label>{{ __('Verification Status') }} <span class="required text-danger">*</span></label>
                                     @if ($costLocked)
                                         <input type="text" class="form-control" value="{{ $verificationStatuses[$cost_status] ?? $cost_status }} (on a bill - locked)" disabled>
                                     @else
@@ -340,7 +340,7 @@
                                                 <option value="{{ $code }}">{{ $label }}</option>
                                             @endforeach
                                         </select>
-                                        <div style="margin-top:4px; font-size:12px; line-height:1.4; color:#31708f;"><i class="fa fa-info-circle"></i> Verified or Approved costs can be billed.</div>
+                                        <div style="margin-top:4px; font-size:12px; line-height:1.4; color:#31708f;"><i class="fa fa-info-circle"></i> {{ __('Verified or Approved costs can be billed.') }}</div>
                                     @endif
                                     @error('cost_status') <span class="text-danger error">{{ $message }}</span> @enderror
                                 </div>
@@ -356,13 +356,13 @@
                             @endif
                         </div>
                         <div class="form-group">
-                            <label>Notes</label>
+                            <label>{{ __('Notes') }}</label>
                             <textarea class="form-control" wire:model="cost_notes"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn bg-gray" data-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Cost</button>
+                        <button type="button" class="btn bg-gray" data-dismiss="modal">{{ __('Cancel') }}</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ __('Save Cost') }}</button>
                     </div>
                 </form>
             </div>
@@ -382,33 +382,33 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Charge Type</label>
+                                    <label>{{ __('Charge Type') }}</label>
                                     <select class="form-control" wire:model="charge_charge_type_id">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($chargeTypes as $type)
                                             <option value="{{ $type->id }}">{{ $type->name }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('freight.settings.charge-types') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New</a></small>
+                                    <small><a href="{{ route('freight.settings.charge-types') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('charge_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Customer</label>
+                                    <label>{{ __('Customer') }}</label>
                                     <select class="form-control" wire:model="charge_customer_id">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($customers as $customer)
                                             <option value="{{ $customer->id }}">{{ $customer->name }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('customers.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Customer</a></small>
+                                    <small><a href="{{ route('customers.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Customer') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('customers')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Customer Invoice Ref</label>
+                                    <label>{{ __('Customer Invoice Ref') }}</label>
                                     <input type="text" class="form-control" wire:model="charge_customer_invoice_reference">
                                 </div>
                             </div>
@@ -416,9 +416,9 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Shipment</label>
+                                    <label>{{ __('Shipment') }}</label>
                                     <select class="form-control" wire:model="charge_shipment_id">
-                                        <option value="">None</option>
+                                        <option value="">{{ __('None') }}</option>
                                         @foreach ($job->shipments as $shipment)
                                             <option value="{{ $shipment->id }}">{{ $shipment->shipment_number }}</option>
                                         @endforeach
@@ -427,20 +427,20 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Date Billed</label>
+                                    <label>{{ __('Date Billed') }}</label>
                                     <input type="date" class="form-control" wire:model="charge_date_billed">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Currency</label>
+                                    <label>{{ __('Currency') }}</label>
                                     <select class="form-control" wire:model="charge_currency_id">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($currencies as $currency)
-                                            <option value="{{ $currency->id }}">{{ $currency->name }}</option>
+                                            <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('currencies.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Currency</a></small>
+                                    <small><a href="{{ route('currencies.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Currency') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('currencies')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
@@ -448,46 +448,46 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Qty</label>
+                                    <label>{{ __('Qty') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="charge_quantity">
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Chargeable Days</label>
+                                    <label>{{ __('Chargeable Days') }}</label>
                                     <input type="number" class="form-control" wire:model="charge_chargeable_days">
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Rate</label>
+                                    <label>{{ __('Rate') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="charge_rate">
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Amount <span class="required text-danger">*</span></label>
-                                    <input type="number" step="any" class="form-control" wire:model="charge_amount" @if(is_numeric($charge_rate)) readonly title="Rate x Qty x Chargeable Days - clear the Rate to type an amount" @endif>
-                                    @if(is_numeric($charge_rate))<small class="text-muted">Rate x Qty x Days</small>@endif
+                                    <label>{{ __('Amount') }} <span class="required text-danger">*</span></label>
+                                    <input type="number" step="any" class="form-control" wire:model="charge_amount" @if(is_numeric($charge_rate)) readonly title="{{ __('Rate x Qty x Chargeable Days - clear the Rate to type an amount') }}" @endif>
+                                    @if(is_numeric($charge_rate))<small class="text-muted">{{ __('Rate x Qty x Days') }}</small>@endif
                                     @error('charge_amount') <span class="text-danger error">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Exch. Rate</label>
+                                    <label>{{ __('Exch. Rate') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="charge_exchange_rate">
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Tax</label>
+                                    <label>{{ __('Tax') }}</label>
                                     <select class="form-control" wire:model="charge_tax_id">
-                                        <option value="">None</option>
+                                        <option value="">{{ __('None') }}</option>
                                         @foreach ($taxes as $tax)
                                             <option value="{{ $tax->id }}">{{ $tax->name }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('taxes.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New</a></small>
+                                    <small><a href="{{ route('taxes.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('taxes')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
@@ -497,14 +497,14 @@
                                 <small style="color: {{ $charge_rate_card_id ? 'green' : '#c77a00' }}"><i class="fa fa-tag"></i> {{ $charge_rate_card_note }}</small>
                             @endif
                             @if ($charge_charge_type_id)
-                                <a href="#" wire:click.prevent="applyChargeRateCard" class="btn btn-xs btn-default" style="margin-left: 6px;"><i class="fa fa-tag"></i> Apply rate card</a>
+                                <a href="#" wire:click.prevent="applyChargeRateCard" class="btn btn-xs btn-default" style="margin-left: 6px;"><i class="fa fa-tag"></i> {{ __('Apply rate card') }}</a>
                             @endif
                         </p>
                         @php $chargeLocked = $charge_id && optional($job->charges->firstWhere('id', $charge_id))->statusLocked(); @endphp
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Status <span class="required text-danger">*</span></label>
+                                    <label>{{ __('Status') }} <span class="required text-danger">*</span></label>
                                     @if ($chargeLocked)
                                         <input type="text" class="form-control" value="{{ $chargeStatuses[$charge_status] ?? $charge_status }} (on an invoice - locked)" disabled>
                                     @else
@@ -513,20 +513,20 @@
                                                 <option value="{{ $code }}">{{ $label }}</option>
                                             @endforeach
                                         </select>
-                                        <div style="margin-top:4px; font-size:12px; line-height:1.4; color:#31708f;"><i class="fa fa-info-circle"></i> Approved charges can be invoiced.</div>
+                                        <div style="margin-top:4px; font-size:12px; line-height:1.4; color:#31708f;"><i class="fa fa-info-circle"></i> {{ __('Approved charges can be invoiced.') }}</div>
                                     @endif
                                     @error('charge_status') <span class="text-danger error">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Notes</label>
+                            <label>{{ __('Notes') }}</label>
                             <textarea class="form-control" wire:model="charge_notes"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn bg-gray" data-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Charge</button>
+                        <button type="button" class="btn bg-gray" data-dismiss="modal">{{ __('Cancel') }}</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ __('Save Charge') }}</button>
                     </div>
                 </form>
             </div>

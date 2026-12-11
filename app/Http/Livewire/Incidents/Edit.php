@@ -761,7 +761,7 @@ class Edit extends Component
             }
         }
 
-        Session::flash('success','Incident Updated Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Incident Updated Successfully!!'));
         return redirect()->route('incidents.index');
     }
 

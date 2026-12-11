@@ -22,11 +22,11 @@
                         <div class="panel-body p-20" style="overflow-x:auto; width:100%; height:100%;">
                             <div class="row" style="margin-bottom: 10px">
                                 <div class="col-md-4">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search supply#, customer, trip...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search supply#, customer, trip...') }}">
                                 </div>
                                 <div class="col-md-4">
                                     <select wire:model="customer_filter" class="form-control">
-                                        <option value="">All Customers</option>
+                                        <option value="">{{ __('All Customers') }}</option>
                                         @foreach ($customers as $customer)
                                             <option value="{{ $customer->id }}">{{ $customer->name }}</option>
                                         @endforeach
@@ -34,9 +34,9 @@
                                 </div>
                                 <div class="col-md-4">
                                     <select wire:model="status_filter" class="form-control">
-                                        <option value="">All</option>
-                                        <option value="open">Not fully applied</option>
-                                        <option value="applied">Fully applied</option>
+                                        <option value="">{{ __('All') }}</option>
+                                        <option value="open">{{ __('Not fully applied') }}</option>
+                                        <option value="applied">{{ __('Fully applied') }}</option>
                                     </select>
                                 </div>
                             </div>
@@ -44,16 +44,16 @@
                             <table class="table table-striped table-bordered table-sm" cellspacing="0" width="100%">
                                 <thead>
                                     <tr>
-                                        <th>Supply#</th>
-                                        <th>Date</th>
-                                        <th>Customer</th>
-                                        <th>Source</th>
-                                        <th>Trip</th>
-                                        <th>Qty (L)</th>
-                                        <th>Amount</th>
-                                        <th>Applied</th>
-                                        <th>Open</th>
-                                        <th>Actions</th>
+                                        <th>{{ __('Supply#') }}</th>
+                                        <th>{{ __('Date') }}</th>
+                                        <th>{{ __('Customer') }}</th>
+                                        <th>{{ __('Source') }}</th>
+                                        <th>{{ __('Trip') }}</th>
+                                        <th>{{ __('Qty (L)') }}</th>
+                                        <th>{{ __('Amount') }}</th>
+                                        <th>{{ __('Applied') }}</th>
+                                        <th>{{ __('Open') }}</th>
+                                        <th>{{ __('Actions') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -89,15 +89,15 @@
                                                 @if ($open > 0)
                                                     <span class="badge bg-warning">{{ $symbol }}{{ number_format($open, 2) }}</span>
                                                 @else
-                                                    <span class="badge bg-success">Applied</span>
+                                                    <span class="badge bg-success">{{ __('Applied') }}</span>
                                                 @endif
                                             </td>
                                             <td>
-                                                <a href="#" wire:click.prevent="showAllocate({{ $supply->id }})" class="btn btn-default btn-sm"><i class="fa fa-link"></i> Apply / Allocations</a>
+                                                <a href="#" wire:click.prevent="showAllocate({{ $supply->id }})" class="btn btn-default btn-sm"><i class="fa fa-link"></i> {{ __('Apply / Allocations') }}</a>
                                             </td>
                                         </tr>
                                     @empty
-                                        <tr><td colspan="10" class="text-center">No customer supplied fuel recorded yet.</td></tr>
+                                        <tr><td colspan="10" class="text-center">{{ __('No customer supplied fuel recorded yet.') }}</td></tr>
                                     @endforelse
                                 </tbody>
                             </table>
@@ -113,7 +113,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="cfsAllocateLabel"><i class="fa fa-gas-pump"></i> Apply Fuel Supply {{ $selected_supply ? $selected_supply->supply_number : '' }}
+                    <h4 class="modal-title" id="cfsAllocateLabel"><i class="fa fa-gas-pump"></i> {{ __('Apply Fuel Supply') }} {{ $selected_supply ? $selected_supply->supply_number : '' }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
                     </h4>
                 </div>
@@ -126,9 +126,9 @@
                             {{ $symbol }}{{ number_format($selected_supply->unallocatedAmount(), 2) }} still open.
                         </p>
 
-                        <h5>Applied to</h5>
+                        <h5>{{ __('Applied to') }}</h5>
                         <table class="table table-sm table-bordered">
-                            <thead><tr><th>Invoice#</th><th>Applied</th><th></th></tr></thead>
+                            <thead><tr><th>{{ __('Invoice#') }}</th><th>{{ __('Applied') }}</th><th></th></tr></thead>
                             <tbody>
                                 @forelse ($allocations as $allocation)
                                     <tr wire:key="{{ '488348-133-' . ($loop->parent?->index ?? 'r') . '-' . $loop->index . '-' . ($allocation->id ?? '') }}">
@@ -138,23 +138,23 @@
                                             @endif
                                         </td>
                                         <td>{{ $symbol }}{{ number_format((float) $allocation->amount, 2) }}</td>
-                                        <td><a href="#" wire:click.prevent="removeAllocation({{ $allocation->id }})" class="text-danger"><i class="fa fa-unlink"></i> Release</a></td>
+                                        <td><a href="#" wire:click.prevent="removeAllocation({{ $allocation->id }})" class="text-danger"><i class="fa fa-unlink"></i> {{ __('Release') }}</a></td>
                                     </tr>
                                 @empty
-                                    <tr><td colspan="3">Not applied to any invoice yet.</td></tr>
+                                    <tr><td colspan="3">{{ __('Not applied to any invoice yet.') }}</td></tr>
                                 @endforelse
                             </tbody>
                         </table>
 
                         @if ($selected_supply->unallocatedAmount() > 0)
-                            <h5>Apply to invoice</h5>
+                            <h5>{{ __('Apply to invoice') }}</h5>
                             <form wire:submit.prevent="allocate()">
                                 <div class="row">
                                     <div class="col-md-8">
                                         <div class="form-group">
-                                            <label>Open invoices ({{ $selected_supply->currency ? $selected_supply->currency->name : '' }})<span class="required" style="color: red">*</span></label>
+                                            <label>{{ __('Open invoices (') }}{{ $selected_supply->currency ? $selected_supply->currency->name : '' }})<span class="required" style="color: red">*</span></label>
                                             <select wire:model="selectedInvoice" class="form-control">
-                                                <option value="">Select Invoice</option>
+                                                <option value="">{{ __('Select Invoice') }}</option>
                                                 @foreach ($open_invoices as $invoice)
                                                     <option value="{{ $invoice->id }}">{{ $invoice->invoice_number }} | {{ $invoice->date }} | Total {{ $symbol }}{{ number_format((float) $invoice->total, 2) }} | Balance {{ $symbol }}{{ number_format((float) $invoice->balance, 2) }}</option>
                                                 @endforeach
@@ -164,19 +164,19 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Amount<span class="required" style="color: red">*</span></label>
+                                            <label>{{ __('Amount') }}<span class="required" style="color: red">*</span></label>
                                             <input type="number" step="any" min="0" class="form-control" wire:model.defer="allocate_amount">
                                             @error('allocate_amount') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
                                 </div>
-                                <button type="submit" class="btn bg-success btn-rounded"><i class="fa fa-save"></i> Apply</button>
+                                <button type="submit" class="btn bg-success btn-rounded"><i class="fa fa-save"></i> {{ __('Apply') }}</button>
                             </form>
                         @endif
                     @endif
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                    <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Close') }}</button>
                 </div>
             </div>
         </div>

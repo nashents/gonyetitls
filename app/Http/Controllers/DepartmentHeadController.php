@@ -82,7 +82,7 @@ class DepartmentHeadController extends Controller
     public function destroy(DepartmentHead $departmentHead)
     {
         $departmentHead->delete();
-        Session::flash('success','Department Head Removed Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Department Head Removed Successfully!!'));
         return redirect()->back();
     }
 }

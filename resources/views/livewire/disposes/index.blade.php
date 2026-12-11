@@ -15,13 +15,13 @@
                             <table id="disposesTable"  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                     <tr>
-                                    <th class="th-sm">Item
+                                    <th class="th-sm">{{ __('Item') }}
                                     </th>
-                                    <th class="th-sm">DisposedBy
+                                    <th class="th-sm">{{ __('DisposedBy') }}
                                     </th>
-                                    <th class="th-sm">DisposedOn
+                                    <th class="th-sm">{{ __('DisposedOn') }}
                                     </th>
-                                    <th class="th-sm">Comments
+                                    <th class="th-sm">{{ __('Comments') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -31,23 +31,23 @@
                                   <tr>
                                      <td>
                                         @if ($dispose->inventory)
-                                            <strong>Item:</strong> {{$dispose->inventory ? $dispose->inventory->inventory_number : ""}}
+                                            <strong>{{ __('Item:') }}</strong> {{$dispose->inventory ? $dispose->inventory->inventory_number : ""}}
                                             <br>
-                                            <strong>Product:</strong> {{$dispose->inventory->product->brand ? $dispose->inventory->product->brand->name : ""}} {{$dispose->inventory->product ? $dispose->inventory->product->name : ""}} {{$dispose->inventory->product ? $dispose->inventory->product->model : ""}}
+                                            <strong>{{ __('Product:') }}</strong> {{$dispose->inventory->product->brand ? $dispose->inventory->product->brand->name : ""}} {{$dispose->inventory->product ? $dispose->inventory->product->name : ""}} {{$dispose->inventory->product ? $dispose->inventory->product->model : ""}}
                                             <br>
                                             <strong>S/N</strong>{{$dispose->inventory->serial_number ? "(".$dispose->inventory->serial_number.")" : ""}}
                                         @elseif ($dispose->asset)
-                                            <strong>Asset:</strong> {{$dispose->asset ? $dispose->asset->asset_number : ""}}
+                                            <strong>{{ __('Asset:') }}</strong> {{$dispose->asset ? $dispose->asset->asset_number : ""}}
                                             <br>
-                                            <strong>Product:</strong> {{$dispose->asset->product->brand ? $dispose->asset->product->brand->name : ""}} {{$dispose->asset->product ? $dispose->asset->product->name : ""}} {{$dispose->asset->product ? $dispose->asset->product->model : ""}}
+                                            <strong>{{ __('Product:') }}</strong> {{$dispose->asset->product->brand ? $dispose->asset->product->brand->name : ""}} {{$dispose->asset->product ? $dispose->asset->product->name : ""}} {{$dispose->asset->product ? $dispose->asset->product->model : ""}}
                                             <br>
                                             <strong>S/N:</strong> {{$dispose->asset->serial_number ? "(".$dispose->asset->serial_number.")" : ""}}
                                         @elseif ($dispose->tyre)
-                                            <strong>Tyre:</strong> {{$dispose->tyre ? $dispose->tyre->tyre_number : ""}}
+                                            <strong>{{ __('Tyre:') }}</strong> {{$dispose->tyre ? $dispose->tyre->tyre_number : ""}}
                                             <br>
-                                            <strong>Product:</strong> {{$dispose->tyre->product->brand ? $dispose->tyre->product->brand->name : ""}} {{$dispose->tyre->product ? $dispose->tyre->product->name : ""}}
+                                            <strong>{{ __('Product:') }}</strong> {{$dispose->tyre->product->brand ? $dispose->tyre->product->brand->name : ""}} {{$dispose->tyre->product ? $dispose->tyre->product->name : ""}}
                                             <br>
-                                            <strong>Dimensions:</strong> {{$dispose->tyre->width}} / {{$dispose->tyre->aspect_ratio}} R {{$dispose->tyre->diameter}}
+                                            <strong>{{ __('Dimensions:') }}</strong> {{$dispose->tyre->width}} / {{$dispose->tyre->aspect_ratio}} R {{$dispose->tyre->diameter}}
                                             <br>
                                             <strong>S/N:</strong> {{$dispose->tyre->serial_number ? "(".$dispose->tyre->serial_number.")" : ""}}
                                         @endif
@@ -60,7 +60,7 @@
                                   <tr>
                                     <td colspan="6">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Disposed Items Found ....
+                                            {{ __('No Disposed Items Found ....') }}
                                         </div>
                                     </td>
                                   </tr>  

@@ -20,25 +20,25 @@
                             
                                 <div class="col-md-5" style="float: right; padding-right:2px">
                                     <div class="form-group">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search waste  disposals register...">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search waste disposals register...') }}">
                                     </div>
                                 </div>
                                 <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
                                         <tr>
-                                        <th class="th-sm">Disposal#
+                                        <th class="th-sm">{{ __('Disposal#') }}
                                         </th>
-                                        <th class="th-sm">Disposal
+                                        <th class="th-sm">{{ __('Disposal') }}
                                         </th>
-                                        <th class="th-sm">Type
+                                        <th class="th-sm">{{ __('Type') }}
                                         </th>
-                                        <th class="th-sm">Ccy
+                                        <th class="th-sm">{{ __('Ccy') }}
                                         </th>
-                                        <th class="th-sm">Items
+                                        <th class="th-sm">{{ __('Items') }}
                                         </th>
                                         <th class="th-sm">Auth
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
                                       </tr>
                                     </thead>
@@ -51,20 +51,20 @@
                                             {{$waste_disposal->waste_disposal_number}}
                                             <br>
                                             <small>
-                                                <strong>CreatedBy:</strong> {{ucfirst($waste_disposal->user ? $waste_disposal->user->name : "")}} {{ucfirst($waste_disposal->user ? $waste_disposal->user->surname : "")}} <br>
-                                                <strong>CreatedOn:</strong> {{$waste_disposal->created_at}}
+                                                <strong>{{ __('CreatedBy:') }}</strong> {{ucfirst($waste_disposal->user ? $waste_disposal->user->name : "")}} {{ucfirst($waste_disposal->user ? $waste_disposal->user->surname : "")}} <br>
+                                                <strong>{{ __('CreatedOn:') }}</strong> {{$waste_disposal->created_at}}
                                             </small>
                                         </td>  
                                         <td>
-                                            <small><strong>DisposedBy: </strong>{{ucfirst($waste_disposal->employee ? $waste_disposal->employee->name : "")}} {{ucfirst($waste_disposal->employee ? $waste_disposal->employee->surname : "")}}</small>
+                                            <small><strong>{{ __('DisposedBy:') }} </strong>{{ucfirst($waste_disposal->employee ? $waste_disposal->employee->name : "")}} {{ucfirst($waste_disposal->employee ? $waste_disposal->employee->surname : "")}}</small>
                                             <br>
-                                            <small><strong>DisposedOn: </strong>{{$waste_disposal->date}}</small>
+                                            <small><strong>{{ __('DisposedOn:') }} </strong>{{$waste_disposal->date}}</small>
                                         </td>
                                         <td>
                                             {{$waste_disposal->movement}}
                                             @if ($waste_disposal->customer)
                                                 <br>
-                                                <small><strong>TransferTo: </strong>{{$waste_disposal->customer ? $waste_disposal->customer->name : ""}}</small>
+                                                <small><strong>{{ __('TransferTo:') }} </strong>{{$waste_disposal->customer ? $waste_disposal->customer->name : ""}}</small>
                                             @endif
                                         </td>
                                         <td>{{$waste_disposal->currency ? $waste_disposal->currency->name : ""}}</td>
@@ -83,7 +83,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('waste_disposals.show', $waste_disposal->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
+                                                    <li><a href="{{route('waste_disposals.show', $waste_disposal->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                      {{-- <li><a href="#" wire:click="authorize({{$waste_disposal->id}})"><i class="fas fa-gavel color-success"></i> Authorization</a></li> --}}
                                                 </ul>
                                             </div>
@@ -93,7 +93,7 @@
                                       <tr>
                                         <td colspan="11">
                                             <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                No Approved Waste Disposals Found ....
+                                                {{ __('No Approved Waste Disposals Found ....') }}
                                             </div>
                                         </td>
                                       </tr> 
@@ -131,21 +131,21 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> Authorize Waste Collection <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> {{ __('Authorize Waste Collection') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Authorize</label>
+                        <label for="name">{{ __('Authorize') }}</label>
                         <select class="form-control" wire:model.debounce.300ms="authorize">
-                            <option value="">Select Decision</option>
-                            <option value="approved">Approve</option>
-                            <option value="rejected">Reject</option>
+                            <option value="">{{ __('Select Decision') }}</option>
+                            <option value="approved">{{ __('Approve') }}</option>
+                            <option value="rejected">{{ __('Reject') }}</option>
                         </select>
                         @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="comment">Comment</label>
+                        <label for="comment">{{ __('Comment') }}</label>
                         <textarea class="form-control" wire:model.debounce.300ms="comments" cols="30" rows="3"></textarea>
                         @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
@@ -153,8 +153,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

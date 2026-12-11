@@ -11,7 +11,7 @@
                             </div>
 
                             <div class="panel-title">
-                                <a href="" data-toggle="modal" data-target="#fitnessModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Reminder</a>
+                                <a href="" data-toggle="modal" data-target="#fitnessModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Reminder') }}</a>
                                 <a href="#" wire:click="exportRemindersExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                 <a href="#" wire:click="exportRemindersCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                 <a href="#" wire:click="exportRemindersPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
@@ -20,28 +20,28 @@
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                             <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search reminders...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search reminders...') }}">
                                 </div>
                             </div>
                             @include('partials.dashboard-drilldown')
                             <table  class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead >
                                     <tr>
-                                        <th class="th-sm">Item
+                                        <th class="th-sm">{{ __('Item') }}
                                         </th>
-                                        <th class="th-sm">Issued
+                                        <th class="th-sm">{{ __('Issued') }}
                                         </th>
-                                        <th class="th-sm">Expires
+                                        <th class="th-sm">{{ __('Expires') }}
                                         </th>
-                                        <th><i class="fa fa-bell text-warning"></i> 1st</th>
-                                        <th><i class="fa fa-bell text-warning"></i> 2nd</th>
-                                        <th><i class="fa fa-bell text-warning"></i> 3rd</th>
-                                        <th  style="width: 10%"><i class="fa fa-bell text-danger"></i> 4th</th>
-                                        <th class="th-sm">Status
+                                        <th><i class="fa fa-bell text-warning"></i> {{ __('1st') }}</th>
+                                        <th><i class="fa fa-bell text-warning"></i> {{ __('2nd') }}</th>
+                                        <th><i class="fa fa-bell text-warning"></i> {{ __('3rd') }}</th>
+                                        <th  style="width: 10%"><i class="fa fa-bell text-danger"></i> {{ __('4th') }}</th>
+                                        <th class="th-sm">{{ __('Status') }}
                                         </th>
-                                        <th class="th-sm">CC
+                                        <th class="th-sm">{{ __('CC') }}
                                         </th>
-                                        <th class="th-sm">Action
+                                        <th class="th-sm">{{ __('Action') }}
                                         </th>
                                     </tr>
                                 </thead>
@@ -65,8 +65,8 @@
                                         @endif
                                         <br>
                                         <small>
-                                            <strong>CreatedBy: {{$reminder->user?->name}} {{$reminder->user?->surname}}</strong> <br>
-                                            <strong>CreatedOn: {{$reminder->created_at}}</strong> 
+                                            <strong>{{ __('CreatedBy:') }} {{$reminder->user?->name}} {{$reminder->user?->surname}}</strong> <br>
+                                            <strong>{{ __('CreatedOn:') }} {{$reminder->created_at}}</strong> 
                                         </small>
                                     </td>
                              @php
@@ -121,9 +121,9 @@
                                     <td>{{ $fmt($reminder->fourth_reminder_at) }}</td>
                                     <td>
                                         @if ($reminder->expires_at >= now()->toDateTimeString())
-                                        <span class="badge bg-success">Valid</span>
+                                        <span class="badge bg-success">{{ __('Valid') }}</span>
                                         @else
-                                        <span class="badge bg-danger">Expired</span>        
+                                        <span class="badge bg-danger">{{ __('Expired') }}</span>        
                                         @endif
                                     </td>
                                     <td>
@@ -136,9 +136,9 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{ route('fitnesses.show',$reminder->id) }}" ><i class="fa fa-eye color-default"></i> View</a></li>
-                                                @if($reminder->document_id)<li><a href="#" wire:click="edit({{$reminder->id}})" title="Set from a document: update it on the document"><i class="fa fa-lock text-muted"></i> Edit on document</a></li>@else<li><a href="#" wire:click="edit({{$reminder->id}})"><i class="fa fa-edit color-success"></i> Edit</a></li>@endif
-                                                <li><a href="#" data-toggle="modal" data-target="#reminderDeleteModal{{$reminder->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="{{ route('fitnesses.show',$reminder->id) }}" ><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
+                                                @if($reminder->document_id)<li><a href="#" wire:click="edit({{$reminder->id}})" title="{{ __('Set from a document: update it on the document') }}"><i class="fa fa-lock text-muted"></i> {{ __('Edit on document') }}</a></li>@else<li><a href="#" wire:click="edit({{$reminder->id}})"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>@endif
+                                                <li><a href="#" data-toggle="modal" data-target="#reminderDeleteModal{{$reminder->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                             @include('reminders.delete')
                                         </div>
@@ -148,7 +148,7 @@
                                   <tr>
                                     <td colspan="10">
                                         <div style="text-align:center; color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Reminders Found ....
+                                            {{ __('No Reminders Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -180,26 +180,26 @@
         <div class="modal-dialog mw-100 w-50" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Add Reminder <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Add Reminder') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
-                    <label for="exampleInputEmail13">Reminder For ?<span class="required" style="color: red">*</span></label>
+                    <label for="exampleInputEmail13">{{ __('Reminder For ?') }}<span class="required" style="color: red">*</span></label>
                     <div class="mb-10">
                         <input type="radio" wire:model.debounce.300ms="type" value="Horse"  class="line-style"  />
-                        <label for="one" class="radio-label">Horse</label>
+                        <label for="one" class="radio-label">{{ __('Horse') }}</label>
                         <input type="radio" wire:model.debounce.300ms="type" value="Vehicle"  class="line-style"  />
-                        <label for="one" class="radio-label">Vehicle</label>
+                        <label for="one" class="radio-label">{{ __('Vehicle') }}</label>
                         <input type="radio" wire:model.debounce.300ms="type" value="Trailer"  class="line-style"  />
-                        <label for="one" class="radio-label">Trailer</label>
+                        <label for="one" class="radio-label">{{ __('Trailer') }}</label>
                         <input type="radio" wire:model.debounce.300ms="type" value="Employee"  class="line-style"  />
-                        <label for="one" class="radio-label">Employee</label>
+                        <label for="one" class="radio-label">{{ __('Employee') }}</label>
                         <input type="radio" wire:model.debounce.300ms="type" value="Customer"  class="line-style"  />
-                        <label for="one" class="radio-label">Customer</label>
+                        <label for="one" class="radio-label">{{ __('Customer') }}</label>
                         <input type="radio" wire:model.debounce.300ms="type" value="Vendor"  class="line-style"  />
-                        <label for="one" class="radio-label">Vendor</label>
+                        <label for="one" class="radio-label">{{ __('Vendor') }}</label>
                         <input type="radio" wire:model.debounce.300ms="type" value="Other"  class="line-style"  />
-                        <label for="one" class="radio-label">Other</label>
+                        <label for="one" class="radio-label">{{ __('Other') }}</label>
                     </div>  
                     
                     @if (isset($type))
@@ -208,10 +208,10 @@
                                 <div class="col-md-6">
                                     @if ($type == "Horse")
                                         <div class="form-group">
-                                            <label for="exampleInputEmail13">Horses<span class="required" style="color: red">*</span></label>
-                                            <input type="text" wire:model.debounce.300ms="searchHorse" placeholder="Search horse..." class="form-control" >
+                                            <label for="exampleInputEmail13">{{ __('Horses') }}<span class="required" style="color: red">*</span></label>
+                                            <input type="text" wire:model.debounce.300ms="searchHorse" placeholder="{{ __('Search horse...') }}" class="form-control" >
                                             <select wire:model.debounce.300ms="horse_id" class="form-control" required size="4">
-                                                <option value="">Select Horse </option>
+                                                <option value="">{{ __('Select Horse') }} </option>
                                                 @foreach ($horses as $horse)
                                                     <option value="{{$horse->id}}">{{$horse->registration_number}} {{$horse->horse_make ? $horse->horse_make->name : ""}} {{$horse->horse_model ? $horse->horse_model->name : ""}}</option>
                                                 @endforeach
@@ -220,10 +220,10 @@
                                         </div>
                                     @elseif ($type == "Vehicle")
                                         <div class="form-group">
-                                            <label for="exampleInputEmail13">Vehicles<span class="required" style="color: red">*</span></label>
-                                            <input type="text" wire:model.debounce.300ms="searchVehicle" placeholder="Search vehicle..." class="form-control" >
+                                            <label for="exampleInputEmail13">{{ __('Vehicles') }}<span class="required" style="color: red">*</span></label>
+                                            <input type="text" wire:model.debounce.300ms="searchVehicle" placeholder="{{ __('Search vehicle...') }}" class="form-control" >
                                             <select wire:model.debounce.300ms="vehicle_id" class="form-control" required size="4">
-                                                <option value="">Select Vehicle </option>
+                                                <option value="">{{ __('Select Vehicle') }} </option>
                                                 @foreach ($vehicles as $vehicle)
                                                     <option value="{{$vehicle->id}}">{{$vehicle->registration_number}} {{$vehicle->vehicle_make ? $vehicle->vehicle_make->name : ""}} {{$vehicle->vehicle_model ? $vehicle->vehicle_model->name : ""}}</option>
                                                 @endforeach
@@ -232,10 +232,10 @@
                                         </div>
                                     @elseif ($type == "Trailer")
                                         <div class="form-group">
-                                            <label for="exampleInputEmail13">Trailers<span class="required" style="color: red">*</span></label>
-                                            <input type="text" wire:model.debounce.300ms="searchTrailer" placeholder="Search trailer..." class="form-control" >
+                                            <label for="exampleInputEmail13">{{ __('Trailers') }}<span class="required" style="color: red">*</span></label>
+                                            <input type="text" wire:model.debounce.300ms="searchTrailer" placeholder="{{ __('Search trailer...') }}" class="form-control" >
                                             <select wire:model.debounce.300ms="trailer_id" class="form-control" required size="4">
-                                                <option value="">Select Trailer</option>
+                                                <option value="">{{ __('Select Trailer') }}</option>
                                                 @foreach ($trailers as $trailer)
                                                     <option value="{{$trailer->id}}">{{$trailer->registration_number}} {{$trailer->make}} {{$trailer->model}}</option>
                                                 @endforeach
@@ -244,10 +244,10 @@
                                         </div>
                                     @elseif ($type == "Employee")
                                         <div class="form-group">
-                                            <label for="exampleInputEmail13">Employees<span class="required" style="color: red">*</span></label>
-                                            <input type="text" wire:model.debounce.300ms="searchEmployee" placeholder="Search employee..." class="form-control" >
+                                            <label for="exampleInputEmail13">{{ __('Employees') }}<span class="required" style="color: red">*</span></label>
+                                            <input type="text" wire:model.debounce.300ms="searchEmployee" placeholder="{{ __('Search employee...') }}" class="form-control" >
                                             <select wire:model.debounce.300ms="employee_id" class="form-control" required size="4">
-                                                <option value="">Select Trailer</option>
+                                                <option value="">{{ __('Select Trailer') }}</option>
                                                 @foreach ($employees as $employee)
                                                     <option value="{{$employee->id}}">{{$employee->name}} {{$employee->surname}}</option>
                                                 @endforeach
@@ -256,10 +256,10 @@
                                         </div>
                                     @elseif ($type == "Customer")
                                         <div class="form-group">
-                                            <label>Customers<span class="required" style="color: red">*</span></label>
-                                            <input type="text" wire:model.debounce.300ms="searchCustomer" placeholder="Search customer..." class="form-control" >
+                                            <label>{{ __('Customers') }}<span class="required" style="color: red">*</span></label>
+                                            <input type="text" wire:model.debounce.300ms="searchCustomer" placeholder="{{ __('Search customer...') }}" class="form-control" >
                                             <select wire:model.debounce.300ms="customer_id" class="form-control" required size="4">
-                                                <option value="">Select Customer</option>
+                                                <option value="">{{ __('Select Customer') }}</option>
                                                 @foreach ($customers as $customer)
                                                     <option value="{{$customer->id}}">{{$customer->name}}</option>
                                                 @endforeach
@@ -268,10 +268,10 @@
                                         </div>
                                     @elseif ($type == "Vendor")
                                         <div class="form-group">
-                                            <label>Vendors<span class="required" style="color: red">*</span></label>
-                                            <input type="text" wire:model.debounce.300ms="searchVendor" placeholder="Search vendor..." class="form-control" >
+                                            <label>{{ __('Vendors') }}<span class="required" style="color: red">*</span></label>
+                                            <input type="text" wire:model.debounce.300ms="searchVendor" placeholder="{{ __('Search vendor...') }}" class="form-control" >
                                             <select wire:model.debounce.300ms="vendor_id" class="form-control" required size="4">
-                                                <option value="">Select Vendor</option>
+                                                <option value="">{{ __('Select Vendor') }}</option>
                                                 @foreach ($vendors as $vendor)
                                                     <option value="{{$vendor->id}}">{{$vendor->name}}</option>
                                                 @endforeach
@@ -283,28 +283,28 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="name">Reminder Item(s)<span class="required" style="color: red">*</span></label>
+                                        <label for="name">{{ __('Reminder Item(s)') }}<span class="required" style="color: red">*</span></label>
                                         <select wire:model.debounce.300ms="reminder_item_id" class="form-control" required>
-                                            <option value="">Select Reminder</option>
+                                            <option value="">{{ __('Select Reminder') }}</option>
                                         @foreach ($reminder_items as $reminder_item)
                                             <option value="{{ $reminder_item->id }}">{{ $reminder_item->name }}</option>
                                         @endforeach
                                         </select>
-                                        <small>  <a href="{{ route('reminder_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Reminder Item</a></small> 
+                                        <small>  <a href="{{ route('reminder_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Reminder Item') }}</a></small> 
                                         @error('reminder_item_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                             </div>
                         @else
                             <div class="form-group">
-                                <label for="name">Reminder Item(s)<span class="required" style="color: red">*</span></label>
+                                <label for="name">{{ __('Reminder Item(s)') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="reminder_item_id" class="form-control" required>
-                                    <option value="">Select Reminder</option>
+                                    <option value="">{{ __('Select Reminder') }}</option>
                                     @foreach ($reminder_items as $reminder_item)
                                         <option value="{{ $reminder_item->id }}">{{ $reminder_item->name }}</option>
                                     @endforeach
                                 </select>
-                                <small>  <a href="{{ route('reminder_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Reminder Item</a></small>
+                                <small>  <a href="{{ route('reminder_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Reminder Item') }}</a></small>
                                 <a href="#" wire:click.prevent="refresh('reminder_items')" style="float: right">
                                     <i class="fa fa-refresh"></i>
                                 </a> 
@@ -316,14 +316,14 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="number">Issued@<span class="required" style="color: red">*</span></label>
-                                <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="issued_at" placeholder="Issue Date" required>
+                                <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="issued_at" placeholder="{{ __('Issue Date') }}" required>
                                 @error('issued_at') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="number">Expires@<span class="required" style="color: red">*</span></label>
-                                <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="expires_at" placeholder="Expiry Date" required>
+                                <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="expires_at" placeholder="{{ __('Expiry Date') }}" required>
                                 @error('expires_at') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -336,8 +336,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -349,26 +349,26 @@
         <div class="modal-dialog mw-100 w-50" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Edit Reminder <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> {{ __('Edit Reminder') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
-                   <label for="exampleInputEmail13">Reminder For ?<span class="required" style="color: red">*</span></label>
+                   <label for="exampleInputEmail13">{{ __('Reminder For ?') }}<span class="required" style="color: red">*</span></label>
                     <div class="mb-10">
                         <input type="radio" wire:model.debounce.300ms="type" value="Horse"  class="line-style"  />
-                        <label for="one" class="radio-label">Horse</label>
+                        <label for="one" class="radio-label">{{ __('Horse') }}</label>
                         <input type="radio" wire:model.debounce.300ms="type" value="Vehicle"  class="line-style"  />
-                        <label for="one" class="radio-label">Vehicle</label>
+                        <label for="one" class="radio-label">{{ __('Vehicle') }}</label>
                         <input type="radio" wire:model.debounce.300ms="type" value="Trailer"  class="line-style"  />
-                        <label for="one" class="radio-label">Trailer</label>
+                        <label for="one" class="radio-label">{{ __('Trailer') }}</label>
                         <input type="radio" wire:model.debounce.300ms="type" value="Employee"  class="line-style"  />
-                        <label for="one" class="radio-label">Employee</label>
+                        <label for="one" class="radio-label">{{ __('Employee') }}</label>
                         <input type="radio" wire:model.debounce.300ms="type" value="Customer"  class="line-style"  />
-                        <label for="one" class="radio-label">Customer</label>
+                        <label for="one" class="radio-label">{{ __('Customer') }}</label>
                         <input type="radio" wire:model.debounce.300ms="type" value="Vendor"  class="line-style"  />
-                        <label for="one" class="radio-label">Vendor</label>
+                        <label for="one" class="radio-label">{{ __('Vendor') }}</label>
                         <input type="radio" wire:model.debounce.300ms="type" value="Other"  class="line-style"  />
-                        <label for="one" class="radio-label">Other</label>
+                        <label for="one" class="radio-label">{{ __('Other') }}</label>
                     </div>  
                     
                     @if (isset($type))
@@ -377,10 +377,10 @@
                                 <div class="col-md-6">
                                     @if ($type == "Horse")
                                         <div class="form-group">
-                                            <label for="exampleInputEmail13">Horses<span class="required" style="color: red">*</span></label>
-                                            <input type="text" wire:model.debounce.300ms="searchHorse" placeholder="Search horse..." class="form-control" >
+                                            <label for="exampleInputEmail13">{{ __('Horses') }}<span class="required" style="color: red">*</span></label>
+                                            <input type="text" wire:model.debounce.300ms="searchHorse" placeholder="{{ __('Search horse...') }}" class="form-control" >
                                             <select wire:model.debounce.300ms="horse_id" class="form-control" required size="4">
-                                                <option value="">Select Horse </option>
+                                                <option value="">{{ __('Select Horse') }} </option>
                                                 @foreach ($horses as $horse)
                                                     <option value="{{$horse->id}}">{{$horse->registration_number}} {{$horse->horse_make ? $horse->horse_make->name : ""}} {{$horse->horse_model ? $horse->horse_model->name : ""}}</option>
                                                 @endforeach
@@ -389,10 +389,10 @@
                                         </div>
                                     @elseif ($type == "Vehicle")
                                         <div class="form-group">
-                                            <label for="exampleInputEmail13">Vehicles<span class="required" style="color: red">*</span></label>
-                                            <input type="text" wire:model.debounce.300ms="searchVehicle" placeholder="Search vehicle..." class="form-control" >
+                                            <label for="exampleInputEmail13">{{ __('Vehicles') }}<span class="required" style="color: red">*</span></label>
+                                            <input type="text" wire:model.debounce.300ms="searchVehicle" placeholder="{{ __('Search vehicle...') }}" class="form-control" >
                                             <select wire:model.debounce.300ms="vehicle_id" class="form-control" required size="4">
-                                                <option value="">Select Vehicle </option>
+                                                <option value="">{{ __('Select Vehicle') }} </option>
                                                 @foreach ($vehicles as $vehicle)
                                                     <option value="{{$vehicle->id}}">{{$vehicle->registration_number}} {{$vehicle->vehicle_make ? $vehicle->vehicle_make->name : ""}} {{$vehicle->vehicle_model ? $vehicle->vehicle_model->name : ""}}</option>
                                                 @endforeach
@@ -401,10 +401,10 @@
                                         </div>
                                     @elseif ($type == "Trailer")
                                         <div class="form-group">
-                                            <label for="exampleInputEmail13">Trailers<span class="required" style="color: red">*</span></label>
-                                            <input type="text" wire:model.debounce.300ms="searchTrailer" placeholder="Search trailer..." class="form-control" >
+                                            <label for="exampleInputEmail13">{{ __('Trailers') }}<span class="required" style="color: red">*</span></label>
+                                            <input type="text" wire:model.debounce.300ms="searchTrailer" placeholder="{{ __('Search trailer...') }}" class="form-control" >
                                             <select wire:model.debounce.300ms="trailer_id" class="form-control" required size="4">
-                                                <option value="">Select Trailer</option>
+                                                <option value="">{{ __('Select Trailer') }}</option>
                                                 @foreach ($trailers as $trailer)
                                                     <option value="{{$trailer->id}}">{{$trailer->registration_number}} {{$trailer->make}} {{$trailer->model}}</option>
                                                 @endforeach
@@ -413,10 +413,10 @@
                                         </div>
                                     @elseif ($type == "Employee")
                                         <div class="form-group">
-                                            <label for="exampleInputEmail13">Employees<span class="required" style="color: red">*</span></label>
-                                            <input type="text" wire:model.debounce.300ms="searchEmployee" placeholder="Search employee..." class="form-control" >
+                                            <label for="exampleInputEmail13">{{ __('Employees') }}<span class="required" style="color: red">*</span></label>
+                                            <input type="text" wire:model.debounce.300ms="searchEmployee" placeholder="{{ __('Search employee...') }}" class="form-control" >
                                             <select wire:model.debounce.300ms="employee_id" class="form-control" required size="4">
-                                                <option value="">Select Trailer</option>
+                                                <option value="">{{ __('Select Trailer') }}</option>
                                                 @foreach ($employees as $employee)
                                                     <option value="{{$employee->id}}">{{$employee->name}} {{$employee->surname}}</option>
                                                 @endforeach
@@ -425,10 +425,10 @@
                                         </div>
                                     @elseif ($type == "Customer")
                                         <div class="form-group">
-                                            <label>Customers<span class="required" style="color: red">*</span></label>
-                                            <input type="text" wire:model.debounce.300ms="searchCustomer" placeholder="Search customer..." class="form-control" >
+                                            <label>{{ __('Customers') }}<span class="required" style="color: red">*</span></label>
+                                            <input type="text" wire:model.debounce.300ms="searchCustomer" placeholder="{{ __('Search customer...') }}" class="form-control" >
                                             <select wire:model.debounce.300ms="customer_id" class="form-control" required size="4">
-                                                <option value="">Select Customer</option>
+                                                <option value="">{{ __('Select Customer') }}</option>
                                                 @foreach ($customers as $customer)
                                                     <option value="{{$customer->id}}">{{$customer->name}}</option>
                                                 @endforeach
@@ -437,10 +437,10 @@
                                         </div>
                                     @elseif ($type == "Vendor")
                                         <div class="form-group">
-                                            <label>Vendors<span class="required" style="color: red">*</span></label>
-                                            <input type="text" wire:model.debounce.300ms="searchVendor" placeholder="Search vendor..." class="form-control" >
+                                            <label>{{ __('Vendors') }}<span class="required" style="color: red">*</span></label>
+                                            <input type="text" wire:model.debounce.300ms="searchVendor" placeholder="{{ __('Search vendor...') }}" class="form-control" >
                                             <select wire:model.debounce.300ms="vendor_id" class="form-control" required size="4">
-                                                <option value="">Select Vendor</option>
+                                                <option value="">{{ __('Select Vendor') }}</option>
                                                 @foreach ($vendors as $vendor)
                                                     <option value="{{$vendor->id}}">{{$vendor->name}}</option>
                                                 @endforeach
@@ -451,14 +451,14 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="name">Reminder Item(s)<span class="required" style="color: red">*</span></label>
+                                        <label for="name">{{ __('Reminder Item(s)') }}<span class="required" style="color: red">*</span></label>
                                         <select wire:model.debounce.300ms="reminder_item_id" class="form-control" required>
-                                            <option value="">Select Reminder</option>
+                                            <option value="">{{ __('Select Reminder') }}</option>
                                         @foreach ($reminder_items as $reminder_item)
                                             <option value="{{ $reminder_item->id }}">{{ $reminder_item->name }}</option>
                                         @endforeach
                                         </select>
-                                        <small>  <a href="{{ route('reminder_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Reminder Item</a></small>
+                                        <small>  <a href="{{ route('reminder_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Reminder Item') }}</a></small>
                                          <a href="#" wire:click.prevent="refresh('reminder_items')" style="float: right">
                                             <i class="fa fa-refresh"></i>
                                         </a> 
@@ -468,14 +468,14 @@
                             </div>
                         @else
                             <div class="form-group">
-                                <label for="name">Reminder Item(s)<span class="required" style="color: red">*</span></label>
+                                <label for="name">{{ __('Reminder Item(s)') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="reminder_item_id" class="form-control" required>
-                                    <option value="">Select Reminder</option>
+                                    <option value="">{{ __('Select Reminder') }}</option>
                                     @foreach ($reminder_items as $reminder_item)
                                         <option value="{{ $reminder_item->id }}">{{ $reminder_item->name }}</option>
                                     @endforeach
                                 </select>
-                                <small>  <a href="{{ route('reminder_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Reminder Item</a></small> 
+                                <small>  <a href="{{ route('reminder_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Reminder Item') }}</a></small> 
                                  <a href="#" wire:click.prevent="refresh('reminder_items')" style="float: right">
                                     <i class="fa fa-refresh"></i>
                                 </a>
@@ -488,14 +488,14 @@
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="number">Issued@<span class="required" style="color: red">*</span></label>
-                            <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="issued_at" placeholder="Issue Date" required>
+                            <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="issued_at" placeholder="{{ __('Issue Date') }}" required>
                             @error('issued_at') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="number">Expires@<span class="required" style="color: red">*</span></label>
-                            <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="expires_at" placeholder="Expiry Date" required>
+                            <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="expires_at" placeholder="{{ __('Expiry Date') }}" required>
                             @error('expires_at') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
@@ -507,8 +507,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

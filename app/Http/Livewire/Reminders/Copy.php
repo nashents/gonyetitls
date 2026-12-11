@@ -69,7 +69,7 @@ class Copy extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Notifications Copy Created Successfully!!"
+            'message' => \App\Support\Localization::msg("Notifications Copy Created Successfully!!")
         ]);
 
      
@@ -89,7 +89,7 @@ class Copy extends Component
         $this->dispatchBrowserEvent('hide-reminderCopyDeleteModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Notifications Copy Deleted Successfully!!"
+            'message' => \App\Support\Localization::msg("Notifications Copy Deleted Successfully!!")
         ]);
     }
 
@@ -126,7 +126,7 @@ class Copy extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Notifications Copy Updated Successfully!!"
+            'message' => \App\Support\Localization::msg("Notifications Copy Updated Successfully!!")
         ]);
     }
     public function render()

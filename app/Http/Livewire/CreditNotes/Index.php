@@ -88,7 +88,7 @@ class Index extends Component
         if (strcasecmp((string) $creditNote->authorization, 'approved') !== 0) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'warning',
-                'message' => 'Only authorized (approved) credit notes can be posted to the ledger.',
+                'message' => \App\Support\Localization::msg('Only authorized (approved) credit notes can be posted to the ledger.'),
             ]);
             return;
         }
@@ -97,7 +97,7 @@ class Index extends Component
             app(\App\Services\Accounting\CreditNoteJournalService::class)->post($creditNote);
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'success',
-                'message' => 'Credit note posted to the general ledger.',
+                'message' => \App\Support\Localization::msg('Credit note posted to the general ledger.'),
             ]);
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::warning('Manual credit note ledger post failed: ' . $e->getMessage());
@@ -130,7 +130,7 @@ class Index extends Component
             app(\App\Services\Accounting\LedgerResyncService::class)->resyncCreditNote($creditNote, null, force: true);
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'success',
-                'message' => 'Credit note resynced to the general ledger.',
+                'message' => \App\Support\Localization::msg('Credit note resynced to the general ledger.'),
             ]);
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::warning('Credit note ledger resync failed: ' . $e->getMessage());
@@ -243,7 +243,7 @@ class Index extends Component
         return redirect(route('receipts.index'));
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Receipt Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Receipt Added Successfully!!")
         ]);
 
 

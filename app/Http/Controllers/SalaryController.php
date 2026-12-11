@@ -91,7 +91,7 @@ class SalaryController extends Controller
             }
         }
         $salary->delete();
-        Session::flash('success','Salary Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Salary Deleted Successfully!!'));
         return redirect()->back();
     }
 }

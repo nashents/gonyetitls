@@ -119,7 +119,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Border Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Border Created Successfully!!")
         ]);
 
 
@@ -128,7 +128,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something went wrong while creating border!!"
+            'message'=>\App\Support\Localization::msg("Something went wrong while creating border!!")
         ]);
     }
     }
@@ -168,7 +168,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Border Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Border Updated Successfully!!")
             ]);
 
 
@@ -178,7 +178,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-borderEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while creating border!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while creating border!!")
             ]);
           }
         }

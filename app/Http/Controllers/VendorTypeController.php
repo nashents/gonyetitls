@@ -82,7 +82,7 @@ class VendorTypeController extends Controller
     public function destroy(VendorType $vendorType)
     {
         $vendorType->delete();
-        Session::flash('success','Vendor Type Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Vendor Type Deleted Successfully!!'));
         return redirect()->back();
     }
 }

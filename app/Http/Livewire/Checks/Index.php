@@ -65,7 +65,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Recruitment Check Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Recruitment Check Created Successfully!!")
         ]);
 
    
@@ -97,7 +97,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Recruitment Check Deleted Successfully!!"
+                'message'=>\App\Support\Localization::msg("Recruitment Check Deleted Successfully!!")
             ]);
     }
 
@@ -119,7 +119,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Check Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Check Updated Successfully!!")
             ]);
 
         }

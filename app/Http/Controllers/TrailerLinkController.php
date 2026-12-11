@@ -83,7 +83,7 @@ class TrailerLinkController extends Controller
     public function destroy(TrailerLink $trailerLink)
     {
         $trailerLink->delete();
-        Session::flash('success','Trailer Link Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Trailer Link Deleted Successfully'));
         return redirect()->back();
     }
 }

@@ -141,7 +141,7 @@ class Breakdowns extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip Incident Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trip Incident Created Successfully!!")
         ]);
 
         });
@@ -200,7 +200,7 @@ class Breakdowns extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Assignment Completed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Assignment Completed Successfully!!")
         ]);
     }
 
@@ -208,7 +208,7 @@ class Breakdowns extends Component
 
         $breakdown = Breakdown::find($id);
         if (!$breakdown || $breakdown->report_status !== Breakdown::OPEN) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Only open reports can be edited.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Only open reports can be edited.')]);
             return;
         }
         $this->category = $breakdown->category ?: 'Breakdown';
@@ -261,7 +261,7 @@ class Breakdowns extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Assignment Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Assignment Updated Successfully!!")
         ]);
     }
 
@@ -293,7 +293,7 @@ class Breakdowns extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Trip Incident Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Trip Incident Updated Successfully!!")
             ]);
         }
 

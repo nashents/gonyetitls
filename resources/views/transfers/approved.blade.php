@@ -31,13 +31,13 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
                                         @if ($department == "tyre")
-                                            <li><a href="{{route('tyre_transfers.index')}}"><i class="fa fa-list"></i> All Tyre Transfers</a></li>
-                                            <li class="active"> <i class="fa fa-check"></i> Approved Tyre Transfers</li>
+                                            <li><a href="{{route('tyre_transfers.index')}}"><i class="fa fa-list"></i> {{ __('All Tyre Transfers') }}</a></li>
+                                            <li class="active"> <i class="fa fa-check"></i> {{ __('Approved Tyre Transfers') }}</li>
                                         @elseif ($department == "inventory")
-                                            <li><a href="{{route('inventory_transfers.index')}}"><i class="fa fa-list"></i> All Inventory Transfers</a></li>
-                                            <li class="active"> <i class="fa fa-check"></i> Approved Inventory Transfers</li>
+                                            <li><a href="{{route('inventory_transfers.index')}}"><i class="fa fa-list"></i> {{ __('All Inventory Transfers') }}</a></li>
+                                            <li class="active"> <i class="fa fa-check"></i> {{ __('Approved Inventory Transfers') }}</li>
                                         @endif
             							
             						</ul>

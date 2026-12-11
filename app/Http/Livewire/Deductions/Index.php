@@ -158,7 +158,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Deduction Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Deduction Created Successfully!!")
         ]);
 
 
@@ -167,7 +167,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating deduction!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating deduction!!")
         ]);
     }
     }
@@ -201,7 +201,7 @@ class Index extends Component
             if ($deduction->isSystem() && $this->name !== $deduction->name) {
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"This deduction is a core system deduction - its name cannot be changed."
+                    'message'=>\App\Support\Localization::msg("This deduction is a core system deduction - its name cannot be changed.")
                 ]);
                 return;
             }
@@ -230,7 +230,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Deduction Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Deduction Updated Successfully!!")
             ]);
 
 
@@ -240,7 +240,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-deductionEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating deduction!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating deduction!!")
             ]);
           }
         }
@@ -257,7 +257,7 @@ class Index extends Component
         if ($deduction->isSystem()) {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"{$deduction->name} is a core system deduction used by payroll and cannot be deactivated."
+                'message'=>\App\Support\Localization::msg(':p1 is a core system deduction used by payroll and cannot be deactivated.', ['p1' => $deduction->name])
             ]);
             return;
         }

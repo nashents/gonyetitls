@@ -11,7 +11,7 @@
                             </div>
 
                             <div class="panel-title">
-                                <a href="#" data-toggle="modal" data-target="#training_planModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Training Plan</a>
+                                <a href="#" data-toggle="modal" data-target="#training_planModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Training Plan') }}</a>
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
@@ -19,13 +19,13 @@
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Item
+                                    <th class="th-sm">{{ __('Item') }}
                                     </th>
-                                    <th class="th-sm">Period
+                                    <th class="th-sm">{{ __('Period') }}
                                     </th>
-                                    <th class="th-sm">Participants
+                                    <th class="th-sm">{{ __('Participants') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -43,8 +43,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#"  wire:click="edit({{$training_plan->id}})" ><i class="fa fa-edit color-success"></i> Edits</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#training_planDeleteModal{{ $training_plan->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#"  wire:click="edit({{$training_plan->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edits') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#training_planDeleteModal{{ $training_plan->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('training_plans.delete')
@@ -54,7 +54,7 @@
                                         <tr>
                                             <td colspan="6">
                                                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                    No Training Plans Found ....
+                                                    {{ __('No Training Plans Found ....') }}
                                                 </div>
                                             
                                             </td>
@@ -89,34 +89,34 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Plan <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Add Plan') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
 
                     <div class="form-group">
-                        <label for="name">Training Item<span class="required" style="color: red">*</span></label>
+                        <label for="name">{{ __('Training Item') }}<span class="required" style="color: red">*</span></label>
                       <select wire:model.debounce.300ms="training_item_id" class="form-control">
-                        <option value="">Select Training Item</option>
+                        <option value="">{{ __('Select Training Item') }}</option>
                         @foreach ($training_items as $item)
                             <option value="{{$item->id}}">{{$item->name}}</option>
                         @endforeach
                       </select>
-                      <small><a href="{{ route('training_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Training Item</a></small> <a href="#" wire:click.prevent="refresh('training_items')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                      <small><a href="{{ route('training_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Training Item') }}</a></small> <a href="#" wire:click.prevent="refresh('training_items')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                         @error('training_item_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Period<span class="required" style="color: red">*</span></label>
-                              <input type="month" wire:model.debounce.300ms="period" class="form-control"  placeholder="Period" required>
+                                <label for="name">{{ __('Period') }}<span class="required" style="color: red">*</span></label>
+                              <input type="month" wire:model.debounce.300ms="period" class="form-control"  placeholder="{{ __('Period') }}" required>
                                 @error('period') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Expected Participants<span class="required" style="color: red">*</span></label>
-                              <input type="number" min="1" wire:model.debounce.300ms="participants" class="form-control"  placeholder="Expected Training Participants" required>
+                                <label for="name">{{ __('Expected Participants') }}<span class="required" style="color: red">*</span></label>
+                              <input type="number" min="1" wire:model.debounce.300ms="participants" class="form-control"  placeholder="{{ __('Expected Training Participants') }}" required>
                                 @error('participants') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -126,8 +126,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -139,35 +139,35 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Training Plan <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Edit Training Plan') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
 
                 <div class="modal-body">
                  
                  <div class="form-group">
-                        <label for="name">Training Item<span class="required" style="color: red">*</span></label>
+                        <label for="name">{{ __('Training Item') }}<span class="required" style="color: red">*</span></label>
                       <select wire:model.debounce.300ms="training_item_id" class="form-control">
-                        <option value="">Select Training Item</option>
+                        <option value="">{{ __('Select Training Item') }}</option>
                         @foreach ($training_items as $item)
                             <option value="{{$item->id}}">{{$item->name}}</option>
                         @endforeach
                       </select>
-                       <small><a href="{{ route('training_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Training Item</a></small> <a href="#" wire:click.prevent="refresh('training_items')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                       <small><a href="{{ route('training_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Training Item') }}</a></small> <a href="#" wire:click.prevent="refresh('training_items')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                         @error('training_item_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Period<span class="required" style="color: red">*</span></label>
-                              <input type="month" wire:model.debounce.300ms="period" class="form-control"  placeholder="Period" required>
+                                <label for="name">{{ __('Period') }}<span class="required" style="color: red">*</span></label>
+                              <input type="month" wire:model.debounce.300ms="period" class="form-control"  placeholder="{{ __('Period') }}" required>
                                 @error('period') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Expected Participants<span class="required" style="color: red">*</span></label>
-                              <input type="number" min="1" wire:model.debounce.300ms="participants" class="form-control"  placeholder="Expected Training Participants" required>
+                                <label for="name">{{ __('Expected Participants') }}<span class="required" style="color: red">*</span></label>
+                              <input type="number" min="1" wire:model.debounce.300ms="participants" class="form-control"  placeholder="{{ __('Expected Training Participants') }}" required>
                                 @error('participants') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -177,8 +177,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

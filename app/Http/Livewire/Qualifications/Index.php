@@ -95,7 +95,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Qualification Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Qualification Deleted Successfully!!")
         ]);
     }
 
@@ -120,7 +120,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Qualification Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Qualification Created Successfully!!")
         ]);
     }
   
@@ -157,7 +157,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Qualification Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Qualification Updated Successfully!!")
         ]);
     }
     public function render()

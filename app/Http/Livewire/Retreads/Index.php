@@ -72,7 +72,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Retread Closed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Retread Closed Successfully!!")
         ]);
 
     }

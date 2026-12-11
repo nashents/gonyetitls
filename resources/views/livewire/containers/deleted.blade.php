@@ -16,23 +16,23 @@
                             <table id="containersTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                     <tr>
-                                        <th class="th-sm">Station#
+                                        <th class="th-sm">{{ __('Station#') }}
                                         </th>
-                                        <th class="th-sm">Name
+                                        <th class="th-sm">{{ __('Name') }}
                                         </th>
-                                        <th class="th-sm">Fuel Type
+                                        <th class="th-sm">{{ __('Fuel Type') }}
                                         </th>
-                                        <th class="th-sm">Quantity(l)
+                                        <th class="th-sm">{{ __('Quantity(l)') }}
                                         </th>
-                                        <th class="th-sm">Currency
+                                        <th class="th-sm">{{ __('Currency') }}
                                         </th>
-                                        <th class="th-sm">Rate
+                                        <th class="th-sm">{{ __('Rate') }}
                                         </th>
                                         <th class="th-sm">Total($)
                                         </th>
-                                        <th class="th-sm">Balance(l)
+                                        <th class="th-sm">{{ __('Balance(l)') }}
                                         </th>
-                                        <th class="th-sm">Action
+                                        <th class="th-sm">{{ __('Action') }}
                                         </th>
                                       </tr>
                                 </thead>
@@ -56,7 +56,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#"><i class="fa fa-refresh color-default"></i>Restore</a></li>
+                                                <li><a href="#"><i class="fa fa-refresh color-default"></i>{{ __('Restore') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('containers.delete')

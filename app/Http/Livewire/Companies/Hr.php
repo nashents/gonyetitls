@@ -47,7 +47,7 @@ class Hr extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Leave Details Updated & Effected To All Employees Successfully!!"
+            'message'=>\App\Support\Localization::msg("Leave Details Updated & Effected To All Employees Successfully!!")
         ]);
      
     }

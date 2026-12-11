@@ -19,15 +19,15 @@ class TransferController extends Controller
     }
         public function pending()
     {
-        return view('transfers.pending');
+        return view('transfers.pending')->with('department', 'inventory');
     }
     public function approved()
     {
-        return view('transfers.approved');
+        return view('transfers.approved')->with('department', 'tyre'); // matches the list component on that page
     }
     public function rejected()
     {
-        return view('transfers.rejected');
+        return view('transfers.rejected')->with('department', 'inventory');
     }
 
 

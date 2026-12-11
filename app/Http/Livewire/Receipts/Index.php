@@ -106,7 +106,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Receipt Updates Successfully!!"
+            'message'=>\App\Support\Localization::msg("Receipt Updates Successfully!!")
         ]);
 
 

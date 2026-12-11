@@ -11,8 +11,8 @@
                             </div>
 
                             <div class="panel-title" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-                                <a href="#" wire:click.prevent="create" class="btn btn-default"><i class="fa fa-plus-square-o"></i> Unit of Measure</a>
-                                <input type="text" class="form-control" style="max-width:260px;" wire:model.debounce.300ms="search" placeholder="Search name or abbreviation..." />
+                                <a href="#" wire:click.prevent="create" class="btn btn-default"><i class="fa fa-plus-square-o"></i> {{ __('Unit of Measure') }}</a>
+                                <input type="text" class="form-control" style="max-width:260px;" wire:model.debounce.300ms="search" placeholder="{{ __('Search name or abbreviation...') }}" />
                             </div>
                             <p class="text-muted" style="margin:8px 0 0;"><i class="fa fa-lock"></i> System units are seeded with the app and can't be edited or deleted. Add your own units for anything missing.</p>
                         </div>
@@ -21,11 +21,11 @@
                             <table class="table table-striped table-bordered table-sm" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Name</th>
-                                    <th class="th-sm">Abbreviation</th>
-                                    <th class="th-sm">Description</th>
-                                    <th class="th-sm">Type</th>
-                                    <th class="th-sm">Action</th>
+                                    <th class="th-sm">{{ __('Name') }}</th>
+                                    <th class="th-sm">{{ __('Abbreviation') }}</th>
+                                    <th class="th-sm">{{ __('Description') }}</th>
+                                    <th class="th-sm">{{ __('Type') }}</th>
+                                    <th class="th-sm">{{ __('Action') }}</th>
                                   </tr>
                                 </thead>
                                 <tbody>
@@ -36,14 +36,14 @@
                                     <td>{{ $unit->description }}</td>
                                     <td>
                                         @if ($unit->is_system)
-                                            <span class="label label-default"><i class="fa fa-lock"></i> System</span>
+                                            <span class="label label-default"><i class="fa fa-lock"></i> {{ __('System') }}</span>
                                         @else
-                                            <span class="label label-success">Custom</span>
+                                            <span class="label label-success">{{ __('Custom') }}</span>
                                         @endif
                                     </td>
                                     <td class="w-10 line-height-35 table-dropdown">
                                         @if ($unit->is_system)
-                                            <span class="text-muted"><i class="fa fa-lock"></i> Locked</span>
+                                            <span class="text-muted"><i class="fa fa-lock"></i> {{ __('Locked') }}</span>
                                         @else
                                         <div class="dropdown">
                                             <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -51,8 +51,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#" wire:click.prevent="edit({{ $unit->id }})"><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" wire:click.prevent="confirmDelete({{ $unit->id }})"><i class="fa fa-trash color-danger"></i> Delete</a></li>
+                                                <li><a href="#" wire:click.prevent="edit({{ $unit->id }})"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" wire:click.prevent="confirmDelete({{ $unit->id }})"><i class="fa fa-trash color-danger"></i> {{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @endif
@@ -60,7 +60,7 @@
                                   </tr>
                                     @empty
                                   <tr>
-                                    <td colspan="5" class="text-center text-muted">No units of measure found.</td>
+                                    <td colspan="5" class="text-center text-muted">{{ __('No units of measure found.') }}</td>
                                   </tr>
                                     @endforelse
                                 </tbody>
@@ -82,24 +82,24 @@
                 <form wire:submit.prevent="{{ $action }}">
                 <div class="modal-body">
                     <div class="form-group">
-                        <label>Name<span class="required" style="color: red">*</span></label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="e.g. Crate" required />
+                        <label>{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('e.g. Crate') }}" required />
                         @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label>Abbreviation<span class="required" style="color: red">*</span></label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="abbreviation" placeholder="e.g. crt" required />
+                        <label>{{ __('Abbreviation') }}<span class="required" style="color: red">*</span></label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="abbreviation" placeholder="{{ __('e.g. crt') }}" required />
                         @error('abbreviation') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label>Description</label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="description" placeholder="Optional" />
+                        <label>{{ __('Description') }}</label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="description" placeholder="{{ __('Optional') }}" />
                         @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
                         <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa {{ $btnIcon }}"></i>{{ $btnLabel }}</button>
                     </div>
                 </div>
@@ -113,12 +113,12 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                   <center><strong>Are you sure you want to delete this Unit of Measure?</strong></center>
+                   <center><strong>{{ __('Are you sure you want to delete this Unit of Measure?') }}</strong></center>
                 </div>
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="button" wire:click="delete" wire:loading.attr="disabled" class="btn bg-black btn-wide btn-rounded"><i class="fa fa-trash"></i>Delete</button>
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="button" wire:click="delete" wire:loading.attr="disabled" class="btn bg-black btn-wide btn-rounded"><i class="fa fa-trash"></i>{{ __('Delete') }}</button>
                     </div>
                 </div>
             </div>

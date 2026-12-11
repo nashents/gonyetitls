@@ -83,7 +83,7 @@ class RetreadTyreController extends Controller
     public function destroy(RetreadTyre $retreadTyre)
     {
         $retreadTyre->delete();
-        Session::flash('success','Retread Tyre Successfully Deleted');
+        Session::flash('success',\App\Support\Localization::msg('Retread Tyre Successfully Deleted'));
         return redirect()->back();
     }
 }

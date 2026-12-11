@@ -180,7 +180,7 @@ class Edit extends Component
 
       $this->dispatchBrowserEvent('alert',[
           'type'=>'success',
-          'message'=>"Retread Updated Successfully!!"
+          'message'=>\App\Support\Localization::msg("Retread Updated Successfully!!")
       ]);
       return redirect()->route('retreads.index');
     }

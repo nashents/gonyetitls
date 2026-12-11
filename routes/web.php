@@ -25,6 +25,9 @@ Route::get('/logout', 'LoginController@logout')->name('logout');
 Route::get('/forgot-password','LoginController@forgotPassword')->name('forgot-password');
 Route::get('/{token}/reset-password/{id}', 'LoginController@resetPassword')->name('reset-password');
 
+// Interface language switcher (staff, guests on the login page, portal customers)
+Route::get('/language/{locale}', 'LanguageController@switch')->where('locale', '[a-z]{2,3}|default')->name('language.switch');
+
 // Delivery note e-sign link for parties without a login (temporary signed URL).
 Route::get('/delivery-notes/{trip}/sign', 'TripController@deliveryNoteSign')->middleware('signed')->name('trips.delivery_note.sign');
 
@@ -34,8 +37,20 @@ Route::get('/portal/logout', 'Portal\LoginController@logout')->name('customer.lo
 
 Route::group(['middleware' => 'auth:customer', 'prefix' => 'portal', 'as' => 'customer.'], function () {
     Route::get('/', 'Portal\PortalController@dashboard')->name('dashboard');
+    Route::get('/jobs', 'Portal\PortalController@jobs')->name('jobs');
     Route::get('/jobs/{job}', 'Portal\PortalController@jobShow')->name('jobs.show');
     Route::get('/trips', 'Portal\PortalController@trips')->name('trips');
+    Route::get('/trips/{trip}', 'Portal\PortalController@tripShow')->name('trips.show');
+
+    // Account: quotations, invoices, payments, statement (+ PDF downloads)
+    Route::get('/quotations', 'Portal\PortalController@quotations')->name('quotations');
+    Route::get('/quotations/{quotation}/pdf', 'Portal\PortalDocumentController@quotationPdf')->name('quotations.pdf');
+    Route::get('/invoices', 'Portal\PortalController@invoices')->name('invoices');
+    Route::get('/invoices/{invoice}/pdf', 'Portal\PortalDocumentController@invoicePdf')->name('invoices.pdf');
+    Route::get('/payments', 'Portal\PortalController@payments')->name('payments');
+    Route::get('/payments/{payment}/receipt', 'Portal\PortalDocumentController@receiptPdf')->name('payments.receipt');
+    Route::get('/statement', 'Portal\PortalController@statement')->name('statement');
+    Route::get('/statement/pdf', 'Portal\PortalDocumentController@statementPdf')->name('statement.pdf');
 });
 
 
@@ -90,6 +105,7 @@ Route::get('inventory_dispatches/approved','InventoryDispatchController@approved
 Route::get('inventory_dispatches/rejected','InventoryDispatchController@rejected')->name('inventory_dispatches.rejected');
 Route::get('inventory_dispatches/pending','InventoryDispatchController@pending')->name('inventory_dispatches.pending');
 
+Route::get('asset_transfers','AssetTransferController@index')->name('asset_transfers.index');
 Route::get('asset_transfers/approved','AssetTransferController@approved')->name('asset_transfers.approved');
 Route::get('asset_transfers/rejected','AssetTransferController@rejected')->name('asset_transfers.rejected');
 Route::get('asset_transfers/pending','AssetTransferController@pending')->name('asset_transfers.pending');

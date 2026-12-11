@@ -6,5 +6,5 @@
         <label for="assign_to_horse" class="radio-label">Assign driver &amp; trailers to this horse <i class="fa fa-info-circle text-muted"></i></label>
     </div>
 @elseif ($horseAssignmentState === 'assigned')
-    <div class="form-group"><small class="text-success"><i class="fa fa-check"></i> Driver and trailers are already assigned to this horse.</small></div>
+    <div class="form-group"><small class="text-success"><i class="fa fa-check"></i> {{ __('Driver and trailers are already assigned to this horse.') }}</small></div>
 @endif

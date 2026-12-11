@@ -83,7 +83,7 @@ class ExchangeRateController extends Controller
     public function destroy(ExchangeRate $exchangeRate)
     {
         $exchangeRate->delete();
-        Session::flash('success','Exchange Rate Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Exchange Rate Deleted Successfully!!'));
         return redirect()->back();
     }
 }

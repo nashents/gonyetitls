@@ -6,10 +6,10 @@
         <div class="col-md-10 col-md-offset-1">
 
             <ul class="nav nav-tabs nav-justified" role="tablist">
-                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Consignor Details</a></li>
-                <li role="presentation"><a href="#contacts" aria-controls="contacts" role="tab" data-toggle="tab">Contacts</a></li>
-                <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">Documents</a></li>
-                <li role="presentation"><a href="#trips" aria-controls="trips" role="tab" data-toggle="tab">Trips</a></li>
+                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">{{ __('Consignor Details') }}</a></li>
+                <li role="presentation"><a href="#contacts" aria-controls="contacts" role="tab" data-toggle="tab">{{ __('Contacts') }}</a></li>
+                <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">{{ __('Documents') }}</a></li>
+                <li role="presentation"><a href="#trips" aria-controls="trips" role="tab" data-toggle="tab">{{ __('Trips') }}</a></li>
 
             </ul>
             <div class="tab-content bg-white p-15">
@@ -18,7 +18,7 @@
 
                         <tbody class="text-center line-height-35 ">
                             <tr>
-                                <th class="w-10 text-center line-height-35">Name</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Name') }}</th>
                                 <td class="w-20 line-height-35">{{$consignor->name}}</td>
                             </tr>
                           
@@ -27,40 +27,40 @@
                                     <td class="w-20 line-height-35">{{$consignor->email}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Phonenumber</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Phonenumber') }}</th>
                                     <td class="w-20 line-height-35">{{$consignor->phonenumber}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Tel</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Tel') }}</th>
                                     <td class="w-20 line-height-35">{{$consignor->worknumber}}</td>
                                 </tr>
                             
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Country</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Country') }}</th>
                                     <td class="w-20 line-height-35">{{$consignor->country}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">City</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('City') }}</th>
                                     <td class="w-20 line-height-35">{{$consignor->city}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Suburb</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Suburb') }}</th>
                                     <td class="w-20 line-height-35">{{$consignor->suburb}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Address</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Address') }}</th>
                                     <td class="w-20 line-height-35">{{$consignor->street_address}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">TIN</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('TIN') }}</th>
                                     <td class="w-20 line-height-35">{{$consignor->tin_number}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">VAT#</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('VAT#') }}</th>
                                     <td class="w-20 line-height-35">{{$consignor->vat_number}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Status</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Status') }}</th>
                                     <td class="w-20 line-height-35"><span class="badge bg-{{$consignor->status == 1 ? "success" : "danger"}}">{{$consignor->status == 1 ? "Active" : "Inactive"}}</span></td>
                                 </tr>
                         
@@ -76,19 +76,19 @@
                 <div role="tabpanel" class="tab-pane" id="trips">
                     <table id="tripsTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead >
-                            <th class="th-sm">Trip#
+                            <th class="th-sm">{{ __('Trip#') }}
                             </th>
-                            <th class="th-sm">Horse
+                            <th class="th-sm">{{ __('Horse') }}
                             </th>
-                            <th class="th-sm">Driver
+                            <th class="th-sm">{{ __('Driver') }}
                             </th>
-                            <th class="th-sm">From
+                            <th class="th-sm">{{ __('From') }}
                             </th>
-                            <th class="th-sm">To
+                            <th class="th-sm">{{ __('To') }}
                             </th>
-                            <th class="th-sm">Trip Value
+                            <th class="th-sm">{{ __('Trip Value') }}
                             </th>
-                            <th class="th-sm">Status
+                            <th class="th-sm">{{ __('Status') }}
                             </th>
                           </tr>
                         </thead>
@@ -143,7 +143,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="btn-group pull-right mt-10" >
-                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                         </div>
                     </div>
                     </div>

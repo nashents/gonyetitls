@@ -14,7 +14,7 @@
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                             <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search deleted invoices...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search deleted invoices...') }}">
                                 </div>
                             </div>
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
@@ -22,27 +22,27 @@
 
                                   <tr>
 
-                                    <th class="th-sm">Invoice#
+                                    <th class="th-sm">{{ __('Invoice#') }}
                                     </th>
-                                    <th class="th-sm">Customer
+                                    <th class="th-sm">{{ __('Customer') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Payment Due
+                                    <th class="th-sm">{{ __('Payment Due') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>  
-                                    <th class="th-sm">Currency
+                                    <th class="th-sm">{{ __('Currency') }}
                                     </th>
-                                    <th class="th-sm">Total
+                                    <th class="th-sm">{{ __('Total') }}
                                     </th>
-                                    <th class="th-sm">Paid
+                                    <th class="th-sm">{{ __('Paid') }}
                                     </th>
-                                    <th class="th-sm">Amount Due
+                                    <th class="th-sm">{{ __('Amount Due') }}
                                     </th>
-                                    <th class="th-sm">Authorization
+                                    <th class="th-sm">{{ __('Authorization') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -90,7 +90,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#" wire:click="restore({{$invoice->id}})"><i class="fas fa-refresh color-success"></i> Restore</a></li>
+                                                <li><a href="#" wire:click="restore({{$invoice->id}})"><i class="fas fa-refresh color-success"></i> {{ __('Restore') }}</a></li>
                                             </ul>
                                         </div>
                                 </td>
@@ -99,7 +99,7 @@
                                   <tr>
                                     <td colspan="11">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Invoices Found ....
+                                            {{ __('No Invoices Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -134,13 +134,13 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                   <center> <strong>Are you sure you want to restore this Invoice?</strong> </center>
+                   <center> <strong>{{ __('Are you sure you want to restore this Invoice?') }}</strong> </center>
                 </div>
                 <form wire:submit.prevent="update()">
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i> Restore</button>
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i> {{ __('Restore') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

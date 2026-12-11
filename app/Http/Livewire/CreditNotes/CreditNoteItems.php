@@ -111,7 +111,7 @@ class CreditNoteItems extends Component
         $this->dispatchBrowserEvent('hide-addcredit_noteItemModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Credit Note Item(s) Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Credit Note Item(s) Added Successfully!!")
         ]);
 
    
@@ -165,7 +165,7 @@ class CreditNoteItems extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Credit Note Item Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Credit Note Item Updated Successfully!!")
             ]);
             return redirect(request()->header('Referer'));
     
@@ -197,7 +197,7 @@ class CreditNoteItems extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Credit Note Item Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Credit Note Item Deleted Successfully!!")
         ]);
     }
 

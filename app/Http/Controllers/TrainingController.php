@@ -83,7 +83,7 @@ class TrainingController extends Controller
     public function destroy(Training $training)
     {
         $training->delete();
-        Session::flash('success','Training Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Training Deleted Successfully'));
         return redirect()->back();
     }
 }

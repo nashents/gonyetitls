@@ -112,7 +112,7 @@ class Index extends Component
         ]);
 
         $this->dispatchBrowserEvent('hide-advanceModal');
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Salary advance submitted for approval.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Salary advance submitted for approval.')]);
     }
 
     // ── Approve / Reject ─────────────────────────────────────────────────
@@ -136,7 +136,7 @@ class Index extends Component
                 'authorized_at'          => now(),
                 'authorization_comments' => $this->authComments,
             ]);
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Advance approved.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Advance approved.')]);
         } else {
             $advance->update([
                 'authorization'          => 'rejected',
@@ -144,7 +144,7 @@ class Index extends Component
                 'authorized_at'          => now(),
                 'authorization_comments' => $this->authComments,
             ]);
-            $this->dispatchBrowserEvent('alert', ['type' => 'warning', 'message' => 'Advance rejected.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'warning', 'message' => \App\Support\Localization::msg('Advance rejected.')]);
         }
 
         $this->dispatchBrowserEvent('hide-advanceAuthModal');

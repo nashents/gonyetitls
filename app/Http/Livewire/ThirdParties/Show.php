@@ -150,7 +150,7 @@ class Show extends Component
         $this->dispatchBrowserEvent('hide-statusModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip Status Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trip Status Updated Successfully!!")
         ]);
         return redirect(route('trips.show', $this->trip_id));
 
@@ -163,7 +163,7 @@ class Show extends Component
         $this->dispatchBrowserEvent('hide-paymentStatusModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip Payment Status Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trip Payment Status Updated Successfully!!")
         ]);
         return redirect(route('trips.show', $this->trip_id));
       }

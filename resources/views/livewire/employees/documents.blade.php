@@ -1,20 +1,20 @@
 <div>
     {{-- <blockquote class="blockquote-reverse mt-20"> --}}
         <x-loading/>
-        <a href="" data-toggle="modal" data-target="#documentModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Document</a>
+        <a href="" data-toggle="modal" data-target="#documentModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Document') }}</a>
         <br>
         <br>
         <table id="documentsTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead >
-                <th class="th-sm">Title
+                <th class="th-sm">{{ __('Title') }}
                 </th>
-                <th class="th-sm">File
+                <th class="th-sm">{{ __('File') }}
                 </th>
-                <th class="th-sm">Expiry
+                <th class="th-sm">{{ __('Expiry') }}
                 </th>
-                <th class="th-sm">Status
+                <th class="th-sm">{{ __('Status') }}
                 </th>
-                <th class="th-sm">Actions
+                <th class="th-sm">{{ __('Actions') }}
                 </th>
               </tr>
             </thead>
@@ -33,8 +33,8 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="#" wire:click="edit({{$document->id}})"><i class="fa fa-edit color-success"></i> Edit</a></li>
-                            <li><a href="#" data-toggle="modal" data-target="#documentDeleteModal{{$document->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                            <li><a href="#" wire:click="edit({{$document->id}})"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                            <li><a href="#" data-toggle="modal" data-target="#documentDeleteModal{{$document->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                         </ul>
                     </div>
                     @include('documents.delete')
@@ -49,29 +49,29 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Add Document(s) <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Add Document(s)') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                     <div class="row">
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="title">Title</label>
-                            <input type="text" class="form-control"  wire:model.debounce.300ms="title.0" placeholder="Enter Document Title" >
+                            <label for="title">{{ __('Title') }}</label>
+                            <input type="text" class="form-control"  wire:model.debounce.300ms="title.0" placeholder="{{ __('Enter Document Title') }}" >
                             @error('title.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="file">Upload File</label>
-                            <input type="file" class="form-control"  wire:model.debounce.300ms="file.0" placeholder="Upload File" >
+                            <label for="file">{{ __('Upload File') }}</label>
+                            <input type="file" class="form-control"  wire:model.debounce.300ms="file.0" placeholder="{{ __('Upload File') }}" >
                             @error('file.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="expiry_date">Expiry Date</label>
-                            <input type="date" class="form-control"  wire:model.debounce.300ms="expiry_date.0" placeholder="Expiry Date" >
+                            <label for="expiry_date">{{ __('Expiry Date') }}</label>
+                            <input type="date" class="form-control"  wire:model.debounce.300ms="expiry_date.0" placeholder="{{ __('Expiry Date') }}" >
                             @error('expiry_date.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
@@ -80,23 +80,23 @@
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="title">Title</label>
-                                    <input type="text" class="form-control"  wire:model.debounce.300ms="title.{{$value}}" placeholder="Enter Document Title" >
+                                    <label for="title">{{ __('Title') }}</label>
+                                    <input type="text" class="form-control"  wire:model.debounce.300ms="title.{{$value}}" placeholder="{{ __('Enter Document Title') }}" >
                                     @error('title.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="file">Upload File</label>
-                                    <input type="file" class="form-control"  wire:model.debounce.300ms="file.{{$value}}" placeholder="Issue Date" >
+                                    <label for="file">{{ __('Upload File') }}</label>
+                                    <input type="file" class="form-control"  wire:model.debounce.300ms="file.{{$value}}" placeholder="{{ __('Issue Date') }}" >
                                     @error('file.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="number">Expiry Date</label>
-                                    <input type="date" class="form-control"  wire:model.debounce.300ms="expiry_date.{{$value}}" placeholder="Expiry Date" >
+                                    <label for="number">{{ __('Expiry Date') }}</label>
+                                    <input type="date" class="form-control"  wire:model.debounce.300ms="expiry_date.{{$value}}" placeholder="{{ __('Expiry Date') }}" >
                                     @error('expiry_date.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
@@ -110,15 +110,15 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> File</button>
+                                    <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> {{ __('File') }}</button>
                                 </div>
                             </div>
                         </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -130,30 +130,30 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Edit Employee Document(s) <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> {{ __('Edit Employee Document(s)') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="row">
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="title">Title</label>
-                            <input type="text" class="form-control"  wire:model.debounce.300ms="title" placeholder="Enter Document Title" >
+                            <label for="title">{{ __('Title') }}</label>
+                            <input type="text" class="form-control"  wire:model.debounce.300ms="title" placeholder="{{ __('Enter Document Title') }}" >
                             @error('title') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="file">Upload File</label>
-                            <small style="color: red">Selected File: <a href="{{asset('myfiles/documents/'.$filename)}}"><i class="fa fa-file"></i> {{$filename}}</a></small>
-                            <input type="file" class="form-control"  wire:model.debounce.300ms="file" placeholder="Upload File" >
+                            <label for="file">{{ __('Upload File') }}</label>
+                            <small style="color: red">{{ __('Selected File:') }} <a href="{{asset('myfiles/documents/'.$filename)}}"><i class="fa fa-file"></i> {{$filename}}</a></small>
+                            <input type="file" class="form-control"  wire:model.debounce.300ms="file" placeholder="{{ __('Upload File') }}" >
                             @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="expiry_date">Expiry Date</label>
-                            <input type="date" class="form-control"  wire:model.debounce.300ms="expiry_date" placeholder="Expiry Date" >
+                            <label for="expiry_date">{{ __('Expiry Date') }}</label>
+                            <input type="date" class="form-control"  wire:model.debounce.300ms="expiry_date" placeholder="{{ __('Expiry Date') }}" >
                             @error('expiry_date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
@@ -162,8 +162,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

@@ -83,7 +83,7 @@ class ExpenseCategoryController extends Controller
     public function destroy(ExpenseCategory $expenseCategory)
     {
         $expenseCategory->delete();
-        Session::flash('success','Expense Category Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Expense Category Deleted Successfully!!'));
         return redirect()->back();
     }
 }

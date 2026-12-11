@@ -10,7 +10,7 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                <a href="" data-toggle="modal" data-target="#accountModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Tax</a>
+                                <a href="" data-toggle="modal" data-target="#accountModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Tax') }}</a>
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
@@ -18,21 +18,21 @@
                             <table id="accountsTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Acc Group
+                                    <th class="th-sm">{{ __('Acc Group') }}
                                     </th>
-                                    <th class="th-sm">Acc Type
+                                    <th class="th-sm">{{ __('Acc Type') }}
                                     </th>
-                                    <th class="th-sm">Name
+                                    <th class="th-sm">{{ __('Name') }}
                                     </th>
-                                    <th class="th-sm">Abbreviation
+                                    <th class="th-sm">{{ __('Abbreviation') }}
                                     </th>
-                                    <th class="th-sm">Rate
+                                    <th class="th-sm">{{ __('Rate') }}
                                     </th>
-                                    <th class="th-sm">HS Code
+                                    <th class="th-sm">{{ __('HS Code') }}
                                     </th>
-                                    <th class="th-sm">Description
+                                    <th class="th-sm">{{ __('Description') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -62,7 +62,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#"  wire:click="edit({{$account->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                                <li><a href="#"  wire:click="edit({{$account->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
                                             </ul>
                                         </div>
                                 </td>
@@ -90,22 +90,22 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Tax <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Add Tax') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6">
                              <div class="form-group">
-                                <label for="name">Name<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="eg Value Added Tax 15%" required>
+                                <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('eg Value Added Tax 15%') }}" required>
                                 @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="account_number">Abbreviation<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="abbreviation" placeholder="eg VAT 15%" required>
+                                <label for="account_number">{{ __('Abbreviation') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="abbreviation" placeholder="{{ __('eg VAT 15%') }}" required>
                                 @error('abbreviation') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -113,21 +113,21 @@
                     <div class="row">
                         <div class="col-md-6">
                              <div class="form-group">
-                                <label for="name">Rate<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="rate" placeholder="eg 15" required>
+                                <label for="name">{{ __('Rate') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="rate" placeholder="{{ __('eg 15') }}" required>
                                 @error('rate') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="account_number">HS Code</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="hs_code" placeholder="Enter HS Code">
+                                <label for="account_number">{{ __('HS Code') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="hs_code" placeholder="{{ __('Enter HS Code') }}">
                                 @error('hs_code') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                     </div>               
                     <div class="form-group">
-                        <label for="name">Description</label>
+                        <label for="name">{{ __('Description') }}</label>
                         <textarea class="form-control" wire:model.debounce.300ms="description" cols="30" rows="4"></textarea>
                         @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
@@ -135,8 +135,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -148,7 +148,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Account <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Edit Account') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                
@@ -156,15 +156,15 @@
                     <div class="row">
                         <div class="col-md-6">
                              <div class="form-group">
-                                <label for="name">Name<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="eg Value Added Tax 15%" required>
+                                <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('eg Value Added Tax 15%') }}" required>
                                 @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="account_number">Abbreviation<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="abbreviation" placeholder="eg VAT 15%" required>
+                                <label for="account_number">{{ __('Abbreviation') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="abbreviation" placeholder="{{ __('eg VAT 15%') }}" required>
                                 @error('abbreviation') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -172,29 +172,29 @@
                     <div class="row">
                         <div class="col-md-6">
                              <div class="form-group">
-                                <label for="name">Rate<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="rate" placeholder="eg 15" required>
+                                <label for="name">{{ __('Rate') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="rate" placeholder="{{ __('eg 15') }}" required>
                                 @error('rate') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="account_number">HS Code</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="hs_code" placeholder="Enter HS Code">
+                                <label for="account_number">{{ __('HS Code') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="hs_code" placeholder="{{ __('Enter HS Code') }}">
                                 @error('hs_code') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                     </div>               
                     <div class="form-group">
-                        <label for="name">Description</label>
+                        <label for="name">{{ __('Description') }}</label>
                         <textarea class="form-control" wire:model.debounce.300ms="description" cols="30" rows="4"></textarea>
                         @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

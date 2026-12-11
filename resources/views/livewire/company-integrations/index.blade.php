@@ -11,7 +11,7 @@
                             </div>
                             <div class="panel-title">
                                 <a href="#" wire:click.prevent="create" class="btn btn-default">
-                                    <i class="fa fa-plus-square-o"></i> Integration
+                                    <i class="fa fa-plus-square-o"></i> {{ __('Integration') }}
                                 </a>
                             </div>
                         </div>
@@ -19,12 +19,12 @@
                             <table id="company_integrationsTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                     <tr>
-                                        <th class="th-sm">Provider</th>
-                                        <th class="th-sm">Type</th>
-                                        <th class="th-sm">Status</th>
-                                        <th class="th-sm">Last Tested</th>
-                                        <th class="th-sm">Last Sync</th>
-                                        <th class="th-sm">Actions</th>
+                                        <th class="th-sm">{{ __('Provider') }}</th>
+                                        <th class="th-sm">{{ __('Type') }}</th>
+                                        <th class="th-sm">{{ __('Status') }}</th>
+                                        <th class="th-sm">{{ __('Last Tested') }}</th>
+                                        <th class="th-sm">{{ __('Last Sync') }}</th>
+                                        <th class="th-sm">{{ __('Actions') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -52,29 +52,29 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="#" wire:click.prevent="testConnection({{ $integration->id }})"><i class="fa fa-plug color-info"></i> Test</a></li>
+                                                    <li><a href="#" wire:click.prevent="testConnection({{ $integration->id }})"><i class="fa fa-plug color-info"></i> {{ __('Test') }}</a></li>
                                                     @if (($integration->integration_provider->type ?? null) === 'fiscal')
-                                                        <li><a href="#" wire:click.prevent="fiscalDeviceStatus({{ $integration->id }})"><i class="fa fa-info-circle color-info"></i> Device Status</a></li>
+                                                        <li><a href="#" wire:click.prevent="fiscalDeviceStatus({{ $integration->id }})"><i class="fa fa-info-circle color-info"></i> {{ __('Device Status') }}</a></li>
                                                         @if (($integration->integration_provider->key ?? null) === 'fiscal_harmony')
-                                                            <li><a href="#" wire:click.prevent="fiscalReadiness({{ $integration->id }})"><i class="fa fa-check-square-o color-success"></i> Readiness Check</a></li>
+                                                            <li><a href="#" wire:click.prevent="fiscalReadiness({{ $integration->id }})"><i class="fa fa-check-square-o color-success"></i> {{ __('Readiness Check') }}</a></li>
                                                         @endif
                                                         @if (in_array($integration->id, $fiscal_day_integration_ids))
-                                                            <li><a href="#" wire:click.prevent="openFiscalDay({{ $integration->id }})"><i class="fa fa-sun-o color-success"></i> Open Fiscal Day</a></li>
+                                                            <li><a href="#" wire:click.prevent="openFiscalDay({{ $integration->id }})"><i class="fa fa-sun-o color-success"></i> {{ __('Open Fiscal Day') }}</a></li>
                                                             <li>
                                                                 <a href="#"
                                                                    wire:click.prevent="closeFiscalDay({{ $integration->id }})"
                                                                    onclick="return confirm('Close the current fiscal day? This produces the Z report for the day; a new day must be opened (or is opened automatically on the next fiscalisation) before further receipts.')">
-                                                                    <i class="fa fa-moon-o color-danger"></i> Close Fiscal Day
+                                                                    <i class="fa fa-moon-o color-danger"></i> {{ __('Close Fiscal Day') }}
                                                                 </a>
                                                             </li>
                                                         @endif
                                                     @endif
-                                                    <li><a href="#" wire:click.prevent="edit({{ $integration->id }})"><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                                    <li><a href="#" wire:click.prevent="edit({{ $integration->id }})"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
                                                     <li>
                                                         <a href="#"
                                                            wire:click.prevent="delete({{ $integration->id }})"
                                                            onclick="return confirm('Delete this integration?')">
-                                                            <i class="fa fa-trash color-danger"></i> Delete
+                                                            <i class="fa fa-trash color-danger"></i> {{ __('Delete') }}
                                                         </a>
                                                     </li>
                                                 </ul>
@@ -85,7 +85,7 @@
 
                                     @if ($company_integrations->isEmpty())
                                     <tr>
-                                        <td colspan="6" class="text-center">No integrations configured yet.</td>
+                                        <td colspan="6" class="text-center">{{ __('No integrations configured yet.') }}</td>
                                     </tr>
                                     @endif
                                 </tbody>
@@ -102,7 +102,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><i class="fa fa-plus"></i> Add Integration
+                    <h4 class="modal-title"><i class="fa fa-plus"></i> {{ __('Add Integration') }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     </h4>
                 </div>
@@ -111,9 +111,9 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Provider<span class="required" style="color:red">*</span></label>
+                                    <label>{{ __('Provider') }}<span class="required" style="color:red">*</span></label>
                                     <select class="form-control" wire:model="integration_provider_id" required>
-                                        <option value="">Select Provider</option>
+                                        <option value="">{{ __('Select Provider') }}</option>
                                         @foreach ($integration_providers as $provider)
                                             <option value="{{ $provider->id }}">{{ $provider->name }} ({{ ucfirst($provider->type) }})</option>
                                         @endforeach
@@ -123,12 +123,12 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Status<span class="required" style="color:red">*</span></label>
+                                    <label>{{ __('Status') }}<span class="required" style="color:red">*</span></label>
                                     <select class="form-control" wire:model="status" required>
-                                        <option value="inactive">Inactive</option>
-                                        <option value="active">Active</option>
-                                        <option value="suspended">Suspended</option>
-                                        <option value="error">Error</option>
+                                        <option value="inactive">{{ __('Inactive') }}</option>
+                                        <option value="active">{{ __('Active') }}</option>
+                                        <option value="suspended">{{ __('Suspended') }}</option>
+                                        <option value="error">{{ __('Error') }}</option>
                                     </select>
                                     @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
@@ -137,14 +137,14 @@
 
                         @if (count($required_credentials) || count($optional_credentials))
                             <hr>
-                            <h5><i class="fa fa-key"></i> Credentials</h5>
+                            <h5><i class="fa fa-key"></i> {{ __('Credentials') }}</h5>
                             <div class="row">
                                 @foreach (array_merge($required_credentials, $optional_credentials) as $field)
                                     @php $isRequired = in_array($field, $required_credentials, true); @endphp
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>{{ ucwords(str_replace('_', ' ', $field)) }}
-                                                @if ($isRequired)<span class="required" style="color:red">*</span>@else <small class="text-muted">(optional)</small>@endif
+                                                @if ($isRequired)<span class="required" style="color:red">*</span>@else <small class="text-muted">{{ __('(optional)') }}</small>@endif
                                             </label>
                                             <input type="{{ \Illuminate\Support\Str::contains($field, ['password', 'secret', 'api_key', 'token']) ? 'password' : 'text' }}"
                                                    class="form-control"
@@ -159,7 +159,7 @@
 
                         @if (count($config))
                             <hr>
-                            <h5><i class="fa fa-cogs"></i> Config</h5>
+                            <h5><i class="fa fa-cogs"></i> {{ __('Config') }}</h5>
                             <div class="row">
                                 @foreach ($config as $key => $val)
                                     <div class="col-md-6">
@@ -174,8 +174,8 @@
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i> Save</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i> {{ __('Save') }}</button>
                         </div>
                     </div>
                 </form>
@@ -188,7 +188,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><i class="fa fa-edit"></i> Edit Integration
+                    <h4 class="modal-title"><i class="fa fa-edit"></i> {{ __('Edit Integration') }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     </h4>
                 </div>
@@ -197,7 +197,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Provider</label>
+                                    <label>{{ __('Provider') }}</label>
                                     <select class="form-control" wire:model="integration_provider_id" disabled>
                                         @foreach ($integration_providers as $provider)
                                             <option value="{{ $provider->id }}">{{ $provider->name }} ({{ ucfirst($provider->type) }})</option>
@@ -207,12 +207,12 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Status<span class="required" style="color:red">*</span></label>
+                                    <label>{{ __('Status') }}<span class="required" style="color:red">*</span></label>
                                     <select class="form-control" wire:model="status" required>
-                                        <option value="inactive">Inactive</option>
-                                        <option value="active">Active</option>
-                                        <option value="suspended">Suspended</option>
-                                        <option value="error">Error</option>
+                                        <option value="inactive">{{ __('Inactive') }}</option>
+                                        <option value="active">{{ __('Active') }}</option>
+                                        <option value="suspended">{{ __('Suspended') }}</option>
+                                        <option value="error">{{ __('Error') }}</option>
                                     </select>
                                     @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
@@ -221,14 +221,14 @@
 
                         @if (count($required_credentials) || count($optional_credentials))
                             <hr>
-                            <h5><i class="fa fa-key"></i> Credentials</h5>
+                            <h5><i class="fa fa-key"></i> {{ __('Credentials') }}</h5>
                             <div class="row">
                                 @foreach (array_merge($required_credentials, $optional_credentials) as $field)
                                     @php $isRequired = in_array($field, $required_credentials, true); @endphp
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>{{ ucwords(str_replace('_', ' ', $field)) }}
-                                                @if ($isRequired)<span class="required" style="color:red">*</span>@else <small class="text-muted">(optional)</small>@endif
+                                                @if ($isRequired)<span class="required" style="color:red">*</span>@else <small class="text-muted">{{ __('(optional)') }}</small>@endif
                                             </label>
                                             <input type="{{ \Illuminate\Support\Str::contains($field, ['password', 'secret', 'api_key', 'token']) ? 'password' : 'text' }}"
                                                    class="form-control"
@@ -243,7 +243,7 @@
 
                         @if (count($config))
                             <hr>
-                            <h5><i class="fa fa-cogs"></i> Config</h5>
+                            <h5><i class="fa fa-cogs"></i> {{ __('Config') }}</h5>
                             <div class="row">
                                 @foreach ($config as $key => $val)
                                     <div class="col-md-6">
@@ -258,8 +258,8 @@
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i> Update</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i> {{ __('Update') }}</button>
                         </div>
                     </div>
                 </form>
@@ -277,7 +277,7 @@
                 </div>
                 <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
                     <div wire:loading wire:target="fiscalReadiness" class="text-center p-3">
-                        <span class="spinner-border spinner-border-sm"></span> Checking Fiscal Harmony…
+                        <span class="spinner-border spinner-border-sm"></span> {{ __('Checking Fiscal Harmony…') }}
                     </div>
 
                     @if ($readiness)
@@ -294,7 +294,7 @@
                             @if ($readiness['fatal'] ?? null)
                                 <div class="alert alert-danger">{{ $readiness['fatal'] }}</div>
                             @elseif ($readiness['ready'])
-                                <div class="alert alert-success mb-3"><i class="fa fa-check-circle"></i> Ready to fiscalise.</div>
+                                <div class="alert alert-success mb-3"><i class="fa fa-check-circle"></i> {{ __('Ready to fiscalise.') }}</div>
                             @else
                                 <div class="alert alert-warning mb-3"><i class="fa fa-exclamation-triangle"></i> {{ $readiness['problems'] }} issue(s) to resolve before fiscalising.</div>
                             @endif
@@ -313,11 +313,11 @@
                             @endif
 
                             @if (! empty($readiness['taxes']))
-                                <h5 class="mt-3"><i class="fa fa-percent"></i> Tax mappings</h5>
-                                <p class="text-muted mb-1"><small>Every invoice line needs a mapped tax and an HS code.</small></p>
+                                <h5 class="mt-3"><i class="fa fa-percent"></i> {{ __('Tax mappings') }}</h5>
+                                <p class="text-muted mb-1"><small>{{ __('Every invoice line needs a mapped tax and an HS code.') }}</small></p>
                                 <table class="table table-sm table-bordered">
                                     <thead>
-                                        <tr><th>Tax code</th><th class="text-right">Rate</th><th>HS code</th><th>Fiscal Harmony mapping</th></tr>
+                                        <tr><th>{{ __('Tax code') }}</th><th class="text-right">{{ __('Rate') }}</th><th>{{ __('HS code') }}</th><th>{{ __('Fiscal Harmony mapping') }}</th></tr>
                                     </thead>
                                     <tbody>
                                         @foreach ($readiness['taxes'] as $tax)
@@ -328,7 +328,7 @@
                                                     @if ($tax['hs_code'])
                                                         {{ $tax['hs_code'] }}
                                                     @else
-                                                        <span class="text-danger">Missing</span>
+                                                        <span class="text-danger">{{ __('Missing') }}</span>
                                                     @endif
                                                 </td>
                                                 <td><span class="badge bg-{{ $badge[$tax['status']] }}">{{ $tax['mapping'] }}</span></td>
@@ -340,9 +340,9 @@
 
                             @if (! empty($readiness['device_taxes']))
                                 <details class="mb-3">
-                                    <summary class="text-muted">Taxes configured on the fiscal device (ZIMRA)</summary>
+                                    <summary class="text-muted">{{ __('Taxes configured on the fiscal device (ZIMRA)') }}</summary>
                                     <table class="table table-sm table-bordered mt-2">
-                                        <thead><tr><th>Tax ID</th><th>Name</th><th class="text-right">Rate</th></tr></thead>
+                                        <thead><tr><th>{{ __('Tax ID') }}</th><th>{{ __('Name') }}</th><th class="text-right">{{ __('Rate') }}</th></tr></thead>
                                         <tbody>
                                             @foreach ($readiness['device_taxes'] as $deviceTax)
                                                 <tr wire:key="readiness-devtax-{{ $loop->index }}">
@@ -357,9 +357,9 @@
                             @endif
 
                             @if (! empty($readiness['currencies']))
-                                <h5><i class="fa fa-money"></i> Currencies</h5>
+                                <h5><i class="fa fa-money"></i> {{ __('Currencies') }}</h5>
                                 <table class="table table-sm table-bordered">
-                                    <thead><tr><th>Local</th><th>Sent as</th><th>Status</th></tr></thead>
+                                    <thead><tr><th>{{ __('Local') }}</th><th>{{ __('Sent as') }}</th><th>{{ __('Status') }}</th></tr></thead>
                                     <tbody>
                                         @foreach ($readiness['currencies'] as $currency)
                                             <tr wire:key="readiness-cur-{{ $loop->index }}">
@@ -373,9 +373,9 @@
                             @endif
 
                             @if (! empty($readiness['webhook_url']))
-                                <p class="mb-0"><strong>Webhook URL for the API key:</strong> <code>{{ $readiness['webhook_url'] }}</code>
+                                <p class="mb-0"><strong>{{ __('Webhook URL for the API key:') }}</strong> <code>{{ $readiness['webhook_url'] }}</code>
                                     @unless (str_starts_with($readiness['webhook_url'], 'https://'))
-                                        <br><small class="text-warning">Fiscal Harmony only accepts HTTPS - set this from a server with SSL.</small>
+                                        <br><small class="text-warning">{{ __('Fiscal Harmony only accepts HTTPS - set this from a server with SSL.') }}</small>
                                     @endunless
                                 </p>
                             @endif
@@ -384,17 +384,17 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Close') }}</button>
                         @if ($readiness_integration_id)
                             <button type="button" class="btn btn-default border-primary btn-wide btn-rounded"
                                     wire:click="fiscalReadiness({{ $readiness_integration_id }})" wire:loading.attr="disabled" wire:target="fiscalReadiness">
-                                <i class="fa fa-refresh"></i> Re-run
+                                <i class="fa fa-refresh"></i> {{ __('Re-run') }}
                             </button>
                             @if (! empty($readiness['unmapped']))
                                 <button type="button" class="btn bg-success btn-wide btn-rounded"
                                         wire:click="fiscalReadiness({{ $readiness_integration_id }}, true)" wire:loading.attr="disabled" wire:target="fiscalReadiness"
                                         onclick="confirm('Create the missing tax mappings on Fiscal Harmony, matching each tax by rate to the fiscal device taxes?') || event.stopImmediatePropagation()">
-                                    <i class="fa fa-link"></i> Map Missing Taxes
+                                    <i class="fa fa-link"></i> {{ __('Map Missing Taxes') }}
                                 </button>
                             @endif
                         @endif

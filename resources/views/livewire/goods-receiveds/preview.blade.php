@@ -33,27 +33,27 @@
           <div class="brand__name" data-field="company.name">{{$company->name}}</div>
           <div class="brand__meta">
             <span data-field="company.address">{{$company->street_address}} {{$company->suburb}} {{$company->city}} {{$company->country}}</span><br />
-            Tel: <span data-field="company.phone">{{$company->phonenumber}}</span>
-            · Email: <span data-field="company.email">{{$company->email}}</span>
+            {{ __('Tel:') }} <span data-field="company.phone">{{$company->phonenumber}}</span>
+            {{ __('· Email:') }} <span data-field="company.email">{{$company->email}}</span>
           </div>
         </div>
       </div>
 
       <aside class="meta">
-        <h1>Goods Received Note</h1>
+        <h1>{{ __('Goods Received Note') }}</h1>
         <dl class="meta-grid">
-          <dt>GRN #</dt>
+          <dt>{{ __('GRN #') }}</dt>
           <dd class="mono" data-field="grn.number">{{$grn->goods_received_number}}</dd>
 
-          <dt>Delivery Note #</dt>
+          <dt>{{ __('Delivery Note #') }}</dt>
           <dd class="mono" data-field="grn.delivery_number">{{$grn->delivery_number ?? '-'}}</dd>
 
-          <dt>Date Received</dt>
+          <dt>{{ __('Date Received') }}</dt>
           <dd data-field="grn.date">
             {{\Carbon\Carbon::parse($grn->date)->format('d M Y')}}
           </dd>
 
-          <dt>Condition</dt>
+          <dt>{{ __('Condition') }}</dt>
           <dd>
             @php
               $condClass = match(strtolower($grn->condition ?? '')) {
@@ -77,39 +77,39 @@
     <section class="grid-2">
 
       <div class="card">
-        <h3>Vendor / Supplier</h3>
+        <h3>{{ __('Vendor / Supplier') }}</h3>
         <div class="kv">
-          <div class="k">Vendor</div>
+          <div class="k">{{ __('Vendor') }}</div>
           <div class="v" data-field="grn.vendor">{{$grn->vendor ? $grn->vendor->name : '-'}}</div>
 
-          <div class="k">Driver Name</div>
+          <div class="k">{{ __('Driver Name') }}</div>
           <div class="v" data-field="grn.driver_name">{{$grn->driver_name ?? '-'}}</div>
 
-          <div class="k">Delivery Note #</div>
+          <div class="k">{{ __('Delivery Note #') }}</div>
           <div class="v" data-field="grn.delivery_number">{{$grn->delivery_number ?? '-'}}</div>
 
-          <div class="k">Delivery Date</div>
+          <div class="k">{{ __('Delivery Date') }}</div>
           <div class="v" data-field="grn.delivery_date">{{\Carbon\Carbon::parse($grn->delivery_date)->format('d M Y')}}</div>
         </div>
       </div>
 
       <div class="card">
-        <h3>Receiving Details</h3>
+        <h3>{{ __('Receiving Details') }}</h3>
         <div class="kv">
-          <div class="k">Received By</div>
+          <div class="k">{{ __('Received By') }}</div>
           <div class="v" data-field="grn.employee">
             {{$grn->employee ? $grn->employee->name : '-'}} {{$grn->employee ? $grn->employee->surname : ''}}
           </div>
 
-          <div class="k">Date Received</div>
+          <div class="k">{{ __('Date Received') }}</div>
           <div class="v" data-field="grn.date">
             {{\Carbon\Carbon::parse($grn->date)->format('d M Y')}}
           </div>
 
-          <div class="k">Total Items</div>
+          <div class="k">{{ __('Total Items') }}</div>
           <div class="v" data-field="grn.total_items">{{$grn->total_items}}</div>
 
-          <div class="k">Total Value</div>
+          <div class="k">{{ __('Total Value') }}</div>
           <div class="v" data-field="grn.total">{{number_format($grn->total, 2)}}</div>
         </div>
       </div>
@@ -118,17 +118,17 @@
 
     <!-- ===== Received Items ===== -->
     <section class="card" style="margin-top:12px;">
-      <h3>Received Items</h3>
+      <h3>{{ __('Received Items') }}</h3>
       <table class="tbl" role="table" aria-label="Received Items">
         <thead>
           <tr>
             <th class="center" style="width:4%">#</th>
-            <th style="width:130px">Item</th>
-            <th style="width:80px">ID#</th>
-            <th style="width:80px" class="center">Type</th>
-            <th style="width:80px" class="right">Qty</th>
-            <th style="width:80px" class="right">Unit Cost</th>
-            <th style="width:80px" class="right">Amount</th>
+            <th style="width:130px">{{ __('Item') }}</th>
+            <th style="width:80px">{{ __('ID#') }}</th>
+            <th style="width:80px" class="center">{{ __('Type') }}</th>
+            <th style="width:80px" class="right">{{ __('Qty') }}</th>
+            <th style="width:80px" class="right">{{ __('Unit Cost') }}</th>
+            <th style="width:80px" class="right">{{ __('Amount') }}</th>
           </tr>
         </thead>
         <tbody data-collection="grn-items">
@@ -149,7 +149,7 @@
                 {{$inventory->serial_number ? 'SN#: '.$inventory->serial_number : ''}}
                 {{$inventory->product?->identification_number   ? 'PN#: '.$inventory->product?->identification_number   : ''}}
               </td>
-              <td class="center"><span class="tag">Inventory</span></td>
+              <td class="center"><span class="tag">{{ __('Inventory') }}</span></td>
               <td class="right">{{$inventory->qty ?? 1}} {{$inventory->units_of_measure?->name}}</td>
               <td class="right">{{number_format($inventory->amount ?? 0, 2)}}</td>
               <td class="right">{{number_format($inventory->subtotal_incl ?? 0, 2)}}</td>
@@ -164,9 +164,9 @@
                 {{optional(optional($tyre->product)->brand)->name}} {{optional($tyre->product)->name}}
               </td>
               <td class="mono" data-field="item.serial">
-                SN#: {{$tyre->serial_number}} · {{$tyre->width}}/{{$tyre->aspect_ratio}} R{{$tyre->diameter}}
+                {{ __('SN#:') }} {{$tyre->serial_number}} · {{$tyre->width}}/{{$tyre->aspect_ratio}} R{{$tyre->diameter}}
               </td>
-              <td class="center"><span class="tag">Tyre</span></td>
+              <td class="center"><span class="tag">{{ __('Tyre') }}</span></td>
               <td class="right">1</td>
               <td class="right">{{number_format($tyre->amount ?? 0, 2)}}</td>
               <td class="right">{{number_format($tyre->subtotal_incl ?? 0, 2)}}</td>
@@ -187,7 +187,7 @@
                 {{$asset->serial_number ? 'SN#: '.$asset->serial_number : ''}}
                 {{$asset->product->identification_number   ? 'PN#: '.$asset->product?->identification_number   : ''}}
               </td>
-              <td class="center"><span class="tag">Asset</span></td>
+              <td class="center"><span class="tag">{{ __('Asset') }}</span></td>
               <td class="right">{{$asset->qty ?? 1}} {{$asset->units_of_measure?->name}}</td>
               <td class="right">{{number_format($asset->amount ?? 0, 2)}}</td>
               <td class="right">{{number_format($asset->subtotal_incl ?? 0, 2)}}</td>
@@ -195,15 +195,15 @@
           @endforeach
 
           @if($i === 1)
-            <tr><td colspan="7" class="center muted">No items on this GRN.</td></tr>
+            <tr><td colspan="7" class="center muted">{{ __('No items on this GRN.') }}</td></tr>
           @endif
 
         </tbody>
         <tfoot>
           <tr>
-            <td colspan="4" class="right">Total Items</td>
+            <td colspan="4" class="right">{{ __('Total Items') }}</td>
             <td class="right" data-field="grn.total_items">{{$grn->total_items}}</td>
-            <td class="right"><strong>Total</strong></td>
+            <td class="right"><strong>{{ __('Total') }}</strong></td>
             <td class="right" data-field="grn.total"><strong>{{number_format($grn->total, 2)}}</strong></td>
           </tr>
         </tfoot>
@@ -213,9 +213,9 @@
     <!-- ===== Condition & Comments ===== -->
     <section class="grid-2" style="margin-top:12px;">
       <div class="card">
-        <h3>Condition</h3>
+        <h3>{{ __('Condition') }}</h3>
         <div class="kv">
-          <div class="k">Overall Condition</div>
+          <div class="k">{{ __('Overall Condition') }}</div>
           <div class="v">
             @if ($grn->condition)
                 <span class="tag {{$condClass}}">{{ucfirst($grn->condition ?? '')}}</span>
@@ -225,22 +225,22 @@
       </div>
 
       <div class="card">
-        <h3>Comments / Remarks</h3>
+        <h3>{{ __('Comments / Remarks') }}</h3>
         <div class="notes" data-field="grn.comments">{{$grn->comments ?? ''}}</div>
       </div>
     </section>
 
     <!-- ===== Sign-off ===== -->
     <section class="signatures">
-      <div class="sig"><div class="label">Received By (Name & Sign)</div><div class="line"></div></div>
-      <div class="sig"><div class="label">Store / Warehouse (Name & Sign)</div><div class="line"></div></div>
-      <div class="sig"><div class="label">Supplier / Driver (Name & Sign)</div><div class="line"></div></div>
-      <div class="sig label-only"><div class="label">Management (Stamp)</div></div>
+      <div class="sig"><div class="label">{{ __('Received By (Name & Sign)') }}</div><div class="line"></div></div>
+      <div class="sig"><div class="label">{{ __('Store / Warehouse (Name & Sign)') }}</div><div class="line"></div></div>
+      <div class="sig"><div class="label">{{ __('Supplier / Driver (Name & Sign)') }}</div><div class="line"></div></div>
+      <div class="sig label-only"><div class="label">{{ __('Management (Stamp)') }}</div></div>
     </section>
 
     <!-- ===== Footer ===== -->
     <footer class="footer" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:12px; color:var(--muted);">
-      <div>Generated: <span id="printTimestamp" data-field="generated.at"></span></div>
+      <div>{{ __('Generated:') }} <span id="printTimestamp" data-field="generated.at"></span></div>
     </footer>
 
   </section>

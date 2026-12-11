@@ -56,8 +56,8 @@
                         </select>
                         <button
                             wire:click="massActionOptionHandler"
-                            class="flex items-center px-4 py-2 text-xs font-medium tracking-wider text-green-500 uppercase bg-white border border-green-400 rounded-md leading-4 hover:bg-green-200 focus:outline-none" type="submit" title="Submit"
-                        >Go</button>
+                            class="flex items-center px-4 py-2 text-xs font-medium tracking-wider text-green-500 uppercase bg-white border border-green-400 rounded-md leading-4 hover:bg-green-200 focus:outline-none" type="submit" title="{{ __('Submit') }}"
+                        >{{ __('Go') }}</button>
                     </div>
                 @endif
 

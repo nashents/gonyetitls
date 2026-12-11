@@ -107,7 +107,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Offloading Point Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Offloading Point Created Successfully!!")
         ]);
 
         }
@@ -115,7 +115,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-offloadingPointModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating offloading points!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating offloading points!!")
         ]);
     }
     }
@@ -178,7 +178,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Offloading Point Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Offloading Point Updated Successfully!!")
             ]);
 
             }
@@ -186,7 +186,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-offloadingPointEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while updating offloading points!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while updating offloading points!!")
             ]);
         }
         }

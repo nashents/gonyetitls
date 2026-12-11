@@ -62,7 +62,7 @@ class ServiceTypes extends Component
         }
 
         $this->resetForm();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Service type saved.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Service type saved.')]);
     }
 
     public function toggleActive($id)
@@ -82,7 +82,7 @@ class ServiceTypes extends Component
 
         if ($jobs || $cards) {
             $used = collect([$jobs ? "{$jobs} freight job(s)" : null, $cards ? "{$cards} rate card(s)" : null])->filter()->implode(' and ');
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => "{$serviceType->name} is used on {$used}. Set it Inactive instead."]);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg(':p1 is used on :p2. Set it Inactive instead.', ['p1' => $serviceType->name, 'p2' => $used])]);
             return;
         }
 
@@ -92,7 +92,7 @@ class ServiceTypes extends Component
             $this->resetForm();
         }
 
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Service type removed.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Service type removed.')]);
     }
 
     public function resetForm()

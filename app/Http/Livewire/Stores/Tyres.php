@@ -69,7 +69,7 @@ class Tyres extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Tyre Transfered Successfully!!"
+            'message'=>\App\Support\Localization::msg("Tyre Transfered Successfully!!")
         ]);
         return redirect()->route('transfers.index');
     }

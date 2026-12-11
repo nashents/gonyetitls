@@ -83,7 +83,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Meeting Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Meeting Created Successfully!!")
         ]);
     }
 
@@ -119,7 +119,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Meeting Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Meeting Updated Successfully!!")
         ]);
     }
 
@@ -136,7 +136,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_meetingDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Meeting Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Meeting Deleted Successfully!!")
         ]);
     }
 

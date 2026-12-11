@@ -83,7 +83,7 @@ class GradeController extends Controller
     public function destroy(Grade $grade)
     {
         $grade->delete();
-        Session::flash('success','Grade Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Grade Deleted Successfully'));
         return redirect()->back();
     }
 }

@@ -163,7 +163,7 @@ class Expenses extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Bill Expense Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Bill Expense Added Successfully!!")
         ]);
       
     }
@@ -195,7 +195,7 @@ class Expenses extends Component
         $bill_expense->delete();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Bill Expense Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Bill Expense Deleted Successfully!!")
         ]);
     }
 
@@ -237,7 +237,7 @@ class Expenses extends Component
               $this->dispatchBrowserEvent('hide-bill_expenseEditModal');
               $this->dispatchBrowserEvent('alert',[
                   'type'=>'success',
-                  'message'=>"Expense(s) Updated Successfully!!"
+                  'message'=>\App\Support\Localization::msg("Expense(s) Updated Successfully!!")
               ]);
       
 

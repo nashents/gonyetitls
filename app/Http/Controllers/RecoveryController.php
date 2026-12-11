@@ -107,7 +107,7 @@ class RecoveryController extends Controller
             }
         }       
         $recovery->delete();
-        Session::flash('success','Recovery Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Recovery Deleted Successfully!!'));
         return redirect()->back();
     }
 }

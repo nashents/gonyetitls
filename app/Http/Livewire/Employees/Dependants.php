@@ -64,7 +64,7 @@ class Dependants extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Dependant Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Dependant Added Successfully!!")
         ]);
     }
 
@@ -97,7 +97,7 @@ class Dependants extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Dependant Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Dependant Updated Successfully!!")
         ]);
     }
 

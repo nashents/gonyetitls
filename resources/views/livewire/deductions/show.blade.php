@@ -6,7 +6,7 @@
         <div class="col-md-10 col-md-offset-1" >
 
             <ul class="nav nav-tabs nav-justified" role="tablist">
-                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Deduction Details</a></li>
+                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">{{ __('Deduction Details') }}</a></li>
 
             </ul>
             <div class="tab-content bg-white p-15">
@@ -16,23 +16,23 @@
                         <tbody class="text-center line-height-35 ">
 
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">CreatedBy</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('CreatedBy') }}</th>
                                     <td class="w-20 line-height-35">{{$deduction->user ? $deduction->user->name : ""}} {{$deduction->user ? $deduction->user->surname : ""}} </td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Type</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Type') }}</th>
                                     <td class="w-20 line-height-35">{{$deduction->type}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Name</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Name') }}</th>
                                     <td class="w-20 line-height-35">{{$deduction->name}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Description</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Description') }}</th>
                                     <td class="w-20 line-height-35">{{$deduction->description}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Status</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Status') }}</th>
                                     <td class="w-20 line-height-35"><span class="badge bg-{{$deduction->status == 1 ? "success" : "danger"}}">{{$deduction->status == 1 ? "Active" : "Inactive"}}</span></td>
                                 </tr>
                              
@@ -43,7 +43,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="btn-group pull-right mt-10" >
-                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                         </div>
                     </div>
                     </div>

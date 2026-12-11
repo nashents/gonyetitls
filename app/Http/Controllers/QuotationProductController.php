@@ -82,7 +82,7 @@ class QuotationProductController extends Controller
     public function destroy(QuotationProduct $quotationProduct)
     {
         $quotationProduct->delete();
-        Session::flash('success','Quotation Item Deleted Successfull!!');
+        Session::flash('success',\App\Support\Localization::msg('Quotation Item Deleted Successfull!!'));
         return redirect()->back();
     }
 }

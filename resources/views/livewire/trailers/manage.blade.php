@@ -15,7 +15,7 @@
                                     @include('includes.messages')
                                 </div>
                                 <div class="panel-title" >
-                                    <a href="" data-toggle="modal" data-target="#trailersImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>Import</a>
+                                    <a href="" data-toggle="modal" data-target="#trailersImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>{{ __('Import') }}</a>
                                     <a href="#" wire:click="exportTrailersExcel()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                     <a href="#" wire:click="exportTrailersCSV()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                     <a href="#" wire:click="exportTrailersPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
@@ -27,25 +27,25 @@
                                 <table id="trailersTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
                                         <tr>
-                                            <th class="th-sm">Trailer#
+                                            <th class="th-sm">{{ __('Trailer#') }}
                                             </th>
-                                            <th class="th-sm">Fleet#
+                                            <th class="th-sm">{{ __('Fleet#') }}
                                             </th>
-                                            <th class="th-sm">Transporter
+                                            <th class="th-sm">{{ __('Transporter') }}
                                             </th>
-                                            <th class="th-sm">Make
+                                            <th class="th-sm">{{ __('Make') }}
                                             </th>
-                                            <th class="th-sm">Model
+                                            <th class="th-sm">{{ __('Model') }}
                                             </th>
-                                            <th class="th-sm">TRN
+                                            <th class="th-sm">{{ __('TRN') }}
                                             </th>
-                                            <th class="th-sm">Year
+                                            <th class="th-sm">{{ __('Year') }}
                                             </th>
-                                            <th class="th-sm">Availability
+                                            <th class="th-sm">{{ __('Availability') }}
                                             </th>
-                                            <th class="th-sm">Service
+                                            <th class="th-sm">{{ __('Service') }}
                                             </th>
-                                            <th class="th-sm">Actions
+                                            <th class="th-sm">{{ __('Actions') }}
                                             </th>
                                           </tr>
                                     </thead>
@@ -60,7 +60,7 @@
                                             <td>{{$trailer->model}}</td>
                                             <td>{{$trailer->registration_number}}</td>
                                             <td>{{$trailer->year}}</td>
-                                            <td><span class="badge bg-{{$trailer->status == 1 ? "success" : "danger"}}">{{$trailer->status == 1 ? "Available" : "Unavailable"}}</span>@if($trailer->deactivated_at) <span class="badge bg-secondary">Deactivated</span>@endif</td>
+                                            <td><span class="badge bg-{{$trailer->status == 1 ? "success" : "danger"}}">{{$trailer->status == 1 ? "Available" : "Unavailable"}}</span>@if($trailer->deactivated_at) <span class="badge bg-secondary">{{ __('Deactivated') }}</span>@endif</td>
                                             <td><span class="badge bg-{{$trailer->service == 0 ? "success" : "danger"}}">{{$trailer->service == 0 ? "Fit for use" : "In Service"}}</span></td>
                                             <td class="w-10 line-height-35 table-dropdown">
                                                 <div class="dropdown">
@@ -69,13 +69,13 @@
                                                         <span class="caret"></span>
                                                     </button>
                                                     <ul class="dropdown-menu">
-                                                        <li><a href="{{route('trailers.show', $trailer->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
-                                                        <li><a href="{{ route('trailers.edit',$trailer->id) }}" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                        <li><a href="#" data-toggle="modal" data-target="#trailerDeleteModal{{$trailer->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                        <li><a href="{{route('trailers.show', $trailer->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                        <li><a href="{{ route('trailers.edit',$trailer->id) }}" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                        <li><a href="#" data-toggle="modal" data-target="#trailerDeleteModal{{$trailer->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                         @if (is_null($trailer->deactivated_at))
-                                                        <li><a href="{{route('trailers.deactivate',$trailer->id)}}"  ><i class="fa fa-toggle-off color-danger"></i>Deactivate</a></li>
+                                                        <li><a href="{{route('trailers.deactivate',$trailer->id)}}"  ><i class="fa fa-toggle-off color-danger"></i>{{ __('Deactivate') }}</a></li>
                                                         @else
-                                                        <li><a href="{{route('trailers.activate',$trailer->id)}}" ><i class="fa fa-toggle-on color-success"></i>Activate</a></li>
+                                                        <li><a href="{{route('trailers.activate',$trailer->id)}}" ><i class="fa fa-toggle-on color-success"></i>{{ __('Activate') }}</a></li>
                                                         @endif
 
                                                     </ul>
@@ -108,22 +108,22 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>Import Trailers <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>{{ __('Import Trailers') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form action="{{route('trailers.import')}}" method="POST" enctype="multipart/form-data">
                         {{ csrf_field() }}
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="name">Upload Trailer(s) Excel File</label>
+                            <label for="name">{{ __('Upload Trailer(s) Excel File') }}</label>
                             @include('includes.import-template-link', ['template' => 'Trailers Import File.xlsx'])
-                            <input type="file" class="form-control" name="file" placeholder="Upload Trailer File" >
+                            <input type="file" class="form-control" name="file" placeholder="{{ __('Upload Trailer File') }}" >
                             @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; " class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Upload</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; " class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Upload') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>
@@ -136,14 +136,14 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-trailer"></i> Edit Trailer <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-trailer"></i> {{ __('Edit Trailer') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="update()" >
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="exampleInputEmail13">Transporters<span class="required" style="color: red">*</span></label>
+                            <label for="exampleInputEmail13">{{ __('Transporters') }}<span class="required" style="color: red">*</span></label>
                        <select wire:model.debounce.300ms="transporter_id" class="form-control" required>
-                           <option value="">Select Transporter</option>
+                           <option value="">{{ __('Select Transporter') }}</option>
                            @foreach ($transporters as $transporter)
                                <option value="{{$transporter->id}}">{{$transporter->name}}</option>
                            @endforeach
@@ -151,9 +151,9 @@
                             @error('transporter_id') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
                         <div class="form-group">
-                            <label for="trailer_type">Trailer Types<span class="required" style="color: red">*</span></label>
+                            <label for="trailer_type">{{ __('Trailer Types') }}<span class="required" style="color: red">*</span></label>
                            <select wire:model.debounce.300ms="trailer_type_id" class="form-control" required >
-                               <option value="">Select Trailer Type</option>
+                               <option value="">{{ __('Select Trailer Type') }}</option>
                               @foreach ($trailer_types as $trailer_type)
                                 <option value="{{$trailer_type->id}}">{{$trailer_type->name}}</option>
                               @endforeach
@@ -161,68 +161,68 @@
                             @error('trailer_type_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="number">Fleet Number</label>
-                            <input type="text" class="form-control" wire:model.debounce.300ms="fleet_number" placeholder="Enter Fleet Number" />
+                            <label for="number">{{ __('Fleet Number') }}</label>
+                            <input type="text" class="form-control" wire:model.debounce.300ms="fleet_number" placeholder="{{ __('Enter Fleet Number') }}" />
                             @error('fleet_number') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
                         <div class="form-group">
-                            <label for="make">Make<span class="required" style="color: red">*</span></label>
-                            <input type="text" class="form-control" wire:model.debounce.300ms="make" placeholder="Enter Make Name" required/>
+                            <label for="make">{{ __('Make') }}<span class="required" style="color: red">*</span></label>
+                            <input type="text" class="form-control" wire:model.debounce.300ms="make" placeholder="{{ __('Enter Make Name') }}" required/>
                             @error('make') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="model">Model<span class="required" style="color: red">*</span></label>
-                            <input type="text" class="form-control" wire:model.debounce.300ms="model" placeholder="Enter Model Name" required />
+                            <label for="model">{{ __('Model') }}<span class="required" style="color: red">*</span></label>
+                            <input type="text" class="form-control" wire:model.debounce.300ms="model" placeholder="{{ __('Enter Model Name') }}" required />
                             @error('model') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="number">Registration Number<span class="required" style="color: red">*</span></label>
-                            <input type="text" class="form-control" wire:model.debounce.300ms="registration_number" placeholder="Enter Trailer Registration Number" required/>
+                            <label for="number">{{ __('Registration Number') }}<span class="required" style="color: red">*</span></label>
+                            <input type="text" class="form-control" wire:model.debounce.300ms="registration_number" placeholder="{{ __('Enter Trailer Registration Number') }}" required/>
                             @error('registration_number') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
                         <div class="form-group">
-                            <label for="year">Year<span class="required" style="color: red">*</span></label>
-                            <input type="number" min="1900" max="2099" step="1" class="form-control" wire:model.debounce.300ms="year" placeholder="Enter Trailer Year" required/>
+                            <label for="year">{{ __('Year') }}<span class="required" style="color: red">*</span></label>
+                            <input type="number" min="1900" max="2099" step="1" class="form-control" wire:model.debounce.300ms="year" placeholder="{{ __('Enter Trailer Year') }}" required/>
                                 @error('year') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         <div class="form-group">
-                            <label for="color">Color</label>
-                            <input type="text" class="form-control" wire:model.debounce.300ms="color"  placeholder="Enter Trailer Color " />
+                            <label for="color">{{ __('Color') }}</label>
+                            <input type="text" class="form-control" wire:model.debounce.300ms="color"  placeholder="{{ __('Enter Trailer Color') }}" />
                             @error('color') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
                         <div class="form-group">
-                            <label for="color">No of wheels<span class="required" style="color: red">*</span></label>
-                            <input type="text" class="form-control" wire:model.debounce.300ms="no_of_wheels"  placeholder="Enter No Of Wheels " required />
+                            <label for="color">{{ __('No of wheels') }}<span class="required" style="color: red">*</span></label>
+                            <input type="text" class="form-control" wire:model.debounce.300ms="no_of_wheels"  placeholder="{{ __('Enter No Of Wheels') }}" required />
                             @error('no_of_wheels') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
                         <div class="form-group">
-                            <label for="exampleInputEmail13">Manufacturer</label>
-                            <input type="text" class="form-control" wire:model.debounce.300ms="manufacturer" placeholder="Enter Manufacturer" >
+                            <label for="exampleInputEmail13">{{ __('Manufacturer') }}</label>
+                            <input type="text" class="form-control" wire:model.debounce.300ms="manufacturer" placeholder="{{ __('Enter Manufacturer') }}" >
                             @error('manufacturer') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
                         <div class="form-group">
-                            <label for="contact13">Country of Origin</label>
-                            <input type="text" class="form-control" wire:model.debounce.300ms="origin" placeholder="Enter Country of origin " >
+                            <label for="contact13">{{ __('Country of Origin') }}</label>
+                            <input type="text" class="form-control" wire:model.debounce.300ms="origin" placeholder="{{ __('Enter Country of origin') }}" >
                             @error('origin') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
                         <div class="form-group">
-                            <label for="color">Condition</label>
+                            <label for="color">{{ __('Condition') }}</label>
                            <select wire:model.debounce.300ms="condition" class="form-control" >
-                               <option value="">Select Trailer Condition</option>
-                               <option value="new">New</option>
-                               <option value="second hand">Second Hand</option>
-                               <option value="accident damaged">Accident Damaged</option>
+                               <option value="">{{ __('Select Trailer Condition') }}</option>
+                               <option value="new">{{ __('New') }}</option>
+                               <option value="second hand">{{ __('Second Hand') }}</option>
+                               <option value="accident damaged">{{ __('Accident Damaged') }}</option>
                            </select>
                             @error('condition') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
                         <div class="form-group">
-                            <label for="color">Suspension Type</label>
+                            <label for="color">{{ __('Suspension Type') }}</label>
                            <select wire:model.debounce.300ms="suspension_type" class="form-control" >
-                               <option value="">Select Suspension Type</option>
-                               <option value="Henred">Henred</option>
-                               <option value="Load">Load</option>
-                               <option value="SPW">SPW</option>
-                               <option value="ROR">ROR</option>
+                               <option value="">{{ __('Select Suspension Type') }}</option>
+                               <option value="Henred">{{ __('Henred') }}</option>
+                               <option value="Load">{{ __('Load') }}</option>
+                               <option value="SPW">{{ __('SPW') }}</option>
+                               <option value="ROR">{{ __('ROR') }}</option>
                            </select>
                             @error('suspension_type') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
@@ -230,8 +230,8 @@
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

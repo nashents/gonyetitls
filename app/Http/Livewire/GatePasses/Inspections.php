@@ -142,14 +142,14 @@ class Inspections extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Checklist Completed Successfully!!"
+                'message'=>\App\Support\Localization::msg("Checklist Completed Successfully!!")
             ]);
         }
         catch(\Exception $e){
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating checklist!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating checklist!!")
         ]);
     }
     }

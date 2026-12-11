@@ -195,7 +195,7 @@ class Edit extends Component
 
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transporter Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Transporter Updated Successfully!!")
             ]);
             return redirect()->route('transporters.index');
             }
@@ -203,7 +203,7 @@ class Edit extends Component
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while updating transporter!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while updating transporter!!")
                 ]);
             }
 

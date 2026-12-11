@@ -55,7 +55,7 @@
 </style>
 
 <div class="integration-strip">
-    <span class="integration-strip__caption">Integrates with</span>
+    <span class="integration-strip__caption">{{ __('Integrates with') }}</span>
     <ul class="integration-strip__list">
         @foreach ($integrationStrip as $slug => $name)
             @php

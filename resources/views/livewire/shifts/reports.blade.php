@@ -16,17 +16,17 @@
                             </div>
                             
                         <div class="panel-title">
-                            <h5>Shift Dates & Range</h5>
+                            <h5>{{ __('Shift Dates & Range') }}</h5>
                         
                             <div class="row">
                                 <div class="col-lg-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                    Filter By
+                                    {{ __('Filter By') }}
                                     </span>
                                     <select wire:model.debounce.300ms="shift_filter" class="form-control" aria-label="..." >
-                                    <option value="created_at">Shift Created At</option>
-                                    <option value="date">Shift Date</option>
+                                    <option value="created_at">{{ __('Shift Created At') }}</option>
+                                    <option value="date">{{ __('Shift Date') }}</option>
                                 </select>
                                     </div>
                                     <!-- /input-group -->
@@ -34,7 +34,7 @@
                                 <div class="col-lg-2" >
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                    From
+                                    {{ __('From') }}
                                     </span>
                                     <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                     </div>
@@ -43,7 +43,7 @@
                                 <div class="col-lg-2">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                    To
+                                    {{ __('To') }}
                                     </span>
                                     <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                     </div>
@@ -53,17 +53,17 @@
                                 <!-- /input-group -->
                                 
                             </div>
-                            <h5>Filter reports by</h5>
+                            <h5>{{ __('Filter reports by') }}</h5>
                             <div class="row">
                                     <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                    Shift
+                                    {{ __('Shift') }}
                                     </span>
                                     <select wire:model.debounce.300ms="type" class="form-control" aria-label="..." >
-                                        <option value="">Select Shift</option>
-                                        <option value="Morning">Morning</option>
-                                        <option value="Night">Night</option>
+                                        <option value="">{{ __('Select Shift') }}</option>
+                                        <option value="Morning">{{ __('Morning') }}</option>
+                                        <option value="Night">{{ __('Night') }}</option>
                                     </select>
                                         
                                     </div>
@@ -72,10 +72,10 @@
                                 <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                    Transporters
+                                    {{ __('Transporters') }}
                                     </span>
                                     <select wire:model.debounce.300ms="selectedTransporter" class="form-control" aria-label="..." >
-                                        <option value="">Select Transporter</option>
+                                        <option value="">{{ __('Select Transporter') }}</option>
                                         @foreach ($transporters as $transporter)
                                                 <option value="{{ $transporter->id }}"  >{{ ucfirst($transporter->name) }}</option>
                                         @endforeach
@@ -87,10 +87,10 @@
                                 <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                    Horses
+                                    {{ __('Horses') }}
                                     </span>
                                     <select wire:model.debounce.300ms="selectedHorse" class="form-control" aria-label="..." >
-                                        <option value="">Select Horse</option>
+                                        <option value="">{{ __('Select Horse') }}</option>
                                         @foreach ($horses as $horse)
                                             <option value="{{ $horse->id }}"  > {{ $horse->identifier_label }} </option>
                                         @endforeach
@@ -102,10 +102,10 @@
                                 <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                    Drivers
+                                    {{ __('Drivers') }}
                                     </span>
                                     <select wire:model.debounce.300ms="selectedDriver" class="form-control" aria-label="..." >
-                                        <option value="">Select Driver</option>
+                                        <option value="">{{ __('Select Driver') }}</option>
                                         @foreach ($drivers as $driver)
                                             <option value="{{ $driver->id }}"  >{{ ucfirst($driver->employee ? $driver->employee->name : " employee") }} {{ ucfirst($driver->employee ? $driver->employee->surname : "") }}</option>
                                         @endforeach
@@ -121,10 +121,10 @@
                                     <div class="col-md-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                    Customers
+                                    {{ __('Customers') }}
                                     </span>
                                     <select wire:model.debounce.300ms="selectedCustomer" class="form-control" aria-label="..." >
-                                        <option value="">Select Customer</option>
+                                        <option value="">{{ __('Select Customer') }}</option>
                                         @foreach ($customers as $customer)
                                             <option value="{{ $customer->id }}" >{{ ucfirst($customer->name) }}</option>
                                         @endforeach
@@ -136,10 +136,10 @@
                                 <div class="col-md-3">
                                     <div class="input-group ">
                                         <span class="input-group-addon">
-                                    Cargos
+                                    {{ __('Cargos') }}
                                     </span>
                                     <select wire:model.debounce.300ms="selectedCargo" class="form-control  " aria-label="..." >
-                                        <option value="">Select Cargo</option>
+                                        <option value="">{{ __('Select Cargo') }}</option>
                                         @foreach ($cargos as $cargo)
                                             <option value="{{ $cargo->id }}"  >{{ ucfirst($cargo->name) }}</option>
                                             @endforeach
@@ -151,10 +151,10 @@
                                 <div class="col-md-3">
                                     <div class="input-group ">
                                         <span class="input-group-addon">
-                                    LPs
+                                    {{ __('LPs') }}
                                     </span>
                                     <select wire:model.debounce.300ms="selectedLoadingPoint" class="form-control  " aria-label="..." >
-                                        <option value="">Select Loading Point</option>
+                                        <option value="">{{ __('Select Loading Point') }}</option>
                                         @foreach ($loading_points as $loading_point)
                                                 <option value="{{ $loading_point->id }}"  > {{ $loading_point->name }}</option>
                                         @endforeach
@@ -166,10 +166,10 @@
                                 <div class="col-md-3">
                                     <div class="input-group ">
                                         <span class="input-group-addon">
-                                    OPs
+                                    {{ __('OPs') }}
                                     </span>
                                     <select wire:model.debounce.300ms="selectedOffloadingPoint" class="form-control  " aria-label="..." >
-                                        <option value="">Select Offloading Point</option>
+                                        <option value="">{{ __('Select Offloading Point') }}</option>
                                         @foreach ($offloading_points as $offloading_point)
                                                 <option value="{{ $offloading_point->id }}"  > {{ $offloading_point->name }}</option>
                                         @endforeach
@@ -186,10 +186,10 @@
                                 <div class="col-md-3">
                                     <div class="input-group ">
                                         <span class="input-group-addon">
-                                    CreatedBy
+                                    {{ __('CreatedBy') }}
                                     </span>
                                     <select wire:model.debounce.300ms="selectedUser" class="form-control  " aria-label="..." >
-                                        <option value="">Select Employee</option>
+                                        <option value="">{{ __('Select Employee') }}</option>
                                         @foreach ($employees as $employee)
                                     
                                         <option value="{{ $employee->id }}">{{ $employee->name }} {{ $employee->surname }}</option> 
@@ -224,31 +224,31 @@
                         <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                             <thead>
                             <tr>
-                                <th class="th-sm">Shift
+                                <th class="th-sm">{{ __('Shift') }}
                                 </th>
                                 <th class="th-sm" style="width: 17%;">
-                                    Duty
+                                    {{ __('Duty') }}
                                 </th>
-                                <th class="th-sm" style="width: 20%;">Narration
+                                <th class="th-sm" style="width: 20%;">{{ __('Narration') }}
                                 </th>
                             
                                 <th class="th-sm" style="width:120px;">
-                                    Distance(Km)
+                                    {{ __('Distance(Km)') }}
                                         <hr style="margin-top:2px; margin-bottom:2px">
-                                    Hours(l) 
+                                    {{ __('Hours(l)') }} 
                                 </th>
                                 <th class="th-sm" style="width: 5%;">
-                                    Fuel(l)
+                                    {{ __('Fuel(l)') }}
                                 </th>
                                 <th class="th-sm" style="width:120px;">
-                                    F/C Mileage (Km/l)
+                                    {{ __('F/C Mileage (Km/l)') }}
                                     <hr style="margin-top:2px; margin-bottom:2px">
-                                    F/C Hours (H/l)
+                                    {{ __('F/C Hours (H/l)') }}
                                 </th>
                             
-                                <th class="th-sm">Status
+                                <th class="th-sm">{{ __('Status') }}
                                 </th>
-                                <th class="th-sm">Action
+                                <th class="th-sm">{{ __('Action') }}
                                 </th>
                             </tr>
                             </thead>
@@ -260,34 +260,34 @@
                                     <td>
                                         <strong>{{ucfirst($shift->type)}}  {{ucfirst($shift->for)}}</strong>
                                         <br>
-                                        <small><strong>CreatedBy:</strong> {{$shift->user ? $shift->user->name : ""}} {{$shift->user ? $shift->user->surname : ""}}</small>
+                                        <small><strong>{{ __('CreatedBy:') }}</strong> {{$shift->user ? $shift->user->name : ""}} {{$shift->user ? $shift->user->surname : ""}}</small>
                                     </td>
                                     <td>
-                                        <strong>Date:</strong> {{$shift->date}} <br>
-                                        <strong>Start:</strong> {{$shift->shift_start_time}} <br>
-                                        <strong>Close:</strong> {{$shift->shift_end_time}} <br>
-                                        <strong>Duration:</strong> {{$this->calculatedShiftDuration($shift)}}
+                                        <strong>{{ __('Date:') }}</strong> {{$shift->date}} <br>
+                                        <strong>{{ __('Start:') }}</strong> {{$shift->shift_start_time}} <br>
+                                        <strong>{{ __('Close:') }}</strong> {{$shift->shift_end_time}} <br>
+                                        <strong>{{ __('Duration:') }}</strong> {{$this->calculatedShiftDuration($shift)}}
                                     </td>
                                     <td>
-                                        <strong>Customer:</strong> {{$shift->customer ? $shift->customer->name : ""}} <br>
-                                        <strong>Cargo:</strong> {{$shift->cargo ? $shift->cargo->name : ""}} <br>
+                                        <strong>{{ __('Customer:') }}</strong> {{$shift->customer ? $shift->customer->name : ""}} <br>
+                                        <strong>{{ __('Cargo:') }}</strong> {{$shift->cargo ? $shift->cargo->name : ""}} <br>
                                         @if ($shift->driver)
-                                            <strong>Driver:</strong>  {{$shift->driver->employee ? $shift->driver->employee->name : ""}} {{$shift->driver->employee ? $shift->driver->employee->surname : ""}} <br>        
+                                            <strong>{{ __('Driver:') }}</strong>  {{$shift->driver->employee ? $shift->driver->employee->name : ""}} {{$shift->driver->employee ? $shift->driver->employee->surname : ""}} <br>        
                                         @endif
                                         @if ($shift->horse)
-                                            <strong>Horse:</strong>  {{$shift->horse->identifier_label}} <br>
+                                            <strong>{{ __('Horse:') }}</strong>  {{$shift->horse->identifier_label}} <br>
                                         @elseif($shift->vehicle)
-                                            <strong>Vehicle:</strong> {{$shift->vehicle->registration_number}} <br>
+                                            <strong>{{ __('Vehicle:') }}</strong> {{$shift->vehicle->registration_number}} <br>
                                         @endif
                                     @if ($shift->loading_points->isNotEmpty() && $shift->loading_points->count()>0)
-                                            <strong>Loading Points: </strong>
+                                            <strong>{{ __('Loading Points:') }} </strong>
                                             @foreach ($shift->loading_points as $loading_point)
                                                 {{ $loading_point->name }} @if (!$loop->last), @endif
                                             @endforeach
                                         @endif
                                         <br>
                                         @if ($shift->offloading_points->isNotEmpty())
-                                            <strong>Offloading Points: </strong>
+                                            <strong>{{ __('Offloading Points:') }} </strong>
                                             @foreach ($shift->offloading_points as $offloading_point)
                                                 {{ $offloading_point->name }}@if (!$loop->last), @endif
                                             @endforeach
@@ -317,9 +317,9 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{ route('shifts.show', $shift->id) }}"   ><i class="fa fa-eye color-default"></i> View</a></li>
-                                                <li><a href="#"  wire:click="edit({{$shift->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#shiftDeleteModal{{ $shift->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="{{ route('shifts.show', $shift->id) }}"   ><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
+                                                <li><a href="#"  wire:click="edit({{$shift->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#shiftDeleteModal{{ $shift->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('shifts.delete')
@@ -329,7 +329,7 @@
                                 <tr>
                                     <td colspan="12">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Shifts Found ....
+                                            {{ __('No Shifts Found ....') }}
                                         </div>
                                     
                                     </td>

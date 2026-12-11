@@ -19,10 +19,10 @@
                     ({{ $item['unit'] }})
                 @endif
                 @if ($item['deleted'])
-                    <em>(deleted)</em>
+                    <em>{{ __('(deleted)') }}</em>
                 @endif
                 @if ($item['reversed'])
-                    <span class="badge bg-dark">Reversed</span>
+                    <span class="badge bg-dark">{{ __('Reversed') }}</span>
                 @elseif ($item['reversed_qty'] > 0)
                     <span class="badge bg-dark">{{ rtrim(rtrim(number_format($item['reversed_qty'], 2, '.', ''), '0'), '.') }} reversed</span>
                 @endif
@@ -30,13 +30,13 @@
                     <span class="badge bg-{{ $stateBadge[$state][0] }}">{{ $stateBadge[$state][1] }}</span>
                 @endif
                 @if ($item['pending'] > 0)
-                    <span class="badge bg-info">On pending dispatch</span>
+                    <span class="badge bg-info">{{ __('On pending dispatch') }}</span>
                 @endif
             </small>
         </div>
     @endforeach
-    <button type="button" class="btn btn-xs btn-default mt-5" title="See what was dispatched, on which dispatches, and what is left"
+    <button type="button" class="btn btn-xs btn-default mt-5" title="{{ __('See what was dispatched, on which dispatches, and what is left') }}"
             wire:click="$emitTo('goods-receiveds.dispatch-status', 'showGrvDispatchStatus', {{ $goods_received->id }})">
-        <i class="fa fa-truck"></i> Dispatches
+        <i class="fa fa-truck"></i> {{ __('Dispatches') }}
     </button>
 @endif

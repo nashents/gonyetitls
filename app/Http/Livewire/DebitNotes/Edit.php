@@ -219,7 +219,7 @@ class Edit extends Component
 
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Debit Note Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Debit Note Updated Successfully!!")
             ]);
             return redirect()->route('debit_notes.index');
 

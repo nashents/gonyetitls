@@ -36,7 +36,7 @@
                         <div class="container-fluid">
                             <div class="row page-title-div">
                                 <div class="col-md-6">
-                                    <h4 class="title">Trip Details </h4>
+                                    <h4 class="title">{{ __('Trip Details') }} </h4>
 
                                 </div>
                                 <!-- /.col-md-6 -->
@@ -47,9 +47,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.third_parties')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('trips.third_parties')}}"><i class="fa fa-road"></i> Trips</a></li>
-            							<li class="active">Trip Details</li>
+            							<li><a href="{{route('dashboard.third_parties')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('trips.third_parties')}}"><i class="fa fa-road"></i> {{ __('Trips') }}</a></li>
+            							<li class="active">{{ __('Trip Details') }}</li>
             						</ul>
                                 </div>
                                 <!-- /.col-md-6 -->
@@ -65,19 +65,19 @@
                                             <div class="panel">
                                                 <div class="panel-heading">
                                                     <div class="panel-title">
-                                                        <h5>Trip Number {{$trip->trip_number}} <small>{{$trip->start_date}}</small></h5>
+                                                        <h5>{{ __('Trip Number') }} {{$trip->trip_number}} <small>{{$trip->start_date}}</small></h5>
                                                     </div>
                                                 </div>
                                                 <div class="panel-body">
                                                     <!-- Nav tabs -->
                                                     <ul class="nav nav-tabs border-bottom border-primary" role="tablist">
-                                                        <li role="presentation" class="active"><a class="" href="#trip" aria-controls="trip" role="tab" data-toggle="tab">Trip Details</a></li>
-                                                        <li role="presentation"><a class="" href="#documents" aria-controls="documents" role="tab" data-toggle="tab">Trip Documents</a></li>
+                                                        <li role="presentation" class="active"><a class="" href="#trip" aria-controls="trip" role="tab" data-toggle="tab">{{ __('Trip Details') }}</a></li>
+                                                        <li role="presentation"><a class="" href="#documents" aria-controls="documents" role="tab" data-toggle="tab">{{ __('Trip Documents') }}</a></li>
                                                         @if (Auth::user()->transporter)
-                                                        <li role="presentation"><a class="" href="#expenses" aria-controls="documents" role="tab" data-toggle="tab">Trip Expenses</a></li>
+                                                        <li role="presentation"><a class="" href="#expenses" aria-controls="documents" role="tab" data-toggle="tab">{{ __('Trip Expenses') }}</a></li>
                                                         @endif
-                                                        <li role="presentation"><a class="" href="#delivery_note" aria-controls="delivery_note" role="tab" data-toggle="tab">Offloading Details</a></li>
-                                                        <li role="presentation"><a class="" href="#locations" aria-controls="locations" role="tab" data-toggle="tab">Location Updates</a></li>
+                                                        <li role="presentation"><a class="" href="#delivery_note" aria-controls="delivery_note" role="tab" data-toggle="tab">{{ __('Offloading Details') }}</a></li>
+                                                        <li role="presentation"><a class="" href="#locations" aria-controls="locations" role="tab" data-toggle="tab">{{ __('Location Updates') }}</a></li>
                                                     </ul>
 
 
@@ -89,13 +89,13 @@
                                                                     <div class="panel panel-info">
                                                                         <div class="panel-heading">
                                                                             <div class="panel-title">
-                                                                                <h5>Trip Details</h5>
+                                                                                <h5>{{ __('Trip Details') }}</h5>
                                                                             </div>
                                                                         </div>
                                                                         <div class="panel-body overflow-x-auto">
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                    Trip Number
+                                                                                    {{ __('Trip Number') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -105,7 +105,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                  Transporter
+                                                                                  {{ __('Transporter') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -115,7 +115,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                    Trip Type
+                                                                                    {{ __('Trip Type') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -125,7 +125,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                    Trip Group
+                                                                                    {{ __('Trip Group') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -136,7 +136,7 @@
                                                                             @if ($trip->broker)
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                   Broker
+                                                                                   {{ __('Broker') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -147,7 +147,7 @@
                                                                             @endif
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                    Customer
+                                                                                    {{ __('Customer') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -158,14 +158,14 @@
                                                                             <!-- /.col-xs-12 -->
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                  Horse
+                                                                                  {{ __('Horse') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
                                                                                     @if ($trip->horse)
                                                                                     {{$trip->horse->horse_make->name ? $trip->horse->horse_make->name : "undefined make" }} {{$trip->horse->horse_model->name ? $trip->horse->horse_model->name : " & model" }} ({{$trip->horse->registration_number}})
                                                                                     @else
-                                                                                        <td>undefined</td>
+                                                                                        <td>{{ __('undefined') }}</td>
                                                                                     @endif
 
 
@@ -174,7 +174,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                  Trailer(s)
+                                                                                  {{ __('Trailer(s)') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -184,7 +184,7 @@
                                                                                     @endforeach
                                                                                     ]
                                                                                     @else
-                                                                                        <td>undefined</td>
+                                                                                        <td>{{ __('undefined') }}</td>
                                                                                     @endif
 
 
@@ -194,7 +194,7 @@
                                                                             <!-- /.col-xs-12 -->
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                   Driver
+                                                                                   {{ __('Driver') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -208,7 +208,7 @@
                                                                         @endphp
                                                                         <div class="col-xs-12 p-n">
                                                                             <div class="col-xs-6 p-n">
-                                                                                From
+                                                                                {{ __('From') }}
                                                                             </div>
                                                                             <!-- /.col-md-6 -->
                                                                             <div class="col-xs-6 p-n">
@@ -218,7 +218,7 @@
                                                                         </div>
                                                                         <div class="col-xs-12 p-n">
                                                                             <div class="col-xs-6 p-n">
-                                                                               To
+                                                                               {{ __('To') }}
                                                                             </div>
                                                                             <!-- /.col-md-6 -->
                                                                             <div class="col-xs-6 p-n">
@@ -228,7 +228,7 @@
                                                                         </div>
                                                                         <div class="col-xs-12 p-n">
                                                                             <div class="col-xs-6 p-n">
-                                                                               Loading Point
+                                                                               {{ __('Loading Point') }}
                                                                             </div>
                                                                             <!-- /.col-md-6 -->
                                                                             <div class="col-xs-6 p-n">
@@ -238,7 +238,7 @@
                                                                         </div>
                                                                         <div class="col-xs-12 p-n">
                                                                             <div class="col-xs-6 p-n">
-                                                                               Offloading Point
+                                                                               {{ __('Offloading Point') }}
                                                                             </div>
                                                                             <!-- /.col-md-6 -->
                                                                             <div class="col-xs-6 p-n">
@@ -248,18 +248,18 @@
                                                                         </div>
                                                                         <div class="col-xs-12 p-n">
                                                                             <div class="col-xs-6 p-n">
-                                                                               Route
+                                                                               {{ __('Route') }}
                                                                             </div>
                                                                             <!-- /.col-md-6 -->
                                                                             <div class="col-xs-6 p-n">
-                                                                                {{$trip->route ? $trip->route->name : "undefined"}} (<i>Rank {{$trip->route ? $trip->route->rank : "undefined"}}</i>)
+                                                                                {{$trip->route ? $trip->route->name : "undefined"}} (<i>{{ __('Rank') }} {{$trip->route ? $trip->route->rank : "undefined"}}</i>)
                                                                             </div>
                                                                             <!-- /.col-md-6 -->
                                                                         </div>
                                                                         @if ($trip->truck_stops->count()>0)
                                                                         <div class="col-xs-12 p-n">
                                                                             <div class="col-xs-6 p-n">
-                                                                               Recommended Truck Stops
+                                                                               {{ __('Recommended Truck Stops') }}
                                                                             </div>
                                                                             <!-- /.col-md-6 -->
                                                                             <div class="col-xs-6 p-n">
@@ -272,7 +272,7 @@
                                                                         @endif
                                                                         <div class="col-xs-12 p-n">
                                                                             <div class="col-xs-6 p-n">
-                                                                              Approx Distance
+                                                                              {{ __('Approx Distance') }}
                                                                             </div>
                                                                             <!-- /.col-md-6 -->
                                                                             <div class="col-xs-6 p-n">
@@ -282,7 +282,7 @@
                                                                         </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                    Starting Date
+                                                                                    {{ __('Starting Date') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -292,7 +292,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                    Ending Date
+                                                                                    {{ __('Ending Date') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -302,7 +302,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                    Trip Status
+                                                                                    {{ __('Trip Status') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -326,7 +326,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                  Cargo
+                                                                                  {{ __('Cargo') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -336,7 +336,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                  Quantity
+                                                                                  {{ __('Quantity') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -346,7 +346,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                  Weight
+                                                                                  {{ __('Weight') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -357,7 +357,7 @@
                                                                             @if ($trip->currency)
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                  Currency
+                                                                                  {{ __('Currency') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -369,7 +369,7 @@
                                                                             @if (Auth::user()->customer)
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                  Customer Rate
+                                                                                  {{ __('Customer Rate') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -381,7 +381,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                 Customer Freight
+                                                                                 {{ __('Customer Freight') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -397,7 +397,7 @@
                                                                             @if (Auth::user()->transporter)
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                  Transporter Rate
+                                                                                  {{ __('Transporter Rate') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -411,7 +411,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                 Transporter Freight
+                                                                                 {{ __('Transporter Freight') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -426,7 +426,7 @@
                                                                             @endif
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                    Payment Status
+                                                                                    {{ __('Payment Status') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -446,7 +446,7 @@
                                                                             @if ($trip->agent)
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                  Agent
+                                                                                  {{ __('Agent') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -457,7 +457,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                    Commission
+                                                                                    {{ __('Commission') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -467,7 +467,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                    Amount
+                                                                                    {{ __('Amount') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -482,7 +482,7 @@
                                                                             @endif
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                  Authorization
+                                                                                  {{ __('Authorization') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -493,7 +493,7 @@
                                                                             @if ($trip->reason)
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                  Reason
+                                                                                  {{ __('Reason') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -507,7 +507,7 @@
                                                                             @if ($trip->comments)
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                  Comments
+                                                                                  {{ __('Comments') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -544,7 +544,7 @@
                                                                     <div class="panel panel-info">
                                                                         <div class="panel-heading">
                                                                             <div class="panel-title">
-                                                                                <h5>Trip Document(s)</h5>
+                                                                                <h5>{{ __('Trip Document(s)') }}</h5>
                                                                             </div>
                                                                         </div>
                                                                         <div class="panel-body overflow-x-auto">
@@ -566,7 +566,7 @@
                                                                     <div class="panel panel-info">
                                                                         <div class="panel-heading">
                                                                             <div class="panel-title">
-                                                                                <h5>Trip Expenses</h5>
+                                                                                <h5>{{ __('Trip Expenses') }}</h5>
                                                                             </div>
                                                                         </div>
                                                                         <div class="panel-body overflow-x-auto">
@@ -589,13 +589,13 @@
                                                                     <div class="panel panel-info">
                                                                         <div class="panel-heading">
                                                                             <div class="panel-title">
-                                                                                <h5>Offloading Details</h5>
+                                                                                <h5>{{ __('Offloading Details') }}</h5>
                                                                             </div>
                                                                         </div>
                                                                         <div class="panel-body overflow-x-auto">
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                    Loading Date
+                                                                                    {{ __('Loading Date') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -609,7 +609,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                    Loaded Quantinty
+                                                                                    {{ __('Loaded Quantinty') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -623,7 +623,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                    OffLoading Date
+                                                                                    {{ __('OffLoading Date') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -638,7 +638,7 @@
                                                                             </div>
                                                                             <div class="col-xs-12 p-n">
                                                                                 <div class="col-xs-6 p-n">
-                                                                                    OffLoaded Quantinty
+                                                                                    {{ __('OffLoaded Quantinty') }}
                                                                                 </div>
                                                                                 <!-- /.col-md-6 -->
                                                                                 <div class="col-xs-6 p-n">
@@ -669,7 +669,7 @@
                                                                     <div class="panel panel-info">
                                                                         <div class="panel-heading">
                                                                             <div class="panel-title">
-                                                                                <h5>Trip Location Update(s)</h5>
+                                                                                <h5>{{ __('Trip Location Update(s)') }}</h5>
                                                                             </div>
                                                                         </div>
                                                                         <div class="panel-body overflow-x-auto">

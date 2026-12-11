@@ -116,7 +116,7 @@ class LoanController extends Controller
 
         $loan->delete();
 
-        Session::flash('success','Loan Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Loan Deleted Successfully!!'));
         return redirect()->back();
     }
 }

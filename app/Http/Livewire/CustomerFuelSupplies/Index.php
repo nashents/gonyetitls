@@ -94,7 +94,7 @@ class Index extends Component
         $this->allocate_amount = $this->selected_supply->unallocatedAmount();
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Applied {$allocation->amount} to Invoice# {$invoice->invoice_number}",
+            'message' => \App\Support\Localization::msg('Applied :p1 to Invoice# :p2', ['p1' => $allocation->amount, 'p2' => $invoice->invoice_number]),
         ]);
     }
 
@@ -110,7 +110,7 @@ class Index extends Component
         $this->allocate_amount = $this->selected_supply->unallocatedAmount();
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Allocation released back onto the invoice balance',
+            'message' => \App\Support\Localization::msg('Allocation released back onto the invoice balance'),
         ]);
     }
 

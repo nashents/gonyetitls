@@ -35,7 +35,7 @@ class Deleted extends Component
         $this->dispatchBrowserEvent('hide-assetRestoreModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Asset Restored Successfully!!"
+            'message'=>\App\Support\Localization::msg("Asset Restored Successfully!!")
         ]);
     }
 

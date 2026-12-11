@@ -19,17 +19,17 @@
                             <table id="emailsTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Destination
+                                    <th class="th-sm">{{ __('Destination') }}
                                     </th>
-                                    <th class="th-sm">Subject
+                                    <th class="th-sm">{{ __('Subject') }}
                                     </th>
-                                    <th class="th-sm">Body
+                                    <th class="th-sm">{{ __('Body') }}
                                     </th>
-                                    <th class="th-sm">Attachment(s)
+                                    <th class="th-sm">{{ __('Attachment(s)') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Actions
+                                    <th class="th-sm">{{ __('Actions') }}
                                     </th>
 
                                   </tr>
@@ -62,7 +62,7 @@
                                             </button>
                                             <ul class="dropdown-menu">
                                                 {{-- <li><a href="#" data-toggle="modal" data-target="#emailEditModal" wire:click.prevent="edit({{$email->id}})"><i class="fa fa-edit color-success"></i> Edit</a></li> --}}
-                                                <li><a href="#" data-toggle="modal" data-target="#emailDeleteModal{{$email->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#emailDeleteModal{{$email->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('email.delete')
@@ -102,21 +102,21 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Send  Email <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Send Email') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="send()">
                     <div class="modal-body">
                       <div class="form-group">
-                          <label for="title">Send email to<span class="required" style="color: red">*</span></label>
+                          <label for="title">{{ __('Send email to') }}<span class="required" style="color: red">*</span></label>
                          <select class="form-control" wire:model.debounce.300ms="selectedDestination" required>
-                         <option value="">Select Destination</option>
-                         <option value="employees">All Employees (Admin and Drivers)</option>
-                         <option value="admins">All Admin Employees</option>
-                         <option value="drivers">All Drivers</option>
-                         <option value="employee">Employee</option>
-                         <option value="driver">Driver</option>
-                         <option value="department">Department</option>
-                         <option value="branch">Branch</option>
+                         <option value="">{{ __('Select Destination') }}</option>
+                         <option value="employees">{{ __('All Employees (Admin and Drivers)') }}</option>
+                         <option value="admins">{{ __('All Admin Employees') }}</option>
+                         <option value="drivers">{{ __('All Drivers') }}</option>
+                         <option value="employee">{{ __('Employee') }}</option>
+                         <option value="driver">{{ __('Driver') }}</option>
+                         <option value="department">{{ __('Department') }}</option>
+                         <option value="branch">{{ __('Branch') }}</option>
                         </select>
                           @error('selectedDestination') <span class="error" style="color:red">{{ $message }}</span> @enderror
 
@@ -124,9 +124,9 @@
                         @if (!is_null($selectedDestination))
                           @if ($employee)
                             <div class="form-group">
-                                <label for="title">Email To Employee<span class="required" style="color: red">*</span></label>
+                                <label for="title">{{ __('Email To Employee') }}<span class="required" style="color: red">*</span></label>
                                 <select class="form-control" wire:model.debounce.300ms="selectedEmployee" required>
-                                    <option value="" selected>Select Employee</option>
+                                    <option value="" selected>{{ __('Select Employee') }}</option>
                                     @foreach ($employees as $employee)
                                         @if ($employee->email)
                                         <option value="{{$employee->id}}">{{ucfirst($employee->name)}} {{ucfirst($employee->surname)}} {{ $employee->email ? "<".$employee->email.">" : "" }}</option>
@@ -140,9 +140,9 @@
                         @if (!is_null($selectedDestination))
                           @if ($driver)
                             <div class="form-group">
-                                <label for="title">Email To Driver<span class="required" style="color: red">*</span></label>
+                                <label for="title">{{ __('Email To Driver') }}<span class="required" style="color: red">*</span></label>
                                 <select class="form-control" wire:model.debounce.300ms="selectedEmployee" required>
-                                    <option value="" selected>Select Driver</option>
+                                    <option value="" selected>{{ __('Select Driver') }}</option>
                                     @foreach ($drivers as $driver)
                                     @if ($driver->email)
                                         <option value="{{$driver->id}}">{{ucfirst($driver->employee ? $driver->employee->name : "")}} {{ucfirst($driver->employee ? $driver->employee->surname : "")}} {{$driver->employee->email ? "<".$driver->employee->email.">" : ""}}</option>
@@ -157,9 +157,9 @@
                         @if (!is_null($selectedDestination))
                           @if ($department)
                             <div class="form-group">
-                                <label for="title">Email To Department<span class="required" style="color: red">*</span></label>
+                                <label for="title">{{ __('Email To Department') }}<span class="required" style="color: red">*</span></label>
                                 <select class="form-control" wire:model.debounce.300ms="selectedDepartment" required>
-                                    <option value="" selected>Select Department</option>
+                                    <option value="" selected>{{ __('Select Department') }}</option>
                                     @foreach ($departments as $department)
                                         <option value="{{ $department->name }}">{{ $department->name }}</option>
                                     @endforeach
@@ -171,9 +171,9 @@
                         @if (!is_null($selectedDestination))
                           @if ($branch)
                             <div class="form-group">
-                                <label for="title">Email To Branch<span class="required" style="color: red">*</span></label>
+                                <label for="title">{{ __('Email To Branch') }}<span class="required" style="color: red">*</span></label>
                                 <select class="form-control" wire:model.debounce.300ms="selectedBranch" required>
-                                    <option value="" selected>Select Branch</option>
+                                    <option value="" selected>{{ __('Select Branch') }}</option>
                                     @foreach ($branches as $branch)
                                         <option value="{{$branch->id}}">{{$branch->name}}</option>
                                     @endforeach
@@ -183,20 +183,20 @@
                            @endif
                         @endif
                         <div class="form-group">
-                            <label for="code">Subject<span class="required" style="color: red">*</span></label>
-                            <input type="text" wire:model.debounce.300ms="subject" class="form-control" placeholder="Enter Subject" required>
+                            <label for="code">{{ __('Subject') }}<span class="required" style="color: red">*</span></label>
+                            <input type="text" wire:model.debounce.300ms="subject" class="form-control" placeholder="{{ __('Enter Subject') }}" required>
                             @error('subject') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                       <div class="form-group">
-                        <label for="description">Body<span class="required" style="color: red">*</span></label>
+                        <label for="description">{{ __('Body') }}<span class="required" style="color: red">*</span></label>
                         <div wire:ignore>
                         <textarea wire:model.debounce.300ms="body" id="body" name="body"  class="form-control" cols="30" rows="5" placeholder="Type your message..." required></textarea>
                         </div>
                         @error('body') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                       <div class="form-group">
-                          <label for="code"> <i class="fa fa-link"></i> Attachment</label>
-                          <small>Accepted file types: docx, xls, xlxs, pdf, csv</small>
+                          <label for="code"> <i class="fa fa-link"></i> {{ __('Attachment') }}</label>
+                          <small>{{ __('Accepted file types: docx, xls, xlxs, pdf, csv') }}</small>
                           <input type="file" wire:model.debounce.300ms="file" class="form-control">
                           @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                       </div>
@@ -204,8 +204,8 @@
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Send</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Send') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>
@@ -218,27 +218,27 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Edit Email <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> {{ __('Edit Email') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="update()">
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="title">Email To<span class="required" style="color: red">*</span></label>
+                            <label for="title">{{ __('Email To') }}<span class="required" style="color: red">*</span></label>
                             <select class="form-control" wire:model.debounce.300ms="selectedDestination" required>
-                                    <option value="" selected>Select Destination</option>
-                                    <option value="all">All Employees</option>
-                                    <option value="employees">Choose Employee</option>
-                                    <option value="drivers">Choose Driver</option>
-                                    <option value="departments">Choose Department</option>
-                                    <option value="branches">Choose Branch</option>
+                                    <option value="" selected>{{ __('Select Destination') }}</option>
+                                    <option value="all">{{ __('All Employees') }}</option>
+                                    <option value="employees">{{ __('Choose Employee') }}</option>
+                                    <option value="drivers">{{ __('Choose Driver') }}</option>
+                                    <option value="departments">{{ __('Choose Department') }}</option>
+                                    <option value="branches">{{ __('Choose Branch') }}</option>
                             </select>
                             @error('selectedDestination') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         @if (!is_null($selectedEmployee))
                         <div class="form-group">
-                            <label for="title">Email To Employee<span class="required" style="color: red">*</span></label>
+                            <label for="title">{{ __('Email To Employee') }}<span class="required" style="color: red">*</span></label>
                             <select class="form-control" wire:model.debounce.300ms="selectedEmployee" required>
-                                <option value="" selected>Select Employee</option>
+                                <option value="" selected>{{ __('Select Employee') }}</option>
                                 @foreach ($employees as $employee)
                                     @if ($employee->email)
                                         <option value="{{$employee->id}}">{{ucfirst($employee->name)}} {{ucfirst($employee->surname)}} {{$employee->email ? "<".$employee->email.">" : ""}}</option>
@@ -251,9 +251,9 @@
                         @if (!is_null($selectedDestination))
                         @if ($driver)
                           <div class="form-group">
-                              <label for="title">Email To Driver<span class="required" style="color: red">*</span></label>
+                              <label for="title">{{ __('Email To Driver') }}<span class="required" style="color: red">*</span></label>
                               <select class="form-control" wire:model.debounce.300ms="selectedEmployee" required>
-                                  <option value="" selected>Select Driver</option>
+                                  <option value="" selected>{{ __('Select Driver') }}</option>
                                   @foreach ($drivers as $driver)
                                   @if ($driver->email)
                                       <option value="{{$driver->id}}">{{ucfirst($driver->employee ? $driver->employee->name : "")}} {{ucfirst($driver->employee ? $driver->employee->surname : "")}} {{$driver->employee->email ? "<".$driver->employee->email.">" : ""}}</option>
@@ -267,9 +267,9 @@
                       @endif
                         @if (!is_null($selectedDepartment))
                             <div class="form-group">
-                                <label for="title">Email To Department<span class="required" style="color: red">*</span></label>
+                                <label for="title">{{ __('Email To Department') }}<span class="required" style="color: red">*</span></label>
                                 <select class="form-control" wire:model.debounce.300ms="selectedDepartment" required>
-                                    <option value="" selected>Select Department</option>
+                                    <option value="" selected>{{ __('Select Department') }}</option>
                                     @foreach ($departments as $department)
                                     <option value="{{ $department->id }}">{{ $department->name }}</option>
                                     @endforeach
@@ -279,9 +279,9 @@
                         @endif
                         @if (!is_null($selectedBranch))
                             <div class="form-group">
-                                <label for="title">Email To Branch<span class="required" style="color: red">*</span></label>
+                                <label for="title">{{ __('Email To Branch') }}<span class="required" style="color: red">*</span></label>
                                 <select class="form-control" wire:model.debounce.300ms="selectedBranch" required>
-                                    <option value="" selected>Select Branch</option>
+                                    <option value="" selected>{{ __('Select Branch') }}</option>
                                     @foreach ($branches as $branch)
                                         <option value="{{$branch->id}}">{{$branch->name}}</option>
                                     @endforeach
@@ -290,26 +290,26 @@
                             </div>
                         @endif
                             <div class="form-group">
-                                <label for="code">Subject<span class="required" style="color: red">*</span></label>
-                                <input type="text" wire:model.debounce.300ms="subject" class="form-control" placeholder="Enter Subject" required>
+                                <label for="code">{{ __('Subject') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" wire:model.debounce.300ms="subject" class="form-control" placeholder="{{ __('Enter Subject') }}" required>
                                 @error('subject') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                             <div class="form-group">
-                            <label for="description">Body<span class="required" style="color: red">*</span></label>
+                            <label for="description">{{ __('Body') }}<span class="required" style="color: red">*</span></label>
                             <textarea wire:model.debounce.300ms="body" id="editor"  class="form-control" cols="30" rows="10" placeholder="Type your message..." required></textarea>
                             @error('body') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                             <div class="form-group">
-                                <label for="code"> <i class="fa fa-link"></i> Attachment</label>
-                                <small>Accepted file types: docx, xls, xlxs, pdf, csv</small>
+                                <label for="code"> <i class="fa fa-link"></i> {{ __('Attachment') }}</label>
+                                <small>{{ __('Accepted file types: docx, xls, xlxs, pdf, csv') }}</small>
                                 <input type="file" wire:model.debounce.300ms="file" class="form-control" multiple ="multiple" >
                                 @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button wire:click.prevent="update()" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button wire:click.prevent="update()" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

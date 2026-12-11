@@ -195,7 +195,7 @@ class Index extends Component
     public function generateSchedule()
     {
         if (empty($this->selectedRows)) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Tick the fuel orders to put on the schedule first.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Tick the fuel orders to put on the schedule first.')]);
             return;
         }
 
@@ -276,7 +276,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Filters Cleared Successfully!!"
+            'message'=>\App\Support\Localization::msg("Filters Cleared Successfully!!")
         ]);
     }
 
@@ -342,7 +342,7 @@ class Index extends Component
         $this->containers = Container::orderBy('name','asc')->get();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Fueling Stations Refreshed Successfully!!."
+            'message'=>\App\Support\Localization::msg("Fueling Stations Refreshed Successfully!!.")
         ]);
     }
 
@@ -887,7 +887,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-quickFuelBalanceModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Truck Fuel Balance Updated Successfully!!',
+            'message' => \App\Support\Localization::msg('Truck Fuel Balance Updated Successfully!!'),
         ]);
     }
 
@@ -1161,7 +1161,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'error',
-            'message' => 'Fuel order cannot be saved. Please correct the highlighted balance or validation issues.'
+            'message' => \App\Support\Localization::msg('Fuel order cannot be saved. Please correct the highlighted balance or validation issues.')
         ]);
 
         return false;
@@ -1345,7 +1345,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Fuel Order Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Fuel Order Created Successfully!!")
         ]);
         
         return redirect(request()->header('Referer'));
@@ -1571,7 +1571,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Fuel Order Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Fuel Order Updated Successfully!!")
             ]);
             return redirect(request()->header('Referer'));
 
@@ -1635,7 +1635,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Fuel Order Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Fuel Order Deleted Successfully!!")
         ]);
         
     }
@@ -1678,7 +1678,7 @@ class Index extends Component
         if (strcasecmp((string) $fuel->authorization, 'approved') !== 0) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'warning',
-                'message' => 'Only authorized (approved) fuel orders can be synced to Sage.',
+                'message' => \App\Support\Localization::msg('Only authorized (approved) fuel orders can be synced to Sage.'),
             ]);
             return;
         }
@@ -1694,7 +1694,7 @@ class Index extends Component
             ]);
         } catch (\Throwable $e) {
             Log::warning('Sage fuel manual push failed: ' . $e->getMessage());
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Sage sync failed for this fuel order.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Sage sync failed for this fuel order.')]);
         }
     }
 

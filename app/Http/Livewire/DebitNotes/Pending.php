@@ -65,14 +65,14 @@ class Pending extends Component
             $this->dispatchBrowserEvent('hide-debit_noteAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Debit Note Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Debit Note Approved Successfully")
             ]);
             return $this->redirectOrStay('debit_notes.approved');
         }else {
             $this->dispatchBrowserEvent('hide-debit_noteAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Debit Note Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Debit Note Rejected Successfully")
             ]);
             return $this->redirectOrStay('debit_notes.rejected');
         }

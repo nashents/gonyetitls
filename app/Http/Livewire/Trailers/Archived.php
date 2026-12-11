@@ -31,7 +31,7 @@ class Archived extends Component
         $trailer->status = 1 ;
         $trailer->service = 0;
         $trailer->update();
-        Session::flash('success','Trailer Restored Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Trailer Restored Successfully!!'));
         $this->dispatchBrowserEvent('hide-restoreModal');
         return redirect()->route('trailers.index');
     }

@@ -16,10 +16,10 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Trip# {{$trip->trip_number}}
+                                <h5>{{ __('Trip#') }} {{$trip->trip_number}}
                                     @if ($trip->shipment_leg && $trip->shipment_leg->shipment)
                                         <a href="{{ route('freight.jobs.show', $trip->shipment_leg->shipment->freight_job_id) }}" class="label label-info label-wide">
-                                            <i class="fa fa-ship"></i> Freight Job {{ $trip->shipment_leg->shipment->freight_job?->job_number }}
+                                            <i class="fa fa-ship"></i> {{ __('Freight Job') }} {{ $trip->shipment_leg->shipment->freight_job?->job_number }}
                                         </a>
                                     @endif
                                 </h5>
@@ -29,16 +29,16 @@
 
                             <!-- Nav tabs -->
                             <ul class="nav nav-tabs border-bottom border-primary" role="tablist">
-                                <li role="presentation" class="active"><a class="" href="#trips" aria-controls="trips" role="tab" data-toggle="tab" >Trip Details</a></li>
-                                <li role="presentation" ><a class="" href="#origins" aria-controls="origins" role="tab" data-toggle="tab" >Loading Points</a></li>
-                                <li role="presentation" ><a class="" href="#destinations" aria-controls="destinations" role="tab" data-toggle="tab" >Offloading Points</a></li>
-                                <li role="presentation" ><a class="" href="#documents" aria-controls="documents" role="tab" data-toggle="tab" >Trip Documents</a></li>
-                                <li role="presentation" ><a class="" href="#expenses" aria-controls="expenses" role="tab" data-toggle="tab" >Trip Expenses</a></li>
-                                <li role="presentation" ><a class="" href="#delivery_note" aria-controls="delivery_note" role="tab" data-toggle="tab" >Offloading Details</a></li>
-                                <li role="presentation" ><a class="" href="#locations" aria-controls="locations" role="tab" data-toggle="tab" >Location Updates</a></li>
-                                <li role="presentation" ><a class="" href="#trip_updates" aria-controls="trip_updates" role="tab" data-toggle="tab" >Trip Updates</a></li>
-                                <li role="presentation" ><a class="" href="#edit_history" aria-controls="edit_history" role="tab" data-toggle="tab" >Edit History</a></li>
-                                <li role="presentation" ><a class="" href="#breakdowns" aria-controls="breakdowns" role="tab" data-toggle="tab" >Incidents/Defects</a></li>
+                                <li role="presentation" class="active"><a class="" href="#trips" aria-controls="trips" role="tab" data-toggle="tab" >{{ __('Trip Details') }}</a></li>
+                                <li role="presentation" ><a class="" href="#origins" aria-controls="origins" role="tab" data-toggle="tab" >{{ __('Loading Points') }}</a></li>
+                                <li role="presentation" ><a class="" href="#destinations" aria-controls="destinations" role="tab" data-toggle="tab" >{{ __('Offloading Points') }}</a></li>
+                                <li role="presentation" ><a class="" href="#documents" aria-controls="documents" role="tab" data-toggle="tab" >{{ __('Trip Documents') }}</a></li>
+                                <li role="presentation" ><a class="" href="#expenses" aria-controls="expenses" role="tab" data-toggle="tab" >{{ __('Trip Expenses') }}</a></li>
+                                <li role="presentation" ><a class="" href="#delivery_note" aria-controls="delivery_note" role="tab" data-toggle="tab" >{{ __('Offloading Details') }}</a></li>
+                                <li role="presentation" ><a class="" href="#locations" aria-controls="locations" role="tab" data-toggle="tab" >{{ __('Location Updates') }}</a></li>
+                                <li role="presentation" ><a class="" href="#trip_updates" aria-controls="trip_updates" role="tab" data-toggle="tab" >{{ __('Trip Updates') }}</a></li>
+                                <li role="presentation" ><a class="" href="#edit_history" aria-controls="edit_history" role="tab" data-toggle="tab" >{{ __('Edit History') }}</a></li>
+                                <li role="presentation" ><a class="" href="#breakdowns" aria-controls="breakdowns" role="tab" data-toggle="tab" >{{ __('Incidents/Defects') }}</a></li>
                             </ul>
                             <!-- Tab panes -->
                             <div class="tab-content bg-white pt-30">
@@ -48,7 +48,7 @@
                                             <div class="panel panel-info">
                                                 <div class="panel-heading">
                                                     <div class="panel-title">
-                                                        <h5>Trip Details</h5>
+                                                        <h5>{{ __('Trip Details') }}</h5>
                                                     </div>
                                                 </div>
                                                 <div class="panel-body overflow-x-auto">
@@ -56,7 +56,7 @@
                                                     <table class="table table-condensed mb-0 border-top table-striped">
                                                         <tbody>
                                                             <tr>
-                                                                <th scope="row"> Trip Status</th>
+                                                                <th scope="row"> {{ __('Trip Status') }}</th>
                                                                 @if ($trip->trip_status == "Offloaded")
                                                                     <td class="table-success">
                                                                         <span class="label label-success label-wide " style="margin-right:5px;">{{$trip->trip_status}}</span>
@@ -172,14 +172,14 @@
                                                             </tr>
                                                             @if ($trip->trip_status_description)
                                                             <tr>
-                                                                <th scope="row"> Trip Status Description</th>
+                                                                <th scope="row"> {{ __('Trip Status Description') }}</th>
                                                                 <td>
                                                                     {{$trip->trip_status_description}}
                                                                 </td>
                                                             </tr>
                                                             @endif
                                                             <tr>
-                                                                <th scope="row"> Trip#</th>
+                                                                <th scope="row"> {{ __('Trip#') }}</th>
                                                                 <td>
                                                                     {{$trip->trip_number}}
                                                                 </td>
@@ -190,21 +190,21 @@
                                                                 ->first();
                                                             @endphp 
                                                             <tr>
-                                                                <th scope="row">POD#</th>
+                                                                <th scope="row">{{ __('POD#') }}</th>
                                                                 <td>
                                                                     {{$pod_document?->document_number}}
                                                                 </td>
                                                             </tr>
                                                             @if ($initial_fuel)
                                                             <tr>
-                                                                <th scope="row">Fuel Order#</th>
+                                                                <th scope="row">{{ __('Fuel Order#') }}</th>
                                                                 <td>
                                                                     <a href="{{ route('fuels.show',$initial_fuel->id) }}" style="color:blue">{{$initial_fuel->order_number}}</a>
                                                                 </td>
                                                             </tr>
                                                             @endif
                                                             <tr>
-                                                                <th scope="row">Transporter</th>
+                                                                <th scope="row">{{ __('Transporter') }}</th>
                                                                 <td>
                                                                     @if ($trip->transporter)
                                                                         <a href="{{ route('transporters.show',$trip->transporter->id) }}" style="color:blue">   {{ucfirst($trip->transporter->name)}}</a>
@@ -212,14 +212,14 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row">Trip Type</th>
+                                                                <th scope="row">{{ __('Trip Type') }}</th>
                                                                 <td>
                                                                     {{$trip->trip_type ? $trip->trip_type->name : ""}}
                                                                 </td>
                                                             </tr>
                                                             @if ($trip->cd3_number)
                                                             <tr>
-                                                                <th scope="row">CD3#</th>
+                                                                <th scope="row">{{ __('CD3#') }}</th>
                                                                 <td>
                                                                     {{$trip->cd3_number}}
                                                                 </td>
@@ -227,7 +227,7 @@
                                                             @endif
                                                             @if ($trip->cd1_number)
                                                             <tr>
-                                                                <th scope="row">CD1#</th>
+                                                                <th scope="row">{{ __('CD1#') }}</th>
                                                                 <td>
                                                                     {{$trip->cd1_number}}
                                                                 </td>
@@ -235,7 +235,7 @@
                                                             @endif
                                                             @if ($trip->bill_of_entry)
                                                             <tr>
-                                                                <th scope="row">Bill Of Entry #</th>
+                                                                <th scope="row">{{ __('Bill Of Entry #') }}</th>
                                                                 <td>
                                                                     {{$trip->bill_of_entry}}
                                                                 </td>
@@ -243,7 +243,7 @@
                                                             @endif
                                                             @if ($trip->bill_of_lading)
                                                             <tr>
-                                                                <th scope="row">BOL#</th>
+                                                                <th scope="row">{{ __('BOL#') }}</th>
                                                                 <td>
                                                                     {{$trip->bill_of_lading}}
                                                                 </td>
@@ -251,7 +251,7 @@
                                                             @endif
                                                             @if ($trip->manifest_number)
                                                             <tr>
-                                                                <th scope="row">Manifest#</th>
+                                                                <th scope="row">{{ __('Manifest#') }}</th>
                                                                 <td>
                                                                     {{$trip->manifest_number}}
                                                                 </td>
@@ -259,7 +259,7 @@
                                                             @endif
                                                             @if (isset($trip->borders) && $trip->borders->count()>0)
                                                             <tr>
-                                                                <th scope="row">Boarder(s)</th>
+                                                                <th scope="row">{{ __('Boarder(s)') }}</th>
                                                                 <td>
                                                                     @foreach ($trip->borders as $border)
                                                                         {{$border->name}} <br>
@@ -269,7 +269,7 @@
                                                             @endif
                                                             @if (isset($trip->clearing_agents) && $trip->clearing_agents->count()>0)
                                                             <tr>
-                                                                <th scope="row">Clearing Agent(s)</th>
+                                                                <th scope="row">{{ __('Clearing Agent(s)') }}</th>
                                                                 <td>
                                                                     @foreach ($trip->clearing_agents as $clearing_agent)
                                                                         <a href="{{ route('clearing_agents.show',$clearing_agent->id) }}" style="color:blue">{{$clearing_agent->name}}</a> <br>
@@ -278,7 +278,7 @@
                                                             </tr>
                                                             @endif
                                                             <tr>
-                                                                <th scope="row"> Trip Tracking Group</th>
+                                                                <th scope="row"> {{ __('Trip Tracking Group') }}</th>
                                                                 <td>
                                                                     @if ($trip->trip_group)
                                                                         <a href="{{ route('trip_groups.show', $trip->trip_group->id) }}">  {{$trip->trip_group ? $trip->trip_group->name : "no group"}}</a>
@@ -287,14 +287,14 @@
                                                             </tr>
                                                             @if ($trip->broker)
                                                             <tr>
-                                                                <th scope="row">Broker</th>
+                                                                <th scope="row">{{ __('Broker') }}</th>
                                                                 <td>
                                                                     <a href="{{ route('brokers.show',$trip->broker->id) }}" style="color:blue">{{ucfirst($trip->broker ? $trip->broker->name : "")}}
                                                                 </td>
                                                             </tr>
                                                             @endif
                                                            <tr>
-                                                                <th scope="row">Customer</th>
+                                                                <th scope="row">{{ __('Customer') }}</th>
                                                                 <td>
                                                                     @php
                                                                         $customers = collect();
@@ -349,14 +349,14 @@
                                                             </tr>
                                                             @if ($trip->consignee)
                                                             <tr>
-                                                                <th scope="row">Consignee</th>
+                                                                <th scope="row">{{ __('Consignee') }}</th>
                                                                 <td>
                                                                     <a href="{{ route('consignees.show',$trip->consignee->id) }}" style="color:blue"> {{$trip->consignee ? $trip->consignee->name : ""}}</a>
                                                                 </td>
                                                             </tr>
                                                             @endif
                                                             <tr>
-                                                                <th scope="row">Equipment</th>
+                                                                <th scope="row">{{ __('Equipment') }}</th>
                                                                 <td>
                                                                     @if ($trip->horse)
                                                                     Horse | <a href="{{ route('horses.show',$trip->horse->id) }}" style="color:blue">  {{ $trip->horse->identifier_label }}    {{$trip->horse->horse_make ? $trip->horse->horse_make->name : "" }} {{$trip->horse->horse_model ? $trip->horse->horse_model->name : "" }} </a>
@@ -366,7 +366,7 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row"> Trailer(s)</th>
+                                                                <th scope="row"> {{ __('Trailer(s)') }}</th>
                                                                 <td>
                                                                     @if ($trip->trailers->count()>0)
                                                                     [ @foreach ($trip->trailers as $trailer)
@@ -377,7 +377,7 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row"> Driver</th>
+                                                                <th scope="row"> {{ __('Driver') }}</th>
                                                                 <td>
                                                                     @if ($trip->driver && $trip->driver->employee)
                                                                         <a href="{{ route('employees.show',$trip->driver->employee->id) }}" style="color:blue">  {{$trip->driver->employee->name}} {{$trip->driver->employee->surname}}</a>
@@ -396,7 +396,7 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row"> From</th>
+                                                                <th scope="row"> {{ __('From') }}</th>
                                                                 <td>
                                                                      @php
                                                                         $fromRoutes = collect();
@@ -450,7 +450,7 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row"> To</th>
+                                                                <th scope="row"> {{ __('To') }}</th>
                                                                 <td>
                                                                     @php
                                                                         $toRoutes = collect();
@@ -504,7 +504,7 @@
                                                             </tr>
                                                          
                                                             <tr>
-                                                                <th scope="row">Route</th>
+                                                                <th scope="row">{{ __('Route') }}</th>
                                                                 <td>
                                                                     {{$trip->route ? $trip->route->name : ""}}
                                                                     @if ($trip->route)
@@ -514,31 +514,31 @@
                                                             </tr>
                                                             @if ($trip->emptyrun_origin == True)
                                                                 <tr>
-                                                                    <th scope="row"> Empty Run - Origin</th>
+                                                                    <th scope="row"> {{ __('Empty Run - Origin') }}</th>
                                                                     <td>
-                                                                        Starting Mileage: {{$emptyrun_origin->starting_mileage ? $emptyrun_origin->starting_mileage." Kms" : ""}} <br>
-                                                                        Ending Mileage: {{$emptyrun_origin->ending_mileage ? $emptyrun_origin->ending_mileage." Kms" : ""}} <br>
-                                                                        Distance : {{$emptyrun_origin->distance ? $emptyrun_origin->distance." Kms" : ""}} <br>
-                                                                        Fuel Quantity: {{$emptyrun_origin->fuel_quantity ? $emptyrun_origin->fuel_quantity." Litres" : ""}} <br>
-                                                                        Fuel Amount: {{$emptyrun_origin->currency ? $emptyrun_origin->currency->name : ""}} {{$emptyrun_origin->currency ? $emptyrun_origin->currency->symbol : ""}}{{number_format($emptyrun_origin->fuel_amount ? $emptyrun_origin->fuel_amount : 0,2)}}
+                                                                        {{ __('Starting Mileage:') }} {{$emptyrun_origin->starting_mileage ? $emptyrun_origin->starting_mileage." Kms" : ""}} <br>
+                                                                        {{ __('Ending Mileage:') }} {{$emptyrun_origin->ending_mileage ? $emptyrun_origin->ending_mileage." Kms" : ""}} <br>
+                                                                        {{ __('Distance :') }} {{$emptyrun_origin->distance ? $emptyrun_origin->distance." Kms" : ""}} <br>
+                                                                        {{ __('Fuel Quantity:') }} {{$emptyrun_origin->fuel_quantity ? $emptyrun_origin->fuel_quantity." Litres" : ""}} <br>
+                                                                        {{ __('Fuel Amount:') }} {{$emptyrun_origin->currency ? $emptyrun_origin->currency->name : ""}} {{$emptyrun_origin->currency ? $emptyrun_origin->currency->symbol : ""}}{{number_format($emptyrun_origin->fuel_amount ? $emptyrun_origin->fuel_amount : 0,2)}}
                                                                     </td>
                                                                 </tr>
                                                             @endif
                                                             @if ($trip->emptyrun_destination == True)
                                                                 <tr>
-                                                                    <th scope="row"> Empty Run - Destination</th>
+                                                                    <th scope="row"> {{ __('Empty Run - Destination') }}</th>
                                                                     <td>
-                                                                        Starting Mileage: {{$emptyrun_destination->starting_mileage ? $emptyrun_destination->starting_mileage." Kms" : ""}} <br>
-                                                                        Ending Mileage: {{$emptyrun_destination->ending_mileage ? $emptyrun_destination->ending_mileage." Kms" : ""}} <br>
-                                                                        Distance : {{$emptyrun_destination->distance ? $emptyrun_destination->distance." Kms" : ""}} <br>
-                                                                        Fuel Quantity: {{$emptyrun_destination->fuel_quantity ? $emptyrun_destination->fuel_quantity." Litres" : ""}} <br>
-                                                                        Fuel Amount: {{$emptyrun_destination->currency ? $emptyrun_destination->currency->name : ""}} {{$emptyrun_destination->currency ? $emptyrun_destination->currency->symbol : ""}}{{number_format($emptyrun_destination->fuel_amount ? $emptyrun_destination->fuel_amount : 0,2)}}
+                                                                        {{ __('Starting Mileage:') }} {{$emptyrun_destination->starting_mileage ? $emptyrun_destination->starting_mileage." Kms" : ""}} <br>
+                                                                        {{ __('Ending Mileage:') }} {{$emptyrun_destination->ending_mileage ? $emptyrun_destination->ending_mileage." Kms" : ""}} <br>
+                                                                        {{ __('Distance :') }} {{$emptyrun_destination->distance ? $emptyrun_destination->distance." Kms" : ""}} <br>
+                                                                        {{ __('Fuel Quantity:') }} {{$emptyrun_destination->fuel_quantity ? $emptyrun_destination->fuel_quantity." Litres" : ""}} <br>
+                                                                        {{ __('Fuel Amount:') }} {{$emptyrun_destination->currency ? $emptyrun_destination->currency->name : ""}} {{$emptyrun_destination->currency ? $emptyrun_destination->currency->symbol : ""}}{{number_format($emptyrun_destination->fuel_amount ? $emptyrun_destination->fuel_amount : 0,2)}}
                                                                     </td>
                                                                 </tr>
                                                             @endif
                                                             @if ($trip->truck_stops->count()>0)
                                                                 <tr>
-                                                                    <th scope="row">Recommended Truck Stops</th>
+                                                                    <th scope="row">{{ __('Recommended Truck Stops') }}</th>
                                                                     <td>
                                                                         [ 
                                                                             @foreach ($trip->truck_stops as $truck_stop)
@@ -550,7 +550,7 @@
                                                             @endif
                                                             
                                                             <tr>
-                                                                <th scope="row">Departure</th>
+                                                                <th scope="row">{{ __('Departure') }}</th>
                                                                 <td>
                                                                     @if ((preg_match($pattern, $trip->start_date)) )
                                                                         {{ \Carbon\Carbon::parse($trip->start_date)->format('d M Y g:i A')}}
@@ -560,7 +560,7 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row">Estimated Offloading Date</th>
+                                                                <th scope="row">{{ __('Estimated Offloading Date') }}</th>
                                                                 <td>
                                                                      @if ((preg_match($pattern, $trip->end_date)) )
                                                                         {{ \Carbon\Carbon::parse($trip->end_date)->format('d M Y g:i A')}}
@@ -571,7 +571,7 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row">Actual Offloading Date</th>
+                                                                <th scope="row">{{ __('Actual Offloading Date') }}</th>
                                                                 <td>
                                                                     @if ($delivery_note)
                                                                         @if ((preg_match($pattern, $delivery_note->offloaded_date)) )
@@ -585,7 +585,7 @@
                                                             </tr>
                                                             @if (isset($trip->start_date) && isset($trip->end_date))
                                                             <tr>
-                                                                <th scope="row">  Standard Trip Duration</th>
+                                                                <th scope="row">  {{ __('Standard Trip Duration') }}</th>
                                                                 <td>
                                                                    
                                                                     @if ((preg_match($pattern, $trip->start_date)) && (preg_match($pattern, $trip->end_date)) )
@@ -600,7 +600,7 @@
                                                             @endif
                                                             @if (isset($trip->start_date) && isset($delivery_note?->offloaded_date))
                                                             <tr>
-                                                                <th scope="row">  Actual Trip Duration</th>
+                                                                <th scope="row">  {{ __('Actual Trip Duration') }}</th>
                                                                 <td>
                                                                     @if ((preg_match($pattern, $trip->start_date)) && (preg_match($pattern, $delivery_note?->offloaded_date)) )
 
@@ -615,7 +615,7 @@
                                                             @endif
                                                             @if ($trip->timelines == True)
                                                                 <tr>
-                                                                    <th scope="row">Timelines</th>
+                                                                    <th scope="row">{{ __('Timelines') }}</th>
                                                                     <td>
                                                                        Arrive @ LP: {{$trip->arrive_loading_point}} Depart LP: {{$trip->depart_loading_point}} Loading Time: {{$trip->loading_time}} 
                                                                        <br>
@@ -625,44 +625,44 @@
                                                             @endif
                                                             
                                                             <tr>
-                                                                <th scope="row"> Starting Mileage</th>
+                                                                <th scope="row"> {{ __('Starting Mileage') }}</th>
                                                                 <td>
                                                                     {{$trip->starting_mileage ? $trip->starting_mileage." Kms" : ""}} 
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row"> Starting Hours</th>
+                                                                <th scope="row"> {{ __('Starting Hours') }}</th>
                                                                 <td>
                                                                     {{$trip->starting_hours ? $trip->starting_hours." Hours" : ""}} 
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row">Ending Mileage</th>
+                                                                <th scope="row">{{ __('Ending Mileage') }}</th>
                                                                 <td>
                                                                     {{$trip->ending_mileage ? $trip->ending_mileage." Kms" : ""}} 
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row">Ending Hours</th>
+                                                                <th scope="row">{{ __('Ending Hours') }}</th>
                                                                 <td>
                                                                     {{$trip->ending_hours ? $trip->ending_hours." Hours" : ""}} 
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row">Approximate Distance</th>
+                                                                <th scope="row">{{ __('Approximate Distance') }}</th>
                                                                 <td>
                                                                     {{$trip->distance ? $trip->distance." Kms" : ""}} 
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row">Acutual Distance</th>
+                                                                <th scope="row">{{ __('Acutual Distance') }}</th>
                                                                 <td>
                                                                     
                                                                     {{$actual_distance ? $actual_distance." Kms" : ""}}
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row">Approximate Trip Fuel</th>
+                                                                <th scope="row">{{ __('Approximate Trip Fuel') }}</th>
                                                                 <td>
                                                                     @if ($trip->trip_fuel)
                                                                         {{$trip->trip_fuel}} l
@@ -670,20 +670,20 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row">Fuel Consumption Mileage</th>
+                                                                <th scope="row">{{ __('Fuel Consumption Mileage') }}</th>
                                                                 <td>
                                                                     {{$trip->fuel_consumption_mileage ? number_format($trip->fuel_consumption_mileage, 2)." Km/l" : ""}}
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th scope="row">Fuel Consumption Hours</th>
+                                                                <th scope="row">{{ __('Fuel Consumption Hours') }}</th>
                                                                 <td>
                                                                    {{$trip->fuel_consumption_hours ? number_format($trip->fuel_consumption_hours,2)." H/l" : ""}}
                                                                 </td>
                                                             </tr>
                                                  
                                                             <tr>
-                                                                <th scope="row">Cargo</th>
+                                                                <th scope="row">{{ __('Cargo') }}</th>
                                                                 <td>
                                                                     @php
                                                                                 $cargos = collect();
@@ -748,37 +748,37 @@
                                                                     @endif
                                                                     @if ($trip->temparature)
                                                                         <br>
-                                                                        <strong>Temperature(<span>&deg;C</span>)</strong>  {{$trip->temparature}}
+                                                                        <strong>{{ __('Temperature(') }}<span>&deg;C</span>)</strong>  {{$trip->temparature}}
                                                                     @endif
                                                                     @if ($trip->volume)
                                                                         <br>
-                                                                        <strong>Volume(m<sup>3</sup>)</strong>  {{$trip->volume}}
+                                                                        <strong>{{ __('Volume(m') }}<sup>3</sup>)</strong>  {{$trip->volume}}
                                                                     @endif
                                                                     @if ($trip->seal_number)
                                                                         <br>
-                                                                        <strong>Seal Number(s)</strong>  {{$trip->seal_number}}
+                                                                        <strong>{{ __('Seal Number(s)') }}</strong>  {{$trip->seal_number}}
                                                                     @endif
                                                                     @if ($trip->container_number)
                                                                         <br>
-                                                                        <strong>Container Number(s)</strong>  {{$trip->container_number}}
+                                                                        <strong>{{ __('Container Number(s)') }}</strong>  {{$trip->container_number}}
                                                                     @endif
                                                                 </td>
                                                             </tr>
                                                             @if (isset($trip->weight))
                                                                 <tr>
-                                                                    <th scope="row">Scheduled Weight</th>
+                                                                    <th scope="row">{{ __('Scheduled Weight') }}</th>
                                                                     <td>
                                                                         {{$trip->weight ? $trip->weight." tons" : ""}} 
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <th scope="row">Loaded Weight</th>
+                                                                    <th scope="row">{{ __('Loaded Weight') }}</th>
                                                                     <td>
                                                                         {{$delivery_note?->loaded_weight ? $delivery_note?->loaded_weight." tons" : ""}} 
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <th scope="row">Offloading Weight</th>
+                                                                    <th scope="row">{{ __('Offloading Weight') }}</th>
                                                                     <td>
                                                                         {{$delivery_note?->offloaded_weight ? $delivery_note?->offloaded_weight." tons" : ""}} 
                                                                     </td>
@@ -787,19 +787,19 @@
                                                             @if (isset($trip->cargo))
                                                             @if ($trip->cargo->type == "Solid")
                                                                 <tr>
-                                                                    <th scope="row"> Secheduled Quantity</th>
+                                                                    <th scope="row"> {{ __('Secheduled Quantity') }}</th>
                                                                     <td>
                                                                         {{$trip->quantity}} {{$trip->units_of_measure?->name}}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <th scope="row"> Loaded Quantity</th>
+                                                                    <th scope="row"> {{ __('Loaded Quantity') }}</th>
                                                                     <td>
                                                                         {{$delivery_note?->loaded_quantity ? $delivery_note?->loaded_quantity : ""}} {{$trip->units_of_measure?->name}}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <th scope="row"> Offloaded Quantity</th>
+                                                                    <th scope="row"> {{ __('Offloaded Quantity') }}</th>
                                                                     <td>
                                                                         {{$delivery_note?->offloaded_quantity ? $delivery_note?->offloaded_quantity : ""}} {{$trip->units_of_measure?->name}}
                                                                     </td>
@@ -848,7 +848,7 @@
                                                                 @if (in_array('Finance', $department_names) ||  in_array('Super Admin', $role_names))
                                                                     @if (!$this->user->driver)
                                                                             <tr>
-                                                                                <th scope="row">Freight Calculation Method</th>
+                                                                                <th scope="row">{{ __('Freight Calculation Method') }}</th>
                                                                                 <td>
                                                                                     @if ($trip->freight_calculation == "rate_weight_distance")
                                                                                         Rate * Weight * Distance
@@ -863,7 +863,7 @@
                                                                             </tr>
                                                                             @if ($trip->currency)
                                                                                 <tr>
-                                                                                    <th scope="row"> Currency</th>
+                                                                                    <th scope="row"> {{ __('Currency') }}</th>
                                                                                     <td>
                                                                                         {{$trip->currency ? $trip->currency->name : ""}}
                                                                                     </td>
@@ -871,7 +871,7 @@
                                                                             @endif
                                                                             @if ($trip->rate)
                                                                                 <tr>
-                                                                                    <th scope="row">Customer Rate</th>
+                                                                                    <th scope="row">{{ __('Customer Rate') }}</th>
                                                                                     <td>
                                                                                         {{$trip->currency ? $trip->currency->symbol : ""}}{{number_format($trip->rate,2)}}
                                                                                     </td>
@@ -879,7 +879,7 @@
                                                                             @endif
                                                                             @if ($trip->freight)
                                                                                 <tr>
-                                                                                    <th scope="row">Customer Freight</th>
+                                                                                    <th scope="row">{{ __('Customer Freight') }}</th>
                                                                                     <td>
                                                                                         {{$trip->currency ? $trip->currency->symbol : ""}}{{number_format($trip->freight,2)}}
                                                                                     </td>
@@ -887,15 +887,15 @@
                                                                             @endif
                                                                             @if (isset($trip->exchange_rate) && isset($trip->exchange_customer_freight))
                                                                                 <tr>
-                                                                                    <th scope="row">Customer Freight Conversion</th>
+                                                                                    <th scope="row">{{ __('Customer Freight Conversion') }}</th>
                                                                                     <td>
-                                                                                        Currency conversion: {{ $this->company->currency ? $this->company->currency->name : "" }} {{ $this->company->currency ? $this->company->currency->symbol : "" }}{{ number_format($trip->exchange_customer_freight,2)}} @ {{ $trip->exchange_rate}} 
+                                                                                        {{ __('Currency conversion:') }} {{ $this->company->currency ? $this->company->currency->name : "" }} {{ $this->company->currency ? $this->company->currency->symbol : "" }}{{ number_format($trip->exchange_customer_freight,2)}} @ {{ $trip->exchange_rate}} 
                                                                                     </td>
                                                                                 </tr>
                                                                             @endif
                                                                             @if ($trip->transporter_rate)
                                                                                 <tr>
-                                                                                    <th scope="row">  Transporter Rate</th>
+                                                                                    <th scope="row">  {{ __('Transporter Rate') }}</th>
                                                                                     <td>
                                                                                         {{$trip->currency ? $trip->currency->symbol : ""}}{{number_format($trip->transporter_rate,2)}}
                                                                                     </td>
@@ -903,7 +903,7 @@
                                                                             @endif
                                                                             @if ($trip->transporter_freight)
                                                                                 <tr>
-                                                                                    <th scope="row"> Transporter Freight</th>
+                                                                                    <th scope="row"> {{ __('Transporter Freight') }}</th>
                                                                                     <td>
                                                                                         {{$trip->currency ? $trip->currency->symbol : ""}}{{number_format($trip->transporter_freight,2)}}
                                                                                     </td>
@@ -911,14 +911,14 @@
                                                                             @endif
                                                                             @if (isset($trip->exchange_rate) && (isset($trip->exchange_transporter_freight) && $trip->exchange_transporter_freight > 0))
                                                                                 <tr>
-                                                                                    <th scope="row">  Transporter Freight Conversion</th>
+                                                                                    <th scope="row">  {{ __('Transporter Freight Conversion') }}</th>
                                                                                     <td>
-                                                                                        Currency conversion: {{ $this->company->currency ? $this->company->currency->name : "" }} {{ $this->company->currency ? $this->company->currency->symbol : "" }}{{ number_format($trip->exchange_transporter_freight,2)}} @ {{ $trip->exchange_rate}} 
+                                                                                        {{ __('Currency conversion:') }} {{ $this->company->currency ? $this->company->currency->name : "" }} {{ $this->company->currency ? $this->company->currency->symbol : "" }}{{ number_format($trip->exchange_transporter_freight,2)}} @ {{ $trip->exchange_rate}} 
                                                                                     </td>
                                                                                 </tr>
                                                                             @endif
                                                                                <tr>
-                                                                                <th scope="row">Trip Expenses</th>
+                                                                                <th scope="row">{{ __('Trip Expenses') }}</th>
                                                                                 <td>
                                                                                     @if ($total_transporter_expenses)
                                                                                     Total Transporter Expenses: {{$this->company->currency ? $this->company->currency->name : ""}} {{$this->company->currency ? $this->company->currency->symbol : ""}}{{number_format($total_transporter_expenses,2)}} <br>
@@ -932,7 +932,7 @@
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <th scope="row">Turnover</th>
+                                                                                <th scope="row">{{ __('Turnover') }}</th>
                                                                                 <td>
                                                                                     @if ($trip->turnover)
                                                                                         {{$trip->currency ? $trip->currency->symbol : ""}}{{number_format($trip->turnover,2)}}
@@ -940,7 +940,7 @@
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <th scope="row"> Cost Of Sales</th>
+                                                                                <th scope="row"> {{ __('Cost Of Sales') }}</th>
                                                                                 <td>
                                                                                     @if ($trip->cost_of_sales)
                                                                                         {{$default_currency?->name}} {{$default_currency?->symbol}}{{number_format($trip->cost_of_sales,2)}}
@@ -948,7 +948,7 @@
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <th scope="row"> Gross Profit</th>
+                                                                                <th scope="row"> {{ __('Gross Profit') }}</th>
                                                                                 <td>
                                                                                     @if ($trip->freight)
                                                                                     {{ $trip->currency ? $trip->currency->symbol : "" }}{{number_format($trip->freight,2)}}
@@ -958,7 +958,7 @@
                                                                          
             
                                                                             <tr>
-                                                                                <th scope="row"> Net Profit</th>
+                                                                                <th scope="row"> {{ __('Net Profit') }}</th>
                                                                                 <td>
                                                                                     @if ($trip->net_profit)
                                                                                     {{$default_currency?->name}} {{$default_currency?->symbol}}{{number_format($trip->net_profit,2)}}
@@ -966,7 +966,7 @@
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <th scope="row">Net Profit Percentage</th>
+                                                                                <th scope="row">{{ __('Net Profit Percentage') }}</th>
                                                                                 <td>
                                                                                     @if (isset($trip->net_profit_percentage))
                                                                                         {{number_format($trip->net_profit_percentage,2)}}%
@@ -974,7 +974,7 @@
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <th scope="row">Markup Percentage</th>
+                                                                                <th scope="row">{{ __('Markup Percentage') }}</th>
                                                                                 <td>
                                                                                     @if (isset($trip->markup_percentage))
                                                                                         {{number_format($trip->markup_percentage,2)}}%
@@ -982,7 +982,7 @@
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <th scope="row"> Cost Per Kilometer</th>
+                                                                                <th scope="row"> {{ __('Cost Per Kilometer') }}</th>
                                                                                 <td>
                                                                                     @if (isset($cpk))
                                                                                         {{$this->company->currency ? $this->company->currency->name : ""}}   {{$this->company->currency ? $this->company->currency->symbol : ""}}{{number_format($cpk,2)}} / Km
@@ -991,7 +991,7 @@
                                                                             </tr>
                                                                             @if ($trip->agent)
                                                                             <tr>
-                                                                                <th scope="row">  Agent</th>
+                                                                                <th scope="row">  {{ __('Agent') }}</th>
                                                                                 <td>
                                                                                     <a href="{{ route('agents.show',$trip->agent->id) }}" style="color:blue">   {{$trip->agent->name}} {{$trip->agent->surname}}</a>
                                                                                 </td>
@@ -999,7 +999,7 @@
                                                                             @endif
                                                                             @if ($trip->commission)
                                                                             <tr>
-                                                                                <th scope="row"> Agent Commission</th>
+                                                                                <th scope="row"> {{ __('Agent Commission') }}</th>
                                                                                 <td>
                                                                                     {{$trip->currency ? $trip->currency->symbol : ""}}{{number_format($trip->commission->amount ? $trip->commission->amount : 0,2)}} @ {{$trip->commission ? $trip->commission->commission : ""}}%
                                                                                 </td>
@@ -1011,7 +1011,7 @@
                                                                 @else 
                                                                     @if (!$this->user->driver)
                                                                         <tr>
-                                                                            <th scope="row">Freight Calculation Method</th>
+                                                                            <th scope="row">{{ __('Freight Calculation Method') }}</th>
                                                                             <td>
                                                                                 @if ($trip->freight_calculation == "rate_weight_distance")
                                                                                     Rate * Weight * Distance
@@ -1026,7 +1026,7 @@
                                                                         </tr>
                                                                         @if ($trip->currency)
                                                                             <tr>
-                                                                                <th scope="row"> Currency</th>
+                                                                                <th scope="row"> {{ __('Currency') }}</th>
                                                                                 <td>
                                                                                     {{$trip->currency ? $trip->currency->name : ""}}
                                                                                 </td>
@@ -1034,7 +1034,7 @@
                                                                         @endif
                                                                         @if ($trip->rate)
                                                                             <tr>
-                                                                                <th scope="row">Customer Rate</th>
+                                                                                <th scope="row">{{ __('Customer Rate') }}</th>
                                                                                 <td>
                                                                                     {{$trip->currency ? $trip->currency->symbol : ""}}{{number_format($trip->rate,2)}}
                                                                                 </td>
@@ -1042,7 +1042,7 @@
                                                                         @endif
                                                                         @if ($trip->freight)
                                                                             <tr>
-                                                                                <th scope="row">Customer Freight</th>
+                                                                                <th scope="row">{{ __('Customer Freight') }}</th>
                                                                                 <td>
                                                                                     {{$trip->currency ? $trip->currency->symbol : ""}}{{number_format($trip->freight,2)}}
                                                                                 </td>
@@ -1050,15 +1050,15 @@
                                                                         @endif
                                                                         @if (isset($trip->exchange_rate) && isset($trip->exchange_customer_freight))
                                                                             <tr>
-                                                                                <th scope="row">Customer Freight Conversion</th>
+                                                                                <th scope="row">{{ __('Customer Freight Conversion') }}</th>
                                                                                 <td>
-                                                                                    Currency conversion: {{ $this->company->currency ? $this->company->currency->name : "" }} {{ $this->company->currency ? $this->company->currency->symbol : "" }}{{ number_format($trip->exchange_customer_freight,2)}} @ {{ $trip->exchange_rate}} 
+                                                                                    {{ __('Currency conversion:') }} {{ $this->company->currency ? $this->company->currency->name : "" }} {{ $this->company->currency ? $this->company->currency->symbol : "" }}{{ number_format($trip->exchange_customer_freight,2)}} @ {{ $trip->exchange_rate}} 
                                                                                 </td>
                                                                             </tr>
                                                                         @endif
                                                                         @if ($trip->transporter_rate)
                                                                             <tr>
-                                                                                <th scope="row">  Transporter Rate</th>
+                                                                                <th scope="row">  {{ __('Transporter Rate') }}</th>
                                                                                 <td>
                                                                                     {{$trip->currency ? $trip->currency->symbol : ""}}{{number_format($trip->transporter_rate,2)}}
                                                                                 </td>
@@ -1066,7 +1066,7 @@
                                                                         @endif
                                                                         @if ($trip->transporter_freight)
                                                                             <tr>
-                                                                                <th scope="row"> Transporter Freight</th>
+                                                                                <th scope="row"> {{ __('Transporter Freight') }}</th>
                                                                                 <td>
                                                                                     {{$trip->currency ? $trip->currency->symbol : ""}}{{number_format($trip->transporter_freight,2)}}
                                                                                 </td>
@@ -1074,14 +1074,14 @@
                                                                         @endif
                                                                         @if (isset($trip->exchange_rate) && (isset($trip->exchange_transporter_freight) && $trip->exchange_transporter_freight > 0))
                                                                             <tr>
-                                                                                <th scope="row">  Transporter Freight Conversion</th>
+                                                                                <th scope="row">  {{ __('Transporter Freight Conversion') }}</th>
                                                                                 <td>
-                                                                                    Currency conversion: {{ $this->company->currency ? $this->company->currency->name : "" }} {{ $this->company->currency ? $this->company->currency->symbol : "" }}{{ number_format($trip->exchange_transporter_freight,2)}} @ {{ $trip->exchange_rate}} 
+                                                                                    {{ __('Currency conversion:') }} {{ $this->company->currency ? $this->company->currency->name : "" }} {{ $this->company->currency ? $this->company->currency->symbol : "" }}{{ number_format($trip->exchange_transporter_freight,2)}} @ {{ $trip->exchange_rate}} 
                                                                                 </td>
                                                                             </tr>
                                                                         @endif
                                                                         <tr>
-                                                                            <th scope="row">Trip Expenses</th>
+                                                                            <th scope="row">{{ __('Trip Expenses') }}</th>
                                                                             <td>
                                                                                 @if ($total_transporter_expenses)
                                                                                 Total Transporter Expenses: {{$this->company->currency ? $this->company->currency->name : ""}} {{$this->company->currency ? $this->company->currency->symbol : ""}}{{number_format($total_transporter_expenses,2)}} <br>
@@ -1095,7 +1095,7 @@
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <th scope="row">Turnover</th>
+                                                                            <th scope="row">{{ __('Turnover') }}</th>
                                                                             <td>
                                                                                 @if ($trip->turnover)
                                                                                     {{$trip->currency ? $trip->currency->symbol : ""}}{{number_format($trip->turnover,2)}}
@@ -1103,7 +1103,7 @@
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <th scope="row"> Cost Of Sales</th>
+                                                                            <th scope="row"> {{ __('Cost Of Sales') }}</th>
                                                                             <td>
                                                                                 @if ($trip->cost_of_sales)
                                                                                     {{$default_currency?->name}} {{$default_currency?->symbol}}{{number_format($trip->cost_of_sales,2)}}
@@ -1111,7 +1111,7 @@
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <th scope="row"> Gross Profit</th>
+                                                                            <th scope="row"> {{ __('Gross Profit') }}</th>
                                                                             <td>
                                                                                 @if ($trip->freight)
                                                                                 {{ $trip->currency ? $trip->currency->symbol : "" }}{{number_format($trip->freight,2)}}
@@ -1121,7 +1121,7 @@
                                                                         
 
                                                                         <tr>
-                                                                            <th scope="row"> Net Profit</th>
+                                                                            <th scope="row"> {{ __('Net Profit') }}</th>
                                                                             <td>
                                                                                 @if ($trip->net_profit)
                                                                                 {{$default_currency?->name}} {{$default_currency?->symbol}}{{number_format($trip->net_profit,2)}}
@@ -1129,7 +1129,7 @@
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <th scope="row">Net Profit Percentage</th>
+                                                                            <th scope="row">{{ __('Net Profit Percentage') }}</th>
                                                                             <td>
                                                                                 @if (isset($trip->net_profit_percentage))
                                                                                     {{number_format($trip->net_profit_percentage,2)}}%
@@ -1137,7 +1137,7 @@
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <th scope="row">Markup Percentage</th>
+                                                                            <th scope="row">{{ __('Markup Percentage') }}</th>
                                                                             <td>
                                                                                 @if (isset($trip->markup_percentage))
                                                                                     {{number_format($trip->markup_percentage,2)}}%
@@ -1145,7 +1145,7 @@
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <th scope="row"> Cost Per Kilometer</th>
+                                                                            <th scope="row"> {{ __('Cost Per Kilometer') }}</th>
                                                                             <td>
                                                                                 @if (isset($cpk))
                                                                                     {{$this->company->currency ? $this->company->currency->name : ""}}   {{$this->company->currency ? $this->company->currency->symbol : ""}}{{number_format($cpk,2)}} / Km
@@ -1155,7 +1155,7 @@
                                                                        
                                                                         @if ($trip->agent)
                                                                         <tr>
-                                                                            <th scope="row">  Agent</th>
+                                                                            <th scope="row">  {{ __('Agent') }}</th>
                                                                             <td>
                                                                                 <a href="{{ route('agents.show',$trip->agent->id) }}" style="color:blue">   {{$trip->agent->name}} {{$trip->agent->surname}}</a>
                                                                             </td>
@@ -1163,7 +1163,7 @@
                                                                         @endif
                                                                         @if ($trip->commission)
                                                                         <tr>
-                                                                            <th scope="row"> Agent Commission</th>
+                                                                            <th scope="row"> {{ __('Agent Commission') }}</th>
                                                                             <td>
                                                                                 {{$trip->currency ? $trip->currency->symbol : ""}}{{number_format($trip->commission->amount ? $trip->commission->amount : 0,2)}} @ {{$trip->commission ? $trip->commission->commission : ""}}%
                                                                             </td>
@@ -1173,21 +1173,21 @@
                                                             @endif
                                                             @if ($trip->comments)
                                                             <tr>
-                                                                <th scope="row"> Trip Comments</th>
+                                                                <th scope="row"> {{ __('Trip Comments') }}</th>
                                                                 <td>
                                                                     {{$trip->comments}}
                                                                 </td>
                                                             </tr>
                                                             @endif
                                                             <tr>
-                                                                <th scope="row"> Authorization</th>
+                                                                <th scope="row"> {{ __('Authorization') }}</th>
                                                                 <td>
                                                                     <span class="label label-{{($trip->authorization == 'approved') ? 'success' : (($trip->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($trip->authorization == 'approved') ? 'approved' : (($trip->authorization == 'rejected') ? 'rejected' : 'pending') }}</span>
                                                                 </td>
                                                             </tr>
                                                             @if ($trip->reason)
                                                                 <tr>
-                                                                    <th scope="row">Authorization Comments</th>
+                                                                    <th scope="row">{{ __('Authorization Comments') }}</th>
                                                                     <td>
                                                                         {{$trip->reason}}
                                                                     </td>
@@ -1195,7 +1195,7 @@
                                                             @endif
                                                             @if (isset($trip->authorized_by_id))
                                                                 <tr>
-                                                                    <th scope="row">   Authorized By</th>
+                                                                    <th scope="row">   {{ __('Authorized By') }}</th>
                                                                     <td>
                                                                        
                                                                         {{ $authorizer->name }} {{ $authorizer->surname }}
@@ -1235,7 +1235,7 @@
                                             <div class="panel panel-info">
                                                 <div class="panel-heading">
                                                     <div class="panel-title">
-                                                        <h5>Loading Points</h5>
+                                                        <h5>{{ __('Loading Points') }}</h5>
                                                     </div>
                                                 </div>
                                                 <div class="panel-body overflow-x-auto">
@@ -1255,7 +1255,7 @@
                                             <div class="panel panel-info">
                                                 <div class="panel-heading">
                                                     <div class="panel-title">
-                                                        <h5>Offloading Points</h5>
+                                                        <h5>{{ __('Offloading Points') }}</h5>
                                                     </div>
                                                 </div>
                                                 <div class="panel-body overflow-x-auto">
@@ -1275,7 +1275,7 @@
                                             <div class="panel panel-info">
                                                 <div class="panel-heading">
                                                     <div class="panel-title">
-                                                        <h5>Trip Document(s)</h5>
+                                                        <h5>{{ __('Trip Document(s)') }}</h5>
                                                     </div>
                                                 </div>
                                                 <div class="panel-body overflow-x-auto">
@@ -1297,7 +1297,7 @@
                                             <div class="panel panel-info">
                                                 <div class="panel-heading">
                                                     <div class="panel-title">
-                                                        <h5>Trip Expenses</h5>
+                                                        <h5>{{ __('Trip Expenses') }}</h5>
                                                     </div>
                                                 </div>
                                                 <div class="panel-body overflow-x-auto">
@@ -1318,7 +1318,7 @@
                                             <div class="panel panel-info">
                                                 <div class="panel-heading">
                                                     <div class="panel-title">
-                                                        <h5>Trip Location Update(s)</h5>
+                                                        <h5>{{ __('Trip Location Update(s)') }}</h5>
                                                     </div>
                                                 </div>
                                                 <div class="panel-body overflow-x-auto">
@@ -1337,7 +1337,7 @@
                                             <div class="panel panel-info">
                                                 <div class="panel-heading">
                                                     <div class="panel-title">
-                                                        <h5>Trip Update(s)</h5>
+                                                        <h5>{{ __('Trip Update(s)') }}</h5>
                                                     </div>
                                                 </div>
                                                 <div class="panel-body overflow-x-auto">
@@ -1356,7 +1356,7 @@
                                             <div class="panel panel-info">
                                                 <div class="panel-heading">
                                                     <div class="panel-title">
-                                                        <h5>Edit History</h5>
+                                                        <h5>{{ __('Edit History') }}</h5>
                                                     </div>
                                                 </div>
                                                 <div class="panel-body overflow-x-auto">
@@ -1372,7 +1372,7 @@
                                             <div class="panel panel-info">
                                                 <div class="panel-heading">
                                                     <div class="panel-title">
-                                                        <h5>Trip Incident(s)</h5>
+                                                        <h5>{{ __('Trip Incident(s)') }}</h5>
                                                     </div>
                                                 </div>
                                                 <div class="panel-body overflow-x-auto">
@@ -1389,9 +1389,9 @@
                                     <div class="col-md-12">
                                         <div class="btn-group pull-right mt-10" >
                                             <div class="row" style="float: right; padding-right:30px">
-                                                <a href="#"  onclick="goBack()" class="btn btn-default" ><i class="fas fa-arrow-left color-default"></i> <strong>Back</strong> </a> 
+                                                <a href="#"  onclick="goBack()" class="btn btn-default" ><i class="fas fa-arrow-left color-default"></i> <strong>{{ __('Back') }}</strong> </a> 
                                                 @if ($trip->authorization == "pending" || $trip->authorization == "rejected")
-                                                <a href="#" wire:click="authorize({{$trip->id}})"><i class="fas fa-gavel color-success"></i> Authorization</a>    
+                                                <a href="#" wire:click="authorize({{$trip->id}})"><i class="fas fa-gavel color-success"></i> {{ __('Authorization') }}</a>    
                                                 @endif
                                             </div>
                                         </div>
@@ -1417,29 +1417,29 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> Authorize Trip<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> {{ __('Authorize Trip') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="updateAuthorization()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Authorize</label>
+                        <label for="name">{{ __('Authorize') }}</label>
                     <select class="form-control" wire:model.debounce.300ms="authorize" required>
-                        <option value="">Select Decision</option>
-                        <option value="approved">Approve</option>
-                        <option value="rejected">Reject</option>
+                        <option value="">{{ __('Select Decision') }}</option>
+                        <option value="approved">{{ __('Approve') }}</option>
+                        <option value="rejected">{{ __('Reject') }}</option>
                     </select>
                         @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="reason">Comments</label>
+                        <label for="reason">{{ __('Comments') }}</label>
                        <textarea wire:model.debounce.300="comments" class="form-control" cols="30" rows="5"></textarea>
                         @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

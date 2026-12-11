@@ -36,8 +36,8 @@ Next Service | @if (Auth::user()->employee)
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li class="active"> <i class="fa fa-list"></i> Trailers Next Service</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li class="active"> <i class="fa fa-list"></i> {{ __('Trailers Next Service') }}</li>
             						</ul>
                                 </div>
                                 <!-- /.col-md-6 -->

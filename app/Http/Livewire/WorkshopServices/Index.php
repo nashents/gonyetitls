@@ -252,7 +252,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"WorkshopService Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("WorkshopService Created Successfully!!")
         ]);
 
         // return redirect()->route('workshop_services.index');
@@ -343,7 +343,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Workshop Service Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Workshop Service Updated Successfully!!")
             ]);
 
 
@@ -353,7 +353,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-workshop_serviceEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating workshop service!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating workshop service!!")
             ]);
           }
         }

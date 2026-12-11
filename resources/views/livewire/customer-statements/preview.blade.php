@@ -5,28 +5,28 @@
         <div class="toolbar hidden-print">
             <div class="text-end">
                 <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded">
-                    <i class="fa fa-arrow-left" style="color:black"></i> Back
+                    <i class="fa fa-arrow-left" style="color:black"></i> {{ __('Back') }}
                 </button>
                 <a href="javascript:void(0)" onclick="printSection()" class="btn btn-default border-primary btn-wide btn-rounded">
-                    <i class="fa fa-print" style="color: black"></i> Print
+                    <i class="fa fa-print" style="color: black"></i> {{ __('Print') }}
                 </a>
                 @if (isset($selectedCustomer) && (isset($selectedType) && $selectedType == "Outstanding Invoices"))
                     <a href="{{ route('customer_statements.pdf.outstanding', ['selectedCustomer' => $selectedCustomer, 'selectedType' => $selectedType]) }}"
                        class="btn btn-default border-primary btn-wide btn-rounded">
-                        <i class="fa fa-file-pdf-o" style="color:red"></i> Export as PDF
+                        <i class="fa fa-file-pdf-o" style="color:red"></i> {{ __('Export as PDF') }}
                     </a>
                     <a href="{{ route('customer_statements.email.outstanding', ['selectedCustomer' => $selectedCustomer, 'selectedType' => $selectedType]) }}"
                        class="btn btn-default border-primary btn-wide btn-rounded">
-                        <i class="fa fa-envelope" style="color:red"></i> Send Email
+                        <i class="fa fa-envelope" style="color:red"></i> {{ __('Send Email') }}
                     </a>
                 @elseif(isset($selectedCustomer) && (isset($selectedType) && $selectedType == "Account Activity") && isset($from) && isset($to))
                     <a href="{{ route('customer_statements.pdf.account', ['selectedCustomer' => $selectedCustomer, 'selectedType' => $selectedType, 'from' => $from, 'to' => $to]) }}"
                        class="btn btn-default border-primary btn-wide btn-rounded">
-                        <i class="fa fa-file-pdf-o" style="color:red"></i> Export as PDF
+                        <i class="fa fa-file-pdf-o" style="color:red"></i> {{ __('Export as PDF') }}
                     </a>
                     <a href="{{ route('customer_statements.email.account', ['selectedCustomer' => $selectedCustomer, 'selectedType' => $selectedType, 'from' => $from, 'to' => $to]) }}"
                        class="btn btn-default border-primary btn-wide btn-rounded">
-                        <i class="fa fa-envelope" style="color:red"></i> Send Email
+                        <i class="fa fa-envelope" style="color:red"></i> {{ __('Send Email') }}
                     </a>
                 @endif
             </div>
@@ -63,10 +63,10 @@
                             <div>{{ $company->email }}</div>
                             @if ($company->second_email) <div>{{ $company->second_email }}</div> @endif
                             @if ($company->third_email)  <div>{{ $company->third_email }}</div><br> @endif
-                            @if (isset($company->vat_number)) <div>VAT No.: {{ $company->vat_number }}</div> @endif
-                            @if (isset($company->tin_number)) <div>TIN.: {{ $company->tin_number }}</div> @endif
+                            @if (isset($company->vat_number)) <div>{{ __('VAT No.:') }} {{ $company->vat_number }}</div> @endif
+                            @if (isset($company->tin_number)) <div>{{ __('TIN.:') }} {{ $company->tin_number }}</div> @endif
                             <br>
-                            <h4 class="to">Statement Of Account</h4>
+                            <h4 class="to">{{ __('Statement Of Account') }}</h4>
                             <div><strong>{{ $selectedType }}</strong></div>
                             <br>
                         </div>
@@ -89,7 +89,7 @@
                         <main>
                             <div class="row contacts">
                                 <div class="col invoice-to">
-                                    <div class="text-gray-light">BILL TO:</div>
+                                    <div class="text-gray-light">{{ __('BILL TO:') }}</div>
                                     <h5 class="to">{{ $customer->name }}</h5>
                                     <div class="address">
                                         {{ $customer->street_address }}
@@ -105,7 +105,7 @@
                                 <div class="col invoice-details">
                                     <h5 class="to">{{ $currency->fullname }} {{ $currency->name }}</h5>
                                     <div class="date" style="padding-bottom: 3px">
-                                        <strong>As of {{ date('F j, Y') }}</strong>
+                                        <strong>{{ __('As of') }} {{ date('F j, Y') }}</strong>
                                     </div>
                                     @php
                                         $outstanding_balance = App\Models\Invoice::where('customer_id', $customer->id)
@@ -119,7 +119,7 @@
                                     @endphp
                                     @if (isset($outstanding_balance))
                                         <div class="date" style="padding-bottom: 3px">
-                                            <strong>Outstanding Balance ({{ $currency->name }})</strong>
+                                            <strong>{{ __('Outstanding Balance (') }}{{ $currency->name }})</strong>
                                             {{ $currency->symbol }}{{ number_format($outstanding_balance, 2) }}
                                         </div>
                                     @endif
@@ -129,13 +129,13 @@
                             <table>
                                 <thead>
                                     <tr>
-                                        <th class="text-center"><strong>Invoice#</strong></th>
-                                        <th class="text-center"><strong>Invoice Date</strong></th>
-                                        <th class="text-center"><strong>Due Date</strong></th>
-                                        <th class="text-center"><strong>Currency</strong></th>
-                                        <th class="text-center"><strong>Total</strong></th>
-                                        <th class="text-center"><strong>Paid</strong></th>
-                                        <th class="text-center"><strong>Due</strong></th>
+                                        <th class="text-center"><strong>{{ __('Invoice#') }}</strong></th>
+                                        <th class="text-center"><strong>{{ __('Invoice Date') }}</strong></th>
+                                        <th class="text-center"><strong>{{ __('Due Date') }}</strong></th>
+                                        <th class="text-center"><strong>{{ __('Currency') }}</strong></th>
+                                        <th class="text-center"><strong>{{ __('Total') }}</strong></th>
+                                        <th class="text-center"><strong>{{ __('Paid') }}</strong></th>
+                                        <th class="text-center"><strong>{{ __('Due') }}</strong></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -154,7 +154,7 @@
                                                 <td class="text-center">{{ date('F j, Y', strtotime($invoice->date)) }}</td>
                                                 <td class="text-center">
                                                     {{ date('F j, Y', strtotime($invoice->expiry)) }}
-                                                    @if ($now >= $expiry_date) <span class="label label-danger">Overdue</span> @endif
+                                                    @if ($now >= $expiry_date) <span class="label label-danger">{{ __('Overdue') }}</span> @endif
                                                 </td>
                                                 <td class="text-center">{{ $invoice->currency ? $invoice->currency->name : '' }}</td>
                                                 <td class="text-center">
@@ -190,7 +190,7 @@
                                     @if (isset($footer_balance))
                                         <tr>
                                             <td colspan="3"></td>
-                                            <td colspan="3" class="text-center">Outstanding Balance ({{ $currency->name }})</td>
+                                            <td colspan="3" class="text-center">{{ __('Outstanding Balance (') }}{{ $currency->name }})</td>
                                             <td class="text-center">
                                                 {{ $currency->symbol }}{{ number_format($footer_balance, 2) }}
                                             </td>
@@ -229,7 +229,7 @@
 
                             <div class="row contacts">
                                 <div class="col invoice-to">
-                                    <div class="text-gray-light">BILL TO:</div>
+                                    <div class="text-gray-light">{{ __('BILL TO:') }}</div>
                                     <h4 class="to">{{ $customer->name }}</h4>
                                     <div class="address">
                                         {{ $customer->street_address }}
@@ -245,33 +245,33 @@
                                 <div class="col invoice-details">
                                     <h5 class="to">{{ $currency->fullname }} {{ $currency->name }}</h5>
                                     <div class="date" style="padding-bottom: 3px">
-                                        <strong>From: </strong>{{ date('F j, Y', strtotime($from)) }}
+                                        <strong>{{ __('From:') }} </strong>{{ date('F j, Y', strtotime($from)) }}
                                     </div>
                                     <div class="date" style="padding-bottom: 3px">
-                                        <strong>To: </strong>{{ date('F j, Y', strtotime($to)) }}
+                                        <strong>{{ __('To:') }} </strong>{{ date('F j, Y', strtotime($to)) }}
                                     </div>
                                     <hr>
                                     <div class="date" style="padding-bottom: 3px">
-                                        <strong>Opening Balance ({{ $currency->name }}) on {{ date('F j, Y', strtotime($from)) }}</strong>
+                                        <strong>{{ __('Opening Balance (') }}{{ $currency->name }}) on {{ date('F j, Y', strtotime($from)) }}</strong>
                                         {{ $currency->symbol }}{{ number_format($opening_balance, 2) }}
                                     </div>
                                     @if (isset($invoiced))
                                         <div class="date" style="padding-bottom: 3px">
-                                            <strong>Invoiced ({{ $currency->name }})</strong>
+                                            <strong>{{ __('Invoiced (') }}{{ $currency->name }})</strong>
                                             {{ $currency->symbol }}{{ number_format($invoiced, 2) }}
                                         </div>
                                     @endif
                                     @if (isset($paid))
                                         <div class="date" style="padding-bottom: 3px">
-                                            <strong>Paid ({{ $currency->name }})</strong>
+                                            <strong>{{ __('Paid (') }}{{ $currency->name }})</strong>
                                             {{ $currency->symbol }}{{ number_format($paid, 2) }}
                                         </div>
                                     @endif
                                     @if ($fuel_supplied > 0)
-                                        <div class="date" style="padding-bottom: 3px"><strong>Customer Supplied Fuel/Expenses ({{ $currency->name }})</strong> {{ $currency->symbol }}{{ number_format($fuel_supplied, 2) }}</div>
+                                        <div class="date" style="padding-bottom: 3px"><strong>{{ __('Customer Supplied Fuel/Expenses (') }}{{ $currency->name }})</strong> {{ $currency->symbol }}{{ number_format($fuel_supplied, 2) }}</div>
                                     @endif
                                     <div class="date" style="padding-bottom: 3px">
-                                        <strong>Closing Balance ({{ $currency->name }}) on {{ date('F j, Y', strtotime($to)) }}</strong>
+                                        <strong>{{ __('Closing Balance (') }}{{ $currency->name }}) on {{ date('F j, Y', strtotime($to)) }}</strong>
                                         {{ $currency->symbol }}{{ number_format($closing_balance, 2) }}
                                     </div>
                                 </div>
@@ -284,19 +284,19 @@
                                             <strong>{{ date('F j, Y', strtotime($from)) }}</strong>
                                         </td>
                                         <td colspan="3" class="text-center">
-                                            <strong>Opening Balance {{ $currency->name }}</strong>
+                                            <strong>{{ __('Opening Balance') }} {{ $currency->name }}</strong>
                                         </td>
                                         <td class="text-center">
                                             <strong>{{ $currency->symbol }}{{ number_format($opening_balance, 2) }}</strong>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <th class="text-center"><strong>Date</strong></th>
-                                        <th class="text-center"><strong>Item</strong></th>
-                                        <th class="text-center"><strong>Currency</strong></th>
-                                        <th class="text-center"><strong>Amount</strong></th>
-                                        <th class="text-center"><strong>Invoice Bal</strong></th>
-                                        <th class="text-center"><strong>Accrual Balance</strong></th>
+                                        <th class="text-center"><strong>{{ __('Date') }}</strong></th>
+                                        <th class="text-center"><strong>{{ __('Item') }}</strong></th>
+                                        <th class="text-center"><strong>{{ __('Currency') }}</strong></th>
+                                        <th class="text-center"><strong>{{ __('Amount') }}</strong></th>
+                                        <th class="text-center"><strong>{{ __('Invoice Bal') }}</strong></th>
+                                        <th class="text-center"><strong>{{ __('Accrual Balance') }}</strong></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -330,20 +330,20 @@
                                                     @elseif ($result->transaction_type === 'invoice' && isset($invoice))
                                                         <a href="{{ route('invoices.show', $invoice->id) }}"
                                                            target="_blank" rel="noopener noreferrer" style="color: blue">
-                                                            Invoice# {{ $result->number }}
+                                                            {{ __('Invoice#') }} {{ $result->number }}
                                                         </a><br>
-                                                        Due {{ $invoice->expiry }}
+                                                        {{ __('Due') }} {{ $invoice->expiry }}
 
                                                     @elseif ($result->transaction_type === 'payment' && isset($payment))
                                                         <a href="{{ route('payments.show', $payment->id) }}"
                                                            target="_blank" rel="noopener noreferrer" style="color: blue">
                                                             {{ $result->number }}
-                                                        </a> Payment
+                                                        </a> {{ __('Payment') }}
                                                         @if (isset($payment->invoice))
                                                             made for
                                                             <a href="{{ route('invoices.show', $payment->invoice->id) }}"
                                                                target="_blank" rel="noopener noreferrer" style="color: blue">
-                                                                Invoice# {{ $payment->invoice->invoice_number }}
+                                                                {{ __('Invoice#') }} {{ $payment->invoice->invoice_number }}
                                                             </a>
                                                         @elseif ($payment->invoice_payments && $payment->invoice_payments->count() > 0)
                                                             made for
@@ -351,7 +351,7 @@
                                                                 @if ($invoice_payment->invoice)
                                                                     <a href="{{ route('invoices.show', $invoice_payment->invoice->id) }}"
                                                                        target="_blank" rel="noopener noreferrer" style="color: blue">
-                                                                        Invoice# {{ $invoice_payment->invoice->invoice_number }}
+                                                                        {{ __('Invoice#') }} {{ $invoice_payment->invoice->invoice_number }}
                                                                     </a>
                                                                 @endif
                                                                 @if (!$loop->last), @endif
@@ -365,7 +365,7 @@
                                                             for
                                                             <a href="{{ route('invoices.show', $credit_note->invoice->id) }}"
                                                                target="_blank" rel="noopener noreferrer" style="color: blue">
-                                                                Invoice# {{ $credit_note->invoice->invoice_number }}
+                                                                {{ __('Invoice#') }} {{ $credit_note->invoice->invoice_number }}
                                                             </a>
                                                         @endif
                                                     @endif
@@ -390,7 +390,7 @@
                                             <strong>{{ date('F j, Y', strtotime($to)) }}</strong>
                                         </td>
                                         <td colspan="3" class="text-center">
-                                            <strong>Closing Balance {{ $currency->name }}</strong>
+                                            <strong>{{ __('Closing Balance') }} {{ $currency->name }}</strong>
                                         </td>
                                         <td class="text-center">
                                             <strong>{{ $currency->symbol }}{{ number_format($closing_balance, 2) }}</strong>

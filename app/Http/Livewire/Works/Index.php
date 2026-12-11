@@ -80,7 +80,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Work(s) Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Work(s) Added Successfully!!")
         ]);
        
     }
@@ -106,7 +106,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Work Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Work Updated Successfully!!")
         ]);
 
         }

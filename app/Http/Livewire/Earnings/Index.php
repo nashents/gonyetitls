@@ -85,7 +85,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Earning Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Earning Created Successfully!!")
         ]);
     }
 

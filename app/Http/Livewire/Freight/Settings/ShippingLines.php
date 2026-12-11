@@ -88,14 +88,14 @@ class ShippingLines extends Component
     public function delete($id)
     {
         ShippingLine::findOrFail($id)->delete();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Shipping line removed.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Shipping line removed.')]);
     }
 
     public function refresh($category)
     {
         if ($category === 'vendors') {
             $this->vendors = Vendor::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Vendors Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Vendors Refreshed Successfully!!.')]);
         }
     }
 

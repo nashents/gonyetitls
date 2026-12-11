@@ -83,7 +83,7 @@ class ContractController extends Controller
     public function destroy(Contract $contract)
     {
         $contract->delete();
-        Session::flash('success','Contract Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Contract Deleted Successfully!!'));
         return redirect()->back();
     }
 }

@@ -28,8 +28,8 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('goods_returneds.index')}}"><i class="fas fa-list"></i> Goods Returned</a></li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('goods_returneds.index')}}"><i class="fas fa-list"></i> {{ __('Goods Returned') }}</a></li>
             							<li class="active"> <i class="fas fa-eye"></i> {{ $goodsReturned->goods_returned_number }}</li>
             						</ul>
                                 </div>
@@ -47,7 +47,7 @@
                                                 $authColors = ['pending' => 'label-warning', 'approved' => 'label-primary', 'rejected' => 'label-danger'];
                                             @endphp
                                             @if (is_null($goodsReturned->authorization))
-                                                <span class="label label-default">Draft</span>
+                                                <span class="label label-default">{{ __('Draft') }}</span>
                                             @else
                                                 <span class="label {{ $authColors[$goodsReturned->authorization] ?? 'label-default' }}">{{ ucfirst($goodsReturned->authorization) }}</span>
                                             @endif
@@ -56,36 +56,36 @@
                                     <div class="panel-body p-20">
                                         <div class="row">
                                             <div class="col-md-3">
-                                                <strong>GRN#</strong><br>{{ $goodsReturned->goods_received?->goods_received_number }}
+                                                <strong>{{ __('GRN#') }}</strong><br>{{ $goodsReturned->goods_received?->goods_received_number }}
                                             </div>
                                             <div class="col-md-3">
-                                                <strong>Vendor</strong><br>{{ $goodsReturned->vendor?->name }}
+                                                <strong>{{ __('Vendor') }}</strong><br>{{ $goodsReturned->vendor?->name }}
                                             </div>
                                             <div class="col-md-3">
-                                                <strong>Returned By</strong><br>{{ $goodsReturned->employee?->name }} {{ $goodsReturned->employee?->surname }}
+                                                <strong>{{ __('Returned By') }}</strong><br>{{ $goodsReturned->employee?->name }} {{ $goodsReturned->employee?->surname }}
                                             </div>
                                             <div class="col-md-3">
-                                                <strong>Return Date</strong><br>{{ $goodsReturned->return_date }}
+                                                <strong>{{ __('Return Date') }}</strong><br>{{ $goodsReturned->return_date }}
                                             </div>
                                         </div>
                                         <div class="row" style="margin-top:15px">
                                             <div class="col-md-3">
-                                                <strong>Department</strong><br>{{ ucfirst($goodsReturned->department) }}
+                                                <strong>{{ __('Department') }}</strong><br>{{ ucfirst($goodsReturned->department) }}
                                             </div>
                                             <div class="col-md-3">
-                                                <strong>Total Value</strong><br>{{ number_format($goodsReturned->total_return_value, 2) }} {{ $goodsReturned->currency }}
+                                                <strong>{{ __('Total Value') }}</strong><br>{{ number_format($goodsReturned->total_return_value, 2) }} {{ $goodsReturned->currency }}
                                             </div>
                                             <div class="col-md-3">
-                                                <strong>Debit Note</strong><br>{{ $goodsReturned->debit_note?->debit_note_number ?? '-' }}
+                                                <strong>{{ __('Debit Note') }}</strong><br>{{ $goodsReturned->debit_note?->debit_note_number ?? '-' }}
                                             </div>
                                             <div class="col-md-3">
-                                                <strong>Created By</strong><br>{{ $goodsReturned->user?->name }} {{ $goodsReturned->user?->surname }}
+                                                <strong>{{ __('Created By') }}</strong><br>{{ $goodsReturned->user?->name }} {{ $goodsReturned->user?->surname }}
                                             </div>
                                         </div>
                                         @if ($goodsReturned->reason)
                                         <div class="row" style="margin-top:15px">
                                             <div class="col-md-12">
-                                                <strong>Reason</strong><br>{{ $goodsReturned->reason }}
+                                                <strong>{{ __('Reason') }}</strong><br>{{ $goodsReturned->reason }}
                                             </div>
                                         </div>
                                         @endif
@@ -96,22 +96,22 @@
                                                 {{ $goodsReturned->authorized_by?->name }} {{ $goodsReturned->authorized_by?->surname }} on {{ $goodsReturned->authorization_date }}
                                             </div>
                                             <div class="col-md-6">
-                                                <strong>Comments</strong><br>{{ $goodsReturned->authorization_comments ?: '-' }}
+                                                <strong>{{ __('Comments') }}</strong><br>{{ $goodsReturned->authorization_comments ?: '-' }}
                                             </div>
                                         </div>
                                         @endif
 
                                         <hr>
-                                        <h4>Returned Item(s)</h4>
+                                        <h4>{{ __('Returned Item(s)') }}</h4>
                                         <table class="table table-striped table-bordered table-sm">
                                             <thead>
                                                 <tr>
-                                                    <th>Product</th>
-                                                    <th>Qty Returned</th>
-                                                    <th>Unit Cost</th>
-                                                    <th>Total Value</th>
-                                                    <th>Reason</th>
-                                                    <th>Notes</th>
+                                                    <th>{{ __('Product') }}</th>
+                                                    <th>{{ __('Qty Returned') }}</th>
+                                                    <th>{{ __('Unit Cost') }}</th>
+                                                    <th>{{ __('Total Value') }}</th>
+                                                    <th>{{ __('Reason') }}</th>
+                                                    <th>{{ __('Notes') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -125,14 +125,14 @@
                                                     <td>{{ $item->notes }}</td>
                                                 </tr>
                                                 @empty
-                                                <tr><td colspan="6" class="text-center">No items on this return.</td></tr>
+                                                <tr><td colspan="6" class="text-center">{{ __('No items on this return.') }}</td></tr>
                                                 @endforelse
                                             </tbody>
                                         </table>
 
                                         @if (is_null($goodsReturned->authorization))
                                         <a href="{{ route('goods_returneds.new', ['department' => $goodsReturned->department, 'goodsReturned' => $goodsReturned->id]) }}" class="btn bg-success btn-wide btn-rounded">
-                                            <i class="fa fa-edit"></i> Continue Editing Draft
+                                            <i class="fa fa-edit"></i> {{ __('Continue Editing Draft') }}
                                         </a>
                                         @endif
                                     </div>

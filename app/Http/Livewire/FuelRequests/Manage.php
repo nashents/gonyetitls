@@ -39,7 +39,7 @@ class Manage extends Component
             }
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Decision Effected Successfully!!"
+                'message'=>\App\Support\Localization::msg("Decision Effected Successfully!!")
             ]);
             $this->dispatchBrowserEvent('hide-fuel_requestDecisionModal');
             return redirect()->route('fuel_requests.manage');

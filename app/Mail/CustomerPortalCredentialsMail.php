@@ -28,6 +28,6 @@ class CustomerPortalCredentialsMail extends Mailable implements ShouldQueue
     {
         return $this->view('emails.customer-portal-credentials')
                     ->from($this->company?->noreply)
-                    ->subject('Your Freight Portal Login');
+                    ->subject('Your Customer Portal Login');
     }
 }

@@ -18,48 +18,48 @@
                             <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                                 <table class="table  table-striped table-bordered table-sm table-responsive sortable" cellspacing="0" width="100%" style=" width:100%; height:100%;  font-size: 13px;">
                                     <thead >
-                                        <th class="th-sm">Trip#
+                                        <th class="th-sm">{{ __('Trip#') }}
                                             <hr style="margin-top:2px; margin-bottom:2px">
-                                            Type
+                                            {{ __('Type') }}
                                         </th>
-                                        <th class="th-sm">CreatedBy
+                                        <th class="th-sm">{{ __('CreatedBy') }}
                                         </th>
                                         <th class="th-sm">
-                                            Departure 
+                                            {{ __('Departure') }} 
                                             <hr style="margin-top:2px; margin-bottom:2px">
-                                            Offloaded
+                                            {{ __('Offloaded') }}
                                         </th>
                                         </th>
                                         <th class="th-sm">
-                                            Customer
+                                            {{ __('Customer') }}
                                             <hr style="margin-top:2px; margin-bottom:2px">
-                                            Cargo
+                                            {{ __('Cargo') }}
                                         </th>
                                         <th class="th-sm">
-                                            Transporter
+                                            {{ __('Transporter') }}
                                             <hr style="margin-top:2px; margin-bottom:2px">
-                                            Driver
+                                            {{ __('Driver') }}
 
                                         </th>
                                         <th class="th-sm">
-                                            Horse/Vehicle
+                                            {{ __('Horse/Vehicle') }}
                                             <hr style="margin-top:2px; margin-bottom:2px">
-                                            Trailer
+                                            {{ __('Trailer') }}
                                         </th>
-                                        <th class="th-sm">From
+                                        <th class="th-sm">{{ __('From') }}
                                         </th>
-                                        <th class="th-sm">To
+                                        <th class="th-sm">{{ __('To') }}
                                         </th>
-                                        <th class="th-sm">Status
+                                        <th class="th-sm">{{ __('Status') }}
                                         </th>
                                         <th class="th-sm">
-                                            Invoice
+                                            {{ __('Invoice') }}
                                             <hr style="margin-top:2px; margin-bottom:2px">
-                                            PODS
+                                            {{ __('PODS') }}
                                         </th>
                                         <th class="th-sm">Auth
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
 
                                       </tr>
@@ -222,9 +222,9 @@
                                         @endif
                                         <td> 
                                             @if ($trip->invoice_items->count()>0)
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -246,7 +246,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>Restore</a></li>
+                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>{{ __('Restore') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')
@@ -398,9 +398,9 @@
                                        
                                         <td> 
                                             @if ($trip->invoice_items->count()>0)
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -421,7 +421,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>Restore</a></li>
+                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>{{ __('Restore') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')
@@ -573,9 +573,9 @@
                                        
                                         <td> 
                                             @if ($trip->invoice_items->count()>0)
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -596,7 +596,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>Restore</a></li>
+                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>{{ __('Restore') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')
@@ -746,9 +746,9 @@
                                     @endif
                                     <td> 
                                         @if ($trip->invoice_items->count()>0)
-                                            <span class="label label-success"> issued</span>
+                                            <span class="label label-success"> {{ __('issued') }}</span>
                                         @else   
-                                            <span class="label label-warning"> pending</span> 
+                                            <span class="label label-warning"> {{ __('pending') }}</span> 
                                         @endif
                                         <hr style="margin-top:5px; margin-bottom:5px">
                                         @php
@@ -769,7 +769,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                 <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>Restore</a></li>
+                                                 <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>{{ __('Restore') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('trips.delete')
@@ -919,9 +919,9 @@
                                         @endif
                                         <td> 
                                             @if ($trip->invoice_items->count()>0)
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -942,7 +942,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>Restore</a></li>
+                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>{{ __('Restore') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')
@@ -1092,9 +1092,9 @@
                                         @endif
                                         <td> 
                                             @if ($trip->invoice_items->count()>0)
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -1115,7 +1115,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>Restore</a></li>
+                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>{{ __('Restore') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')
@@ -1265,9 +1265,9 @@
                                         @endif
                                         <td> 
                                             @if ($trip->invoice_items->count()>0)
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -1288,7 +1288,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>Restore</a></li>
+                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>{{ __('Restore') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')
@@ -1439,9 +1439,9 @@
                                         @endif
                                         <td> 
                                             @if ($trip->invoice_items->count()>0)
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -1462,7 +1462,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>Restore</a></li>
+                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>{{ __('Restore') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')
@@ -1612,9 +1612,9 @@
                                         @endif
                                         <td> 
                                             @if ($trip->invoice_items->count()>0)
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -1635,7 +1635,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>Restore</a></li>
+                                                     <li><a href="#" wire:click.prevent="showRestore({{$trip->id}})" ><i class="fa fa-refresh color-default"></i>{{ __('Restore') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')
@@ -1647,7 +1647,7 @@
                                       <tr>
                                         <td colspan="14">
                                             <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                No Trips Found ....
+                                                {{ __('No Trips Found ....') }}
                                             </div>
                                            
                                         </td>
@@ -1685,13 +1685,13 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-danger">
                     <div class="modal-body">
-                       <center> <strong>Are you sure you want to restore this Trip?</strong> </center>
+                       <center> <strong>{{ __('Are you sure you want to restore this Trip?') }}</strong> </center>
                     </div>
                     <form wire:submit.prevent="update()">
                     <div class="modal-footer no-border">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i> Restore</button>
+                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i> {{ __('Restore') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

@@ -55,7 +55,7 @@ class FixFuelOrderBills extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Fixed {$this->updatedAuthCount} bill(s) stuck pending and {$this->updatedAmountCount} bill expense line(s) missing an amount.",
+            'message' => \App\Support\Localization::msg('Fixed :p1 bill(s) stuck pending and :p2 bill expense line(s) missing an amount.', ['p1' => $this->updatedAuthCount, 'p2' => $this->updatedAmountCount]),
         ]);
 
         $this->loadPreview();

@@ -104,49 +104,49 @@ class Index extends Component
             $this->transporters = Transporter::where('authorization','approved')->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transporters Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Transporters Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'customers'){
             $this->customers = Customer::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Customers Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Customers Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'cargos'){
             $this->cargos = Cargo::selectable($this->selectedCargo)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Cargos Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Cargos Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'currencies'){
             $this->currencies = Currency::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Currencies Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Currencies Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'loading_points'){
             $this->loading_points = LoadingPoint::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Loading Points Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Loading Points Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'offloading_points'){
             $this->offloading_points = OffloadingPoint::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Offloading Points Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Offloading Points Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'destinations'){
             $this->destinations = Destination::with('country')->get()->sortBy('city')->sortBy('country.name');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Destinations Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Destinations Refreshed Successfully!!.")
             ]);
         }
 
@@ -196,7 +196,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Rate Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Rate Created Successfully!!")
             ]);
 
         });
@@ -251,7 +251,7 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Rate Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Rate Updated Successfully!!")
                 ]);
 
             }
@@ -269,7 +269,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Rate Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Rate Deleted Successfully!!")
         ]);
     }
 

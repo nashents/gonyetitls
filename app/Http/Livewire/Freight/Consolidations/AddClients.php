@@ -117,7 +117,7 @@ class AddClients extends Component
         $filled = $this->filledRows();
 
         if (!$filled) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Enter at least one client row.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Enter at least one client row.')]);
             return;
         }
 
@@ -138,6 +138,11 @@ class AddClients extends Component
         }
 
         $this->validate($rules, $messages);
+
+        if ($reason = $this->consolidation->fresh()->membershipLockedReason()) {
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => $reason]);
+            return;
+        }
 
         $jobs = $service->addClients($this->consolidation, array_values($filled));
 

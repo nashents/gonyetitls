@@ -7,7 +7,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Job Reminders</h5>
+                                <h5>{{ __('Job Reminders') }}</h5>
                                 <small style="color: green">Follow-ups set on each freight job's Reminders tab, across all {{ $seesAll ? '' : 'your ' }}jobs.
                                     Add or edit a reminder on the job itself.</small>
                             </div>
@@ -37,26 +37,26 @@
 
                             <div class="row mb-10">
                                 <div class="col-md-4">
-                                    <input type="text" class="form-control" wire:model.debounce.300ms="search" placeholder="Search reminder, job #, customer ref, customer">
+                                    <input type="text" class="form-control" wire:model.debounce.300ms="search" placeholder="{{ __('Search reminder, job #, customer ref, customer') }}">
                                 </div>
                                 <div class="col-md-2">
                                     <select class="form-control" wire:model="status">
-                                        <option value="open">Open</option>
-                                        <option value="overdue">Overdue</option>
-                                        <option value="today">Due today</option>
-                                        <option value="week">Next 7 days</option>
-                                        <option value="done">Done</option>
-                                        <option value="all">All</option>
+                                        <option value="open">{{ __('Open') }}</option>
+                                        <option value="overdue">{{ __('Overdue') }}</option>
+                                        <option value="today">{{ __('Due today') }}</option>
+                                        <option value="week">{{ __('Next 7 days') }}</option>
+                                        <option value="done">{{ __('Done') }}</option>
+                                        <option value="all">{{ __('All') }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-2">
-                                    <input type="date" class="form-control" wire:model="from" title="Due from">
+                                    <input type="date" class="form-control" wire:model="from" title="{{ __('Due from') }}">
                                 </div>
                                 <div class="col-md-2">
-                                    <input type="date" class="form-control" wire:model="to" title="Due to">
+                                    <input type="date" class="form-control" wire:model="to" title="{{ __('Due to') }}">
                                 </div>
                                 <div class="col-md-2" style="padding-top:7px">
-                                    <label style="font-weight:normal"><input type="checkbox" wire:model="mine"> Only mine</label>
+                                    <label style="font-weight:normal"><input type="checkbox" wire:model="mine"> {{ __('Only mine') }}</label>
                                 </div>
                             </div>
 
@@ -72,14 +72,14 @@
                                 <table class="table table-striped table-bordered">
                                     <thead>
                                         <tr>
-                                            <th>Job #</th>
-                                            <th>Customer</th>
-                                            <th>Reminder</th>
-                                            <th>Due</th>
-                                            <th>Emails</th>
-                                            <th>Recipients</th>
-                                            <th>Status</th>
-                                            <th>Action</th>
+                                            <th>{{ __('Job #') }}</th>
+                                            <th>{{ __('Customer') }}</th>
+                                            <th>{{ __('Reminder') }}</th>
+                                            <th>{{ __('Due') }}</th>
+                                            <th>{{ __('Emails') }}</th>
+                                            <th>{{ __('Recipients') }}</th>
+                                            <th>{{ __('Status') }}</th>
+                                            <th>{{ __('Action') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -98,7 +98,7 @@
                                                 <td>
                                                     <strong>{{ $reminder->title }}</strong>
                                                     @if ($reminder->notes)<br><small class="text-muted">{{ $reminder->notes }}</small>@endif
-                                                    <br><small class="text-muted">Set by {{ $reminder->user ? trim($reminder->user->name . ' ' . $reminder->user->surname) : '-' }}</small>
+                                                    <br><small class="text-muted">{{ __('Set by') }} {{ $reminder->user ? trim($reminder->user->name . ' ' . $reminder->user->surname) : '-' }}</small>
                                                 </td>
                                                 <td style="white-space:nowrap">
                                                     {{ $reminder->due_at->format('d M Y H:i') }}
@@ -107,16 +107,16 @@
                                                         @if ($days < 0)
                                                             <small class="text-danger"><strong>{{ abs($days) }} day{{ abs($days) == 1 ? '' : 's' }} overdue</strong></small>
                                                         @elseif ($days === 0)
-                                                            <small style="color:#d35400"><strong>Due today</strong></small>
+                                                            <small style="color:#d35400"><strong>{{ __('Due today') }}</strong></small>
                                                         @else
-                                                            <small class="text-muted">in {{ $days }} day{{ $days == 1 ? '' : 's' }}</small>
+                                                            <small class="text-muted">{{ __('in') }} {{ $days }} day{{ $days == 1 ? '' : 's' }}</small>
                                                         @endif
                                                     @endunless
                                                 </td>
                                                 <td>
                                                     <small>{{ $reminder->remindLabel() }}{{ $reminder->daily_when_overdue ? ', daily when overdue' : '' }}</small>
-                                                    @if ($next)<br><small class="text-muted">Next: {{ $next->isToday() ? 'today' : $next->format('d M Y') }}</small>@endif
-                                                    @if ($reminder->last_sent_at)<br><small class="text-muted">Last sent {{ $reminder->last_sent_at->format('d M Y H:i') }}</small>@endif
+                                                    @if ($next)<br><small class="text-muted">{{ __('Next:') }} {{ $next->isToday() ? 'today' : $next->format('d M Y') }}</small>@endif
+                                                    @if ($reminder->last_sent_at)<br><small class="text-muted">{{ __('Last sent') }} {{ $reminder->last_sent_at->format('d M Y H:i') }}</small>@endif
                                                 </td>
                                                 <td>
                                                     <small>
@@ -124,20 +124,20 @@
                                                         @if ($recipients['external'])
                                                             <br><i class="fa fa-envelope-o"></i> {{ implode(', ', $recipients['external']) }}
                                                         @elseif ($reminder->notify_client)
-                                                            <br><span class="text-warning"><i class="fa fa-exclamation-triangle"></i> Client has no contact email</span>
+                                                            <br><span class="text-warning"><i class="fa fa-exclamation-triangle"></i> {{ __('Client has no contact email') }}</span>
                                                         @endif
                                                     </small>
                                                 </td>
                                                 <td>
                                                     @if ($reminder->isDone())
-                                                        <span class="label label-success label-wide">Done</span>
+                                                        <span class="label label-success label-wide">{{ __('Done') }}</span>
                                                         <br><small class="text-muted">{{ $reminder->completed_at?->format('d M Y') }}{{ $reminder->completer ? ' by ' . $reminder->completer->name : '' }}</small>
                                                     @elseif ($days < 0)
-                                                        <span class="label label-danger label-wide">Overdue</span>
+                                                        <span class="label label-danger label-wide">{{ __('Overdue') }}</span>
                                                     @elseif ($days <= 1)
-                                                        <span class="label label-warning label-wide">Due soon</span>
+                                                        <span class="label label-warning label-wide">{{ __('Due soon') }}</span>
                                                     @else
-                                                        <span class="label label-info label-wide">Open</span>
+                                                        <span class="label label-info label-wide">{{ __('Open') }}</span>
                                                     @endif
                                                 </td>
                                                 <td class="w-10 line-height-35 table-dropdown">
@@ -147,12 +147,12 @@
                                                             <span class="caret"></span>
                                                         </button>
                                                         <ul class="dropdown-menu dropdown-menu-right">
-                                                            <li><a href="{{ route('freight.jobs.show', $job->id) }}#reminders"><i class="fa fa-eye color-default"></i> View / Edit on Job</a></li>
+                                                            <li><a href="{{ route('freight.jobs.show', $job->id) }}#reminders"><i class="fa fa-eye color-default"></i> {{ __('View / Edit on Job') }}</a></li>
                                                             @if ($reminder->isDone())
-                                                                <li><a href="#" wire:click.prevent="reopen({{ $reminder->id }})"><i class="fa fa-undo color-default"></i> Reopen</a></li>
+                                                                <li><a href="#" wire:click.prevent="reopen({{ $reminder->id }})"><i class="fa fa-undo color-default"></i> {{ __('Reopen') }}</a></li>
                                                             @else
-                                                                <li><a href="#" wire:click.prevent="markDone({{ $reminder->id }})"><i class="fa fa-check color-success"></i> Mark as Done</a></li>
-                                                                <li><a href="#" wire:click.prevent="sendNow({{ $reminder->id }})" wire:confirm="Email this reminder to all its recipients now?"><i class="fa fa-paper-plane color-primary"></i> Send Now</a></li>
+                                                                <li><a href="#" wire:click.prevent="markDone({{ $reminder->id }})"><i class="fa fa-check color-success"></i> {{ __('Mark as Done') }}</a></li>
+                                                                <li><a href="#" wire:click.prevent="sendNow({{ $reminder->id }})" wire:confirm="Email this reminder to all its recipients now?"><i class="fa fa-paper-plane color-primary"></i> {{ __('Send Now') }}</a></li>
                                                             @endif
                                                         </ul>
                                                     </div>
@@ -162,7 +162,7 @@
                                             <tr>
                                                 <td colspan="8">
                                                     <div style="text-align:center; color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                        No Job Reminders Found ....
+                                                        {{ __('No Job Reminders Found ....') }}
                                                     </div>
                                                 </td>
                                             </tr>

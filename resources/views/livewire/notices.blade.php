@@ -11,7 +11,7 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                <a href="" data-toggle="modal" data-target="#noticeModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Notice</a>
+                                <a href="" data-toggle="modal" data-target="#noticeModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Notice') }}</a>
                             </div>
 
                         </div>
@@ -37,7 +37,7 @@
 
             <div class="sidebar-internal" data-spy="affix" data-offset-top="140" data-offset-bottom="200" id="scrollspy-nav">
                 <div class="sidebar">
-                    <h4 class="mt-10">Notices</h4>
+                    <h4 class="mt-10">{{ __('Notices') }}</h4>
                     <ul class="nav nav-pills nav-stacked">
                         @foreach ($notices as $notice)
                             <div class="row">
@@ -126,18 +126,18 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Notice <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Notice') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form >
                 <div class="modal-body">
                   <div class="form-group">
-                      <label for="title">Title<span class="required" style="color: red">*</span></label>
+                      <label for="title">{{ __('Title') }}<span class="required" style="color: red">*</span></label>
                      <input type="text" wire:model.debounce.300ms="title" class="form-control" required>
                       @error('destination') <span class="error" style="color:red">{{ $message }}</span> @enderror
 
                     </div>
                   <div class="form-group">
-                    <label for="description">Body<span class="required" style="color: red">*</span></label>
+                    <label for="description">{{ __('Body') }}<span class="required" style="color: red">*</span></label>
                     <div wire:ignore>
                     <textarea wire:model.debounce.300ms="body" id="body" name="body" class="form-control" cols="30" rows="10" required></textarea>
                     </div>
@@ -146,8 +146,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button wire:click.prevent="store()" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Send</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button wire:click.prevent="store()" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Send') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -160,17 +160,17 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Edit Notice <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> {{ __('Edit Notice') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form >
                 <div class="modal-body">
                   <div class="form-group">
-                      <label for="name">Title<span class="required" style="color: red">*</span></label>
+                      <label for="name">{{ __('Title') }}<span class="required" style="color: red">*</span></label>
                       <input type="text" wire:model.debounce.300ms="title" class="form-control"  required>
                       @error('title') <span class="error" style="color:red">{{ $message }}</span> @enderror
                   </div>
                   <div class="form-group">
-                    <label for="description">Body<span class="required" style="color: red">*</span></label>
+                    <label for="description">{{ __('Body') }}<span class="required" style="color: red">*</span></label>
                     <div wire:ignore>
                     <textarea wire:model.debounce.300ms="body" id="body" name="body" class="form-control" cols="30" rows="10" required></textarea>
                     </div>
@@ -179,8 +179,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button wire:click.prevent="update()" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button wire:click.prevent="update()" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

@@ -55,11 +55,11 @@
                                 <table class="table table-striped table-bordered table-sm w-100">
                                     <thead>
                                         <tr>
-                                            <th style="width: 22%">Group</th>
-                                            <th style="width: 26%">Module</th>
-                                            <th>Submodule</th>
-                                            <th class="toggle-cell">Show</th>
-                                            <th class="action-cell">Actions</th>
+                                            <th style="width: 22%">{{ __('Group') }}</th>
+                                            <th style="width: 26%">{{ __('Module') }}</th>
+                                            <th>{{ __('Submodule') }}</th>
+                                            <th class="toggle-cell">{{ __('Show') }}</th>
+                                            <th class="action-cell">{{ __('Actions') }}</th>
                                         </tr>
                                     </thead>
 
@@ -80,21 +80,21 @@
                                         {{-- GROUP ROW (now includes toggle + actions) --}}
                                         <tr wire:key="{{ '7220d8-67-' . ($loop->parent?->index ?? 'r') . '-' . $loop->index . '-' . ($group->id ?? '') }}" class="table-active">
                                             <td colspan="3">
-                                                <span class="badge badge-primary chip">GROUP</span>
+                                                <span class="badge badge-primary chip">{{ __('GROUP') }}</span>
 
                                                 @if($groupIsActive)
-                                                    <span class="badge badge-success chip">Active</span>
+                                                    <span class="badge badge-success chip">{{ __('Active') }}</span>
                                                 @else
-                                                    <span class="badge badge-danger chip">Hidden</span>
+                                                    <span class="badge badge-danger chip">{{ __('Hidden') }}</span>
                                                 @endif
 
                                                 <strong>{{ $group->name }}</strong>
 
-                                                <span class="badge badge-dark chip">Modules: {{ $modulesCount }}</span>
-                                                <span class="badge badge-info chip">sub_modules: {{ $sub_modulesCount }}</span>
+                                                <span class="badge badge-dark chip">{{ __('Modules:') }} {{ $modulesCount }}</span>
+                                                <span class="badge badge-info chip">{{ __('sub_modules:') }} {{ $sub_modulesCount }}</span>
 
-                                                <span class="badge badge-success chip">Active M: {{ $activeModulesCount }}</span>
-                                                <span class="badge badge-success chip">Active S: {{ $activesub_modulesCount }}</span>
+                                                <span class="badge badge-success chip">{{ __('Active M:') }} {{ $activeModulesCount }}</span>
+                                                <span class="badge badge-success chip">{{ __('Active S:') }} {{ $activesub_modulesCount }}</span>
 
                                                 @if(!empty($group->slug ?? null))
                                                     <span class="badge badge-secondary chip tiny">{{ $group->slug }}</span>
@@ -122,12 +122,12 @@
 
                                                         <li>
                                                             <a href="#" wire:click.prevent="toggleAllGroupItems({{ $group->id }}, true)">
-                                                                <i class="fa fa-check"></i> Enable Group (Modules + sub_modules)
+                                                                <i class="fa fa-check"></i> {{ __('Enable Group (Modules + sub_modules)') }}
                                                             </a>
                                                         </li>
                                                         <li>
                                                             <a href="#" wire:click.prevent="toggleAllGroupItems({{ $group->id }}, false)">
-                                                                <i class="fa fa-ban"></i> Disable Group (Modules + sub_modules)
+                                                                <i class="fa fa-ban"></i> {{ __('Disable Group (Modules + sub_modules)') }}
                                                             </a>
                                                         </li>
                                                     </ul>
@@ -146,12 +146,12 @@
                                                 <td class="row-muted"></td>
 
                                                 <td>
-                                                    <span class="badge badge-dark chip">MODULE</span>
+                                                    <span class="badge badge-dark chip">{{ __('MODULE') }}</span>
 
                                                     @if($module->is_active)
-                                                        <span class="badge badge-success chip">Active</span>
+                                                        <span class="badge badge-success chip">{{ __('Active') }}</span>
                                                     @else
-                                                        <span class="badge badge-danger chip">Hidden</span>
+                                                        <span class="badge badge-danger chip">{{ __('Hidden') }}</span>
                                                     @endif
 
                                                     <strong>{{ $module->name }}</strong>
@@ -163,8 +163,8 @@
                                                             <span class="badge badge-info chip">{{ $module->route_name }}</span>
                                                         @endif
 
-                                                        <span class="badge badge-primary chip">Sub: {{ $moduleSubCount }}</span>
-                                                        <span class="badge badge-success chip">Active Sub: {{ $moduleActiveSubCount }}</span>
+                                                        <span class="badge badge-primary chip">{{ __('Sub:') }} {{ $moduleSubCount }}</span>
+                                                        <span class="badge badge-success chip">{{ __('Active Sub:') }} {{ $moduleActiveSubCount }}</span>
                                                     </div>
                                                 </td>
 
@@ -189,17 +189,17 @@
                                                             </li> --}}
                                                             <li>
                                                                 <a href="#" wire:click.prevent="toggleAllModuleItems({{ $module->id }}, true)">
-                                                                    <i class="fa fa-check"></i> Enable Module (Sub Modules)
+                                                                    <i class="fa fa-check"></i> {{ __('Enable Module (Sub Modules)') }}
                                                                 </a>
                                                             </li>
                                                             <li>
                                                                 <a href="#" wire:click.prevent="toggleAllModuleItems({{ $module->id }}, false)">
-                                                                    <i class="fa fa-ban"></i> Disable Module (Sub Modules)
+                                                                    <i class="fa fa-ban"></i> {{ __('Disable Module (Sub Modules)') }}
                                                                 </a>
                                                             </li>
                                                             <li>
                                                                 <a href="#" wire:click.prevent="deleteModuleWithItems({{ $module->id }}, false)">
-                                                                    <i class="fa fa-trash"></i> Delete Module (Sub Modules)
+                                                                    <i class="fa fa-trash"></i> {{ __('Delete Module (Sub Modules)') }}
                                                                 </a>
                                                             </li>
                                                         </ul>
@@ -213,16 +213,16 @@
 
                                                     <td class="indent text-muted">
                                                         <i class="fa fa-level-down"></i>
-                                                        <span class="badge badge-secondary chip tiny">of {{ $module->slug }}</span>
+                                                        <span class="badge badge-secondary chip tiny">{{ __('of') }} {{ $module->slug }}</span>
                                                     </td>
 
                                                     <td>
-                                                        <span class="badge badge-warning chip">SUB</span>
+                                                        <span class="badge badge-warning chip">{{ __('SUB') }}</span>
 
                                                         @if($submodule->is_active)
-                                                            <span class="badge badge-success chip">Active</span>
+                                                            <span class="badge badge-success chip">{{ __('Active') }}</span>
                                                         @else
-                                                            <span class="badge badge-danger chip">Hidden</span>
+                                                            <span class="badge badge-danger chip">{{ __('Hidden') }}</span>
                                                         @endif
 
                                                         <strong>{{ $submodule->name }}</strong>
@@ -300,7 +300,7 @@
 
                 <div class="modal-header">
                     <h4 class="modal-title" id="moduleGroupLabel">
-                        <i class="fa fa-plus"></i> Add Module Group
+                        <i class="fa fa-plus"></i> {{ __('Add Module Group') }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
@@ -313,37 +313,37 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Name <span class="required" style="color:red">*</span></label>
+                                    <label>{{ __('Name') }} <span class="required" style="color:red">*</span></label>
                                     <input type="text" class="form-control"
                                         wire:model.debounce.300ms="group_name"
-                                        placeholder="e.g. Human Resource" required>
+                                        placeholder="{{ __('e.g. Human Resource') }}" required>
                                     @error('group_name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Slug <span class="required" style="color:red">*</span></label>
+                                    <label>{{ __('Slug') }} <span class="required" style="color:red">*</span></label>
                                     <input type="text" class="form-control"
                                         wire:model.debounce.300ms="group_slug"
-                                        placeholder="e.g. human-resource" required>
+                                        placeholder="{{ __('e.g. human-resource') }}" required>
                                     @error('group_slug') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Icon</label>
+                                    <label>{{ __('Icon') }}</label>
                                     <input type="text" class="form-control"
                                         wire:model.debounce.300ms="group_icon"
-                                        placeholder="e.g. fas fa-users">
+                                        placeholder="{{ __('e.g. fas fa-users') }}">
                                     @error('group_icon') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Sort Order</label>
+                                    <label>{{ __('Sort Order') }}</label>
                                     <input type="number" class="form-control"
                                         wire:model.debounce.300ms="group_sort_order"
                                         placeholder="0" min="0">
@@ -353,10 +353,10 @@
 
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Active?</label>
+                                    <label>{{ __('Active?') }}</label>
                                     <select class="form-control" wire:model="group_is_active">
-                                        <option value="1">Yes</option>
-                                        <option value="0">No</option>
+                                        <option value="1">{{ __('Yes') }}</option>
+                                        <option value="0">{{ __('No') }}</option>
                                     </select>
                                     @error('group_is_active') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
@@ -364,7 +364,7 @@
 
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label>Visibility (JSON)</label>
+                                    <label>{{ __('Visibility (JSON)') }}</label>
                                     <textarea class="form-control" rows="4"
                                             wire:model.debounce.300ms="group_visibility_json"
                                             placeholder='e.g. {"roles":["Super Admin"],"departments":["Security"]}'></textarea>
@@ -378,10 +378,10 @@
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
                             <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
                             <button type="submit" class="btn bg-success btn-wide btn-rounded">
-                                <i class="fa fa-save"></i> Save
+                                <i class="fa fa-save"></i> {{ __('Save') }}
                             </button>
                         </div>
                     </div>
@@ -402,7 +402,7 @@
 
                 <div class="modal-header">
                     <h4 class="modal-title" id="moduleLabel">
-                        <i class="fa fa-plus"></i> Add Module
+                        <i class="fa fa-plus"></i> {{ __('Add Module') }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
@@ -415,9 +415,9 @@
 
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label>Module Group <span class="required" style="color:red">*</span></label>
+                                    <label>{{ __('Module Group') }} <span class="required" style="color:red">*</span></label>
                                     <select class="form-control" wire:model="module_group_id" required>
-                                        <option value="">-- select group --</option>
+                                        <option value="">{{ __('-- select group --') }}</option>
                                         @foreach($moduleGroups  as $g)
                                             <option value="{{ $g->id }}">{{ $g->name }}</option>
                                         @endforeach
@@ -428,67 +428,67 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Name <span class="required" style="color:red">*</span></label>
+                                    <label>{{ __('Name') }} <span class="required" style="color:red">*</span></label>
                                     <input type="text" class="form-control"
                                         wire:model.debounce.300ms="module_name"
-                                        placeholder="e.g. Fleet Management" required>
+                                        placeholder="{{ __('e.g. Fleet Management') }}" required>
                                     @error('module_name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Slug <span class="required" style="color:red">*</span></label>
+                                    <label>{{ __('Slug') }} <span class="required" style="color:red">*</span></label>
                                     <input type="text" class="form-control"
                                         wire:model.debounce.300ms="module_slug"
-                                        placeholder="e.g. fleet-management" required>
+                                        placeholder="{{ __('e.g. fleet-management') }}" required>
                                     @error('module_slug') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Icon</label>
+                                    <label>{{ __('Icon') }}</label>
                                     <input type="text" class="form-control"
                                         wire:model.debounce.300ms="module_icon"
-                                        placeholder="e.g. fas fa-truck">
+                                        placeholder="{{ __('e.g. fas fa-truck') }}">
                                     @error('module_icon') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Badge Key</label>
+                                    <label>{{ __('Badge Key') }}</label>
                                     <input type="text" class="form-control"
                                         wire:model.debounce.300ms="module_badge_key"
-                                        placeholder="e.g. gate_passes_pending_count">
+                                        placeholder="{{ __('e.g. gate_passes_pending_count') }}">
                                     @error('module_badge_key') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Route Name</label>
+                                    <label>{{ __('Route Name') }}</label>
                                     <input type="text" class="form-control"
                                         wire:model.debounce.300ms="module_route_name"
-                                        placeholder="e.g. trips.index">
+                                        placeholder="{{ __('e.g. trips.index') }}">
                                     @error('module_route_name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>URL (optional)</label>
+                                    <label>{{ __('URL (optional)') }}</label>
                                     <input type="text" class="form-control"
                                         wire:model.debounce.300ms="module_url"
-                                        placeholder="e.g. /trips">
+                                        placeholder="{{ __('e.g. /trips') }}">
                                     @error('module_url') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Sort Order</label>
+                                    <label>{{ __('Sort Order') }}</label>
                                     <input type="number" class="form-control"
                                         wire:model.debounce.300ms="module_sort_order"
                                         placeholder="0" min="0">
@@ -498,10 +498,10 @@
 
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Active?</label>
+                                    <label>{{ __('Active?') }}</label>
                                     <select class="form-control" wire:model="module_is_active">
-                                        <option value="1">Yes</option>
-                                        <option value="0">No</option>
+                                        <option value="1">{{ __('Yes') }}</option>
+                                        <option value="0">{{ __('No') }}</option>
                                     </select>
                                     @error('module_is_active') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
@@ -509,7 +509,7 @@
 
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label>Route Params (JSON)</label>
+                                    <label>{{ __('Route Params (JSON)') }}</label>
                                     <textarea class="form-control" rows="3"
                                             wire:model.debounce.300ms="module_route_params_json"
                                             placeholder='e.g. {"department":"security"}'></textarea>
@@ -519,7 +519,7 @@
 
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label>Visibility (JSON)</label>
+                                    <label>{{ __('Visibility (JSON)') }}</label>
                                     <textarea class="form-control" rows="4"
                                             wire:model.debounce.300ms="module_visibility_json"
                                             placeholder='e.g. {"roles":["Super Admin"],"permissions":["trips.view"]}'></textarea>
@@ -533,10 +533,10 @@
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
                             <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
                             <button type="submit" class="btn bg-success btn-wide btn-rounded">
-                                <i class="fa fa-save"></i> Save
+                                <i class="fa fa-save"></i> {{ __('Save') }}
                             </button>
                         </div>
                     </div>
@@ -557,7 +557,7 @@
 
                 <div class="modal-header">
                     <h4 class="modal-title" id="submoduleLabel">
-                        <i class="fa fa-plus"></i> Add Submodule
+                        <i class="fa fa-plus"></i> {{ __('Add Submodule') }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
@@ -570,9 +570,9 @@
 
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label>Module <span class="required" style="color:red">*</span></label>
+                                    <label>{{ __('Module') }} <span class="required" style="color:red">*</span></label>
                                     <select class="form-control" wire:model="sub_module_id" required>
-                                        <option value="">-- select module --</option>
+                                        <option value="">{{ __('-- select module --') }}</option>
                                         @foreach($modules as $m)
                                             <option value="{{ $m->id }}">{{ $m->name }}</option>
                                         @endforeach
@@ -583,57 +583,57 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Name <span class="required" style="color:red">*</span></label>
+                                    <label>{{ __('Name') }} <span class="required" style="color:red">*</span></label>
                                     <input type="text" class="form-control"
                                         wire:model.debounce.300ms="sub_name"
-                                        placeholder="e.g. Manage Trips" required>
+                                        placeholder="{{ __('e.g. Manage Trips') }}" required>
                                     @error('sub_name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Slug <span class="required" style="color:red">*</span></label>
+                                    <label>{{ __('Slug') }} <span class="required" style="color:red">*</span></label>
                                     <input type="text" class="form-control"
                                         wire:model.debounce.300ms="sub_slug"
-                                        placeholder="e.g. manage-trips" required>
+                                        placeholder="{{ __('e.g. manage-trips') }}" required>
                                     @error('sub_slug') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Icon</label>
+                                    <label>{{ __('Icon') }}</label>
                                     <input type="text" class="form-control"
                                         wire:model.debounce.300ms="sub_icon"
-                                        placeholder="e.g. fas fa-list">
+                                        placeholder="{{ __('e.g. fas fa-list') }}">
                                     @error('sub_icon') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Route Name</label>
+                                    <label>{{ __('Route Name') }}</label>
                                     <input type="text" class="form-control"
                                         wire:model.debounce.300ms="sub_route_name"
-                                        placeholder="e.g. trips.index">
+                                        placeholder="{{ __('e.g. trips.index') }}">
                                     @error('sub_route_name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>URL (optional)</label>
+                                    <label>{{ __('URL (optional)') }}</label>
                                     <input type="text" class="form-control"
                                         wire:model.debounce.300ms="sub_url"
-                                        placeholder="e.g. /trips">
+                                        placeholder="{{ __('e.g. /trips') }}">
                                     @error('sub_url') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Sort Order</label>
+                                    <label>{{ __('Sort Order') }}</label>
                                     <input type="number" class="form-control"
                                         wire:model.debounce.300ms="sub_sort_order"
                                         placeholder="0" min="0">
@@ -643,10 +643,10 @@
 
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Active?</label>
+                                    <label>{{ __('Active?') }}</label>
                                     <select class="form-control" wire:model="sub_is_active">
-                                        <option value="1">Yes</option>
-                                        <option value="0">No</option>
+                                        <option value="1">{{ __('Yes') }}</option>
+                                        <option value="0">{{ __('No') }}</option>
                                     </select>
                                     @error('sub_is_active') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
@@ -654,7 +654,7 @@
 
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label>Route Params (JSON)</label>
+                                    <label>{{ __('Route Params (JSON)') }}</label>
                                     <textarea class="form-control" rows="3"
                                             wire:model.debounce.300ms="sub_route_params_json"
                                             placeholder='e.g. {"department":"security"}'></textarea>
@@ -664,7 +664,7 @@
 
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label>Visibility (JSON)</label>
+                                    <label>{{ __('Visibility (JSON)') }}</label>
                                     <textarea class="form-control" rows="4"
                                             wire:model.debounce.300ms="sub_visibility_json"
                                             placeholder='e.g. {"roles":["Super Admin"],"permissions":["trips.view"]}'></textarea>
@@ -678,10 +678,10 @@
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
                             <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
                             <button type="submit" class="btn bg-success btn-wide btn-rounded">
-                                <i class="fa fa-save"></i> Save
+                                <i class="fa fa-save"></i> {{ __('Save') }}
                             </button>
                         </div>
                     </div>

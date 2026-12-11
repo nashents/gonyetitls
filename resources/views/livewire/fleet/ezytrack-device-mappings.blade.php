@@ -10,11 +10,11 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                EzyTrack Device Mapping
+                                {{ __('EzyTrack Device Mapping') }}
                                 <span class="badge badge-info">{{ $devices->total() }} device(s) seen</span>
                                 @if ($this->ezyTrackEnabled)
                                     <a href="#" wire:click.prevent="openImportModal" class="btn btn-default border-primary btn-rounded btn-wide" style="float: right">
-                                        <i class="fa fa-upload"></i> Import
+                                        <i class="fa fa-upload"></i> {{ __('Import') }}
                                     </a>
                                 @endif
                             </div>
@@ -23,15 +23,15 @@
                             @if (! $this->ezyTrackEnabled)
                                 <p class="text-muted">
                                     EzyTrack isn't active for your company yet. Enable it (no credentials needed) under
-                                    <a href="{{ route('company_integrations.index') }}">Integrations</a> first.
+                                    <a href="{{ route('company_integrations.index') }}">{{ __('Integrations') }}</a> {{ __('first.') }}
                                 </p>
                             @else
                                 <div class="alert alert-info">
-                                    <strong>Give these to EzyTrack</strong> to configure their push to this system:
+                                    <strong>{{ __('Give these to EzyTrack') }}</strong> {{ __('to configure their push to this system:') }}
                                     <ul class="mb-0">
-                                        <li>Endpoint URL: <code>{{ $webhookUrl }}</code></li>
-                                        <li>Auth: Bearer token</li>
-                                        <li>Token: <code>{{ $webhookTokenMasked }}</code> &mdash; full value lives in this server's <code>.env</code> as <code>EZYTRACK_WEBHOOK_TOKEN</code>; ask an administrator for it.</li>
+                                        <li>{{ __('Endpoint URL:') }} <code>{{ $webhookUrl }}</code></li>
+                                        <li>{{ __('Auth: Bearer token') }}</li>
+                                        <li>{{ __('Token:') }} <code>{{ $webhookTokenMasked }}</code> &mdash; full value lives in this server's <code>.env</code> as <code>EZYTRACK_WEBHOOK_TOKEN</code>; ask an administrator for it.</li>
                                     </ul>
                                 </div>
 
@@ -42,25 +42,25 @@
                                 </p>
 
                                 <div class="d-flex align-items-center mb-2">
-                                    <label class="mr-2 mb-0">Show</label>
+                                    <label class="mr-2 mb-0">{{ __('Show') }}</label>
                                     <select class="form-control form-control-sm w-auto" wire:model="perPage">
                                         <option value="10">10</option>
                                         <option value="25">25</option>
                                         <option value="50">50</option>
                                         <option value="100">100</option>
                                     </select>
-                                    <span class="ml-2">per page</span>
+                                    <span class="ml-2">{{ __('per page') }}</span>
                                 </div>
 
                                 <table class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead>
                                         <tr>
-                                            <th class="th-sm">Serial No.</th>
-                                            <th class="th-sm">IMEI</th>
-                                            <th class="th-sm">Last Seen</th>
-                                            <th class="th-sm">Last Position</th>
-                                            <th class="th-sm">Mapped To</th>
-                                            <th class="th-sm">Actions</th>
+                                            <th class="th-sm">{{ __('Serial No.') }}</th>
+                                            <th class="th-sm">{{ __('IMEI') }}</th>
+                                            <th class="th-sm">{{ __('Last Seen') }}</th>
+                                            <th class="th-sm">{{ __('Last Position') }}</th>
+                                            <th class="th-sm">{{ __('Mapped To') }}</th>
+                                            <th class="th-sm">{{ __('Actions') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -75,14 +75,14 @@
                                                     {{ number_format($device->latitude, 5) }}, {{ number_format($device->longitude, 5) }}
                                                     <br><small class="text-muted">{{ optional($device->last_gps_at)->diffForHumans() }}</small>
                                                 @else
-                                                    <span class="text-muted">No fix yet</span>
+                                                    <span class="text-muted">{{ __('No fix yet') }}</span>
                                                 @endif
                                             </td>
                                             <td>
                                                 @if ($mapping)
                                                     <span class="badge bg-success">{{ $mapping->local_reference ?? ('#' . $mapping->local_id) }}</span>
                                                 @else
-                                                    <span class="badge bg-secondary">Unmapped</span>
+                                                    <span class="badge bg-secondary">{{ __('Unmapped') }}</span>
                                                 @endif
                                             </td>
                                             <td class="w-10 line-height-35">
@@ -103,7 +103,7 @@
                                         @if ($devices->isEmpty())
                                         <tr>
                                             <td colspan="6" class="text-center">
-                                                No EzyTrack devices have pushed us a position yet.
+                                                {{ __('No EzyTrack devices have pushed us a position yet.') }}
                                             </td>
                                         </tr>
                                         @endif
@@ -124,25 +124,25 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><i class="fa fa-link"></i> Map Device {{ $mappingSerial }}
+                    <h4 class="modal-title"><i class="fa fa-link"></i> {{ __('Map Device') }} {{ $mappingSerial }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     </h4>
                 </div>
                 <form wire:submit.prevent="saveMapping()">
                     <div class="modal-body">
                         <div class="form-group">
-                            <label>Fleet Unit Type<span class="required" style="color:red">*</span></label>
+                            <label>{{ __('Fleet Unit Type') }}<span class="required" style="color:red">*</span></label>
                             <select class="form-control" wire:model="entityType">
-                                <option value="vehicle">Vehicle</option>
-                                <option value="horse">Horse</option>
-                                <option value="trailer">Trailer</option>
+                                <option value="vehicle">{{ __('Vehicle') }}</option>
+                                <option value="horse">{{ __('Horse') }}</option>
+                                <option value="trailer">{{ __('Trailer') }}</option>
                             </select>
                             @error('entityType') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label>Unit<span class="required" style="color:red">*</span></label>
+                            <label>{{ __('Unit') }}<span class="required" style="color:red">*</span></label>
                             <select class="form-control" wire:model="localId">
-                                <option value="">Select {{ ucfirst($entityType) }}</option>
+                                <option value="">{{ __('Select') }} {{ ucfirst($entityType) }}</option>
                                 @foreach ($this->entityOptions as $option)
                                     <option value="{{ $option->id }}">{{ $option->fleet_number ?? $option->registration_number }}</option>
                                 @endforeach
@@ -152,8 +152,8 @@
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i> Save</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i> {{ __('Save') }}</button>
                         </div>
                     </div>
                 </form>
@@ -166,34 +166,34 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><i class="fa fa-upload"></i> Import Devices from EzyTrack
+                    <h4 class="modal-title"><i class="fa fa-upload"></i> {{ __('Import Devices from EzyTrack') }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     </h4>
                 </div>
                 <div class="modal-body">
                     <p class="text-muted">
-                        Upload EzyTrack's <strong>Asset Listing</strong> export (Asset Id, Asset Type, Name, Description, Serial Number columns).
+                        Upload EzyTrack's <strong>{{ __('Asset Listing') }}</strong> export (Asset Id, Asset Type, Name, Description, Serial Number columns).
                         Each row is matched by registration number - extracted from "Name", stripping any trailing
                         <code>(Int Sim)</code>-style suffix - against your Horses (Asset Type "Trucks"), Trailers, or Vehicles,
                         and linked to the device in the "Serial Number" column.
                     </p>
                     <div class="form-group">
-                        <label>Excel / CSV File<span class="required" style="color:red">*</span></label>
+                        <label>{{ __('Excel / CSV File') }}<span class="required" style="color:red">*</span></label>
                         @include('includes.import-template-link', ['template' => 'EzyTrack Device Mappings Import File.xlsx'])
                         <input type="file" class="form-control" wire:model="importFile">
                         @error('importFile') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         <div wire:loading wire:target="importFile" class="text-muted mt-1">
-                            <i class="fa fa-spinner fa-spin"></i> Uploading...
+                            <i class="fa fa-spinner fa-spin"></i> {{ __('Uploading...') }}
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Close') }}</button>
                         <button type="button" wire:click.prevent="import" wire:loading.attr="disabled" wire:target="import"
                                 class="btn bg-success btn-wide btn-rounded">
-                            <span wire:loading.remove wire:target="import"><i class="fa fa-upload"></i> Import</span>
-                            <span wire:loading wire:target="import"><i class="fa fa-spinner fa-spin"></i> Importing...</span>
+                            <span wire:loading.remove wire:target="import"><i class="fa fa-upload"></i> {{ __('Import') }}</span>
+                            <span wire:loading wire:target="import"><i class="fa fa-spinner fa-spin"></i> {{ __('Importing...') }}</span>
                         </button>
                     </div>
                 </div>

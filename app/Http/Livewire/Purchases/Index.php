@@ -384,7 +384,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Vendor Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Vendor Created Successfully!!")
         ]);
 
       
@@ -560,7 +560,7 @@ class Index extends Component
         $purchase->update();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Purchase Order Marked As Sent"
+            'message'=>\App\Support\Localization::msg("Purchase Order Marked As Sent")
         ]);
     }
 
@@ -646,7 +646,7 @@ class Index extends Component
         if (! $valid) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'Every item line needs a numeric amount and quantity.',
+                'message' => \App\Support\Localization::msg('Every item line needs a numeric amount and quantity.'),
             ]);
             return false;
         }
@@ -654,7 +654,7 @@ class Index extends Component
         if ($missingAccount) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'Select an expense category for each item whose product has none.',
+                'message' => \App\Support\Localization::msg('Select an expense category for each item whose product has none.'),
             ]);
             return false;
         }
@@ -876,7 +876,7 @@ class Index extends Component
           
           $this->dispatchBrowserEvent('alert',[
               'type'=>'success',
-              'message'=>"Purchase Order Created Successfully!!"
+              'message'=>\App\Support\Localization::msg("Purchase Order Created Successfully!!")
           ]);
 
         });
@@ -1123,7 +1123,7 @@ class Index extends Component
           $this->dispatchBrowserEvent('hide-purchaseEditModal');
           $this->dispatchBrowserEvent('alert',[
               'type'=>'success',
-              'message'=>"Purchase Order Updated Successfully!!"
+              'message'=>\App\Support\Localization::msg("Purchase Order Updated Successfully!!")
           ]);
         
         }
@@ -1175,7 +1175,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item Deleted Successfully!!")
         ]);
       
 
@@ -1205,7 +1205,7 @@ class Index extends Component
             $this->vendors = Vendor::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Vendors Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Vendors Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "products"){
@@ -1219,7 +1219,7 @@ class Index extends Component
             ->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Products Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Products Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "accounts"){
@@ -1228,7 +1228,7 @@ class Index extends Component
             })->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Accounts Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Accounts Refreshed Successfully!!.")
             ]);
         }
     }
@@ -1257,7 +1257,7 @@ class Index extends Component
         if (strcasecmp((string) $purchase->authorization, 'approved') !== 0) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'warning',
-                'message' => 'Only authorized (approved) purchase orders can be synced to Sage.',
+                'message' => \App\Support\Localization::msg('Only authorized (approved) purchase orders can be synced to Sage.'),
             ]);
             return;
         }
@@ -1273,7 +1273,7 @@ class Index extends Component
             ]);
         } catch (\Throwable $e) {
             Log::warning('Sage purchase-order manual push failed: ' . $e->getMessage());
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Sage sync failed for this purchase order.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Sage sync failed for this purchase order.')]);
         }
     }
 

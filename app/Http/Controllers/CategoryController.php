@@ -82,7 +82,7 @@ class CategoryController extends Controller
     public function destroy(Category $category)
     {
         $category->delete();
-        Session::flash('success','Category successfully deleted');
+        Session::flash('success',\App\Support\Localization::msg('Category successfully deleted'));
         return redirect()->back();
     }
 }

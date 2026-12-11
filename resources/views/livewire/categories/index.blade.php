@@ -11,25 +11,25 @@
                             </div>
 
                             <div class="panel-title">
-                                <a href="" data-toggle="modal" data-target="#categoryModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Category</a>
+                                <a href="" data-toggle="modal" data-target="#categoryModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Category') }}</a>
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                             <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search categories...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search categories...') }}">
                                 </div>
                             </div>
                             <table class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Category
+                                    <th class="th-sm">{{ __('Category') }}
                                     </th>
-                                    <th class="th-sm">Sub Category
+                                    <th class="th-sm">{{ __('Sub Category') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -48,11 +48,11 @@
                                                                 <span class="caret"></span>
                                                             </button>
                                                             <ul class="dropdown-menu">
-                                                                <li><a href="#"  wire:click="showValue({{$category->id}})" ><i class="fa fa-plus color-default"></i>Add Sub Category</a></li>
-                                                                <li><a href="#"  wire:click="editValue({{$value->id}})" ><i class="fa fa-edit color-success"></i>Edit Sub Category</a></li>
-                                                                <li><a href="#"  wire:click="edit({{$category->id}})" ><i class="fa fa-edit color-success"></i> Edit Category</a></li>
-                                                                <li><a href="#" data-toggle="modal" data-target="#categoryDeleteModal{{ $category->id }}" ><i class="fa fa-trash color-danger"></i>Delete Category</a></li>
-                                                                <li><a href="#" data-toggle="modal" data-target="#sub_categoryDeleteModal{{ $value->id }}" ><i class="fa fa-trash color-danger"></i>Delete Sub Category</a></li>
+                                                                <li><a href="#"  wire:click="showValue({{$category->id}})" ><i class="fa fa-plus color-default"></i>{{ __('Add Sub Category') }}</a></li>
+                                                                <li><a href="#"  wire:click="editValue({{$value->id}})" ><i class="fa fa-edit color-success"></i>{{ __('Edit Sub Category') }}</a></li>
+                                                                <li><a href="#"  wire:click="edit({{$category->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit Category') }}</a></li>
+                                                                <li><a href="#" data-toggle="modal" data-target="#categoryDeleteModal{{ $category->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete Category') }}</a></li>
+                                                                <li><a href="#" data-toggle="modal" data-target="#sub_categoryDeleteModal{{ $value->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete Sub Category') }}</a></li>
                                                             </ul>
                                                         </div>
                                                         @include('categories.delete')
@@ -64,7 +64,7 @@
                                                   <tr>
                                                     <td colspan="4">
                                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                            No Categories Found ....
+                                                            {{ __('No Categories Found ....') }}
                                                         </div>
                                                        
                                                     </td>
@@ -99,7 +99,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Category  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Add Category') }}  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
@@ -107,9 +107,9 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Categories<span class="required" style="color: red">*</span></label>
+                                <label for="name">{{ __('Categories') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="category_id" class="form-control" {{$category_name ? "disabled" : ""}} {{$category_id ? "required" : ""}}>
-                                   <option value="">Select Category</option>
+                                   <option value="">{{ __('Select Category') }}</option>
                                     @foreach ($categories as $category)
                                     <option value="{{$category->id}}">{{$category->name}}</option>
                                     @endforeach
@@ -119,7 +119,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Category<span class="required" style="color: red">*</span></label>
+                                <label for="name">{{ __('Category') }}<span class="required" style="color: red">*</span></label>
                                 <input type="text" class="form-control" wire:model.debounce.300ms="category_name" {{$category_id ? "disabled" : ""}} {{$category_name ? "required" : ""}}>
                                 @error('category_name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -130,8 +130,8 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="name">Sub Categories</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="value_name.0" placeholder="Enter Sub Category"  >
+                                <label for="name">{{ __('Sub Categories') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="value_name.0" placeholder="{{ __('Enter Sub Category') }}"  >
                                 @error('value_name.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -140,8 +140,8 @@
                     <div class="row">
                         <div class="col-md-10">
                             <div class="form-group">
-                                <label for="name">Sub Category</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="value_name.{{$value}}" placeholder="Enter Sub Category">
+                                <label for="name">{{ __('Sub Category') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="value_name.{{$value}}" placeholder="{{ __('Enter Sub Category') }}">
                                 @error('value_name.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -155,15 +155,15 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> Value</button>
+                                <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> {{ __('Value') }}</button>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -176,14 +176,14 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Sub Category <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Add Sub Category') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="storeValue()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Categories</label>
+                        <label for="name">{{ __('Categories') }}</label>
                      <select wire:model.debounce.300ms="category_id" class="form-control" required>
-                        <option value="">Select Category</option>
+                        <option value="">{{ __('Select Category') }}</option>
                         @foreach ($categories as $category)
                         <option value="{{$category->id}}">{{$category->name}}</option>
                         @endforeach
@@ -191,15 +191,15 @@
                         @error('category_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="name">Sub Category</label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="value_name" placeholder="Enter Sub Category" required>
+                        <label for="name">{{ __('Sub Category') }}</label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="value_name" placeholder="{{ __('Enter Sub Category') }}" required>
                         @error('value_name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -211,29 +211,29 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Sub Category <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Edit Sub Category') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="updateValue()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Sub Category<span class="required" style="color: red">*</span></label>
+                        <label for="name">{{ __('Sub Category') }}<span class="required" style="color: red">*</span></label>
                         <input type="text" class="form-control" wire:model.debounce.300ms="value_name"  required>
                         @error('value_name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="name">Status<span class="required" style="color: red">*</span></label>
+                        <label for="name">{{ __('Status') }}<span class="required" style="color: red">*</span></label>
                        <select wire:model.debounce.300ms="status" class="form-control" required>
-                        <option value="">Select Status</option>
-                        <option value="1">Active</option>
-                        <option value="0">InActive</option>
+                        <option value="">{{ __('Select Status') }}</option>
+                        <option value="1">{{ __('Active') }}</option>
+                        <option value="0">{{ __('InActive') }}</option>
                        </select>
                         @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -245,30 +245,30 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Category <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Edit Category') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
 
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Category<span class="required" style="color: red">*</span></label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="category_name" placeholder="Enter Name" required>
+                        <label for="name">{{ __('Category') }}<span class="required" style="color: red">*</span></label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="category_name" placeholder="{{ __('Enter Name') }}" required>
                         @error('category_name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="name">Status<span class="required" style="color: red">*</span></label>
+                        <label for="name">{{ __('Status') }}<span class="required" style="color: red">*</span></label>
                        <select wire:model.debounce.300ms="status" class="form-control" required>
-                        <option value="">Select Status</option>
-                        <option value="1">Active</option>
-                        <option value="0">InActive</option>
+                        <option value="">{{ __('Select Status') }}</option>
+                        <option value="1">{{ __('Active') }}</option>
+                        <option value="0">{{ __('InActive') }}</option>
                        </select>
                         @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

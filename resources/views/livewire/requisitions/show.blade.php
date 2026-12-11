@@ -6,9 +6,9 @@
         <div class="col-md-10 col-md-offset-1" >
 
             <ul class="nav nav-tabs nav-justified" role="tablist">
-                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Requisition Details</a></li>
-                <li role="presentation"><a href="#items" aria-controls="items" role="tab" data-toggle="tab">Requisition Items</a></li>
-                <li role="presentation"><a href="#documents" aria-controls="items" role="tab" data-toggle="tab">Documents</a></li>
+                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">{{ __('Requisition Details') }}</a></li>
+                <li role="presentation"><a href="#items" aria-controls="items" role="tab" data-toggle="tab">{{ __('Requisition Items') }}</a></li>
+                <li role="presentation"><a href="#documents" aria-controls="items" role="tab" data-toggle="tab">{{ __('Documents') }}</a></li>
 
             </ul>
             <div class="tab-content bg-white p-15">
@@ -17,15 +17,15 @@
 
                         <tbody class="text-center line-height-35 ">
                             <tr>
-                                <th class="w-10 text-center line-height-35">Requisition#</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Requisition#') }}</th>
                                 <td class="w-20 line-height-35">{{$requisition->requisition_number}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">CreatedBy</th>
+                                <th class="w-10 text-center line-height-35">{{ __('CreatedBy') }}</th>
                                 <td class="w-20 line-height-35">{{$requisition->user ? $requisition->user->name : ""}} {{$requisition->user ? $requisition->user->surname : ""}} </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">RequestedBy</th>
+                                <th class="w-10 text-center line-height-35">{{ __('RequestedBy') }}</th>
                                 <td class="w-20 line-height-35">
                                     {{$requisition->employee ? $requisition->employee->name : ""}} {{$requisition->employee ? $requisition->employee->surname : ""}}
                                     <br>
@@ -35,14 +35,14 @@
                            
                             @if ($requisition->trip)
                             <tr>
-                                <th class="w-10 text-center line-height-35">Trip</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Trip') }}</th>
                                 <td class="w-20 line-height-35"> <a href="{{route('trips.show',$requisition->trip->id)}}">{{$requisition->trip ? $requisition->trip->trip_number : ""}} {{$requisition->trip->trip_ref ? " / ".$requisition->trip->trip_ref : ""}}</td></a> 
                             </tr>
                             @endif
                             
                           
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Requisition For?</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Requisition For?') }}</th>
                                     <td class="w-20 line-height-35">
                                                          {{ $requisition->subject ? "Subject: ".$requisition->subject : "" }}
 
@@ -98,16 +98,16 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Date</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Date') }}</th>
                                     <td class="w-20 line-height-35">{{$requisition->date}}</td>
                                 </tr>
                     
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Total</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Total') }}</th>
                                     <td class="w-20 line-height-35">{{$company->currency ? $company->currency->name : "" }} {{$company->currency ? $company->currency->symbol : "" }}{{number_format($requisition->total,2)}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Authorization</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Authorization') }}</th>
                                     <td class="w-20 line-height-35">
                                         <span class="badge bg-{{($requisition->authorization == 'approved') ? 'success' : (($requisition->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($requisition->authorization == 'approved') ? 'approved' : (($requisition->authorization == 'rejected') ? 'rejected' : 'pending') }}</span>
                                         @if ($requisition->reason)
@@ -118,13 +118,13 @@
                                 </tr>
                                 @if ($requisition->authorization_date)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Auth Date:</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Auth Date:') }}</th>
                                     <td class="w-20 line-height-35">{{$requisition->authorization_date}}</td>
                                 </tr>
                                 @endif
                                 @if ($requisition->authorized_by_id)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">AuthorizedBy</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('AuthorizedBy') }}</th>
                                     <td class="w-20 line-height-35">{{App\Models\User::find($requisition->authorized_by_id)->name}} {{App\Models\User::find($requisition->authorized_by_id)->surname}}</td>
                                 </tr>
                                 @endif
@@ -143,7 +143,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="btn-group pull-right mt-10" >
-                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                         </div>
                     </div>
                     </div>

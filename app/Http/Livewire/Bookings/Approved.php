@@ -104,7 +104,7 @@ class Approved extends Component
         $this->dispatchBrowserEvent('hide-authorizationModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Booking Approved Successfully"
+            'message'=>\App\Support\Localization::msg("Booking Approved Successfully")
         ]);
         return redirect()->route('bookings.approved');
 
@@ -113,7 +113,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Booking Approved Already"
+                    'message'=>\App\Support\Localization::msg("Booking Approved Already")
                      ]);
                      return redirect()->route('bookings.approved');
             }
@@ -121,7 +121,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Booking Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Booking Rejected Successfully")
                  ]);
                  return redirect()->route('bookings.rejected');
         }

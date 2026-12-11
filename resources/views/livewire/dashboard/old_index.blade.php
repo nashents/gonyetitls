@@ -23,7 +23,7 @@
                     <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                         <a class="dashboard-stat bg-primary" href="{{route('trips.index')}}">
                             <span class="number counter">{{$driver_trips}}</span>
-                            <span class="name">Trips</span>
+                            <span class="name">{{ __('Trips') }}</span>
                             <span class="bg-icon"><i class="fa fa-road"></i></span>
                         </a>
                     </div>
@@ -32,7 +32,7 @@
                     <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                         <a class="dashboard-stat bg-danger" href="{{route('driver.inspections',$driver->id)}}">
                             <span class="number counter">{{$driver_inspections}}</span>
-                            <span class="name">Inspections</span>
+                            <span class="name">{{ __('Inspections') }}</span>
                             <span class="bg-icon"><i class="fa fa-search"></i></span>
                         </a>
                     </div>
@@ -41,7 +41,7 @@
                     <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                         <a class="dashboard-stat bg-success" href="{{route('driver.breakdowns',$driver->id)}}">
                             <span class="number counter">{{$driver_breakdowns}}</span>
-                            <span class="name">Breakdown Reports</span>
+                            <span class="name">{{ __('Breakdown Reports') }}</span>
                             <span class="bg-icon"><i class="fa fa-wrench"></i></span>
                         </a>
                         <!-- /.dashboard-stat -->
@@ -52,7 +52,7 @@
                     <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                         <a class="dashboard-stat bg-warning" href="{{route('driver.recoveries',$driver->id)}}">
                             <span class="number counter">{{$driver_recoveries}}</span>
-                            <span class="name">Recoveries</span>
+                            <span class="name">{{ __('Recoveries') }}</span>
                             <span class="bg-icon"><i class="fas fa-list"></i></span>
                         </a>
                         <!-- /.dashboard-stat -->
@@ -69,7 +69,7 @@
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-primary" href="{{route('employees.index')}}">
                         <span class="number counter">{{$employee_count}}</span>
-                        <span class="name">Employees</span>
+                        <span class="name">{{ __('Employees') }}</span>
                         <span class="bg-icon"><i class="fa fa-users"></i></span>
                     </a>
                     <!-- /.dashboard-stat -->
@@ -82,7 +82,7 @@
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-danger" href="{{route('drivers.index')}}">
                         <span class="number counter">{{$driver_count}}</span>
-                        <span class="name">Drivers</span>
+                        <span class="name">{{ __('Drivers') }}</span>
                         <span class="bg-icon"><i class="fas fa-users"></i></span>
                     </a>
                     <!-- /.dashboard-stat -->
@@ -92,7 +92,7 @@
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-success" href="{{route('leaves.manage')}}">
                         <span class="number counter">{{$leave_count}}</span>
-                        <span class="name">Leave Applications</span>
+                        <span class="name">{{ __('Leave Applications') }}</span>
                         <span class="bg-icon"><i class="fas fa-file"></i></span>
                     </a>
                     <!-- /.dashboard-stat -->
@@ -102,7 +102,7 @@
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-warning" href="{{route('attendances.index')}}">
                         <span class="number counter">{{$attendance_count}}</span>
-                        <span class="name">Attendance</span>
+                        <span class="name">{{ __('Attendance') }}</span>
                         <span class="bg-icon"><i class="fas fa-tasks"></i></span>
                     </a>
                     <!-- /.dashboard-stat -->
@@ -119,7 +119,7 @@
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-primary" href="{{route('customers.index')}}">
                         <span class="number counter">{{$customer_count}}</span>
-                        <span class="name">Customers</span>
+                        <span class="name">{{ __('Customers') }}</span>
                         <span class="bg-icon"><i class="fa fa-building"></i></span>
                     </a>
                     <!-- /.dashboard-stat -->
@@ -130,7 +130,7 @@
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-danger" href="{{route('invoices.index')}}">
                         <span class="number counter">{{$invoice_count}}</span>
-                        <span class="name">Invoices</span>
+                        <span class="name">{{ __('Invoices') }}</span>
                         <span class="bg-icon"><i class="fa fa-list"></i></span>
                     </a>
                     <!-- /.dashboard-stat -->
@@ -141,7 +141,7 @@
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-success" href="{{route('vendors.index')}}">
                         <span class="number counter">{{$vendor_count}}</span>
-                        <span class="name">Vendors</span>
+                        <span class="name">{{ __('Vendors') }}</span>
                         <span class="bg-icon"><i class="fas fa-building"></i></span>
                     </a>
 
@@ -150,7 +150,7 @@
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-warning" href="{{route('bills.index')}}">
                         <span class="number counter">{{$bill_count}}</span>
-                        <span class="name">Bills</span>
+                        <span class="name">{{ __('Bills') }}</span>
                         <span class="bg-icon"><i class="fa fa-list"></i></span>
                     </a>
                     <!-- /.dashboard-stat -->
@@ -170,7 +170,7 @@
                  <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-primary" href="{{route('transporters.index')}}">
                         <span class="number counter">{{$transporter_count}}</span>
-                        <span class="name">Transporters</span>
+                        <span class="name">{{ __('Transporters') }}</span>
                         <span class="bg-icon"><i class="fa fa-building-o"></i></span>
                     </a>
 
@@ -179,7 +179,7 @@
                 <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-danger" href="{{route('horses.index')}}">
                         <span class="number counter">{{$horse_count}}</span>
-                        <span class="name">Horses</span>
+                        <span class="name">{{ __('Horses') }}</span>
                         <span class="bg-icon"><i class="fas fa-truck"></i></span>
                     </a>
 
@@ -188,7 +188,7 @@
                   <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-success" href="{{route('assignments.index')}}">
                         <span class="number counter">{{$assignment_count}}</span>
-                        <span class="name">Assignments</span>
+                        <span class="name">{{ __('Assignments') }}</span>
                         <span class="bg-icon"><i class="fa fa-tasks"></i></span>
                     </a>
                     <!-- /.dashboard-stat -->
@@ -200,7 +200,7 @@
                 <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-warning" href="{{route('trailers.index')}}">
                         <span class="number counter">{{$trailer_count}}</span>
-                        <span class="name">Trailers</span>
+                        <span class="name">{{ __('Trailers') }}</span>
                         <span class="bg-icon"><i class="fa fa-trailer"></i></span>
                     </a>
                     <!-- /.dashboard-stat -->
@@ -213,7 +213,7 @@
                 <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-info" href="{{route('vehicles.index')}}">
                         <span class="number counter">{{$vehicle_count}}</span>
-                        <span class="name">Vehicles</span>
+                        <span class="name">{{ __('Vehicles') }}</span>
                         <span class="bg-icon"><i class="fa fa-car"></i></span>
                     </a>
                     <!-- /.dashboard-stat -->
@@ -225,7 +225,7 @@
                 <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-secondary" href="{{route('checklists.index')}}">
                         <span class="number counter">{{$inspection_count}}</span>
-                        <span class="name">Fleet Inspections</span>
+                        <span class="name">{{ __('Fleet Inspections') }}</span>
                         <span class="bg-icon"><i class="fa fa-search"></i></span>
                     </a>
                     <!-- /.dashboard-stat -->
@@ -244,21 +244,21 @@
                  <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-primary" href="{{route('transport_orders.index')}}">
                         <span class="number counter">{{$transport_order_count}}</span>
-                        <span class="name">Transport Orders</span>
+                        <span class="name">{{ __('Transport Orders') }}</span>
                         <span class="bg-icon"><i class="fas fa-tasks"></i></span>
                     </a>
                 </div>
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-danger" href="{{route('trips.index')}}">
                         <span class="number counter">{{$trip_count}}</span>
-                        <span class="name">Trips</span>
+                        <span class="name">{{ __('Trips') }}</span>
                         <span class="bg-icon"><i class="fas fa-road"></i></span>
                     </a>
                 </div>
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-success" href="{{route('shifts.index')}}">
                         <span class="number counter">{{$shift_count}}</span>
-                        <span class="name">Shifts</span>
+                        <span class="name">{{ __('Shifts') }}</span>
                         <span class="bg-icon"><i class="fa fa-clock"></i></span>
                     </a>
                     <!-- /.dashboard-stat -->
@@ -270,7 +270,7 @@
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-warning" href="{{route('fuels.index')}}">
                         <span class="number counter">{{$fuel_order_count}}</span>
-                        <span class="name">Fuel Orders</span>
+                        <span class="name">{{ __('Fuel Orders') }}</span>
                         <span class="bg-icon"><i class="fas fa-list"></i></span>
                     </a>
                 </div>
@@ -286,7 +286,7 @@
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-primary" href="{{route('tyres.index')}}">
                         <span class="number counter">{{$tyre_count}}</span>
-                        <span class="name">Tyres</span>
+                        <span class="name">{{ __('Tyres') }}</span>
                         <span class="bg-icon"><i class="fas fa-ring"></i></span>
                     </a>
                 </div>
@@ -294,14 +294,14 @@
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-danger" href="{{route('inventory_products.index')}}">
                         <span class="number counter">{{$product_count}}</span>
-                        <span class="name">Inventory Products</span>
+                        <span class="name">{{ __('Inventory Products') }}</span>
                         <span class="bg-icon"><i class="fas fa-warehouse"></i></span>
                     </a>
                 </div>
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-success" href="{{route('inventory_purchases.index')}}">
                         <span class="number counter">{{$inventory_purchases_count}}</span>
-                        <span class="name">Inventory POs</span>
+                        <span class="name">{{ __('Inventory POs') }}</span>
                         <span class="bg-icon"><i class="fas fa-list"></i></span>
                     </a>
                     <!-- /.dashboard-stat -->
@@ -310,7 +310,7 @@
                 <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                     <a class="dashboard-stat bg-warning" href="{{route('inventory_dispatches.index')}}">
                         <span class="number counter">{{$inventory_dispatches_count}}</span>
-                        <span class="name">Inventory Dispatches</span>
+                        <span class="name">{{ __('Inventory Dispatches') }}</span>
                         <span class="bg-icon"><i class="fas fa-list"></i></span>
                     </a>
                     <!-- /.dashboard-stat -->
@@ -328,7 +328,7 @@
                     <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                         <a class="dashboard-stat bg-primary" href="{{route('bookings.index')}}">
                             <span class="number counter">{{$booking_count}}</span>
-                            <span class="name">Bookings</span>
+                            <span class="name">{{ __('Bookings') }}</span>
                             <span class="bg-icon"><i class="fas fa-edit"></i></span>
                         </a>
                         <!-- /.dashboard-stat -->
@@ -338,7 +338,7 @@
                     <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                         <a class="dashboard-stat bg-danger" href="{{route('tickets.index')}}">
                             <span class="number counter">{{$ticket_count}}</span>
-                            <span class="name">Tickets</span>
+                            <span class="name">{{ __('Tickets') }}</span>
                             <span class="bg-icon"><i class="fas fa-tasks"></i></span>
                         </a>
                         <!-- /.src-code -->
@@ -346,7 +346,7 @@
                     <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                         <a class="dashboard-stat bg-success" href="{{route('inspections.index')}}">
                             <span class="number counter">{{$inspection_count}}</span>
-                            <span class="name">Inspections</span>
+                            <span class="name">{{ __('Inspections') }}</span>
                             <span class="bg-icon"><i class="fas fa-tasks"></i></span>
                         </a>
                         <!-- /.src-code -->
@@ -355,7 +355,7 @@
                     <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
                         <a class="dashboard-stat bg-primary" href="{{route('tickets.cards', Auth::user()->employee->id)}}">
                             <span class="number counter">{{$my_tickets_count}}</span>
-                            <span class="name">My Tickets</span>
+                            <span class="name">{{ __('My Tickets') }}</span>
                             <span class="bg-icon"><i class="fas fa-file"></i></span>
                         </a>
                         <!-- /.src-code -->
@@ -363,7 +363,7 @@
                     <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
                         <a class="dashboard-stat bg-danger" href="{{route('inspections.my-inspections', Auth::user()->employee->id)}}">
                             <span class="number counter">{{$my_inspections_count}}</span>
-                            <span class="name">My Inspections</span>
+                            <span class="name">{{ __('My Inspections') }}</span>
                             <span class="bg-icon"><i class="fas fa-search"></i></span>
                         </a>
                         <!-- /.src-code -->
@@ -389,7 +389,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Income & Expenses {{$currency_name}} / Month</h5>
+                                <h5>{{ __('Income & Expenses') }} {{$currency_name}} / Month</h5>
                             </div>
                         </div>
                         <div class="panel-body p-20">
@@ -404,7 +404,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Income & Expenses {{$currency_name}} / Year</h5>
+                                <h5>{{ __('Income & Expenses') }} {{$currency_name}} / Year</h5>
                             </div>
                         </div>
                         <div class="panel-body p-20">
@@ -434,7 +434,7 @@
                 <div class="panel panel-danger">
                     <div class="panel-heading">
                         <div class="panel-title">
-                            <h5>My Trips</h5>
+                            <h5>{{ __('My Trips') }}</h5>
                         </div>
                     </div>
                     <div class="panel-body overflow-x-auto" style="height:550px;">
@@ -468,12 +468,12 @@
                 <div class="panel panel-danger">
                     <div class="panel-heading">
                         <div class="panel-title">
-                            <h5>Trips</h5>
+                            <h5>{{ __('Trips') }}</h5>
                         </div>
                     </div>
                     <div class="panel-body overflow-x-auto" style="height:550px;">
                         <div class="panel-title">
-                            <h5>Latest 5 records</h5>
+                            <h5>{{ __('Latest 5 records') }}</h5>
                         </div>
                         @livewire('dashboard.trips')
                     </div>
@@ -490,7 +490,7 @@
                 <div class="panel">
                     <div class="panel-heading">
                         <div class="panel-title">
-                            <h5>Total trips per month</h5>
+                            <h5>{{ __('Total trips per month') }}</h5>
                         </div>
                     </div>
                     <div class="panel-body p-20">
@@ -521,21 +521,21 @@
                 <div class="panel panel-danger">
                     <div class="panel-heading">
                         <div class="panel-title">
-                            <h5>Top 5 perfoming drivers in {{date('F')}}</h5>
+                            <h5>{{ __('Top 5 perfoming drivers in') }} {{date('F')}}</h5>
                         </div>
                     </div>
                     <div class="panel-body overflow-x-auto">
                         <div class="panel-title">
-                            <h5>Top 5 records</h5>
+                            <h5>{{ __('Top 5 records') }}</h5>
                         </div>
                       
                         <table class="table table-striped">
                         <thead>
                             <tr>
-                            <th>Employee#</th>
-                            <th>Fullname</th>
-                            <th>Total Trips</th>
-                            <th>Total Revenue</th>
+                            <th>{{ __('Employee#') }}</th>
+                            <th>{{ __('Fullname') }}</th>
+                            <th>{{ __('Total Trips') }}</th>
+                            <th>{{ __('Total Revenue') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -565,21 +565,21 @@
                 <div class="panel panel-danger">
                     <div class="panel-heading">
                         <div class="panel-title">
-                            <h5>Top 5 perfoming horses in {{date('F')}}</h5>
+                            <h5>{{ __('Top 5 perfoming horses in') }} {{date('F')}}</h5>
                         </div>
                     </div>
                     <div class="panel-body overflow-x-auto">
                         <div class="panel-title">
-                            <h5>Top 5 records</h5>
+                            <h5>{{ __('Top 5 records') }}</h5>
                         </div>
                         <table class="table table-striped">
                             <thead>
                                 <tr>
-                                <th>Horse#</th>
-                                <th>HRN</th>
-                                <th>Total Trips</th>
-                                <th>Fuel Usage</th>
-                                <th>Total Revenue</th>
+                                <th>{{ __('Horse#') }}</th>
+                                <th>{{ __('HRN') }}</th>
+                                <th>{{ __('Total Trips') }}</th>
+                                <th>{{ __('Fuel Usage') }}</th>
+                                <th>{{ __('Total Revenue') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -627,7 +627,7 @@
                 <div class="panel border-primary no-border border-3-top">
                     <div class="panel-heading">
                         <div class="panel-title">
-                            <h5>Distance Travelled / Month</h5>
+                            <h5>{{ __('Distance Travelled / Month') }}</h5>
                         </div>
                     </div>
                     <div class="panel-body">
@@ -642,7 +642,7 @@
                 <div class="panel border-primary no-border border-3-top">
                     <div class="panel-heading">
                         <div class="panel-title">
-                            <h5>Volume & Tonnage Moved / Month</h5>
+                            <h5>{{ __('Volume & Tonnage Moved / Month') }}</h5>
                         </div>
                     </div>
                     <div class="panel-body">
@@ -669,7 +669,7 @@
                 <div class="panel border-primary no-border border-3-top">
                     <div class="panel-heading">
                         <div class="panel-title">
-                            <h5>Volume & Tonnage Loss / Month</h5>
+                            <h5>{{ __('Volume & Tonnage Loss / Month') }}</h5>
                         </div>
                     </div>
                     <div class="panel-body">
@@ -683,20 +683,20 @@
                 <div class="panel panel-danger">
                     <div class="panel-heading">
                         <div class="panel-title">
-                            <h5>Transporters</h5>
+                            <h5>{{ __('Transporters') }}</h5>
                         </div>
                     </div>
                     <div class="panel-body overflow-x-auto">
                         <div class="panel-title">
-                            <h5>Latest 5 records</h5>
+                            <h5>{{ __('Latest 5 records') }}</h5>
                         </div>
                         <table class="table table-striped">
                             <thead>
                                 <tr>
-                                    <th>Transporter#</th>
-                                    <th>Name</th>
+                                    <th>{{ __('Transporter#') }}</th>
+                                    <th>{{ __('Name') }}</th>
                                     <th>Email</th>
-                                    <th>Phonenumber</th>
+                                    <th>{{ __('Phonenumber') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -741,22 +741,22 @@
                     <div class="panel panel-danger">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Employees</h5>
+                                <h5>{{ __('Employees') }}</h5>
                              
                             </div>
                         </div>
                         <div class="panel-body overflow-x-auto">
                             <div class="panel-title">
-                                <h5>Latest 5 records</h5>
+                                <h5>{{ __('Latest 5 records') }}</h5>
                             </div>
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Employee#</th>
-                                        <th>Name</th>
-                                        <th>Surname</th>
-                                        <th>Job Title</th>
-                                        <th>Department</th>
+                                        <th>{{ __('Employee#') }}</th>
+                                        <th>{{ __('Name') }}</th>
+                                        <th>{{ __('Surname') }}</th>
+                                        <th>{{ __('Job Title') }}</th>
+                                        <th>{{ __('Department') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -792,7 +792,7 @@
                     <div class="panel panel-danger">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Department Heads</h5>
+                                <h5>{{ __('Department Heads') }}</h5>
                             </div>
                         </div>
                         <div class="panel-body overflow-x-auto">
@@ -846,7 +846,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Employee Labour Turnover</h5>
+                                <h5>{{ __('Employee Labour Turnover') }}</h5>
                             </div>
                         </div>
                         <div class="panel-body p-20">
@@ -865,7 +865,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Employee Gender Ratio</h5>
+                                <h5>{{ __('Employee Gender Ratio') }}</h5>
                             </div>
                         </div>
                         <div class="panel-body p-20">
@@ -893,24 +893,24 @@
                     <div class="panel panel-danger">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Fuel Orders</h5>
+                                <h5>{{ __('Fuel Orders') }}</h5>
                             </div>
                         </div>
                         <div class="panel-body overflow-x-auto" style="overflow-x:auto; width:100%; height:540px;">
                             <div class="panel-title">
-                                <h5>Latest 5 records</h5>
+                                <h5>{{ __('Latest 5 records') }}</h5>
                             </div>
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Order#</th>
-                                        <th>Date</th>
-                                        <th>Category</th>
-                                        <th >Station
+                                        <th>{{ __('Order#') }}</th>
+                                        <th>{{ __('Date') }}</th>
+                                        <th>{{ __('Category') }}</th>
+                                        <th >{{ __('Station') }}
                                         </th>
-                                        <th >FillUp
+                                        <th >{{ __('FillUp') }}
                                         </th>
-                                        <th >Quantity
+                                        <th >{{ __('Quantity') }}
                                         </th>
                                     </tr>
                                 </thead>
@@ -971,7 +971,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Fuel Distribution</h5>
+                                <h5>{{ __('Fuel Distribution') }}</h5>
                             </div>
                         </div>
                         <div class="panel-body p-20">
@@ -998,7 +998,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Fuel Orders (Initial & Topup)</h5>
+                                <h5>{{ __('Fuel Orders (Initial & Topup)') }}</h5>
                             </div>
                         </div>
                         <div class="panel-body p-20">
@@ -1014,21 +1014,21 @@
                     <div class="panel panel-danger">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Fuel Stations Balances</h5>
+                                <h5>{{ __('Fuel Stations Balances') }}</h5>
                              
                             </div>
                         </div>
                         <div class="panel-body overflow-x-auto" style="overflow-x:auto; width:100%; height:540px;">
                             <div class="panel-title">
-                                <h5>Latest 5 records</h5>
+                                <h5>{{ __('Latest 5 records') }}</h5>
                             </div>
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Station</th>
-                                        <th>Purchase Type</th>
-                                        <th>Capacity</th>
-                                        <th>Balance</th>
+                                        <th>{{ __('Station') }}</th>
+                                        <th>{{ __('Purchase Type') }}</th>
+                                        <th>{{ __('Capacity') }}</th>
+                                        <th>{{ __('Balance') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -1069,25 +1069,25 @@
                     <div class="panel panel-danger">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Garage Bookings</h5>
+                                <h5>{{ __('Garage Bookings') }}</h5>
                             </div>
                         </div>
                         <div class="panel-body overflow-x-auto" >
                             <div class="panel-title">
-                                <h5>Latest 5 records</h5>
+                                <h5>{{ __('Latest 5 records') }}</h5>
                             </div>
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th class="th-sm">Booking#
+                                        <th class="th-sm">{{ __('Booking#') }}
                                         </th>
-                                        <th class="th-sm">Booking For
+                                        <th class="th-sm">{{ __('Booking For') }}
                                         </th>
-                                        <th class="th-sm">Service Type
+                                        <th class="th-sm">{{ __('Service Type') }}
                                         </th>
-                                        <th class="th-sm">Date
+                                        <th class="th-sm">{{ __('Date') }}
                                         </th>
-                                        <th class="th-sm">Status
+                                        <th class="th-sm">{{ __('Status') }}
                                         </th>
                                       </tr>
                                 </thead>
@@ -1123,7 +1123,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Garage Bookings Status</h5>
+                                <h5>{{ __('Garage Bookings Status') }}</h5>
                             </div>
                         </div>
                         <div class="panel-body p-20">

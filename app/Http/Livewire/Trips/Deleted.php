@@ -30,7 +30,7 @@ class Deleted extends Component
         if (!$trip) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => "Trip not found!"
+                'message' => \App\Support\Localization::msg("Trip not found!")
             ]);
             return;
         }
@@ -69,7 +69,7 @@ class Deleted extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Trip Restored Successfully!!"
+            'message' => \App\Support\Localization::msg("Trip Restored Successfully!!")
         ]);
 
         $this->dispatchBrowserEvent('hide-tripRestoreModal');

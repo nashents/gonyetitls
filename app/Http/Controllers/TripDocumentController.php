@@ -82,7 +82,7 @@ class TripDocumentController extends Controller
     public function destroy(TripDocument $tripDocument)
     {
         $tripDocument->delete();
-        Session::flash('success','Document Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Document Deleted Successfully!!'));
         return redirect()->back();
     }
 }

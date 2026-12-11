@@ -96,7 +96,7 @@ class ProductController extends Controller
     public function destroy(Product $product)
     {
         $product->delete();
-        Session::flash('success','Product Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Product Deleted Successfully'));
         return redirect()->back();
     }
 }

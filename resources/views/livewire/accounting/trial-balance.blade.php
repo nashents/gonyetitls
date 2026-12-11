@@ -5,26 +5,26 @@
             <div class="row align-items-end">
                 <div class="col-md-3">
                     <div class="form-group mb-0">
-                        <label class="small text-muted">From</label>
+                        <label class="small text-muted">{{ __('From') }}</label>
                         <input type="date" class="form-control" wire:model.debounce.500ms="date_from" />
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="form-group mb-0">
-                        <label class="small text-muted">To</label>
+                        <label class="small text-muted">{{ __('To') }}</label>
                         <input type="date" class="form-control" wire:model.debounce.500ms="date_to" />
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="form-group mb-0">
-                        <label class="small text-muted">Search Account</label>
-                        <input type="text" class="form-control" wire:model.debounce.500ms="search" placeholder="Search..." />
+                        <label class="small text-muted">{{ __('Search Account') }}</label>
+                        <input type="text" class="form-control" wire:model.debounce.500ms="search" placeholder="{{ __('Search...') }}" />
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="form-check mt-3">
                         <input type="checkbox" class="form-check-input" id="hide_zero" wire:model="hide_zero_balances" />
-                        <label class="form-check-label small" for="hide_zero">Hide zero balances</label>
+                        <label class="form-check-label small" for="hide_zero">{{ __('Hide zero balances') }}</label>
                     </div>
                 </div>
             </div>
@@ -35,12 +35,12 @@
     <div class="mb-3">
         @if ($isBalanced)
             <span class="badge badge-success px-3 py-2">
-                <i class="fas fa-check-circle"></i> Trial Balance is Balanced
+                <i class="fas fa-check-circle"></i> {{ __('Trial Balance is Balanced') }}
             </span>
         @else
             <span class="badge badge-danger px-3 py-2">
                 <i class="fas fa-exclamation-triangle"></i>
-                Out of Balance by {{ number_format(abs($totals['debit'] - $totals['credit']), 2) }}
+                {{ __('Out of Balance by') }} {{ number_format(abs($totals['debit'] - $totals['credit']), 2) }}
             </span>
         @endif
     </div>
@@ -48,7 +48,7 @@
     {{-- Trial Balance Table --}}
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0"><i class="fas fa-balance-scale"></i> Trial Balance</h5>
+            <h5 class="mb-0"><i class="fas fa-balance-scale"></i> {{ __('Trial Balance') }}</h5>
             <small class="text-muted">
                 {{ \Carbon\Carbon::parse($date_from)->format('d M Y') }} -
                 {{ \Carbon\Carbon::parse($date_to)->format('d M Y') }}
@@ -59,11 +59,11 @@
                 <table class="table table-sm table-hover mb-0">
                     <thead class="thead-dark">
                         <tr>
-                            <th style="width: 40%">Account</th>
-                            <th style="width: 20%">Type</th>
-                            <th style="width: 15%" class="text-right">Debit</th>
-                            <th style="width: 15%" class="text-right">Credit</th>
-                            <th style="width: 10%" class="text-right">Balance</th>
+                            <th style="width: 40%">{{ __('Account') }}</th>
+                            <th style="width: 20%">{{ __('Type') }}</th>
+                            <th style="width: 15%" class="text-right">{{ __('Debit') }}</th>
+                            <th style="width: 15%" class="text-right">{{ __('Credit') }}</th>
+                            <th style="width: 10%" class="text-right">{{ __('Balance') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -126,7 +126,7 @@
                         @empty
                             <tr>
                                 <td colspan="5" class="text-center text-muted py-4">
-                                    No journal entries found for the selected period.
+                                    {{ __('No journal entries found for the selected period.') }}
                                 </td>
                             </tr>
                         @endforelse
@@ -135,7 +135,7 @@
                     {{-- Grand Totals --}}
                     <tfoot>
                         <tr style="border-top: 3px double #343a40;">
-                            <td colspan="2" class="font-weight-bold text-uppercase">Grand Total</td>
+                            <td colspan="2" class="font-weight-bold text-uppercase">{{ __('Grand Total') }}</td>
                             <td class="text-right font-weight-bold">
                                 {{ number_format($totals['debit'], 2) }}
                             </td>

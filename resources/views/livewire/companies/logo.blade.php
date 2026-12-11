@@ -7,7 +7,7 @@
         @endif
 
         <div class="text-center">
-            <button type="button" class="btn btn-primary btn-xs btn-labeled mt-10" data-toggle="modal" data-target="#logoModal">Update Logo<span class="btn-label btn-label-right"><i class="fa fa-pencil"></i></span></button>
+            <button type="button" class="btn btn-primary btn-xs btn-labeled mt-10" data-toggle="modal" data-target="#logoModal">{{ __('Update Logo') }}<span class="btn-label btn-label-right"><i class="fa fa-pencil"></i></span></button>
         </div>
     </div>
 
@@ -16,21 +16,21 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-picture-o"></i>Upload your logo <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-picture-o"></i>{{ __('Upload your logo') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="upload()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="address">Company Logo</label>
-                       <input type="file" wire:model.debounce.300ms="logo" placeholder="Upload profile image" class="form-control">
+                        <label for="address">{{ __('Company Logo') }}</label>
+                       <input type="file" wire:model.debounce.300ms="logo" placeholder="{{ __('Upload profile image') }}" class="form-control">
                         @error('logo') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
 
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Upload</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Upload') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

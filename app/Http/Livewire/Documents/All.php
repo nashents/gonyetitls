@@ -118,14 +118,14 @@ class All extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Folder Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Folder Created Successfully!!")
             ]);
 
         }catch(\Exception $e){
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while creating folder!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while creating folder!!")
             ]);
         }
     }
@@ -142,7 +142,7 @@ class All extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Document Deleted Successfully Successfully!!"
+            'message'=>\App\Support\Localization::msg("Document Deleted Successfully Successfully!!")
         ]);
         $this->dispatchBrowserEvent('hide-documentDeleteModal');
     }
@@ -163,7 +163,7 @@ class All extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Folder Deleted Successfully Successfully!!"
+            'message'=>\App\Support\Localization::msg("Folder Deleted Successfully Successfully!!")
         ]);
         $this->dispatchBrowserEvent('hide-folderDeleteModal');
     }
@@ -181,14 +181,14 @@ class All extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Folder Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Folder Updated Successfully!!")
             ]);
 
         }catch(\Exception $e){
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while updating folder!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while updating folder!!")
             ]);
         }
     }
@@ -243,7 +243,7 @@ class All extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Document(s) Uploaded Successfully!!"
+                'message'=>\App\Support\Localization::msg("Document(s) Uploaded Successfully!!")
             ]);
 
             return redirect(request()->header('Referer'));
@@ -326,7 +326,7 @@ class All extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Document Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Document Updated Successfully!!")
                 ]);
 
               
@@ -334,7 +334,7 @@ class All extends Component
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while updating document(s)!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while updating document(s)!!")
                 ]);
             }
 

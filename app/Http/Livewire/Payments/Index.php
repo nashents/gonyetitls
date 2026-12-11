@@ -437,7 +437,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'success',
-                'message' => "Payment recorded successfully!",
+                'message' => \App\Support\Localization::msg("Payment recorded successfully!"),
             ]);
 
         } catch (\Throwable $e) {
@@ -516,7 +516,7 @@ class Index extends Component
         if (! $service->canPost($payment)) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'warning',
-                'message' => 'This payment type is not one the ledger poster recognizes - needs manual review.',
+                'message' => \App\Support\Localization::msg('This payment type is not one the ledger poster recognizes - needs manual review.'),
             ]);
             return;
         }
@@ -525,7 +525,7 @@ class Index extends Component
             $service->post($payment);
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'success',
-                'message' => 'Payment posted to the general ledger.',
+                'message' => \App\Support\Localization::msg('Payment posted to the general ledger.'),
             ]);
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::warning('Manual payment ledger post failed: ' . $e->getMessage());
@@ -548,7 +548,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type'    => 'success',
-            'message' => "Payment reversed and deleted successfully!",
+            'message' => \App\Support\Localization::msg("Payment reversed and deleted successfully!"),
         ]);
     }
 

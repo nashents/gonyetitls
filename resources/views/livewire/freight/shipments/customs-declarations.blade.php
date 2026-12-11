@@ -1,18 +1,18 @@
 <div>
     <div class="mb-10">
         <a href="#" class="btn btn-xs btn-info" data-toggle="modal" data-target="#addDeclarationModal{{ $shipment->id }}">
-            <i class="fa fa-plus"></i> Add Customs Declaration
+            <i class="fa fa-plus"></i> {{ __('Add Customs Declaration') }}
         </a>
     </div>
 
     <table class="table table-striped table-bordered">
         <thead>
             <tr>
-                <th>Declaration #</th>
-                <th>Type</th>
-                <th>Entry #</th>
-                <th>Clearing Agent</th>
-                <th>Status</th>
+                <th>{{ __('Declaration #') }}</th>
+                <th>{{ __('Type') }}</th>
+                <th>{{ __('Entry #') }}</th>
+                <th>{{ __('Clearing Agent') }}</th>
+                <th>{{ __('Status') }}</th>
                 <th></th>
             </tr>
         </thead>
@@ -43,7 +43,7 @@
                         @endif
                     </td>
                     <td>
-                        <a href="#" wire:click.prevent="toggleExpand({{ $declaration->id }})" class="btn btn-xs btn-default"><i class="fa fa-eye"></i> Details</a>
+                        <a href="#" wire:click.prevent="toggleExpand({{ $declaration->id }})" class="btn btn-xs btn-default"><i class="fa fa-eye"></i> {{ __('Details') }}</a>
                         @if ($declaration->nextWorkflowStage())
                             <div style="margin-top:6px; white-space:nowrap;">
                                 <input type="datetime-local" class="form-control input-sm" style="display:inline-block; width:auto;"
@@ -61,37 +61,37 @@
                     <tr>
                         <td colspan="6" style="background-color:#f9f9f9;">
                             <div class="row mb-10">
-                                <div class="col-md-3"><strong>Customs Value:</strong> {{ $declaration->currency?->symbol }}{{ number_format($declaration->total_customs_value, 2) }}</div>
-                                <div class="col-md-2"><strong>Duty:</strong> {{ number_format($declaration->total_duty, 2) }}</div>
-                                <div class="col-md-2"><strong>VAT:</strong> {{ number_format($declaration->total_vat, 2) }}</div>
-                                <div class="col-md-2"><strong>Excise:</strong> {{ number_format($declaration->total_excise, 2) }}</div>
-                                <div class="col-md-3"><strong>Levies:</strong> {{ number_format($declaration->total_levies, 2) }}</div>
+                                <div class="col-md-3"><strong>{{ __('Customs Value:') }}</strong> {{ $declaration->currency?->symbol }}{{ number_format($declaration->total_customs_value, 2) }}</div>
+                                <div class="col-md-2"><strong>{{ __('Duty:') }}</strong> {{ number_format($declaration->total_duty, 2) }}</div>
+                                <div class="col-md-2"><strong>{{ __('VAT:') }}</strong> {{ number_format($declaration->total_vat, 2) }}</div>
+                                <div class="col-md-2"><strong>{{ __('Excise:') }}</strong> {{ number_format($declaration->total_excise, 2) }}</div>
+                                <div class="col-md-3"><strong>{{ __('Levies:') }}</strong> {{ number_format($declaration->total_levies, 2) }}</div>
                             </div>
                             <div class="row mb-10">
                                 <div class="col-md-6">
-                                    <strong>Declarant:</strong>
+                                    <strong>{{ __('Declarant:') }}</strong>
                                     {{ $declaration->declarantName() ?? '-' }}
                                     @if (! $declaration->declarant_id && $declaration->declarant_name)
-                                        <small class="text-muted">(not in system)</small>
+                                        <small class="text-muted">{{ __('(not in system)') }}</small>
                                     @endif
                                     @if ($declaration->declarant_code)
-                                        &middot; <strong>Code:</strong> {{ $declaration->declarant_code }}
+                                        &middot; <strong>{{ __('Code:') }}</strong> {{ $declaration->declarant_code }}
                                     @endif
                                 </div>
                                 <div class="col-md-6">
                                     @if ($declaration->customs_procedure)
-                                        <strong>Customs Procedure:</strong> {{ $declaration->customsProcedureLabel() }}<br>
+                                        <strong>{{ __('Customs Procedure:') }}</strong> {{ $declaration->customsProcedureLabel() }}<br>
                                     @endif
-                                    <strong>Clearing Officer:</strong>
+                                    <strong>{{ __('Clearing Officer:') }}</strong>
                                     {{ $declaration->clearing_officer ? trim($declaration->clearing_officer->name . ' ' . $declaration->clearing_officer->surname) : '-' }}
                                 </div>
                             </div>
 
-                            <h6 class="underline mt-10 mb-10"><strong>Declaration Lines</strong></h6>
+                            <h6 class="underline mt-10 mb-10"><strong>{{ __('Declaration Lines') }}</strong></h6>
                             <table class="table table-condensed table-bordered">
                                 <thead>
                                     <tr>
-                                        <th>HS Code</th><th>Description</th><th>Qty</th><th>Customs Value</th><th>Duty</th><th>VAT</th><th>Excise</th><th>Levies</th><th></th>
+                                        <th>{{ __('HS Code') }}</th><th>{{ __('Description') }}</th><th>{{ __('Qty') }}</th><th>{{ __('Customs Value') }}</th><th>{{ __('Duty') }}</th><th>{{ __('VAT') }}</th><th>{{ __('Excise') }}</th><th>{{ __('Levies') }}</th><th></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -114,12 +114,12 @@
                                 </tbody>
                             </table>
     @include('livewire.freight.partials.pagination', ['paginator' => $declarationRows])
-                            <a href="#" wire:click.prevent="showAddLine({{ $declaration->id }})" class="btn btn-xs btn-info mb-20"><i class="fa fa-plus"></i> Add Line</a>
+                            <a href="#" wire:click.prevent="showAddLine({{ $declaration->id }})" class="btn btn-xs btn-info mb-20"><i class="fa fa-plus"></i> {{ __('Add Line') }}</a>
 
-                            <h6 class="underline mt-20 mb-10"><strong>Milestone History</strong></h6>
+                            <h6 class="underline mt-20 mb-10"><strong>{{ __('Milestone History') }}</strong></h6>
                             <table class="table table-condensed">
                                 <thead>
-                                    <tr><th>Stage</th><th>Status</th><th>Actual</th></tr>
+                                    <tr><th>{{ __('Stage') }}</th><th>{{ __('Status') }}</th><th>{{ __('Actual') }}</th></tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($declaration->milestones as $milestone)
@@ -135,7 +135,7 @@
                             <div class="row mb-20">
                                 <div class="col-md-4">
                                     <select class="form-control" wire:model="ad_hoc_milestone_code">
-                                        <option value="">Record ad-hoc milestone / stage...</option>
+                                        <option value="">{{ __('Record ad-hoc milestone / stage...') }}</option>
                                         @foreach ($workflowStages as $code => $label)
                                             <option value="{{ $code }}">{{ $label }}</option>
                                         @endforeach
@@ -143,22 +143,22 @@
                                 </div>
                                 <div class="col-md-3">
                                     <input type="datetime-local" class="form-control" wire:model.defer="ad_hoc_milestone_date" max="{{ now()->format('Y-m-d\TH:i') }}"
-                                           title="When this stage actually happened">
+                                           title="{{ __('When this stage actually happened') }}">
                                     @error('ad_hoc_milestone_date') <span class="text-danger error">{{ $message }}</span> @enderror
                                 </div>
                                 <div class="col-md-2">
-                                    <a href="#" wire:click.prevent="recordAdHocMilestone({{ $declaration->id }})" class="btn btn-xs btn-warning">Record</a>
+                                    <a href="#" wire:click.prevent="recordAdHocMilestone({{ $declaration->id }})" class="btn btn-xs btn-warning">{{ __('Record') }}</a>
                                 </div>
                             </div>
 
-                            <h6 class="underline mt-20 mb-10"><strong>Documents</strong></h6>
+                            <h6 class="underline mt-20 mb-10"><strong>{{ __('Documents') }}</strong></h6>
                             @livewire('documents.index', ['id' => $declaration->id, 'category' => 'customs_declaration'], key('declaration-docs-'.$declaration->id))
                         </td>
                     </tr>
                 @endif
             @empty
                 <tr>
-                    <td colspan="6" class="text-center">No customs declarations recorded for this shipment yet.</td>
+                    <td colspan="6" class="text-center">{{ __('No customs declarations recorded for this shipment yet.') }}</td>
                 </tr>
             @endforelse
         </tbody>
@@ -171,41 +171,41 @@
                 <form wire:submit.prevent="store">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
-                        <h4 class="modal-title">Add Customs Declaration</h4>
+                        <h4 class="modal-title">{{ __('Add Customs Declaration') }}</h4>
                     </div>
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Declaration Type</label>
+                                    <label>{{ __('Declaration Type') }}</label>
                                     <select class="form-control" wire:model="declaration_type">
-                                        <option value="">Select</option>
-                                        <option value="import">Import</option>
-                                        <option value="export">Export</option>
-                                        <option value="transit">Transit</option>
+                                        <option value="">{{ __('Select') }}</option>
+                                        <option value="import">{{ __('Import') }}</option>
+                                        <option value="export">{{ __('Export') }}</option>
+                                        <option value="transit">{{ __('Transit') }}</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Customs Office</label>
+                                    <label>{{ __('Customs Office') }}</label>
                                     <select class="form-control" wire:model="customs_office">
-                                        <option value="">Select Customs Office</option>
+                                        <option value="">{{ __('Select Customs Office') }}</option>
                                         @foreach ($customsOffices as $office)
                                             <option value="{{ $office->name }}">{{ $office->name }}</option>
                                         @endforeach
-                                        <option value="{{ \App\Http\Livewire\Freight\Shipments\CustomsDeclarations::NEW_OFFICE }}">+ Add new customs office</option>
+                                        <option value="{{ \App\Http\Livewire\Freight\Shipments\CustomsDeclarations::NEW_OFFICE }}">{{ __('+ Add new customs office') }}</option>
                                     </select>
                                     @if ($customs_office === \App\Http\Livewire\Freight\Shipments\CustomsDeclarations::NEW_OFFICE)
-                                        <input type="text" class="form-control mt-10" wire:model.defer="new_customs_office" placeholder="Type the new customs office name">
-                                        <div style="margin-top:4px; font-size:12px; line-height:1.4; height:auto; white-space:normal; color:#31708f;"><i class="fa fa-info-circle"></i> Saved to the list for next time.</div>
+                                        <input type="text" class="form-control mt-10" wire:model.defer="new_customs_office" placeholder="{{ __('Type the new customs office name') }}">
+                                        <div style="margin-top:4px; font-size:12px; line-height:1.4; height:auto; white-space:normal; color:#31708f;"><i class="fa fa-info-circle"></i> {{ __('Saved to the list for next time.') }}</div>
                                     @endif
                                     @error('new_customs_office') <span class="text-danger error">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Entry Number</label>
+                                    <label>{{ __('Entry Number') }}</label>
                                     <input type="text" class="form-control" wire:model="entry_number">
                                 </div>
                             </div>
@@ -213,29 +213,29 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Declaration Reference</label>
+                                    <label>{{ __('Declaration Reference') }}</label>
                                     <input type="text" class="form-control" wire:model="declaration_reference">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Customs Procedure (CPC)</label>
+                                    <label>{{ __('Customs Procedure (CPC)') }}</label>
                                     <select class="form-control" wire:model="customs_procedure">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach (\App\Models\CustomsDeclaration::CUSTOMS_PROCEDURES as $cpc => $cpcLabel)
                                             <option value="{{ $cpc }}">{{ $cpc }} - {{ $cpcLabel }}</option>
                                         @endforeach
-                                        <option value="{{ \App\Http\Livewire\Freight\Shipments\CustomsDeclarations::OTHER_PROCEDURE }}">Other (type the code)</option>
+                                        <option value="{{ \App\Http\Livewire\Freight\Shipments\CustomsDeclarations::OTHER_PROCEDURE }}">{{ __('Other (type the code)') }}</option>
                                     </select>
                                     @if ($customs_procedure === \App\Http\Livewire\Freight\Shipments\CustomsDeclarations::OTHER_PROCEDURE)
-                                        <input type="text" class="form-control mt-10" wire:model.defer="other_customs_procedure" placeholder="e.g. 4000 412 or 7100">
+                                        <input type="text" class="form-control mt-10" wire:model.defer="other_customs_procedure" placeholder="{{ __('e.g. 4000 412 or 7100') }}">
                                         @error('other_customs_procedure') <span class="text-danger error">{{ $message }}</span> @enderror
                                     @endif
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Declaration Date</label>
+                                    <label>{{ __('Declaration Date') }}</label>
                                     <input type="date" class="form-control" wire:model="declaration_date">
                                 </div>
                             </div>
@@ -243,40 +243,40 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Country</label>
+                                    <label>{{ __('Country') }}</label>
                                     <select class="form-control" wire:model="country_id">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($countries as $country)
                                             <option value="{{ $country->id }}">{{ $country->name }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('countries.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Country</a></small>
+                                    <small><a href="{{ route('countries.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Country') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('countries')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Currency</label>
+                                    <label>{{ __('Currency') }}</label>
                                     <select class="form-control" wire:model="currency_id">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($currencies as $currency)
-                                            <option value="{{ $currency->id }}">{{ $currency->name }}</option>
+                                            <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('currencies.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Currency</a></small>
+                                    <small><a href="{{ route('currencies.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Currency') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('currencies')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Clearing Agent</label>
+                                    <label>{{ __('Clearing Agent') }}</label>
                                     <select class="form-control" wire:model="clearing_agent_id">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($clearingAgents as $agent)
                                             <option value="{{ $agent->id }}">{{ $agent->name }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('clearing_agents.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New</a></small>
+                                    <small><a href="{{ route('clearing_agents.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('clearing_agents')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
@@ -284,9 +284,9 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Declarant</label>
+                                    <label>{{ __('Declarant') }}</label>
                                     <select class="form-control" wire:model="declarant_id">
-                                        <option value="">Not one of our staff / none</option>
+                                        <option value="">{{ __('Not one of our staff / none') }}</option>
                                         @foreach ($users as $user)
                                             <option value="{{ $user->user_id }}">{{ $user->name }} {{ $user->surname }}</option>
                                         @endforeach
@@ -303,33 +303,33 @@
                                     @php $staffDeclarant = $users->firstWhere('user_id', $declarant_id); @endphp
                                     @if ($staffDeclarant?->customs_code && ! $editing_staff_code)
                                         <p class="mb-10">
-                                            <strong>Customs Code:</strong> {{ $staffDeclarant->customs_code }}
-                                            <a href="#" wire:click.prevent="$set('editing_staff_code', true)" class="btn btn-xs btn-default" style="margin-left:6px"><i class="fa fa-pencil"></i> Update</a>
+                                            <strong>{{ __('Customs Code:') }}</strong> {{ $staffDeclarant->customs_code }}
+                                            <a href="#" wire:click.prevent="$set('editing_staff_code', true)" class="btn btn-xs btn-default" style="margin-left:6px"><i class="fa fa-pencil"></i> {{ __('Update') }}</a>
                                         </p>
                                     @else
                                         <div class="form-group">
-                                            <label>Declarant / Customs Code</label>
+                                            <label>{{ __('Declarant / Customs Code') }}</label>
                                             <input type="text" class="form-control" wire:model.defer="staff_code_input" placeholder="{{ $staffDeclarant?->customs_code ? 'New customs code' : 'No code on record yet - enter it here' }}">
-                                            <small class="text-muted">Saved to {{ $staffDeclarant?->name }}'s record when you save this declaration, and reused next time.</small>
+                                            <small class="text-muted">{{ __('Saved to') }} {{ $staffDeclarant?->name }}'s record when you save this declaration, and reused next time.</small>
                                             @if ($staffDeclarant?->customs_code)
-                                                <a href="#" wire:click.prevent="cancelStaffCodeUpdate" style="float:right"><small>Cancel - keep {{ $staffDeclarant->customs_code }}</small></a>
+                                                <a href="#" wire:click.prevent="cancelStaffCodeUpdate" style="float:right"><small>{{ __('Cancel - keep') }} {{ $staffDeclarant->customs_code }}</small></a>
                                             @endif
                                             @error('staff_code_input') <span class="text-danger error">{{ $message }}</span> @enderror
                                         </div>
                                     @endif
                                 @else
                                     <div class="form-group">
-                                        <label>Declarant / Customs Code</label>
-                                        <input type="text" class="form-control" wire:model.defer="declarant_code" placeholder="Customs registration / declarant code">
+                                        <label>{{ __('Declarant / Customs Code') }}</label>
+                                        <input type="text" class="form-control" wire:model.defer="declarant_code" placeholder="{{ __('Customs registration / declarant code') }}">
                                         @error('declarant_code') <span class="text-danger error">{{ $message }}</span> @enderror
                                     </div>
                                 @endif
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Clearing Officer</label>
+                                    <label>{{ __('Clearing Officer') }}</label>
                                     <select class="form-control" wire:model="clearing_officer_id">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($users as $user)
                                             <option value="{{ $user->user_id }}">{{ $user->name }} {{ $user->surname }}</option>
                                         @endforeach
@@ -339,8 +339,8 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn bg-gray" data-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Declaration</button>
+                        <button type="button" class="btn bg-gray" data-dismiss="modal">{{ __('Cancel') }}</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ __('Save Declaration') }}</button>
                     </div>
                 </form>
             </div>
@@ -360,9 +360,9 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Cargo Line</label>
+                                    <label>{{ __('Cargo Line') }}</label>
                                     <select class="form-control" wire:model="line_shipment_cargo_id">
-                                        <option value="">None</option>
+                                        <option value="">{{ __('None') }}</option>
                                         @foreach ($shipment->cargo_items as $cargoItem)
                                             <option value="{{ $cargoItem->id }}">{{ $cargoItem->commodity ?? $cargoItem->cargo?->name }}</option>
                                         @endforeach
@@ -371,64 +371,64 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>HS Code</label>
+                                    <label>{{ __('HS Code') }}</label>
                                     <input type="text" class="form-control" wire:model="line_hs_code">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Country of Origin</label>
+                                    <label>{{ __('Country of Origin') }}</label>
                                     <select class="form-control" wire:model="line_country_of_origin_id">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($countries as $country)
                                             <option value="{{ $country->id }}">{{ $country->name }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('countries.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New</a></small>
+                                    <small><a href="{{ route('countries.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('countries')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Description</label>
+                            <label>{{ __('Description') }}</label>
                             <input type="text" class="form-control" wire:model="line_description">
                         </div>
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Quantity</label>
+                                    <label>{{ __('Quantity') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="line_quantity">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>UOM</label>
+                                    <label>{{ __('UOM') }}</label>
                                     <select class="form-control" wire:model="line_uom">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($uoms as $uom)
                                             <option value="{{ $uom->abbreviation ?: $uom->name }}">{{ $uom->name }}{{ $uom->abbreviation ? ' ('.$uom->abbreviation.')' : '' }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('units_of_measure.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New</a></small>
+                                    <small><a href="{{ route('units_of_measure.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('uoms')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Customs Value</label>
+                                    <label>{{ __('Customs Value') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="line_customs_value">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Currency</label>
+                                    <label>{{ __('Currency') }}</label>
                                     <select class="form-control" wire:model="line_currency_id">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($currencies as $currency)
-                                            <option value="{{ $currency->id }}">{{ $currency->name }}</option>
+                                            <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('currencies.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New</a></small>
+                                    <small><a href="{{ route('currencies.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('currencies')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
@@ -436,37 +436,37 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Exch. Rate</label>
+                                    <label>{{ __('Exch. Rate') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="line_exchange_rate">
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Duty Rate %</label>
+                                    <label>{{ __('Duty Rate %') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="line_duty_rate">
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Duty Amt</label>
+                                    <label>{{ __('Duty Amt') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="line_duty_amount">
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>VAT Rate %</label>
+                                    <label>{{ __('VAT Rate %') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="line_vat_rate">
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>VAT Amt</label>
+                                    <label>{{ __('VAT Amt') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="line_vat_amount">
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Excise Rate %</label>
+                                    <label>{{ __('Excise Rate %') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="line_excise_rate">
                                 </div>
                             </div>
@@ -474,38 +474,38 @@
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Excise Amt</label>
+                                    <label>{{ __('Excise Amt') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="line_excise_amount">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Levies</label>
+                                    <label>{{ __('Levies') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="line_levies_amount">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Trade Agreement</label>
+                                    <label>{{ __('Trade Agreement') }}</label>
                                     <input type="text" class="form-control" wire:model="line_trade_agreement">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Permit Reference</label>
+                                    <label>{{ __('Permit Reference') }}</label>
                                     <input type="text" class="form-control" wire:model="line_permit_reference">
                                 </div>
                             </div>
                         </div>
                         <div class="checkbox">
                             <label>
-                                <input type="checkbox" wire:model="line_is_preferential"> Preferential Treatment
+                                <input type="checkbox" wire:model="line_is_preferential"> {{ __('Preferential Treatment') }}
                             </label>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn bg-gray" data-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Line</button>
+                        <button type="button" class="btn bg-gray" data-dismiss="modal">{{ __('Cancel') }}</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ __('Save Line') }}</button>
                     </div>
                 </form>
             </div>

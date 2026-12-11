@@ -73,7 +73,7 @@ class PinpointDeviceMappings extends Component
         if (! $this->companyIntegrationId) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'error',
-                'message' => 'Enable Pinpoint under Integrations for your company first.',
+                'message' => \App\Support\Localization::msg('Enable Pinpoint under Integrations for your company first.'),
             ]);
             return;
         }
@@ -93,7 +93,7 @@ class PinpointDeviceMappings extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type'    => $matched > 0 ? 'success' : 'warning',
-            'message' => "Auto-match by registration number: {$matched} matched, {$unmatched} unmatched. Unmatched trackers can still be linked manually below.",
+            'message' => \App\Support\Localization::msg('Auto-match by registration number: :p1 matched, :p2 unmatched. Unmatched trackers can still be linked manually below.', ['p1' => $matched, 'p2' => $unmatched]),
         ]);
     }
 
@@ -118,7 +118,7 @@ class PinpointDeviceMappings extends Component
         if (! $this->companyIntegrationId) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'error',
-                'message' => 'Enable Pinpoint under Integrations for your company first.',
+                'message' => \App\Support\Localization::msg('Enable Pinpoint under Integrations for your company first.'),
             ]);
             return;
         }
@@ -155,7 +155,7 @@ class PinpointDeviceMappings extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type'    => 'success',
-            'message' => 'Mapping removed.',
+            'message' => \App\Support\Localization::msg('Mapping removed.'),
         ]);
     }
 

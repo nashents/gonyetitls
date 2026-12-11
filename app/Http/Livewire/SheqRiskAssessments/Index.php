@@ -79,7 +79,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Risk Assessment Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Risk Assessment Created Successfully!!")
         ]);
     }
 
@@ -115,7 +115,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Risk Assessment Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Risk Assessment Updated Successfully!!")
         ]);
     }
 
@@ -132,7 +132,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_risk_assessmentDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Risk Assessment Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Risk Assessment Deleted Successfully!!")
         ]);
     }
 

@@ -83,7 +83,7 @@ class BankAccountController extends Controller
     public function destroy(BankAccount $bankAccount)
     {
         $bankAccount->delete();
-        Session::flash('success','Bank Account Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Bank Account Deleted Successfully!!'));
         return redirect()->back();
     }
 }

@@ -23,10 +23,10 @@
                                     <div class="col-lg-3">
                                         <div class="input-group">
                                             <span class="input-group-addon">
-                                      Filter By
+                                      {{ __('Filter By') }}
                                       </span>
                                       <select wire:model.debounce.300ms="requisition_filter" class="form-control" aria-label="..." >
-                                        <option value="created_at">Requisition Created At</option>
+                                        <option value="created_at">{{ __('Requisition Created At') }}</option>
                                   </select>
                                         </div>
                                         <!-- /input-group -->
@@ -35,7 +35,7 @@
                                     <div class="col-lg-2" style="margin-right: 7px">
                                         <div class="input-group">
                                             <span class="input-group-addon">
-                                      From
+                                      {{ __('From') }}
                                       </span>
                                       <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                         </div>
@@ -44,7 +44,7 @@
                                     <div class="col-lg-2" style="margin-left: 30px">
                                         <div class="input-group">
                                             <span class="input-group-addon">
-                                      To
+                                      {{ __('To') }}
                                       </span>
                                       <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                         </div>
@@ -61,30 +61,30 @@
                                 <br>
                                 <div class="col-md-3" style="float: right; padding-right:0px">
                                     <div class="form-group">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search requisitions...">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search requisitions...') }}">
                                     </div>
                                 </div>
                                 <table  class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
-                                        <th class="th-sm">Requisition#
+                                        <th class="th-sm">{{ __('Requisition#') }}
                                         </th>
-                                        <th class="th-sm">RequestedBy
+                                        <th class="th-sm">{{ __('RequestedBy') }}
                                         </th>
-                                        <th class="th-sm">Item(s)
+                                        <th class="th-sm">{{ __('Item(s)') }}
                                         </th>
-                                        <th class="th-sm">Summary
+                                        <th class="th-sm">{{ __('Summary') }}
                                         </th>
-                                        <th class="th-sm">Date
+                                        <th class="th-sm">{{ __('Date') }}
                                         </th>
-                                        <th class="th-sm">Total
+                                        <th class="th-sm">{{ __('Total') }}
                                         </th>
-                                        <th class="th-sm">Payment
+                                        <th class="th-sm">{{ __('Payment') }}
                                         </th>
-                                        <th class="th-sm">Status
+                                        <th class="th-sm">{{ __('Status') }}
                                         </th>
                                         <th class="th-sm">Auth
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
 
                                       </tr>
@@ -103,14 +103,14 @@
                                             {{ucfirst($requisition->requisition_number)}} <br>
                                            
                                             <small class="text-muted">
-                                                <strong>Type:</strong> 
+                                                <strong>{{ __('Type:') }}</strong> 
                                                 @if ($requisition->type == "po_requisition")
                                                     PO Requisition
                                                 @else
                                                     Payment Requisition
                                                 @endif <br>
-                                                <strong>CreatedBy:</strong> {{ucfirst($requisition->user ? $requisition->user->name : "")}} {{ucfirst($requisition->user ? $requisition->user->surname : "")}} <br>
-                                                <strong>CreatedOn:</strong> {{$requisition->created_at}}
+                                                <strong>{{ __('CreatedBy:') }}</strong> {{ucfirst($requisition->user ? $requisition->user->name : "")}} {{ucfirst($requisition->user ? $requisition->user->surname : "")}} <br>
+                                                <strong>{{ __('CreatedOn:') }}</strong> {{$requisition->created_at}}
                                             </small>
                                         </td>
                                         <td>
@@ -208,34 +208,34 @@
                                             @if ($requisition->total)
                                                 <span class="label label-{{($requisition->status == 'Paid') ? 'success' : (($requisition->status == 'Partial') ? 'warning' : 'danger') }}">{{ $requisition->status }}</span>
                                             @else
-                                                <span class="label label-info">No payment</span>  
+                                                <span class="label label-info">{{ __('No payment') }}</span>  
                                             @endif
                                              @if ($requisition->paid_by_id)
                                                 <br>
-                                                 <small style="background-color: orange"><strong >MarkedBy: </strong> {{$this->findUser($requisition->paid_by_id)}}</small>  
+                                                 <small style="background-color: orange"><strong >{{ __('MarkedBy:') }} </strong> {{$this->findUser($requisition->paid_by_id)}}</small>  
                                             @endif
                                             @if ($requisition->paid_on)
                                                 <br>
-                                                 <small style="background-color: orange"><strong >Date: </strong> {{$requisition->paid_on}}</small>  
+                                                 <small style="background-color: orange"><strong >{{ __('Date:') }} </strong> {{$requisition->paid_on}}</small>  
                                             @endif
                                             @if ($requisition->paid_comments)
                                                 <br>
-                                                <small style="background-color: orange"><strong >Comments: </strong> {{$requisition->paid_comments}}</small>  
+                                                <small style="background-color: orange"><strong >{{ __('Comments:') }} </strong> {{$requisition->paid_comments}}</small>  
                                             @endif 
                                         </td>
                                         <td>
                                             <span class="label label-{{($requisition->is_completed == False ? 'warning' : 'success') }}">{{ $requisition->is_completed == False ? "inprogress" : "completed" }}</span>
                                             @if ($requisition->completed_by_id)
                                                 <br>
-                                                 <small style="background-color: orange"><strong >MarkedBy: </strong> {{$this->findUser($requisition->completed_by_id)}}</small>  
+                                                 <small style="background-color: orange"><strong >{{ __('MarkedBy:') }} </strong> {{$this->findUser($requisition->completed_by_id)}}</small>  
                                             @endif
                                             @if ($requisition->completed_on)
                                                 <br>
-                                                 <small style="background-color: orange"><strong >Date: </strong> {{$requisition->completed_on}}</small>  
+                                                 <small style="background-color: orange"><strong >{{ __('Date:') }} </strong> {{$requisition->completed_on}}</small>  
                                             @endif
                                             @if ($requisition->completed_comments)
                                                 <br>
-                                                <small style="background-color: orange"><strong >Comments: </strong> {{$requisition->completed_comments}}</small>  
+                                                <small style="background-color: orange"><strong >{{ __('Comments:') }} </strong> {{$requisition->completed_comments}}</small>  
                                             @endif 
                                         </td>
                                        <td>
@@ -268,7 +268,7 @@
                                                 @endphp
                                                 <br>
                                                 <small style="background-color: orange">
-                                                    <strong>1st AuthBy: </strong>
+                                                    <strong>{{ __('1st AuthBy:') }} </strong>
                                                     {{ $firstUser?->name }} {{ $firstUser?->surname }}
                                                 </small>
                                             @endif
@@ -276,7 +276,7 @@
                                             @if ($requisition->authorization_date)
                                                 <br>
                                                 <small style="background-color: orange">
-                                                    <strong>1st Date: </strong>
+                                                    <strong>{{ __('1st Date:') }} </strong>
                                                     {{ $requisition->authorization_date }}
                                                 </small>
                                             @endif
@@ -284,7 +284,7 @@
                                             @if ($requisition->reason)
                                                 <br>
                                                 <small style="background-color: orange">
-                                                    <strong>1st Comments: </strong>
+                                                    <strong>{{ __('1st Comments:') }} </strong>
                                                     {{ $requisition->reason }}
                                                 </small>
                                             @endif
@@ -295,7 +295,7 @@
                                                 @endphp
                                                 <br>
                                                 <small style="background-color: #87ceeb">
-                                                    <strong>2nd AuthBy: </strong>
+                                                    <strong>{{ __('2nd AuthBy:') }} </strong>
                                                     {{ $secondUser?->name }} {{ $secondUser?->surname }}
                                                 </small>
                                             @endif
@@ -303,7 +303,7 @@
                                             @if ($isTwoStep && $requisition->second_authorization_date)
                                                 <br>
                                                 <small style="background-color: #87ceeb">
-                                                    <strong>2nd Date: </strong>
+                                                    <strong>{{ __('2nd Date:') }} </strong>
                                                     {{ $requisition->second_authorization_date }}
                                                 </small>
                                             @endif
@@ -311,7 +311,7 @@
                                             @if ($isTwoStep && $requisition->second_authorization_comments)
                                                 <br>
                                                 <small style="background-color: #87ceeb">
-                                                    <strong>2nd Comments: </strong>
+                                                    <strong>{{ __('2nd Comments:') }} </strong>
                                                     {{ $requisition->second_authorization_comments }}
                                                 </small>
                                             @endif
@@ -323,8 +323,8 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('requisitions.show', $requisition->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
-                                                    <li><a href="#" wire:click="authorize({{$requisition->id}})"><i class="fas fa-gavel color-success"></i> Authorization</a></li>
+                                                    <li><a href="{{route('requisitions.show', $requisition->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                    <li><a href="#" wire:click="authorize({{$requisition->id}})"><i class="fas fa-gavel color-success"></i> {{ __('Authorization') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('requisitions.delete')
@@ -335,7 +335,7 @@
                                         <tr>
                                             <td colspan="10">
                                                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                    No Rejected Requisitions Found ....
+                                                    {{ __('No Rejected Requisitions Found ....') }}
                                                 </div>
                                                
                                             </td>
@@ -372,29 +372,29 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> Authorize Requisition<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> {{ __('Authorize Requisition') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="update()" >
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="name">Authorize</label>
+                            <label for="name">{{ __('Authorize') }}</label>
                         <select class="form-control" wire:model.debounce.300ms="authorize" required>
-                            <option value="">Select Decision</option>
-                            <option value="approved">Approve</option>
-                            <option value="rejected">Reject</option>
+                            <option value="">{{ __('Select Decision') }}</option>
+                            <option value="approved">{{ __('Approve') }}</option>
+                            <option value="rejected">{{ __('Reject') }}</option>
                         </select>
                             @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="reason">Comments</label>
+                            <label for="reason">{{ __('Comments') }}</label>
                            <textarea wire:model.debounce.300="comments" class="form-control" cols="30" rows="5"></textarea>
                             @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

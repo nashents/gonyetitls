@@ -82,7 +82,7 @@ class JobTitleController extends Controller
     public function destroy(JobTitle $jobTitle)
     {
         $jobTitle->delete();
-        Session::flash('success','Job Title deleted successfully');
+        Session::flash('success',\App\Support\Localization::msg('Job Title deleted successfully'));
         return redirect()->back();
     }
 }

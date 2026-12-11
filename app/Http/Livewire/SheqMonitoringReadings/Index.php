@@ -70,7 +70,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Reading Recorded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Reading Recorded Successfully!!")
         ]);
     }
 
@@ -103,7 +103,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Reading Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Reading Updated Successfully!!")
         ]);
     }
 
@@ -120,7 +120,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_monitoring_readingDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Reading Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Reading Deleted Successfully!!")
         ]);
     }
 

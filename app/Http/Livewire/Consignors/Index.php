@@ -263,7 +263,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Consignor Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Consignor Created Successfully!!")
         ]);
 
     
@@ -312,7 +312,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Consignor Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Consignor Updated Successfully!!")
             ]);
           
         }

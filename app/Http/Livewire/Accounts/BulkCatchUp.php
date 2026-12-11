@@ -72,7 +72,7 @@ class BulkCatchUp extends Component
         if (!$this->matchesPreviewedRange()) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'error',
-                'message' => 'The range or scope has changed since the preview - please preview again before running.',
+                'message' => \App\Support\Localization::msg('The range or scope has changed since the preview - please preview again before running.'),
             ]);
             return;
         }
@@ -80,7 +80,7 @@ class BulkCatchUp extends Component
         if (!$this->confirmed) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'error',
-                'message' => 'Please confirm you understand this action before running it.',
+                'message' => \App\Support\Localization::msg('Please confirm you understand this action before running it.'),
             ]);
             return;
         }
@@ -94,7 +94,7 @@ class BulkCatchUp extends Component
         $this->dispatchBrowserEvent('hide-bulkCatchUpConfirmModal');
         $this->dispatchBrowserEvent('alert', [
             'type'    => 'success',
-            'message' => 'Bulk catch-up started in the background. You will be notified when it finishes.',
+            'message' => \App\Support\Localization::msg('Bulk catch-up started in the background. You will be notified when it finishes.'),
         ]);
 
         $this->reset(['preview', 'previewedFrom', 'previewedUntil', 'previewedTypes', 'confirmed']);

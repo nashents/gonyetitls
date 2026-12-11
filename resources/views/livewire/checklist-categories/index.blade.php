@@ -11,25 +11,25 @@
                             </div>
 
                             <div class="panel-title">
-                                <a href="#" data-toggle="modal" data-target="#checklist_categoryModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Checklist</a>
+                                <a href="#" data-toggle="modal" data-target="#checklist_categoryModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Checklist') }}</a>
                                
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
-                            <small style="color: green">To add items to any checklist click view under actions.</small>
+                            <small style="color: green">{{ __('To add items to any checklist click view under actions.') }}</small>
                              <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search checklists...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search checklists...') }}">
                                 </div>
                             </div>
                             <table id="checklist_categoriesTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Name
+                                    <th class="th-sm">{{ __('Name') }}
                                     </th>
-                                    <th class="th-sm">Items
+                                    <th class="th-sm">{{ __('Items') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -66,7 +66,7 @@
                                                 {{-- Uncategorized items --}}
                                                 @if ($noCategoryItems && $noCategoryItems->count())
                                                     <li style="margin-bottom: 0.5rem;">
-                                                        <strong>Ungrouped</strong>
+                                                        <strong>{{ __('Ungrouped') }}</strong>
                                                         <ol style="margin-left: 1.5rem; padding-left: 1rem;">
                                                             @foreach ($noCategoryItems as $item)
                                                                 <li>{{ $item->checklist_item->name ?? '' }}</li>
@@ -84,10 +84,10 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{ route('checklist_categories.show', $checklist_category->id) }}" ><i class="fa fa-eye color-default"></i> View</a></li>
+                                                <li><a href="{{ route('checklist_categories.show', $checklist_category->id) }}" ><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                 @if (!in_array($checklist_category->name,['Tyre Inspection','Stock on board']))
-                                                    <li><a href="#"  wire:click="edit({{$checklist_category->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#checklist_categoryDeleteModal{{ $checklist_category->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                    <li><a href="#"  wire:click="edit({{$checklist_category->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#checklist_categoryDeleteModal{{ $checklist_category->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                 @endif
                                                 
                                             </ul>
@@ -99,7 +99,7 @@
                                   <tr>
                                     <td colspan="3">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Checklists Found ....
+                                            {{ __('No Checklists Found ....') }}
                                         </div>
                                     </td>
                                   </tr>  
@@ -134,20 +134,20 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Checklist <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Add Checklist') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Name<span class="required" style="color: red">*</span></label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Name" required />
+                        <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Name') }}" required />
                         @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -159,20 +159,20 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Checklist <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Edit Checklist') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Name<span class="required" style="color: red">*</span></label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Name" required />
+                        <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Name') }}" required />
                         @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

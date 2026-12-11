@@ -92,7 +92,7 @@
             <div class="k">Incoterm</div>
             <div class="v">{{ \App\Models\FreightJob::INCOTERMS[$job->incoterm] ?? ($job->incoterm ?: '-') }}</div>
             <div class="k">Currency</div>
-            <div class="v">{{ $job->currency?->name ?: '-' }}</div>
+            <div class="v">{{ $job->currency ? $job->currency->name . ' (' . $job->currency->symbol . ') ' . $job->currency->fullname : '-' }}</div>
           </div>
         </div>
       </section>

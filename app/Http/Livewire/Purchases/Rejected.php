@@ -156,7 +156,7 @@ class Rejected extends Component
             $this->dispatchBrowserEvent('hide-purchaseAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Purchase Order Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Purchase Order Approved Successfully")
             ]);
             if ($this->department == "tyre") {
                 return redirect()->route('tyre_purchases.approved');
@@ -170,7 +170,7 @@ class Rejected extends Component
             $this->dispatchBrowserEvent('hide-purchaseAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Purchase Order Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Purchase Order Approved Successfully")
             ]);
             if ($this->department == "tyre") {
                 return redirect()->route('tyre_purchases.rejected');

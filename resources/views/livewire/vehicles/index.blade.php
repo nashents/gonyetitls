@@ -15,13 +15,13 @@
                                     @include('includes.messages')
                                 </div>
                                 <div class="panel-title">
-                                    <a href="{{route('vehicles.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Vehicle</a>
-                                    <a href="" data-toggle="modal" data-target="#vehiclesImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>Import</a>
+                                    <a href="{{route('vehicles.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Vehicle') }}</a>
+                                    <a href="" data-toggle="modal" data-target="#vehiclesImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>{{ __('Import') }}</a>
                                     <a href="#" wire:click="exportVehiclesExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                     <a href="#" wire:click="exportVehiclesCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                     <a href="#" wire:click="exportVehiclesPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
                                     @if (Auth::user()->is_admin())
-                                    <a href="#" wire:click.prevent="resetAllFuelTanks()" wire:loading.attr="disabled" onclick="return confirm('Initialize the fuel tanks of ALL vehicles to 0? This overwrites every vehicle\'s current fuel balance.')" class="btn btn-default border-danger btn-rounded btn-wide" title="Set every vehicle's fuel balance to 0"><i class="fa fa-tint"></i>Reset Fuel Tanks</a>
+                                    <a href="#" wire:click.prevent="resetAllFuelTanks()" wire:loading.attr="disabled" onclick="return confirm('Initialize the fuel tanks of ALL vehicles to 0? This overwrites every vehicle\'s current fuel balance.')" class="btn btn-default border-danger btn-rounded btn-wide" title="Set every vehicle's fuel balance to 0"><i class="fa fa-tint"></i>{{ __('Reset Fuel Tanks') }}</a>
                                     @endif
                                 </div>
                              
@@ -30,43 +30,43 @@
                             <div class="panel-body p-20" style="overflow-x:auto; width:100%; height:100%;">
                                 <div class="col-md-3" style="float: right; padding-right:0px">
                                     <div class="form-group">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search vehicles...">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search vehicles...') }}">
                                     </div>
                                 </div>
                                 <table  class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
                                         <tr>
-                                            <th class="th-sm">Vehicle#
+                                            <th class="th-sm">{{ __('Vehicle#') }}
                                             </th>
-                                            <th class="th-sm">Transporter
+                                            <th class="th-sm">{{ __('Transporter') }}
                                             </th>
-                                            <th class="th-sm">Make
-                                            </th>
-                                            <th class="th-sm">
-                                                (Fleet#)VRN
-                                            </th>
-                                            <th class="th-sm">Revenue
-                                            </th>
-                                            <th class="th-sm">Expenses
-                                            </th>
-                                            <th class="th-sm">CPK
+                                            <th class="th-sm">{{ __('Make') }}
                                             </th>
                                             <th class="th-sm">
-                                                Mileage
+                                                {{ __('(Fleet#)VRN') }}
+                                            </th>
+                                            <th class="th-sm">{{ __('Revenue') }}
+                                            </th>
+                                            <th class="th-sm">{{ __('Expenses') }}
+                                            </th>
+                                            <th class="th-sm">{{ __('CPK') }}
+                                            </th>
+                                            <th class="th-sm">
+                                                {{ __('Mileage') }}
                                                 <hr style="margin-top:2px; margin-bottom:2px">
-                                                Next Service
+                                                {{ __('Next Service') }}
 
                                             </th>
                                             <th class="th-sm">
-                                                Hours
+                                                {{ __('Hours') }}
                                                 <hr style="margin-top:2px; margin-bottom:2px">
-                                                Next Service
+                                                {{ __('Next Service') }}
                                             </th>
-                                            <th class="th-sm">Fitness
+                                            <th class="th-sm">{{ __('Fitness') }}
                                             </th>
-                                            <th class="th-sm">Availability
+                                            <th class="th-sm">{{ __('Availability') }}
                                             </th>
-                                            <th class="th-sm">Actions
+                                            <th class="th-sm">{{ __('Actions') }}
                                             </th>
                                           </tr>
                                     </thead>
@@ -78,13 +78,13 @@
                                             {{$vehicle->vehicle_number}}
                                             @if ($vehicle->custom_ref)
                                             <br>
-                                                <small>Custom Ref:{{$vehicle->custom_ref}}</small>
+                                                <small>{{ __('Custom Ref:') }}{{$vehicle->custom_ref}}</small>
                                             @endif
                                             @if ($this->trackingEnabled)
                                             <br>
                                             @php $tm = $vehicle->tracker_mapping; @endphp
                                             <small class="badge bg-{{ $tm ? ($tm->mapping->sync_status === 'synced' ? 'success' : ($tm->mapping->sync_status === 'failed' ? 'danger' : ($tm->mapping->sync_status === 'requires_attention' ? 'warning' : 'secondary'))) : 'secondary' }}"
-                                                   title="{{ $tm->mapping->last_error ?? '' }}">Tracker: {{ $tm ? $tm->provider . ' - ' . ucwords(str_replace('_',' ', $tm->mapping->sync_status)) : 'Not synced' }}</small>
+                                                   title="{{ $tm->mapping->last_error ?? '' }}">{{ __('Tracker:') }} {{ $tm ? $tm->provider . ' - ' . ucwords(str_replace('_',' ', $tm->mapping->sync_status)) : 'Not synced' }}</small>
                                             @endif
                                         </td>
                                         <td>{{$vehicle->transporter ? $vehicle->transporter->name : ""}}</td>
@@ -126,7 +126,7 @@
                                             {{$vehicle->next_service_hours ? $vehicle->next_service_hours."Hours" : ""}}
                                         </td>
                                         <td><span class="badge bg-{{$vehicle->service == 0 ? "success" : "danger"}}">{{$vehicle->service == 0 ? "Fit for use" : "In Service"}}</span></td>
-                                        <td><span class="badge bg-{{$vehicle->status == 1 ? "success" : "danger"}}">{{$vehicle->status == 1 ? "Available" : "Intransit"}}</span>@if($vehicle->deactivated_at) <span class="badge bg-secondary">Deactivated</span>@endif</td>
+                                        <td><span class="badge bg-{{$vehicle->status == 1 ? "success" : "danger"}}">{{$vehicle->status == 1 ? "Available" : "Intransit"}}</span>@if($vehicle->deactivated_at) <span class="badge bg-secondary">{{ __('Deactivated') }}</span>@endif</td>
                                         <td class="w-10 line-height-35 table-dropdown">
                                             <div class="dropdown">
                                                 <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -134,19 +134,19 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('vehicles.show', $vehicle->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
-                                                    <li><a href="{{route('vehicles.edit', $vehicle->id)}}"><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#vehicleDeleteModal{{$vehicle->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                    <li><a href="{{route('vehicles.show', $vehicle->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                    <li><a href="{{route('vehicles.edit', $vehicle->id)}}"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#vehicleDeleteModal{{$vehicle->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                     @if (is_null($vehicle->deactivated_at))
-                                                        <li><a href="{{route('vehicles.deactivate', $vehicle->id)}}"  ><i class="fa fa-toggle-on color-danger"></i>Deactivate</a></li>
+                                                        <li><a href="{{route('vehicles.deactivate', $vehicle->id)}}"  ><i class="fa fa-toggle-on color-danger"></i>{{ __('Deactivate') }}</a></li>
                                                     @else
-                                                        <li><a href="{{route('vehicles.activate', $vehicle->id)}}"  ><i class="fa fa-toggle-off color-success"></i>Activate</a></li>
+                                                        <li><a href="{{route('vehicles.activate', $vehicle->id)}}"  ><i class="fa fa-toggle-off color-success"></i>{{ __('Activate') }}</a></li>
                                                     @endif
                                                     @if ($vehicle->service == 1)
-                                                        <li><a href="{{route('vehicles.service', $vehicle->id)}}"  ><i class="fa fa-remove color-success"></i>Close Ticket(s)</a></li>
+                                                        <li><a href="{{route('vehicles.service', $vehicle->id)}}"  ><i class="fa fa-remove color-success"></i>{{ __('Close Ticket(s)') }}</a></li>
                                                     @endif
                                                     @if ($vehicle->archive == 0 && $vehicle->status == 0)
-                                                        <li><a href="{{route('vehicles.archive', $vehicle->id)}}"  ><i class="fa fa-archive color-primary"></i>Archive</a></li>
+                                                        <li><a href="{{route('vehicles.archive', $vehicle->id)}}"  ><i class="fa fa-archive color-primary"></i>{{ __('Archive') }}</a></li>
                                                     @endif
                                                 </ul>
                                             </div>
@@ -158,7 +158,7 @@
                                         <tr>
                                             <td colspan="10">
                                                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                    No Vehicles Found ....
+                                                    {{ __('No Vehicles Found ....') }}
                                                 </div>
                                             
                                             </td>
@@ -196,22 +196,22 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>Import Vehicles <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>{{ __('Import Vehicles') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form action="{{route('vehicles.import')}}" method="POST" enctype="multipart/form-data">
                         {{ csrf_field() }}
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="name">Upload Vehicle(s) Excel File</label>
+                            <label for="name">{{ __('Upload Vehicle(s) Excel File') }}</label>
                             @include('includes.import-template-link', ['template' => 'Vehicles Import File.xlsx'])
-                            <input type="file" class="form-control" name="file" placeholder="Upload Vehicle File" >
+                            <input type="file" class="form-control" name="file" placeholder="{{ __('Upload Vehicle File') }}" >
                             @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; " class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Upload</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; " class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Upload') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

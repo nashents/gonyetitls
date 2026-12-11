@@ -20,7 +20,7 @@
             <div class="panel border-primary no-border border-3-top">
                 <div class="panel-heading">
                     <div class="panel-title">
-                        <h5>Account Credentials</h5>
+                        <h5>{{ __('Account Credentials') }}</h5>
                     </div>
                 </div>
                 <div class="panel-body">
@@ -34,7 +34,7 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th>Passcode</th>
+                                    <th>{{ __('Passcode') }}</th>
                                     <td>
                                         <small class="color-success"><i class="fa fa-arrow-right"></i> {{$broker->pin}}</small>
                                     </td>
@@ -49,12 +49,12 @@
             <div class="panel border-primary no-border border-3-top">
                 <div class="panel-heading">
                     <div class="panel-title">
-                        <h5>broker Tags</h5>
+                        <h5>{{ __('broker Tags') }}</h5>
                     </div>
                 </div>
                 <div class="panel-body p-20">
-                    <span class="label label-success label-rounded label-bordered">broker</span>
-                    <span class="label label-danger label-rounded label-bordered">tags</span>
+                    <span class="label label-success label-rounded label-bordered">{{ __('broker') }}</span>
+                    <span class="label label-danger label-rounded label-bordered">{{ __('tags') }}</span>
                 </div>
             </div>
             <!-- /.panel -->
@@ -63,37 +63,37 @@
     <div class="col-md-9">
         <!-- /.row -->
         <ul class="nav nav-tabs nav-justified" role="tablist">
-            <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Broker Info</a></li>
-            <li role="presentation"><a href="#contacts" aria-controls="contacts" role="tab" data-toggle="tab">Contacts</a></li>
-            <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">Documents</a></li>
-            <li role="presentation"><a href="#cargos" aria-controls="cargos" role="tab" data-toggle="tab">Cargos</a></li>
-            <li role="presentation"><a href="#drivers" aria-controls="drivers" role="tab" data-toggle="tab">Drivers</a></li>
-            <li role="presentation"><a href="#horses" aria-controls="horses" role="tab" data-toggle="tab">Horses</a></li>
-            <li role="presentation"><a href="#trailers" aria-controls="trailers" role="tab" data-toggle="tab">Trailers</a></li>
-            <li role="presentation"><a href="#trips" aria-controls="trips" role="tab" data-toggle="tab">Trips</a></li>
+            <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">{{ __('Broker Info') }}</a></li>
+            <li role="presentation"><a href="#contacts" aria-controls="contacts" role="tab" data-toggle="tab">{{ __('Contacts') }}</a></li>
+            <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">{{ __('Documents') }}</a></li>
+            <li role="presentation"><a href="#cargos" aria-controls="cargos" role="tab" data-toggle="tab">{{ __('Cargos') }}</a></li>
+            <li role="presentation"><a href="#drivers" aria-controls="drivers" role="tab" data-toggle="tab">{{ __('Drivers') }}</a></li>
+            <li role="presentation"><a href="#horses" aria-controls="horses" role="tab" data-toggle="tab">{{ __('Horses') }}</a></li>
+            <li role="presentation"><a href="#trailers" aria-controls="trailers" role="tab" data-toggle="tab">{{ __('Trailers') }}</a></li>
+            <li role="presentation"><a href="#trips" aria-controls="trips" role="tab" data-toggle="tab">{{ __('Trips') }}</a></li>
         </ul>
         <div class="tab-content bg-white p-15">
             <div role="tabpanel" class="tab-pane active" id="basic">
                 <table class="table table-striped">
                     <tbody class="text-center line-height-35 ">
                         <tr>
-                            <th class="w-10 text-center line-height-35">Broker#</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Broker#') }}</th>
                             <td class="w-20 line-height-35"> {{$broker->broker_number}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Name</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Name') }}</th>
                             <td class="w-20 line-height-35"> {{$broker->name}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Contact Name</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Contact Name') }}</th>
                             <td class="w-20 line-height-35">{{ucfirst($broker->contact_name)}} {{ucfirst($broker->contact_surname )}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Mobile Number</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Mobile Number') }}</th>
                             <td class="w-20 line-height-35">{{$broker->phonenumber}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Landline</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Landline') }}</th>
                             <td class="w-20 line-height-35">{{$broker->worknumber}}</td>
                         </tr>
                             <tr>
@@ -101,23 +101,23 @@
                                 <td class="w-20 line-height-35">{{$broker->email}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Country</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Country') }}</th>
                                 <td class="w-20 line-height-35">{{ucfirst($broker->country)}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">City</th>
+                                <th class="w-10 text-center line-height-35">{{ __('City') }}</th>
                                 <td class="w-20 line-height-35">{{$broker->city}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Suburb</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Suburb') }}</th>
                                 <td class="w-20 line-height-35">{{$broker->suburb}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Street Address</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Street Address') }}</th>
                                 <td class="w-20 line-height-35">{{$broker->street_address}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Status</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Status') }}</th>
                                 <td class="w-20 line-height-35"><span class="badge bg-{{$broker->status == 1 ? "success" : "danger"}}">{{$broker->status == 1 ? "Active" : "Inactive"}}</span></td>
                             </tr>
                     </tbody>
@@ -146,19 +146,19 @@
               <div role="tabpanel" class="tab-pane" id="trips">
                 <table id="tripsTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                     <thead >
-                        <th class="th-sm">Trip#
+                        <th class="th-sm">{{ __('Trip#') }}
                         </th>
-                        <th class="th-sm">Horse
+                        <th class="th-sm">{{ __('Horse') }}
                         </th>
-                        <th class="th-sm">Driver
+                        <th class="th-sm">{{ __('Driver') }}
                         </th>
-                        <th class="th-sm">From
+                        <th class="th-sm">{{ __('From') }}
                         </th>
-                        <th class="th-sm">To
+                        <th class="th-sm">{{ __('To') }}
                         </th>
-                        <th class="th-sm">Trip Value
+                        <th class="th-sm">{{ __('Trip Value') }}
                         </th>
-                        <th class="th-sm">Status
+                        <th class="th-sm">{{ __('Status') }}
                         </th>
                       </tr>
                     </thead>
@@ -210,7 +210,7 @@
               <div class="row">
                 <div class="col-md-12">
                     <div class="btn-group pull-right mt-10" >
-                       <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                       <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                     </div>
                 </div>
                 </div>

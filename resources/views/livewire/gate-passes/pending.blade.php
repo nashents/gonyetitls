@@ -18,10 +18,10 @@
                                 <div class="col-lg-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                            Filter By
+                                            {{ __('Filter By') }}
                                         </span>
                                     <select wire:model.debounce.300ms="gate_pass_filter" class="form-control" aria-label="..." >
-                                        <option value="created_at">Gate Pass Created At</option>
+                                        <option value="created_at">{{ __('Gate Pass Created At') }}</option>
                                     </select>
                                     </div>
                                     <!-- /input-group -->
@@ -30,7 +30,7 @@
                                 <div class="col-lg-2" >
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  From
+                                  {{ __('From') }}
                                   </span>
                                   <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                     </div>
@@ -39,7 +39,7 @@
                                 <div class="col-lg-2" >
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  To
+                                  {{ __('To') }}
                                   </span>
                                   <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                     </div>
@@ -65,16 +65,16 @@
                                     <div class="col-lg-2" >
                                         <div class="dropdown">
                                             <button class="btn btn-default border-primary btn-rounded btn-wide dropdown-toggle" type="button" id="menu12" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-                                                <i class="fa fa-bars"></i> Bulk Actions
+                                                <i class="fa fa-bars"></i> {{ __('Bulk Actions') }}
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu bg-gray" aria-labelledby="menu12">
-                                                <li><a href="#"  wire:click="showBulkyAuthorize()"><i class="fa fa-gavel"></i>Authorize Gate Passes</a></li>
+                                                <li><a href="#"  wire:click="showBulkyAuthorize()"><i class="fa fa-gavel"></i>{{ __('Authorize Gate Passes') }}</a></li>
                                             </ul>
                                         </div>
                                     </div>
                                     <div class="col-lg-6" style="margin-top: 3px; margin-left: -20px;">
-                                    <span >selected {{ count($selectedRows) }} gate passe(s) to authorize.</span>
+                                    <span >{{ __('selected') }} {{ count($selectedRows) }} gate passe(s) to authorize.</span>
                                     </div>
                                 </div>
                                 <br>
@@ -87,28 +87,28 @@
                                         <th class="th-sm">
                                             <input type="checkbox" wire:model.debounce.300ms="selectPageRows" >
                                         </th>
-                                        <th class="th-sm">GatePass#
+                                        <th class="th-sm">{{ __('GatePass#') }}
                                         </th>
-                                        <th class="th-sm">Branch
+                                        <th class="th-sm">{{ __('Branch') }}
                                         </th>
-                                        <th class="th-sm">Trip
+                                        <th class="th-sm">{{ __('Trip') }}
                                         </th>
-                                        <th class="th-sm">Horse
+                                        <th class="th-sm">{{ __('Horse') }}
                                         </th>
-                                        <th class="th-sm">Driver
+                                        <th class="th-sm">{{ __('Driver') }}
                                         </th>
-                                        <th class="th-sm">Entry
+                                        <th class="th-sm">{{ __('Entry') }}
                                         </th>
-                                        <th class="th-sm">Exit
+                                        <th class="th-sm">{{ __('Exit') }}
                                         </th>
-                                        <th class="th-sm">Workshop
+                                        <th class="th-sm">{{ __('Workshop') }}
                                         </th>
-                                        <th class="th-sm">Logistics
+                                        <th class="th-sm">{{ __('Logistics') }}
                                         </th>
                                       
-                                        <th class="th-sm">Security
+                                        <th class="th-sm">{{ __('Security') }}
                                         </th>
-                                        <th class="th-sm">Action
+                                        <th class="th-sm">{{ __('Action') }}
                                         </th>
                                       </tr>
                                     </thead>
@@ -147,13 +147,13 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{ route('gate_passes.show', $gate_pass->id) }}" ><i class="fa fa-eye color-default"></i> View</a></li>
+                                                    <li><a href="{{ route('gate_passes.show', $gate_pass->id) }}" ><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                     @if ($department === "security")
                                                         @if ($gate_pass->logistics_authorization == 'approved' && $gate_pass->workshop_authorization == 'approved')
-                                                             <li><a href="#" wire:click="authorize({{$gate_pass->id}})"><i class="fas fa-gavel color-success"></i> Authorization</a></li>
+                                                             <li><a href="#" wire:click="authorize({{$gate_pass->id}})"><i class="fas fa-gavel color-success"></i> {{ __('Authorization') }}</a></li>
                                                         @endif
                                                     @else
-                                                     <li><a href="#" wire:click="authorize({{$gate_pass->id}})"><i class="fas fa-gavel color-success"></i> Authorization</a></li>
+                                                     <li><a href="#" wire:click="authorize({{$gate_pass->id}})"><i class="fas fa-gavel color-success"></i> {{ __('Authorization') }}</a></li>
                                                     @endif
                                                    
                                                 </ul>
@@ -165,7 +165,7 @@
                                         <tr>
                                             <td colspan="11">
                                                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                    No Trip Gate Passes Found ....
+                                                    {{ __('No Trip Gate Passes Found ....') }}
                                                 </div>
                                                
                                             </td>
@@ -201,21 +201,21 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i>Bulk Authorize Gate Passes<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i>{{ __('Bulk Authorize Gate Passes') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="authorizeSelectedRows()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Authorize</label>
+                        <label for="name">{{ __('Authorize') }}</label>
                     <select class="form-control" wire:model.debounce.300ms="authorize" required>
-                        <option value="">Select Decision</option>
-                        <option value="approved">Approve</option>
-                        <option value="rejected">Reject</option>
+                        <option value="">{{ __('Select Decision') }}</option>
+                        <option value="approved">{{ __('Approve') }}</option>
+                        <option value="rejected">{{ __('Reject') }}</option>
                     </select>
                         @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="reason">Comments</label>
+                        <label for="reason">{{ __('Comments') }}</label>
                        <textarea wire:model.debounce.300="comments" class="form-control" cols="30" rows="5"></textarea>
                         @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
@@ -226,8 +226,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -240,21 +240,21 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> Authorize Gate Pass<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> {{ __('Authorize Gate Pass') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Authorize</label>
+                        <label for="name">{{ __('Authorize') }}</label>
                     <select class="form-control" wire:model.debounce.300ms="authorize" required>
-                        <option value="">Select Decision</option>
-                        <option value="approved">Approve</option>
-                        <option value="rejected">Reject</option>
+                        <option value="">{{ __('Select Decision') }}</option>
+                        <option value="approved">{{ __('Approve') }}</option>
+                        <option value="rejected">{{ __('Reject') }}</option>
                     </select>
                         @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="reason">Comments</label>
+                        <label for="reason">{{ __('Comments') }}</label>
                        <textarea wire:model.debounce.300="comments" class="form-control" cols="30" rows="5"></textarea>
                         @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
@@ -265,8 +265,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

@@ -2,20 +2,20 @@
     <div class="row mt-30">
         <div class="col-md-10 col-md-offset-1">
             <ul class="nav nav-tabs nav-justified" role="tablist">
-                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Bill Details</a></li>
-                <li role="presentation"><a href="#bill_expenses" aria-controls="bill_expenses" role="tab" data-toggle="tab">Bill Items</a></li>
-                <li role="presentation"><a href="#payments" aria-controls="payments" role="tab" data-toggle="tab">Payments</a></li>
+                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">{{ __('Bill Details') }}</a></li>
+                <li role="presentation"><a href="#bill_expenses" aria-controls="bill_expenses" role="tab" data-toggle="tab">{{ __('Bill Items') }}</a></li>
+                <li role="presentation"><a href="#payments" aria-controls="payments" role="tab" data-toggle="tab">{{ __('Payments') }}</a></li>
             </ul>
             <div class="tab-content bg-white p-15">
                 <div role="tabpanel" class="tab-pane active" id="basic">
                     <table class="table table-striped">
                         <tbody class="text-center line-height-35 ">
                             <tr>
-                                <th class="w-10 text-center line-height-35">Bill#</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Bill#') }}</th>
                                 <td class="w-20 line-height-35">{{$bill->bill_number}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Bill Summary</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Bill Summary') }}</th>
                                 <td class="w-20 line-height-35">
                                     @if ($bill->transporter)
                                         Transporter | <a href="{{ route('transporters.show',$bill->transporter->id) }}" style="color: blue" target="_blank">{{ $bill->transporter ? $bill->transporter->name  : ""}}</a> 
@@ -73,84 +73,84 @@
                             </tr>
                             @if ($bill->transporter)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Transporter</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Transporter') }}</th>
                                     <td class="w-20 line-height-35">{{$bill->transporter ? $bill->transporter->name : ""}}</td>
                                 </tr>
                             @endif
                             @if ($bill->fuel)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Fuel Order</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Fuel Order') }}</th>
                                     <td class="w-20 line-height-35"><a href="{{route('fuels.show',$bill->fuel->id)}}" style="color: blue">{{$bill->fuel ? $bill->fuel->order_number : ""}}</a></td>
                                 </tr>
                             @endif
                             @if ($bill->ticket)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Ticket</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Ticket') }}</th>
                                     <td class="w-20 line-height-35"><a href="{{route('tickets.show',$bill->ticket->id)}}" style="color: blue">{{$bill->ticket ? $bill->ticket->ticket_number : ""}}</a></td>
                                 </tr>
                             @endif
                             @if ($bill->trip)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Trip#</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Trip#') }}</th>
                                     <td class="w-20 line-height-35"><a href="{{ route('trips.show',$bill->trip->id) }}" style="color: blue">{{$bill->trip ? $bill->trip->trip_number : ""}}</a> </td>
                                 </tr>
                             @endif
                             @if ($bill->horse)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Horse</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Horse') }}</th>
                                     <td class="w-20 line-height-35"><a href="{{ route('horses.show',$bill->horse->id) }}" style="color: blue">{{$bill->horse ? $bill->horse->registration_number : ""}}</a> </td>
                                 </tr>
                             @endif
                             @if ($bill->driver)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Driver</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Driver') }}</th>
                                     <td class="w-20 line-height-35"><a href="{{ route('drivers.show',$bill->driver->id) }}" style="color: blue">{{$bill->driver->employee ? $bill->driver->employee->name : ""}} {{$bill->driver->employee ? $bill->driver->employee->surname : ""}}</a> </td>
                                 </tr>
                             @endif
                             @if ($bill->vendor)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Vendor</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Vendor') }}</th>
                                     <td class="w-20 line-height-35">{{$bill->vendor ? $bill->vendor->name : ""}}</td>
                                 </tr>
                             @endif
                             @if ($bill->container)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Fueling Station</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Fueling Station') }}</th>
                                     <td class="w-20 line-height-35">{{$bill->container ? $bill->container->name : ""}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">TopUp</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('TopUp') }}</th>
                                     <td class="w-20 line-height-35">{{$bill->top_up ? $bill->top_up->order_number : ""}}</td>
                                 </tr>
                             @endif
                             <tr>
-                                <th class="w-10 text-center line-height-35">Bill Date</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Bill Date') }}</th>
                                 <td class="w-20 line-height-35">{{$bill->bill_date}}</td>
                             </tr>
                             @if ($bill->due_date)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Due Date</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Due Date') }}</th>
                                     <td class="w-20 line-height-35">{{$bill->due_date}}</td>
                                 </tr>
                             @endif
                             @if ($bill->invoice_number)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Invoice#</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Invoice#') }}</th>
                                     <td class="w-20 line-height-35">{{$bill->invoice_number}}</td>
                                 </tr>
                             @endif
                             <tr>
-                                <th class="w-10 text-center line-height-35">Currency</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Currency') }}</th>
                                 <td class="w-20 line-height-35">{{$bill->currency ? $bill->currency->name : ""}}</td>
                             </tr>
                             @if ($bill->exchange_rate)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Currency conversion:</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Currency conversion:') }}</th>
                                     <td class="w-20 line-height-35"> {{ Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->name : "" }} {{ Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->symbol : "" }}{{ number_format($bill->exchange_amount,2)}} at {{ $bill->exchange_rate}} </td>
                                 </tr> 
                             @endif
                             <tr>
-                                <th class="w-10 text-center line-height-35">Subtotal</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Subtotal') }}</th>
                                 <td class="w-20 line-height-35">
                                     @if ($bill->subtotal)
                                     {{$bill->currency ? $bill->currency->symbol : ""}}{{number_format($bill->subtotal,2)}}  
@@ -158,13 +158,13 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Tax Amount</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Tax Amount') }}</th>
                                 <td class="w-20 line-height-35">
                                     {{$bill->currency ? $bill->currency->symbol : ""}}{{number_format($bill->tax_amount ? $bill->tax_amount : 0,2)}}  
                                 </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Total</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Total') }}</th>
                                 <td class="w-20 line-height-35">
                                     @if ($bill->total)
                                     {{$bill->currency ? $bill->currency->symbol : ""}}{{number_format($bill->total,2)}}  
@@ -173,16 +173,16 @@
                             </tr>
                             @if ($bill->exchange_amount)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Total in {{ Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->name : "" }}</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Total in') }} {{ Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->name : "" }}</th>
                                     <td class="w-20 line-height-35">{{ Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->symbol : "" }}{{$bill->exchange_amount}}</td>
                                 </tr> 
                             @endif
                             <tr>
-                                <th class="w-10 text-center line-height-35">Status</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Status') }}</th>
                                 <td class="w-20 line-height-35"><span class="label label-{{($bill->status == 'Paid') ? 'success' : (($bill->status == 'Partial') ? 'warning' : 'danger') }}">{{ $bill->status }}</span></td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Authorization</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Authorization') }}</th>
                                 <td class="w-20 line-height-35"><span class="badge bg-{{($bill->authorization == 'approved') ? 'success' : (($bill->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($bill->authorization == 'approved') ? 'approved' : (($bill->authorization == 'rejected') ? 'rejected' : 'pending') }}</span></td>
                             </tr>
                             @php
@@ -190,7 +190,7 @@
                             @endphp
                             @if (isset($user))
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Authorized By</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Authorized By') }}</th>
                                     <td class="w-20 line-height-35">
                                         {{ $user->name }} {{ $user->surname }}
                                     </td>
@@ -198,13 +198,13 @@
                             @endif
                             @if ($bill->comments)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Authorization Comments</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Authorization Comments') }}</th>
                                     <td class="w-20 line-height-35">{{ $bill->comments }}</td>
                                 </tr>
                             @endif
                             @if ($bill->notes)
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Notes</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Notes') }}</th>
                                     <td class="w-20 line-height-35">{{$bill->notes}}</td>
                                 </tr>
                             @endif
@@ -218,19 +218,19 @@
                     <table  class="table  table-spaymented table-bordered table-sm table-responsive" cellspacing="0" width="100%" style=" width:100%; height:100%;">
                         <thead>
                             <tr>
-                                <th class="th-sm">Payment#
+                                <th class="th-sm">{{ __('Payment#') }}
                                 </th>
-                                <th class="th-sm">Date
+                                <th class="th-sm">{{ __('Date') }}
                                 </th>
-                                <th class="th-sm">MOP
+                                <th class="th-sm">{{ __('MOP') }}
                                 </th>
-                                <th class="th-sm">Ccy
+                                <th class="th-sm">{{ __('Ccy') }}
                                 </th>
-                                <th class="th-sm">Amt
+                                <th class="th-sm">{{ __('Amt') }}
                                 </th>
-                                <th class="th-sm">Bal
+                                <th class="th-sm">{{ __('Bal') }}
                                 </th>
-                                <th class="th-sm">Actions
+                                <th class="th-sm">{{ __('Actions') }}
                                 </th>
                             </tr>
                         </thead>
@@ -262,9 +262,9 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('payments.show', $payment->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                    <li><a href="{{route('payments.show', $payment->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                     @if ($payment->receipt)
-                                                        <li><a href="{{route('receipts.preview',$payment->receipt->id)}}"  ><i class="fas fa-receipt color-primary"></i> Receipt</a></li>
+                                                        <li><a href="{{route('receipts.preview',$payment->receipt->id)}}"  ><i class="fas fa-receipt color-primary"></i> {{ __('Receipt') }}</a></li>
                                                     @endif     
                                                 </ul>
                                             </div>
@@ -274,7 +274,7 @@
                                     <tr>
                                         <td colspan="7">
                                             <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                No Bill Payments Recorded....
+                                                {{ __('No Bill Payments Recorded....') }}
                                             </div>
                                         </td>
                                     </tr>  
@@ -299,10 +299,10 @@
                     @endphp
                     @if ($journal_allocations->count() > 0)
                     <div style="clear: both"></div>
-                    <h5>Suppliers Journal Debits Applied</h5>
+                    <h5>{{ __('Suppliers Journal Debits Applied') }}</h5>
                     <table class="table table-bordered table-sm" cellspacing="0" width="100%">
                         <thead>
-                            <tr><th>Journal#</th><th>Date</th><th>Details</th><th>Applied</th></tr>
+                            <tr><th>{{ __('Journal#') }}</th><th>{{ __('Date') }}</th><th>{{ __('Details') }}</th><th>{{ __('Applied') }}</th></tr>
                         </thead>
                         <tbody>
                             @foreach ($journal_allocations as $journal_allocation)
@@ -324,10 +324,10 @@
                     @endphp
                     @if ($customer_settlements->count() > 0)
                     <div style="clear: both"></div>
-                    <h5>Paid by Customer</h5>
+                    <h5>{{ __('Paid by Customer') }}</h5>
                     <table class="table table-bordered table-sm" cellspacing="0" width="100%">
                         <thead>
-                            <tr><th>Supply#</th><th>Date</th><th>Customer</th><th>Details</th><th>Settled</th></tr>
+                            <tr><th>{{ __('Supply#') }}</th><th>{{ __('Date') }}</th><th>{{ __('Customer') }}</th><th>{{ __('Details') }}</th><th>{{ __('Settled') }}</th></tr>
                         </thead>
                         <tbody>
                             @foreach ($customer_settlements as $customer_settlement)
@@ -347,7 +347,7 @@
                <div class="row">
                     <div class="col-md-12">
                         <div class="btn-group pull-right mt-10" >
-                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                         </div>
                     </div>
                 </div>

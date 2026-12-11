@@ -36,7 +36,7 @@ class Preview extends Component
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while sending quotation!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while sending quotation!!")
             ]);
         }
            
@@ -45,7 +45,7 @@ class Preview extends Component
         return redirect()->back();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Email Sent Successfully!!"
+            'message'=>\App\Support\Localization::msg("Email Sent Successfully!!")
         ]);
     }
     

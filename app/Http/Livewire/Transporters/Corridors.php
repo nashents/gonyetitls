@@ -59,7 +59,7 @@ class Corridors extends Component
         $this->dispatchBrowserEvent('hide-removeCorridorModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Corridor(s) Removed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Corridor(s) Removed Successfully!!")
         ]);
     }
 
@@ -75,14 +75,14 @@ class Corridors extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Corridor(s) Added Successfully!!"
+                'message'=>\App\Support\Localization::msg("Corridor(s) Added Successfully!!")
             ]);
 
         }catch(\Exception $e){
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while uploading corridor(s)!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while uploading corridor(s)!!")
             ]);
         }
     }

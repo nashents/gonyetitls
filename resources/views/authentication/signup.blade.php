@@ -18,7 +18,7 @@
                             <div class="panel-heading">
                                 <div class="panel-title text-center">
                                     <a href="{{route('login')}}"><img src="{{asset('images/gonyeti-mini.png')}}" alt="Gonyeti TLS" style="margin-bottom: -50px"></a>
-                                    <h4>Gonyeti TLS Login</h4>
+                                    <h4>{{ __('Gonyeti TLS Login') }}</h4>
                                 </div>
                                 @include('includes.messages')
                             </div>
@@ -27,7 +27,7 @@
 
                             <hr>
 
-                            <p class="text-muted text-center mb-n"><small>Copyright © Gonyeti TLS {{date('Y')}}</small></p>
+                            <p class="text-muted text-center mb-n"><small>{{ __('Copyright © Gonyeti TLS') }} {{date('Y')}}</small></p>
                         </div>
                         <!-- /.login-box -->
                     </div>

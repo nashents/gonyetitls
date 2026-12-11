@@ -320,7 +320,7 @@ class Edit extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Customer Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Customer Created Successfully!!")
             ]);
 
     }
@@ -477,7 +477,7 @@ class Edit extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Item Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Item Created Successfully!!")
             ]);
     
         }
@@ -1034,7 +1034,7 @@ class Edit extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item Deleted Successfully!!")
         ]);
        
     }
@@ -2519,7 +2519,7 @@ class Edit extends Component
 
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Invoice Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Invoice Updated Successfully!!")
                 ]);
             
                 return redirect()->route('invoices.index');
@@ -2781,7 +2781,7 @@ class Edit extends Component
             $this->customers = Customer::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Customers Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Customers Refreshed Successfully!!.")
             ]);
 
         }
@@ -2790,7 +2790,7 @@ class Edit extends Component
             $this->transporters = Transporter::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transporters Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Transporters Refreshed Successfully!!.")
             ]);
 
         }
@@ -2799,7 +2799,7 @@ class Edit extends Component
             $this->products = Product::where('sell',True)->where('status',True)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Products & Services Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Products & Services Refreshed Successfully!!.")
             ]);
 
         }
@@ -2807,7 +2807,7 @@ class Edit extends Component
             $this->bank_accounts = BankAccount::where('company_id',$this->company->id)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bank Accounts Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Bank Accounts Refreshed Successfully!!.")
             ]);
         }
     }

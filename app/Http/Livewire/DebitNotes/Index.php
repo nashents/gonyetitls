@@ -57,7 +57,7 @@ class Index extends Component
         if (strcasecmp((string) $debitNote->authorization, 'approved') !== 0) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'warning',
-                'message' => 'Only authorized (approved) debit notes can be posted to the ledger.',
+                'message' => \App\Support\Localization::msg('Only authorized (approved) debit notes can be posted to the ledger.'),
             ]);
             return;
         }
@@ -66,7 +66,7 @@ class Index extends Component
             app(\App\Services\Accounting\DebitNoteJournalService::class)->post($debitNote);
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'success',
-                'message' => 'Debit note posted to the general ledger.',
+                'message' => \App\Support\Localization::msg('Debit note posted to the general ledger.'),
             ]);
             $this->debit_notes = DebitNote::with('journal_entry')->latest()->get();
         } catch (\Throwable $e) {

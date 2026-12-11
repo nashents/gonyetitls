@@ -39,7 +39,7 @@ class Manage extends Component
         $vehicle = Vehicle::find($id);
         $vehicle->status = 0 ;
         $vehicle->update();
-        Session::flash('success','Vehicle successfully deactivated');
+        Session::flash('success',\App\Support\Localization::msg('Vehicle successfully deactivated'));
         return redirect(route('vehicles.manage'));
     }
 
@@ -47,7 +47,7 @@ class Manage extends Component
         $vehicle = Vehicle::find($id);
         $vehicle->status = 1 ;
         $vehicle->update();
-        Session::flash('success','Vehicle successfully deactivated');
+        Session::flash('success',\App\Support\Localization::msg('Vehicle successfully deactivated'));
         return redirect(route('vehicles.manage'));
     }
 

@@ -126,7 +126,7 @@ class Index extends Component
            $this->reminder_items = ReminderItem::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Reminder Items Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Reminder Items Refreshed Successfully!!.")
             ]);
         }
     }
@@ -219,7 +219,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'success',
-                'message' => "Reminder Set Successfully!!"
+                'message' => \App\Support\Localization::msg("Reminder Set Successfully!!")
             ]);
         });
     }
@@ -374,7 +374,7 @@ class Index extends Component
 
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'success',
-                'message' => "Reminder Updated Successfully!!"
+                'message' => \App\Support\Localization::msg("Reminder Updated Successfully!!")
             ]);
          });
         }

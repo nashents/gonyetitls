@@ -1,32 +1,32 @@
 <div>
     <table class="table  table-striped table-bordered table-sm table-responsive sortable" cellspacing="0" width="100%" style=" width:100%;   font-size: 13px;">
         <thead >
-            <th class="th-sm">Trip#
+            <th class="th-sm">{{ __('Trip#') }}
             </th>
             <th class="th-sm">
-                Customer
+                {{ __('Customer') }}
                 <hr style="margin-top:2px; margin-bottom:2px">
-                Cargo
+                {{ __('Cargo') }}
             </th>
             <th class="th-sm">
-                Transporter
+                {{ __('Transporter') }}
                 <hr style="margin-top:2px; margin-bottom:2px">
-                Driver
+                {{ __('Driver') }}
 
             </th>
             <th class="th-sm">
-                Horse/Vehicle
+                {{ __('Horse/Vehicle') }}
                 <hr style="margin-top:2px; margin-bottom:2px">
-                Trailer
+                {{ __('Trailer') }}
             </th>
-            <th class="th-sm">From
+            <th class="th-sm">{{ __('From') }}
             </th>
-            <th class="th-sm">To
+            <th class="th-sm">{{ __('To') }}
             </th>
-            <th class="th-sm">Status
+            <th class="th-sm">{{ __('Status') }}
             </th>
   
-            <th class="th-sm">Actions
+            <th class="th-sm">{{ __('Actions') }}
             </th>
 
           </tr>
@@ -152,7 +152,7 @@
                         <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu">
-                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                     </ul>
                 </div>
                 @include('trips.delete')
@@ -267,7 +267,7 @@
                         <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu">
-                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                     </ul>
                 </div>
                 @include('trips.delete')
@@ -382,7 +382,7 @@
                         <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu">
-                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                     </ul>
                 </div>
                 @include('trips.delete')
@@ -495,7 +495,7 @@
                     <span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu">
-                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                 </ul>
             </div>
             @include('trips.delete')
@@ -608,7 +608,7 @@
                         <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu">
-                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                     </ul>
                 </div>
                 @include('trips.delete')
@@ -721,7 +721,7 @@
                         <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu">
-                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                     </ul>
                 </div>
                 @include('trips.delete')
@@ -834,7 +834,7 @@
                         <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu">
-                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                       
                     </ul>
                 </div>
@@ -949,7 +949,7 @@
                         <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu">
-                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                     </ul>
                 </div>
                 @include('trips.delete')
@@ -1061,7 +1061,7 @@
                         <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu">
-                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                        <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                     </ul>
                 </div>
                 @include('trips.delete')
@@ -1073,7 +1073,7 @@
           <tr>
             <td colspan="14">
                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                    No Trips Found ....
+                    {{ __('No Trips Found ....') }}
                 </div>
                
             </td>

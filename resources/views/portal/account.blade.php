@@ -1,7 +1,7 @@
 @extends('layouts.customer_portal')
 
-@section('title', 'My Trips')
+@section('title', __($title))
 
 @section('content')
-    @livewire('portal.trips')
+    @livewire($component)
 @endsection

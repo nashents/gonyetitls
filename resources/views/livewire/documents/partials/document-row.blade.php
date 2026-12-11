@@ -49,43 +49,43 @@
                     Expires in {{ $daysLeft }} day{{ $daysLeft == 1 ? '' : 's' }}
                 @endif
             </span>
-            <small class="text-muted d-block">Expiry: {{ $expiresAt->format('d M Y') }}</small>
+            <small class="text-muted d-block">{{ __('Expiry:') }} {{ $expiresAt->format('d M Y') }}</small>
             @if($isReplaced)
                 <span class="badge bg-secondary">
-                    Replaced by renewal{{ $document->renewed_at ? ' on '.\Carbon\Carbon::parse($document->renewed_at)->format('d M Y') : '' }}
+                    {{ __('Replaced by renewal') }}{{ $document->renewed_at ? ' on '.\Carbon\Carbon::parse($document->renewed_at)->format('d M Y') : '' }}
                 </span>
             @elseif(!$isExpired)
-                <small class="text-muted d-block"><i class="fa fa-bell-o"></i> Reminder set</small>
+                <small class="text-muted d-block"><i class="fa fa-bell-o"></i> {{ __('Reminder set') }}</small>
             @endif
         @else
-            <span class="badge bg-secondary">No expiry</span>
+            <span class="badge bg-secondary">{{ __('No expiry') }}</span>
         @endif
 
         <small class="text-muted d-block">
-            Uploaded by: {{ $document->user ? $document->user->name.' '.$document->user->surname : 'N/A' }}
+            {{ __('Uploaded by:') }} {{ $document->user ? $document->user->name.' '.$document->user->surname : 'N/A' }}
         </small>
 
         @if($lastMove = $document->latestMovement)
             <small class="d-block">
                 @if($lastMove->status === 'pending')
-                    <span class="badge bg-warning">In transit to {{ $lastMove->toLabel() }}</span>
+                    <span class="badge bg-warning">{{ __('In transit to') }} {{ $lastMove->toLabel() }}</span>
                 @elseif($lastMove->status === 'received')
-                    <i class="fa fa-user"></i> With {{ $lastMove->toLabel() }}@if($lastMove->location) · {{ $lastMove->location }}@endif
+                    <i class="fa fa-user"></i> {{ __('With') }} {{ $lastMove->toLabel() }}@if($lastMove->location) · {{ $lastMove->location }}@endif
                 @else
-                    <i class="fa fa-user"></i> With {{ $lastMove->fromLabel() }}
+                    <i class="fa fa-user"></i> {{ __('With') }} {{ $lastMove->fromLabel() }}
                 @endif
             </small>
         @endif
     </div>
 
     <div class="doc-actions">
-        <a href="{{ route('documents.custody', $document->id) }}" title="Chain of custody / hand over"><i class="fa fa-exchange color-primary"></i></a>
+        <a href="{{ route('documents.custody', $document->id) }}" title="{{ __('Chain of custody / hand over') }}"><i class="fa fa-exchange color-primary"></i></a>
         @if($document->hasVersions())
-            <a href="#" wire:click.prevent="showHistory({{ $document->id }})" title="Version history"><i class="fa fa-history"></i></a>
+            <a href="#" wire:click.prevent="showHistory({{ $document->id }})" title="{{ __('Version history') }}"><i class="fa fa-history"></i></a>
         @endif
     @if($canManageDocuments)
             @if($expiresAt && !$isReplaced)
-                <a href="#" wire:click.prevent="renew({{ $document->id }})" title="Renew: upload the renewed document with its new expiry date">
+                <a href="#" wire:click.prevent="renew({{ $document->id }})" title="{{ __('Renew: upload the renewed document with its new expiry date') }}">
                     <i class="fa fa-refresh {{ $isExpired ? 'color-danger' : ($isWarning ? 'color-warning' : 'color-primary') }}"></i>
                 </a>
             @endif

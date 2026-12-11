@@ -83,7 +83,7 @@ class BorderController extends Controller
     public function destroy(Border $border)
     {
         $border->delete();
-        Session::flash('success','Border Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Border Deleted Successfully!!'));
         return redirect()->back();
     }
 }

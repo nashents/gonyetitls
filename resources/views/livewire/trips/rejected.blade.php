@@ -23,12 +23,12 @@
                                         <div class="col-lg-3">
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    Filter By
+                                                    {{ __('Filter By') }}
                                                 </span>
                                                 <select wire:model.debounce.300ms="trip_filter" class="form-control" aria-label="..." >
-                                                    <option value="created_at">Trip Created At</option>
-                                                    <option value="offloaded_date">Trip Offloading Date</option>
-                                                    <option value="start_date">Trip Start Date</option>
+                                                    <option value="created_at">{{ __('Trip Created At') }}</option>
+                                                    <option value="offloaded_date">{{ __('Trip Offloading Date') }}</option>
+                                                    <option value="start_date">{{ __('Trip Start Date') }}</option>
                                                 </select>
                                             </div>
                                             <!-- /input-group -->
@@ -36,7 +36,7 @@
                                         <div class="col-lg-3" >
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    From
+                                                    {{ __('From') }}
                                                 </span>
                                                 <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                             </div>
@@ -45,7 +45,7 @@
                                         <div class="col-lg-3" >
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    To
+                                                    {{ __('To') }}
                                                 </span>
                                                 <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                             </div>
@@ -53,7 +53,7 @@
                                         </div>
                                         <div class="col-lg-3" >
                                             <div class="input-group">
-                                               <a href="#" wire:click.prevent="clearFilters()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-refresh"></i>CLEAR FILTERS</a>
+                                               <a href="#" wire:click.prevent="clearFilters()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-refresh"></i>{{ __('CLEAR FILTERS') }}</a>
                                             </div>
                                             <!-- /input-group -->
                                         </div>
@@ -64,16 +64,16 @@
                                     <div class="col-lg-2" >
                                         <div class="dropdown">
                                             <button class="btn btn-default border-primary btn-rounded btn-wide dropdown-toggle" type="button" id="menu12" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-                                                <i class="fa fa-bars"></i> Bulk Actions
+                                                <i class="fa fa-bars"></i> {{ __('Bulk Actions') }}
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu bg-gray" aria-labelledby="menu12">
-                                                <li><a href="#"  wire:click="showBulkyAuthorize()"><i class="fa fa-gavel"></i>Authorize Trips</a></li>
+                                                <li><a href="#"  wire:click="showBulkyAuthorize()"><i class="fa fa-gavel"></i>{{ __('Authorize Trips') }}</a></li>
                                             </ul>
                                         </div>
                                     </div>
                                     <div class="col-lg-3" style="margin-top: 5px; margin-left: -60px;">
-                                    <span >selected {{ count($selectedRows) }} trip(s) to authorize.</span>
+                                    <span >{{ __('selected') }} {{ count($selectedRows) }} trip(s) to authorize.</span>
                                     </div>
                                 </div>
                                 @endif
@@ -82,7 +82,7 @@
 
                                 <div class="col-md-5" style="float: right; padding-right:2px">
                                     <div class="form-group">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search Using: Trip#,Transporter,Customer,Reg#,CreatedBy,POD#,StartDate...">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search Using: Trip#,Transporter,Customer,Reg#,CreatedBy,POD#,StartDate...') }}">
                                     </div>
                                 </div>
                                    
@@ -128,20 +128,20 @@
                                                 <th class="th-sm">
                                                     <input type="checkbox" wire:model.debounce.300ms="selectPageRows" >
                                                 </th>
-                                                <th>Trip#<hr style="margin-top:2px; margin-bottom:2px">Type</th>
-                                                <th>Departure <hr style="margin-top:2px; margin-bottom:2px">Offloaded</th>
-                                                <th>Customer (Cargo)</th>
-                                                <th>Transporter<hr style="margin-top:2px; margin-bottom:2px">Driver</th>
-                                                <th>Horse/Vehicle<hr style="margin-top:2px; margin-bottom:2px">Trailer</th>
-                                                <th>From</th>
-                                                <th>To</th>
-                                                <th>Status</th>
+                                                <th>{{ __('Trip#') }}<hr style="margin-top:2px; margin-bottom:2px">{{ __('Type') }}</th>
+                                                <th>{{ __('Departure') }} <hr style="margin-top:2px; margin-bottom:2px">{{ __('Offloaded') }}</th>
+                                                <th>{{ __('Customer (Cargo)') }}</th>
+                                                <th>{{ __('Transporter') }}<hr style="margin-top:2px; margin-bottom:2px">{{ __('Driver') }}</th>
+                                                <th>{{ __('Horse/Vehicle') }}<hr style="margin-top:2px; margin-bottom:2px">{{ __('Trailer') }}</th>
+                                                <th>{{ __('From') }}</th>
+                                                <th>{{ __('To') }}</th>
+                                                <th>{{ __('Status') }}</th>
                                                 @if($showFreight)
-                                                    <th>Freight</th>
+                                                    <th>{{ __('Freight') }}</th>
                                                 @endif
-                                                <th>Invoice<hr style="margin-top:2px; margin-bottom:2px">POD</th>
+                                                <th>{{ __('Invoice') }}<hr style="margin-top:2px; margin-bottom:2px">{{ __('POD') }}</th>
                                                 <th>Auth</th>
-                                                <th>Actions</th>
+                                                <th>{{ __('Actions') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -159,8 +159,8 @@
                                                     <strong>{{ $trip->trip_number }}@if($trip->trip_ref)/{{ $trip->trip_ref }}@endif</strong>
                                                     <br>
                                                     <small>
-                                                        <strong>CreatedBy:</strong>  {{ $trip->user?->name }} {{ $trip->user?->surname }} <br>
-                                                        <strong>CreatedOn:</strong> {{ $trip->created_at }}
+                                                        <strong>{{ __('CreatedBy:') }}</strong>  {{ $trip->user?->name }} {{ $trip->user?->surname }} <br>
+                                                        <strong>{{ __('CreatedOn:') }}</strong> {{ $trip->created_at }}
                                                     </small>
                                                     <hr class="my-1">
                                                     {{ $trip->trip_type?->name }}
@@ -384,7 +384,7 @@
                                                                         2
                                                                     ) }}
                                                                 <br>
-                                                                <strong>Rate:</strong>
+                                                                <strong>{{ __('Rate:') }}</strong>
                                                                 {{ is_numeric($trip->exchange_rate)
                                                                     ? number_format((float) $trip->exchange_rate, 4)
                                                                     : ($trip->exchange_rate ?: '-') }}
@@ -395,15 +395,15 @@
 
                                                 <td>
                                                     @if($trip->invoices?->count())
-                                                        <span class="label label-success">issued</span>
+                                                        <span class="label label-success">{{ __('issued') }}</span>
                                                         <small>
-                                                            <strong>Invoice#(s):</strong>
+                                                            <strong>{{ __('Invoice#(s):') }}</strong>
                                                             @foreach($trip->invoices as $invoice)
                                                                 {{ $invoice->invoice_number }}@if(!$loop->last),@endif
                                                             @endforeach
                                                         </small>
                                                     @else
-                                                        <span class="label label-warning">pending</span>
+                                                        <span class="label label-warning">{{ __('pending') }}</span>
                                                     @endif
 
                                                     <hr class="my-1">
@@ -419,7 +419,7 @@
                                                         <div class="text-center"> {{ $proofOfDelivery->document_number ? "POD#: ".$proofOfDelivery->document_number : "" }}</div>
                                                     @else
                                                         <span class="label label-warning">
-                                                            pending
+                                                            {{ __('pending') }}
                                                         </span>
                                                     @endif
                                                    
@@ -433,13 +433,13 @@
                                                     <span class="label label-{{ $authClass }}">{{ $authText }}</span>
 
                                                     @if($trip->authorization_date)
-                                                        <br><small><strong style="background-color: orange">AuthorizedOn: {{ $trip->authorization_date }}</strong></small>
+                                                        <br><small><strong style="background-color: orange">{{ __('AuthorizedOn:') }} {{ $trip->authorization_date }}</strong></small>
                                                     @endif
                                                     @if($trip->authorized_by_id)
-                                                        <br><small><strong style="background-color: orange">AuthorizedBy: {{ $this->getAuthorizer($trip->authorized_by_id) }}</strong></small>
+                                                        <br><small><strong style="background-color: orange">{{ __('AuthorizedBy:') }} {{ $this->getAuthorizer($trip->authorized_by_id) }}</strong></small>
                                                     @endif
                                                     @if($trip->reason)
-                                                        <br><small><strong style="background-color: orange">Comments: {{ $trip->reason }}</strong></small>
+                                                        <br><small><strong style="background-color: orange">{{ __('Comments:') }} {{ $trip->reason }}</strong></small>
                                                     @endif
                                                 </td>
 
@@ -450,8 +450,8 @@
                                                             <span class="caret"></span>
                                                         </button>
                                                         <ul class="dropdown-menu">
-                                                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
-                                                            <li><a href="#" wire:click="authorize({{$trip->id}})"><i class="fas fa-gavel color-success"></i> Authorization</a></li>
+                                                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                            <li><a href="#" wire:click="authorize({{$trip->id}})"><i class="fas fa-gavel color-success"></i> {{ __('Authorization') }}</a></li>
                                                         </ul>
                                                     </div>
                                                 </td>
@@ -459,7 +459,7 @@
                                         @empty
                                             <tr>
                                                 <td colspan="15" class="text-center text-muted" style="padding: 12px; font-size: 17px;">
-                                                    No Rejected Trips Found ....
+                                                    {{ __('No Rejected Trips Found ....') }}
                                                 </td>
                                             </tr>
                                         @endforelse
@@ -486,29 +486,29 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> Authorize Trip<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> {{ __('Authorize Trip') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="update()" >
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="name">Authorize</label>
+                            <label for="name">{{ __('Authorize') }}</label>
                         <select class="form-control" wire:model.debounce.300ms="authorize" required>
-                            <option value="">Select Decision</option>
-                            <option value="approved">Approve</option>
-                            <option value="rejected">Reject</option>
+                            <option value="">{{ __('Select Decision') }}</option>
+                            <option value="approved">{{ __('Approve') }}</option>
+                            <option value="rejected">{{ __('Reject') }}</option>
                         </select>
                             @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="reason">Comments</label>
+                            <label for="reason">{{ __('Comments') }}</label>
                            <textarea wire:model.debounce.300="comments" class="form-control" cols="30" rows="5"></textarea>
                             @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>
@@ -521,29 +521,29 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i>Bulk Authorize Trip(s)<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i>{{ __('Bulk Authorize Trip(s)') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="authorizeSelectedRows()" >
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="name">Authorize</label>
+                            <label for="name">{{ __('Authorize') }}</label>
                         <select class="form-control" wire:model.debounce.300ms="authorize" required>
-                            <option value="">Select Decision</option>
-                            <option value="approved">Approve</option>
-                            <option value="rejected">Reject</option>
+                            <option value="">{{ __('Select Decision') }}</option>
+                            <option value="approved">{{ __('Approve') }}</option>
+                            <option value="rejected">{{ __('Reject') }}</option>
                         </select>
                             @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="reason">Comments</label>
+                            <label for="reason">{{ __('Comments') }}</label>
                            <textarea wire:model.debounce.300="comments" class="form-control" cols="30" rows="5"></textarea>
                             @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

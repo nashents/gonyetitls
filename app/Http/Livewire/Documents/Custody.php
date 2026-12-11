@@ -168,7 +168,7 @@ class Custody extends Component
 
         $this->resetForms();
         $this->dispatchBrowserEvent('custody-saved');
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Receipt confirmed.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Receipt confirmed.')]);
     }
 
     public function reject($movementId): void
@@ -188,7 +188,7 @@ class Custody extends Component
         $this->focus = null;
 
         $this->resetForms();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Hand-over rejected. The document stays with the sender.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Hand-over rejected. The document stays with the sender.')]);
     }
 
     public function cancel($movementId): void
@@ -206,7 +206,7 @@ class Custody extends Component
         // Row is gone; relations were loaded above so the email can still render.
         app(DocumentCustodyNotifier::class)->notify($movement, 'cancelled');
 
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Hand-over cancelled.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Hand-over cancelled.')]);
     }
 
     public function render()

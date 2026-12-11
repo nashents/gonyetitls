@@ -54,7 +54,7 @@ class Index extends Component
         if ($gr->authorization !== 'approved') {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'error',
-                'message' => 'Only an approved return can have its fulfilment status updated.',
+                'message' => \App\Support\Localization::msg('Only an approved return can have its fulfilment status updated.'),
             ]);
             return;
         }
@@ -82,7 +82,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert', [
             'type'    => 'success',
-            'message' => 'Status Updated Successfully!',
+            'message' => \App\Support\Localization::msg('Status Updated Successfully!'),
         ]);
     }
 
@@ -98,7 +98,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-deleteModal');
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'error',
-                'message' => 'Only a draft return (not yet submitted for approval) can be deleted.',
+                'message' => \App\Support\Localization::msg('Only a draft return (not yet submitted for approval) can be deleted.'),
             ]);
             return;
         }
@@ -108,7 +108,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Goods Returned Record Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Goods Returned Record Deleted Successfully!!")
         ]);
     }
 

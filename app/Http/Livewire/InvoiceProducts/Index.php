@@ -40,7 +40,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Product Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Product Created Successfully!!")
             ]);
     
             }
@@ -48,7 +48,7 @@ class Index extends Component
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while creating product!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while creating product!!")
                 ]);
              }
         }
@@ -72,7 +72,7 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Product Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Product Updated Successfully!!")
                 ]);
         
                 }
@@ -80,7 +80,7 @@ class Index extends Component
                     // Set Flash Message
                     $this->dispatchBrowserEvent('alert',[
                         'type'=>'error',
-                        'message'=>"Something went wrong while updating product!!"
+                        'message'=>\App\Support\Localization::msg("Something went wrong while updating product!!")
                     ]);
                  }
             }

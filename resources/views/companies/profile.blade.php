@@ -20,7 +20,7 @@
                         <div class="container-fluid">
                             <div class="row page-title-div">
                                 <div class="col-md-6">
-                                <h4 class="title"> {{$company->name}} <small class="ml-10">Profile</small></h4>
+                                <h4 class="title"> {{$company->name}} <small class="ml-10">{{ __('Profile') }}</small></h4>
 
                                 </div>
                             </div>
@@ -28,8 +28,8 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i>Dashboard</a></li>
-            							<li class="active"> <i class="fa fa-user"></i> Company Profile</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i>{{ __('Dashboard') }}</a></li>
+            							<li class="active"> <i class="fa fa-user"></i> {{ __('Company Profile') }}</li>
                                         <li class="active"> 
                                             {{$company->name}}
                                         </li>
@@ -49,7 +49,7 @@
                                     <div class="panel border-primary no-border border-3-top">
                                         <div class="panel-heading">
                                             <div class="panel-title">
-                                                <h5>Company Logo</h5>
+                                                <h5>{{ __('Company Logo') }}</h5>
                                             </div>
                                         </div>
                                         <div class="panel-body">

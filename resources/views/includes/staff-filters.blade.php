@@ -7,18 +7,18 @@
     @if ($staffType)
         <div class="col-md-2 col-sm-6">
             <div class="form-group">
-                <select wire:model="staff_type" class="form-control" title="Also applies to Excel/CSV/PDF exports">
-                    <option value="all">All Employees</option>
-                    <option value="drivers">Drivers Only</option>
-                    <option value="admin">Admin Employees Only</option>
+                <select wire:model="staff_type" class="form-control" title="{{ __('Also applies to Excel/CSV/PDF exports') }}">
+                    <option value="all">{{ __('All Employees') }}</option>
+                    <option value="drivers">{{ __('Drivers Only') }}</option>
+                    <option value="admin">{{ __('Admin Employees Only') }}</option>
                 </select>
             </div>
         </div>
     @endif
     <div class="{{ $col }} col-sm-6">
         <div class="form-group">
-            <select wire:model="filter_role_id" class="form-control" title="Also applies to Excel/CSV/PDF exports">
-                <option value="">All Roles</option>
+            <select wire:model="filter_role_id" class="form-control" title="{{ __('Also applies to Excel/CSV/PDF exports') }}">
+                <option value="">{{ __('All Roles') }}</option>
                 @foreach ($staffFilterOptions['roles'] as $option)
                     <option value="{{ $option->id }}">{{ $option->name }}</option>
                 @endforeach
@@ -27,8 +27,8 @@
     </div>
     <div class="{{ $col }} col-sm-6">
         <div class="form-group">
-            <select wire:model="filter_rank_id" class="form-control" title="Also applies to Excel/CSV/PDF exports">
-                <option value="">All Ranks</option>
+            <select wire:model="filter_rank_id" class="form-control" title="{{ __('Also applies to Excel/CSV/PDF exports') }}">
+                <option value="">{{ __('All Ranks') }}</option>
                 @foreach ($staffFilterOptions['ranks'] as $option)
                     <option value="{{ $option->id }}">{{ $option->name }}</option>
                 @endforeach
@@ -37,8 +37,8 @@
     </div>
     <div class="col-md-2 col-sm-6">
         <div class="form-group">
-            <select wire:model="filter_department_id" class="form-control" title="Also applies to Excel/CSV/PDF exports">
-                <option value="">All Departments</option>
+            <select wire:model="filter_department_id" class="form-control" title="{{ __('Also applies to Excel/CSV/PDF exports') }}">
+                <option value="">{{ __('All Departments') }}</option>
                 @foreach ($staffFilterOptions['departments'] as $option)
                     <option value="{{ $option->id }}">{{ $option->name }}</option>
                 @endforeach
@@ -47,8 +47,8 @@
     </div>
     <div class="col-md-2 col-sm-6">
         <div class="form-group">
-            <select wire:model="filter_branch_id" class="form-control" title="Also applies to Excel/CSV/PDF exports">
-                <option value="">All Branches</option>
+            <select wire:model="filter_branch_id" class="form-control" title="{{ __('Also applies to Excel/CSV/PDF exports') }}">
+                <option value="">{{ __('All Branches') }}</option>
                 @foreach ($staffFilterOptions['branches'] as $option)
                     <option value="{{ $option->id }}">{{ $option->name }}</option>
                 @endforeach
@@ -58,7 +58,7 @@
     <div class="col-md-2 col-sm-12">
         @if ($this->hasStaffFilters() || ($staffType && $this->staff_type !== 'all'))
             <button type="button" wire:click="clearStaffFilters()" class="btn btn-default border-primary btn-rounded">
-                <i class="fa fa-times"></i> Clear Filters
+                <i class="fa fa-times"></i> {{ __('Clear Filters') }}
             </button>
         @endif
     </div>

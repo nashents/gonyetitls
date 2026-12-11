@@ -568,19 +568,19 @@ public function updatedSelectedTax($id){
             $this->racks = Rack::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Racks Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Racks Refreshed Successfully!!.")
             ]);
         }elseif($category == "bins"){
             $this->bins = Bin::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bins Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Bins Refreshed Successfully!!.")
             ]);
         }elseif($category == "goods_receiveds"){
             $this->goods_receiveds = GoodsReceived::orderBy('id','desc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"GRVs Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("GRVs Refreshed Successfully!!.")
             ]);
         }
          elseif($category == "tyre_purchases"){
@@ -596,7 +596,7 @@ public function updatedSelectedTax($id){
             ->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Purchase Orders Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Purchase Orders Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "products"){
@@ -613,14 +613,14 @@ public function updatedSelectedTax($id){
             ->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Products Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Products Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "stores"){
             $this->stores = Store::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Stores Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Stores Refreshed Successfully!!.")
             ]);
         }
     }
@@ -845,7 +845,7 @@ public function updatedSelectedTax($id){
             }
         }
 
-        Session::flash('success','Tyre(s) updated successfully');
+        Session::flash('success',\App\Support\Localization::msg('Tyre(s) updated successfully'));
         return redirect()->route('tyres.index');
 
     });

@@ -107,7 +107,7 @@ class Index extends Component
             $this->leave_types = LeaveType::where('active',True)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Leave Types Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Leave Types Refreshed Successfully!!.")
             ]);
         }
     }
@@ -228,13 +228,13 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Leave Application Submitted Successfully!!"
+                'message'=>\App\Support\Localization::msg("Leave Application Submitted Successfully!!")
             ]);
         }else {
             $this->dispatchBrowserEvent('hide-leaveModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Assign employee to a department before leave application!!"
+                'message'=>\App\Support\Localization::msg("Assign employee to a department before leave application!!")
             ]);
         }
 
@@ -335,13 +335,13 @@ class Index extends Component
                     $this->resetInputFields();
                     $this->dispatchBrowserEvent('alert',[
                         'type'=>'success',
-                        'message'=>"Leave Application Submitted Successfully!!"
+                        'message'=>\App\Support\Localization::msg("Leave Application Submitted Successfully!!")
                     ]);
                 }else {
                     $this->dispatchBrowserEvent('hide-leaveModal');
                     $this->dispatchBrowserEvent('alert',[
                         'type'=>'error',
-                        'message'=>"Assign employee to a department before leave application!!"
+                        'message'=>\App\Support\Localization::msg("Assign employee to a department before leave application!!")
                     ]);
                 }
         }

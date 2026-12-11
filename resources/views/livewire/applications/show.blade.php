@@ -6,12 +6,12 @@
         <div class="col-md-10 col-md-offset-1" >
 
             <ul class="nav nav-tabs nav-justified" role="tablist">
-                <li role="presentation" class="active" wire:ignore.self><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Application Details</a></li>
-                <li role="presentation" wire:ignore.self><a href="#qualifications" aria-controls="qualifications" role="tab" data-toggle="tab">Qualifications</a></li>
-                <li role="presentation" wire:ignore.self><a href="#checks" aria-controls="checks" role="tab" data-toggle="tab">Checks</a></li>
-                <li role="presentation" wire:ignore.self><a href="#scores" aria-controls="scores" role="tab" data-toggle="tab">Interview Scores</a></li>
+                <li role="presentation" class="active" wire:ignore.self><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">{{ __('Application Details') }}</a></li>
+                <li role="presentation" wire:ignore.self><a href="#qualifications" aria-controls="qualifications" role="tab" data-toggle="tab">{{ __('Qualifications') }}</a></li>
+                <li role="presentation" wire:ignore.self><a href="#checks" aria-controls="checks" role="tab" data-toggle="tab">{{ __('Checks') }}</a></li>
+                <li role="presentation" wire:ignore.self><a href="#scores" aria-controls="scores" role="tab" data-toggle="tab">{{ __('Interview Scores') }}</a></li>
                 <li role="presentation" wire:ignore.self><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab"><i class="fa fa-paperclip"></i> Attachments &amp; Documents ({{ $documentsCount }})</a></li>
-                <li role="presentation" wire:ignore.self><a href="#reminders" aria-controls="reminders" role="tab" data-toggle="tab"><i class="fa fa-bell"></i> Reminders ({{ $reminders->where('status', 'open')->count() }})</a></li>
+                <li role="presentation" wire:ignore.self><a href="#reminders" aria-controls="reminders" role="tab" data-toggle="tab"><i class="fa fa-bell"></i> {{ __('Reminders (') }}{{ $reminders->where('status', 'open')->count() }})</a></li>
             </ul>
             <div class="tab-content bg-white p-15">
                 <div role="tabpanel" class="tab-pane active" id="basic" wire:ignore.self>
@@ -19,41 +19,41 @@
 
                         <tbody class="text-center line-height-35 ">
                             <tr>
-                                <th class="w-10 text-center line-height-35">Application#</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Application#') }}</th>
                                 <td class="w-20 line-height-35">{{$application->application_number}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Applied On</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Applied On') }}</th>
                                 <td class="w-20 line-height-35">{{$application->date}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">CreatedBy</th>
+                                <th class="w-10 text-center line-height-35">{{ __('CreatedBy') }}</th>
                                 <td class="w-20 line-height-35">{{$application->user ? $application->user->name : ""}} {{$application->user ? $application->user->surname : ""}} </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">CreatedOn</th>
+                                <th class="w-10 text-center line-height-35">{{ __('CreatedOn') }}</th>
                                 <td class="w-20 line-height-35">{{$application->created_at}}</td>
                             </tr>
                             
                           
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Fullname</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Fullname') }}</th>
                                     <td class="w-20 line-height-35">{{$candidate->first_name}} {{$candidate->last_name}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Gender</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Gender') }}</th>
                                     <td class="w-20 line-height-35">{{$candidate->gender}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">DOB</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('DOB') }}</th>
                                     <td class="w-20 line-height-35">{{$candidate->dob}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Age</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Age') }}</th>
                                     <td class="w-20 line-height-35">{{$candidate->age ? $candidate->age."Year(s)" : ""}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Phonenumber</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Phonenumber') }}</th>
                                     <td class="w-20 line-height-35">{{$candidate->phone}}</td>
                                 </tr>
                                 <tr>
@@ -62,16 +62,16 @@
                                 </tr>
                               
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">ID#</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('ID#') }}</th>
                                     <td class="w-20 line-height-35">{{$candidate->national_id}}</td>
                                 </tr>
                              
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">License#</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('License#') }}</th>
                                     <td class="w-20 line-height-35">{{$candidate->drivers_license_number}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Experience</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Experience') }}</th>
                                     <td class="w-20 line-height-35">{{$candidate->years_experience ? $candidate->years_experience."Year(s)" : ""}}</td>
                                 </tr>
                              
@@ -82,17 +82,17 @@
                     <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead>
                             <tr>
-                            <th class="th-sm">Name
+                            <th class="th-sm">{{ __('Name') }}
                             </th>
-                            <th class="th-sm">Level
+                            <th class="th-sm">{{ __('Level') }}
                             </th>
-                            <th class="th-sm">Date Awarded
+                            <th class="th-sm">{{ __('Date Awarded') }}
                             </th>
-                            <th class="th-sm">Expiry
+                            <th class="th-sm">{{ __('Expiry') }}
                             </th>
-                            <th class="th-sm">Attachment
+                            <th class="th-sm">{{ __('Attachment') }}
                             </th>
-                            <th class="th-sm">Status
+                            <th class="th-sm">{{ __('Status') }}
                             </th>
                             </tr>
                         </thead>
@@ -111,7 +111,7 @@
                                     <tr>
                                     <td colspan="11">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Qualifications Found ....
+                                            {{ __('No Qualifications Found ....') }}
                                         </div>
                                     </td>
                                     </tr> 
@@ -135,13 +135,13 @@
                     <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead>
                             <tr>
-                            <th class="th-sm">Stage
+                            <th class="th-sm">{{ __('Stage') }}
                             </th>
-                            <th class="th-sm">Result
+                            <th class="th-sm">{{ __('Result') }}
                             </th>
-                            <th class="th-sm">Attachment
+                            <th class="th-sm">{{ __('Attachment') }}
                             </th>
-                            <th class="th-sm">Comments
+                            <th class="th-sm">{{ __('Comments') }}
                             </th>
                             </tr>
                         </thead>
@@ -158,7 +158,7 @@
                                     <tr>
                                     <td colspan="11">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Checks Found ....
+                                            {{ __('No Checks Found ....') }}
                                         </div>
                                     </td>
                                     </tr> 
@@ -182,15 +182,15 @@
                       <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead>
                             <tr>
-                            <th class="th-sm">Stage
+                            <th class="th-sm">{{ __('Stage') }}
                             </th>
-                            <th class="th-sm">Criterion
+                            <th class="th-sm">{{ __('Criterion') }}
                             </th>
-                            <th class="th-sm">Weight
+                            <th class="th-sm">{{ __('Weight') }}
                             </th>
-                            <th class="th-sm">Score
+                            <th class="th-sm">{{ __('Score') }}
                             </th>
-                            <th class="th-sm">Comments
+                            <th class="th-sm">{{ __('Comments') }}
                             </th>
                             </tr>
                         </thead>
@@ -208,7 +208,7 @@
                                     <tr>
                                     <td colspan="11">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Scores Found ....
+                                            {{ __('No Scores Found ....') }}
                                         </div>
                                     </td>
                                     </tr> 
@@ -234,17 +234,17 @@
                 </div> 
                 <div role="tabpanel" class="tab-pane" id="reminders" wire:ignore.self>
                     <div class="text-right" style="margin-bottom:10px;">
-                        <a href="#" class="btn btn-success btn-rounded btn-sm" wire:click.prevent="$emit('openCandidateReminders', {{ $candidate_id }})"><i class="fa fa-bell"></i> Add / Manage Reminders</a>
+                        <a href="#" class="btn btn-success btn-rounded btn-sm" wire:click.prevent="$emit('openCandidateReminders', {{ $candidate_id }})"><i class="fa fa-bell"></i> {{ __('Add / Manage Reminders') }}</a>
                     </div>
                     <table class="table table-striped table-bordered">
                         <thead>
                             <tr>
-                                <th>Due</th>
-                                <th>Type</th>
-                                <th>Reminder</th>
-                                <th>Emails</th>
-                                <th>Set by</th>
-                                <th>Status</th>
+                                <th>{{ __('Due') }}</th>
+                                <th>{{ __('Type') }}</th>
+                                <th>{{ __('Reminder') }}</th>
+                                <th>{{ __('Emails') }}</th>
+                                <th>{{ __('Set by') }}</th>
+                                <th>{{ __('Status') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -261,18 +261,18 @@
                                     <td>{{ trim(($reminder->user->name ?? '') . ' ' . ($reminder->user->surname ?? '')) }}</td>
                                     <td>
                                         @if ($reminder->isDone())
-                                            <span class="badge bg-success">Done</span>
+                                            <span class="badge bg-success">{{ __('Done') }}</span>
                                         @elseif ($daysLeft < 0)
-                                            <span class="badge bg-danger">Overdue {{ abs($daysLeft) }}d</span>
+                                            <span class="badge bg-danger">{{ __('Overdue') }} {{ abs($daysLeft) }}d</span>
                                         @elseif ($daysLeft === 0)
-                                            <span class="badge bg-warning">Due today</span>
+                                            <span class="badge bg-warning">{{ __('Due today') }}</span>
                                         @else
-                                            <span class="badge bg-info">Due in {{ $daysLeft }}d</span>
+                                            <span class="badge bg-info">{{ __('Due in') }} {{ $daysLeft }}d</span>
                                         @endif
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="6" class="text-center text-muted" style="padding:15px;">No reminders yet. Use Add / Manage Reminders to set a contract, follow-up or checks reminder.</td></tr>
+                                <tr><td colspan="6" class="text-center text-muted" style="padding:15px;">{{ __('No reminders yet. Use Add / Manage Reminders to set a contract, follow-up or checks reminder.') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -280,7 +280,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="btn-group pull-right mt-10" >
-                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                         </div>
                     </div>
                 </div>

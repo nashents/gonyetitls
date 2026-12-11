@@ -10,7 +10,7 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                <a href="{{route('inventories.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Inventory</a>
+                                <a href="{{route('inventories.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Inventory') }}</a>
                             </div>
 
                         </div>
@@ -19,22 +19,22 @@
                             <table id="inventoriesTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Inventory#
+                                    <th class="th-sm">{{ __('Inventory#') }}
                                     </th>
-                                    <th class="th-sm">Product
+                                    <th class="th-sm">{{ __('Product') }}
                                     </th>
-                                    <th class="th-sm">Horse
+                                    <th class="th-sm">{{ __('Horse') }}
                                     </th>
-                                    <th class="th-sm">Trailer
+                                    <th class="th-sm">{{ __('Trailer') }}
                                     </th>
-                                    <th class="th-sm">Vehicle
+                                    <th class="th-sm">{{ __('Vehicle') }}
                                     </th>
-                                    <th class="th-sm">Purchase Date
+                                    <th class="th-sm">{{ __('Purchase Date') }}
                                     </th>
 
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -58,8 +58,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('inventories.edit',$inventory->id )}}"  ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#inventoryDeleteModal{{ $inventory->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="{{route('inventories.edit',$inventory->id )}}"  ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#inventoryDeleteModal{{ $inventory->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('inventories.delete')

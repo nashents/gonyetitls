@@ -82,7 +82,7 @@ class BrandController extends Controller
     public function destroy(Brand $brand)
     {
         $brand->delete();
-        Session::flash('success','Brand Deleted Successfully!! ');
+        Session::flash('success',\App\Support\Localization::msg('Brand Deleted Successfully!! '));
         return redirect()->back();
     }
 }

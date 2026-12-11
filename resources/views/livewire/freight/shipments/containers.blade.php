@@ -1,12 +1,12 @@
 <div>
     @if ($isHouse && $shipment->containers->isEmpty())
         {{-- LCL client shipment: the shared container is shown above (from the master job). --}}
-        <p class="text-muted"><i class="fa fa-info-circle"></i> Consolidated shipment - its cargo travels in the master container shown above. Containers are added and updated on the master job.</p>
+        <p class="text-muted"><i class="fa fa-info-circle"></i> {{ __('Consolidated shipment - its cargo travels in the master container shown above. Containers are added and updated on the master job.') }}</p>
     @else
     @unless ($isHouse)
     <div class="mb-10">
         <a href="#" class="btn btn-xs btn-info" data-toggle="modal" data-target="#addContainerModal{{ $shipment->id }}">
-            <i class="fa fa-plus"></i> Add Container
+            <i class="fa fa-plus"></i> {{ __('Add Container') }}
         </a>
     </div>
     @endunless
@@ -14,11 +14,11 @@
     <table class="table table-striped table-bordered">
         <thead>
             <tr>
-                <th>Container #</th>
-                <th>Type</th>
-                <th>Seal #</th>
-                <th>Shipping Line</th>
-                <th>Status</th>
+                <th>{{ __('Container #') }}</th>
+                <th>{{ __('Type') }}</th>
+                <th>{{ __('Seal #') }}</th>
+                <th>{{ __('Shipping Line') }}</th>
+                <th>{{ __('Status') }}</th>
                 <th></th>
             </tr>
         </thead>
@@ -49,12 +49,12 @@
                         @endif
                     </td>
                     <td>
-                        <a href="#" wire:click.prevent="toggleExpand({{ $container->id }})" class="btn btn-xs btn-default"><i class="fa fa-eye"></i> Details</a>
+                        <a href="#" wire:click.prevent="toggleExpand({{ $container->id }})" class="btn btn-xs btn-default"><i class="fa fa-eye"></i> {{ __('Details') }}</a>
                         @if ($container->nextLifecycleStage())
                             <div style="margin-top:6px; white-space:nowrap;">
                                 <input type="datetime-local" class="form-control input-sm" style="display:inline-block; width:auto;"
                                        wire:model.defer="stage_dates.{{ $container->id }}" max="{{ now()->format('Y-m-d\TH:i') }}"
-                                       title="When this stage actually happened - free-time clocks start/stop from this date. Leave blank for now.">
+                                       title="{{ __('When this stage actually happened - free-time clocks start/stop from this date. Leave blank for now.') }}">
                                 <a href="#" wire:click.prevent="advanceStage({{ $container->id }})" wire:confirm="Mark this container as '{{ $lifecycleStages[$container->nextLifecycleStage()] }}'?" class="btn btn-xs btn-success">
                                     <i class="fa fa-arrow-right"></i> {{ $lifecycleStages[$container->nextLifecycleStage()] }}
                                 </a>
@@ -66,7 +66,7 @@
                 @if ($expanded_container_id == $container->id)
                     <tr>
                         <td colspan="6" style="background-color:#f9f9f9;">
-                            <strong>Weights:</strong> Tare {{ $container->tare_weight }} / Gross {{ $container->gross_weight }} / Cargo {{ $container->cargo_weight }} / VGM {{ $container->vgm }}
+                            <strong>{{ __('Weights:') }}</strong> {{ __('Tare') }} {{ $container->tare_weight }} / Gross {{ $container->gross_weight }} / Cargo {{ $container->cargo_weight }} / VGM {{ $container->vgm }}
                             @if ($container->temperature)
                                 &mdash; Temp: {{ $container->temperature }}
                             @endif
@@ -76,7 +76,7 @@
                                 <table class="table table-condensed table-bordered">
                                     <thead>
                                         <tr>
-                                            <th>Charge Type</th><th>Start</th><th>Last Free Day</th><th>Stop</th><th>Chargeable Days</th><th>Est. Exposure</th><th>Actual Charge</th><th>Status</th>
+                                            <th>{{ __('Charge Type') }}</th><th>{{ __('Start') }}</th><th>{{ __('Last Free Day') }}</th><th>{{ __('Stop') }}</th><th>{{ __('Chargeable Days') }}</th><th>{{ __('Est. Exposure') }}</th><th>{{ __('Actual Charge') }}</th><th>{{ __('Status') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -109,10 +109,10 @@
                                 <p class="text-muted">No exposure tracked yet for this container (starts automatically once discharged; requires a free-day policy configured for its shipping line or the generic default).</p>
                             @endif
 
-                            <h6 class="underline mt-20 mb-10"><strong>Milestone History</strong></h6>
+                            <h6 class="underline mt-20 mb-10"><strong>{{ __('Milestone History') }}</strong></h6>
                             <table class="table table-condensed">
                                 <thead>
-                                    <tr><th>Stage</th><th>Status</th><th>Actual</th><th>Recorded</th></tr>
+                                    <tr><th>{{ __('Stage') }}</th><th>{{ __('Status') }}</th><th>{{ __('Actual') }}</th><th>{{ __('Recorded') }}</th></tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($container->milestones as $milestone)
@@ -129,7 +129,7 @@
                             <div class="row mb-20">
                                 <div class="col-md-4">
                                     <select class="form-control" wire:model="ad_hoc_milestone_code">
-                                        <option value="">Record ad-hoc milestone...</option>
+                                        <option value="">{{ __('Record ad-hoc milestone...') }}</option>
                                         @foreach ($activeStages as $code => $label)
                                             <option value="{{ $code }}">{{ $label }}</option>
                                         @endforeach
@@ -137,24 +137,24 @@
                                 </div>
                                 <div class="col-md-3">
                                     <input type="datetime-local" class="form-control" wire:model.defer="ad_hoc_milestone_date" max="{{ now()->format('Y-m-d\TH:i') }}"
-                                           title="When this stage actually happened - free-time clocks start/stop from this date. Leave blank for now.">
+                                           title="{{ __('When this stage actually happened - free-time clocks start/stop from this date. Leave blank for now.') }}">
                                     @error('ad_hoc_milestone_date') <span class="text-danger error">{{ $message }}</span> @enderror
                                 </div>
                                 <div class="col-md-2">
-                                    <a href="#" wire:click.prevent="recordAdHocMilestone({{ $container->id }})" class="btn btn-xs btn-warning">Record</a>
+                                    <a href="#" wire:click.prevent="recordAdHocMilestone({{ $container->id }})" class="btn btn-xs btn-warning">{{ __('Record') }}</a>
                                 </div>
                             </div>
                             <small class="text-muted">Date = when the stage actually happened (blank = now). Free-time clocks start/stop on that date.
-                                <a href="{{ route('freight.settings.container-stages') }}" target="_blank">What does each stage mean?</a></small>
+                                <a href="{{ route('freight.settings.container-stages') }}" target="_blank">{{ __('What does each stage mean?') }}</a></small>
 
-                            <h6 class="underline mt-20 mb-10"><strong>Documents</strong></h6>
+                            <h6 class="underline mt-20 mb-10"><strong>{{ __('Documents') }}</strong></h6>
                             @livewire('documents.index', ['id' => $container->id, 'category' => 'shipping_container'], key('container-docs-'.$container->id))
                         </td>
                     </tr>
                 @endif
             @empty
                 <tr>
-                    <td colspan="6" class="text-center">No containers recorded for this shipment yet.</td>
+                    <td colspan="6" class="text-center">{{ __('No containers recorded for this shipment yet.') }}</td>
                 </tr>
             @endforelse
         </tbody>
@@ -168,21 +168,21 @@
                 <form wire:submit.prevent="store">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
-                        <h4 class="modal-title">Add Container</h4>
+                        <h4 class="modal-title">{{ __('Add Container') }}</h4>
                     </div>
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Container Number</label>
+                                    <label>{{ __('Container Number') }}</label>
                                     <input type="text" class="form-control" wire:model="container_number">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Container Type</label>
+                                    <label>{{ __('Container Type') }}</label>
                                     <select class="form-control" wire:model="container_type">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach (\App\Models\ShippingContainer::CONTAINER_TYPES as $type)
                                             <option value="{{ $type }}">{{ $type }}</option>
                                         @endforeach
@@ -193,20 +193,20 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Seal Number</label>
+                                    <label>{{ __('Seal Number') }}</label>
                                     <input type="text" class="form-control" wire:model="seal_number">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Shipping Line</label>
+                                    <label>{{ __('Shipping Line') }}</label>
                                     <select class="form-control" wire:model="shipping_line_id">
-                                        <option value="">Select Shipping Line</option>
+                                        <option value="">{{ __('Select Shipping Line') }}</option>
                                         @foreach ($shippingLines as $line)
                                             <option value="{{ $line->id }}">{{ $line->name }}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('freight.settings.shipping-lines') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Shipping Line</a></small>
+                                    <small><a href="{{ route('freight.settings.shipping-lines') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Shipping Line') }}</a></small>
                                     <a href="#" wire:click.prevent="refresh('shipping_lines')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                 </div>
                             </div>
@@ -214,36 +214,36 @@
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Tare Wt</label>
+                                    <label>{{ __('Tare Wt') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="tare_weight">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Gross Wt</label>
+                                    <label>{{ __('Gross Wt') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="gross_weight">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Cargo Wt</label>
+                                    <label>{{ __('Cargo Wt') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="cargo_weight">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>VGM</label>
+                                    <label>{{ __('VGM') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model="vgm">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Temperature</label>
+                            <label>{{ __('Temperature') }}</label>
                             <input type="text" class="form-control" wire:model="temperature" placeholder="e.g. -18C">
                         </div>
                         @if ($shipment->cargo_items->count())
                             <div class="form-group">
-                                <label>Cargo Lines in this Container</label>
+                                <label>{{ __('Cargo Lines in this Container') }}</label>
                                 @foreach ($shipment->cargo_items as $cargoItem)
                                     <div class="checkbox">
                                         <label>
@@ -256,8 +256,8 @@
                         @endif
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn bg-gray" data-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Container</button>
+                        <button type="button" class="btn bg-gray" data-dismiss="modal">{{ __('Cancel') }}</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ __('Save Container') }}</button>
                     </div>
                 </form>
             </div>

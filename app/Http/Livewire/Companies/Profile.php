@@ -50,6 +50,7 @@ class Profile extends Component
     public $vat;
     public $interest;
     public $company;
+    public $locale;
 
     public function mount($company){
 
@@ -91,6 +92,7 @@ class Profile extends Component
         $this->invoice_footer = $company->invoice_footer;
         $this->receipt_memo = $company->receipt_memo;
         $this->receipt_footer = $company->receipt_footer;
+        $this->locale = \App\Support\Localization::companyLocale($company) ?? '';
     }
 
     public function updatedCompanyId($value)
@@ -102,7 +104,10 @@ class Profile extends Component
     }
 
     public function update(){
-       
+        $this->validate([
+            'locale' => 'nullable|in:'.implode(',', array_keys(\App\Support\Localization::supported())),
+        ]);
+
         $company = Company::find($this->company_id);
         $company->name = $this->name;
         $company->email = $this->email;
@@ -137,11 +142,16 @@ class Profile extends Component
         $company->invoice_footer = $this->invoice_footer;
         $company->receipt_memo = $this->receipt_memo;
         $company->receipt_footer = $this->receipt_footer;
+        // Default interface language; skipped where the column is not migrated yet
+        if (\Illuminate\Support\Facades\Schema::hasColumn('companies', 'locale')) {
+            $company->locale = $this->locale ?: null;
+        }
         $company->update();
+        \App\Support\Localization::forget();
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Company Settings Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Company Settings Updated Successfully!!")
         ]);
         return redirect(request()->header('Referer'));
     }

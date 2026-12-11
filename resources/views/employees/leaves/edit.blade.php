@@ -32,8 +32,8 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('employees.leaves.index')}}"> <i class="fa fa-list"></i> Employees Leave Details</a></li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('employees.leaves.index')}}"> <i class="fa fa-list"></i> {{ __('Employees Leave Details') }}</a></li>
             							<li class="active"> <i class="fa fa-user"></i> {{$employee->name}} {{$employee->surname}}</li>
             						</ul>
                                 </div>

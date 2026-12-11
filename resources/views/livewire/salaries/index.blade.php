@@ -12,37 +12,37 @@
                             </div>
                          
                             <div class="panel-title">
-                                <a href="{{route('salaries.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Salary</a>
+                                <a href="{{route('salaries.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Salary') }}</a>
                                 @can('create', App\Models\Salary::class)
-                                <a href="" data-toggle="modal" data-target="#salariesImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>Import</a>
+                                <a href="" data-toggle="modal" data-target="#salariesImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>{{ __('Import') }}</a>
                                 @endcan
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
-                            <p style="color: green">Only retrieves salaries for active employees.</p>
+                            <p style="color: green">{{ __('Only retrieves salaries for active employees.') }}</p>
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
 
-                                    <th class="th-sm">Salary#
+                                    <th class="th-sm">{{ __('Salary#') }}
                                     </th>
-                                    <th class="th-sm">Employee
+                                    <th class="th-sm">{{ __('Employee') }}
                                     </th>
-                                    <th class="th-sm">Currency
+                                    <th class="th-sm">{{ __('Currency') }}
                                     </th>
-                                    <th class="th-sm">Basic
+                                    <th class="th-sm">{{ __('Basic') }}
                                     </th>
-                                    <th class="th-sm">Gross
+                                    <th class="th-sm">{{ __('Gross') }}
                                     </th>
-                                    <th class="th-sm">Net
+                                    <th class="th-sm">{{ __('Net') }}
                                     </th>
-                                    <th class="th-sm">Allowances
+                                    <th class="th-sm">{{ __('Allowances') }}
                                     </th>
-                                    <th class="th-sm">Deductions (incl. Loans, PAYE, AIDS Levy)
+                                    <th class="th-sm">{{ __('Deductions (incl. Loans, PAYE, AIDS Levy)') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -112,10 +112,10 @@
                                     <td style="min-width:220px;">
                                         <div class="d-flex flex-wrap" style="gap:4px;">
                                             @if ($salary->paye)
-                                                <span class="badge bg-warning" title="PAYE deducted">PAYE</span>
+                                                <span class="badge bg-warning" title="{{ __('PAYE deducted') }}">{{ __('PAYE') }}</span>
                                             @endif
                                             @if ($salary->aids_levy)
-                                                <span class="badge bg-warning" title="AIDS Levy deducted">AIDS Levy</span>
+                                                <span class="badge bg-warning" title="{{ __('AIDS Levy deducted') }}">{{ __('AIDS Levy') }}</span>
                                             @endif
                                             @foreach ($deductionBadges as $badge)
                                                 <span class="badge bg-danger">{{ $badge }}</span>
@@ -134,9 +134,9 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('salaries.show',$salary->id)}}"  ><i class="fa fa-eye color-default"></i>View</a></li>
-                                                <li><a href="{{route('salaries.edit',$salary->id)}}"  ><i class="fa fa-edit color-success"></i>Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#salaryDeleteModal{{ $salary->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="{{route('salaries.show',$salary->id)}}"  ><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                <li><a href="{{route('salaries.edit',$salary->id)}}"  ><i class="fa fa-edit color-success"></i>{{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#salaryDeleteModal{{ $salary->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('salaries.delete')
@@ -146,7 +146,7 @@
                                   <tr>
                                     <td colspan="10">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Salaries Found ....
+                                            {{ __('No Salaries Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -181,13 +181,13 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="salariesImportLabel"><i class="fa fa-upload"></i>Import Salaries <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="salariesImportLabel"><i class="fa fa-upload"></i>{{ __('Import Salaries') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form action="{{ route('salaries.import') }}" method="POST" enctype="multipart/form-data">
                     {{ csrf_field() }}
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="file">Upload Salaries Excel File</label>
+                        <label for="file">{{ __('Upload Salaries Excel File') }}</label>
                         @include('includes.import-template-link', ['template' => 'Salaries Import File.xlsx', 'url' => route('salaries.import_template')])
                         <div class="text-muted" style="font-size:13px; margin-bottom:10px;">
                             The template lists every employee without a salary and has a column for each allowance and deduction. See its "Instructions" sheet. Employees who already have a salary are updated, not duplicated.
@@ -198,8 +198,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn btn-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Import</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn btn-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Import') }}</button>
                     </div>
                 </div>
                 </form>

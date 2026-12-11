@@ -37,7 +37,9 @@ class TransportOrderController extends Controller
 
     public function order()
     {
-        return view('transport_orders.order');
+        // This rendered the order document with no order loaded ("Undefined
+        // variable $trip"). Nothing links here; send users to the list instead.
+        return redirect()->route('transport_orders.index');
     }
     public function preview($id){
       

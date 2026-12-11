@@ -17,7 +17,7 @@
                                     <div class="panel">
                                         <div class="panel-heading">
                                             <div class="panel-title">
-                                                <h5>Income by Customer</h5>
+                                                <h5>{{ __('Income by Customer') }}</h5>
                                             </div>
                                         </div>
                                         <div class="panel-body">
@@ -27,11 +27,11 @@
                                                 <div class="col-lg-4">
                                                     <div class="input-group">
                                                         <span class="input-group-addon">
-                                                    Report Type
+                                                    {{ __('Report Type') }}
                                                     </span>
                                                     <select wire:model.debounce.300ms="selectedType" class="form-control" aria-label="..." >
-                                                    <option value="Accrual (Paid & Unpaid)">Accrual (Paid & Unpaid)</option>
-                                                    <option value="Cash Basis">Cash Basis (Paid)</option>
+                                                    <option value="Accrual (Paid & Unpaid)">{{ __('Accrual (Paid & Unpaid)') }}</option>
+                                                    <option value="Cash Basis">{{ __('Cash Basis (Paid)') }}</option>
                                                     </select>
                                                     </div>
                                                     <!-- /input-group -->
@@ -39,7 +39,7 @@
                                                 <div class="col-lg-2">
                                                     <div class="input-group">
                                                         <span class="input-group-addon">
-                                                  From
+                                                  {{ __('From') }}
                                                   </span>
                                                   <input type="date" wire:model.debounce.300ms="from" class="form-control" aria-label="...">
                                                     </div>
@@ -48,7 +48,7 @@
                                                 <div class="col-lg-2" style="margin-left: 10px">
                                                     <div class="input-group">
                                                         <span class="input-group-addon">
-                                                  To
+                                                  {{ __('To') }}
                                                   </span>
                                                   <input type="date" wire:model.debounce.300ms="to" class="form-control" aria-label="...">
                                                     </div>
@@ -64,21 +64,21 @@
                                                 <div class="col-md-12 text-center">
                                                     <div class="btn-group">
                                                         <button wire:click.prevent="set_report('summary')" class="btn btn-default {{$summary == "summary" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button" aria-haspopup="true" aria-expanded="true">
-                                                            Top 10
+                                                            {{ __('Top 10') }}
                                                         </button>
                                                         <button wire:click.prevent="set_report('details')" class="btn btn-default {{$details == "details" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button" aria-haspopup="true" aria-expanded="true">
-                                                            All Customers
+                                                            {{ __('All Customers') }}
                                                         </button>
                                                     </div>
                                                     <div class="btn-group" style="margin-left: 25px">
                                                         <a href="{{ route('reports.income_by_customer.print', ['from' => $from, 'to' => $to, 'type' => $selectedType, 'view' => $this->viewMode()]) }}" target="_blank" class="btn btn-default btn-wide btn-rounded">
-                                                            <i class="fa fa-print"></i> Print
+                                                            <i class="fa fa-print"></i> {{ __('Print') }}
                                                         </a>
                                                         <a href="{{ route('reports.income_by_customer.pdf', ['from' => $from, 'to' => $to, 'type' => $selectedType, 'view' => $this->viewMode()]) }}" target="_blank" class="btn btn-default btn-wide btn-rounded">
-                                                            <i class="fa fa-file-pdf-o"></i> Export PDF
+                                                            <i class="fa fa-file-pdf-o"></i> {{ __('Export PDF') }}
                                                         </a>
                                                         <a href="{{ route('reports.income_by_customer.excel', ['from' => $from, 'to' => $to, 'type' => $selectedType, 'view' => $this->viewMode()]) }}" class="btn btn-default btn-wide btn-rounded">
-                                                            <i class="fa fa-file-excel-o"></i> Export Excel
+                                                            <i class="fa fa-file-excel-o"></i> {{ __('Export Excel') }}
                                                         </a>
                                                     </div>
                                                 </div>
@@ -87,12 +87,12 @@
                                                 <div class="col-md-8 col-md-offset-2">
                                                     <div class="row text-center">
                                                         <div class="col-md-6">
-                                                            <h5>Total Income</h5>
+                                                            <h5>{{ __('Total Income') }}</h5>
                                                             <br>
                                                             <h4 style="margin-top:-15px" class="{{ $total_income < 0 ? 'text-danger' : '' }}">{{$default_currency->name}} {{$default_currency->symbol}}{{$this->fmt($total_income)}}</h4>
                                                         </div>
                                                         <div class="col-md-6">
-                                                            <h5>Customers with Income</h5>
+                                                            <h5>{{ __('Customers with Income') }}</h5>
                                                             <br>
                                                             <h4 style="margin-top:-15px">{{ count($customer_items) }}</h4>
                                                         </div>
@@ -114,11 +114,11 @@
                                         <div class="panel-heading">
                                             <div class="panel-title" >
                                                 <div class="col-xs-5 p-n">
-                                                   <strong>CUSTOMERS</strong>
+                                                   <strong>{{ __('CUSTOMERS') }}</strong>
                                                 </div>
                                                 <div class="col-xs-6 p-n">
-                                                    <p style="font-size: 15px;"><strong><span style="float: right" >From: {{$from}}</span></strong></p>
-                                                    <p style="font-size: 15px;"><strong><span style="float: right" >To: {{$to}}</span></strong></p>
+                                                    <p style="font-size: 15px;"><strong><span style="float: right" >{{ __('From:') }} {{$from}}</span></strong></p>
+                                                    <p style="font-size: 15px;"><strong><span style="float: right" >{{ __('To:') }} {{$to}}</span></strong></p>
                                                 </div>
 
                                             </div>
@@ -145,7 +145,7 @@
 
                                             <div class="col-xs-12 p-n" style="background-color: #D3D3D3">
                                                 <div class="col-xs-5 p-n">
-                                                    <strong><span style="margin-left:5px">Total Income</span></strong>
+                                                    <strong><span style="margin-left:5px">{{ __('Total Income') }}</span></strong>
                                                 </div>
                                                 <div class="col-xs-6 p-n">
                                                 <span style="float: right">{{$default_currency->name}} {{$default_currency->symbol}}{{$this->fmt($total_income)}}</span>

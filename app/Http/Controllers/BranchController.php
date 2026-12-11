@@ -83,7 +83,7 @@ class BranchController extends Controller
     public function destroy(Branch $branch)
     {
         $branch->delete();
-        Session::flash('success','Branch successfully deleted');
+        Session::flash('success',\App\Support\Localization::msg('Branch successfully deleted'));
         return redirect()->route('branches.index');
     }
 }

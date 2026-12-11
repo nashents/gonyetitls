@@ -16,7 +16,7 @@
                                     <div class="panel">
                                         <div class="panel-heading">
                                             <div class="panel-title">
-                                                <h5>Customer Statements</h5>
+                                                <h5>{{ __('Customer Statements') }}</h5>
                                             </div>
                                         </div>
                                         <div class="panel-body">
@@ -24,9 +24,9 @@
                                                 <form wire:submit.prevent="generateStatement()">
                                                     <div class="col-lg-3">
                                                         <div class="input-group">
-                                                            <span class="input-group-addon">Customers</span>
+                                                            <span class="input-group-addon">{{ __('Customers') }}</span>
                                                             <select wire:model.debounce.300ms="selectedCustomer" class="form-control" aria-label="...">
-                                                                <option value="">Select Customer</option>
+                                                                <option value="">{{ __('Select Customer') }}</option>
                                                                 @foreach ($customers as $customer)
                                                                     <option value="{{ $customer->id }}">{{ $customer->name }}</option>
                                                                 @endforeach
@@ -36,11 +36,11 @@
 
                                                     <div class="col-lg-3">
                                                         <div class="input-group">
-                                                            <span class="input-group-addon">Type</span>
+                                                            <span class="input-group-addon">{{ __('Type') }}</span>
                                                             <select wire:model.debounce.300ms="selectedType" class="form-control" aria-label="...">
-                                                                <option value="">Select Type</option>
-                                                                <option value="Outstanding Invoices">Outstanding Invoices</option>
-                                                                <option value="Account Activity">Account Activity</option>
+                                                                <option value="">{{ __('Select Type') }}</option>
+                                                                <option value="Outstanding Invoices">{{ __('Outstanding Invoices') }}</option>
+                                                                <option value="Account Activity">{{ __('Account Activity') }}</option>
                                                             </select>
                                                         </div>
                                                     </div>
@@ -48,13 +48,13 @@
                                                     @if (!is_null($selectedType) && $selectedType == "Account Activity")
                                                     <div class="col-lg-2">
                                                         <div class="input-group">
-                                                            <span class="input-group-addon">From</span>
+                                                            <span class="input-group-addon">{{ __('From') }}</span>
                                                             <input type="date" wire:model.debounce.300ms="from" class="form-control" aria-label="...">
                                                         </div>
                                                     </div>
                                                     <div class="col-lg-2">
                                                         <div class="input-group" style="margin-left:15px;">
-                                                            <span class="input-group-addon">To</span>
+                                                            <span class="input-group-addon">{{ __('To') }}</span>
                                                             <input type="date" wire:model.debounce.300ms="to" class="form-control" aria-label="...">
                                                         </div>
                                                     </div>
@@ -73,12 +73,12 @@
                                                             @if (isset($selectedCustomer) && isset($selectedType) && $selectedType == "Outstanding Invoices")
                                                             <a href="{{ route('customer_statements.preview.outstanding', ['selectedCustomer' => $selectedCustomer, 'selectedType' => $selectedType]) }}"
                                                                class="btn btn-default border-primary btn-wide btn-rounded">
-                                                                <i class="fas fa-file-invoice"></i> Preview
+                                                                <i class="fas fa-file-invoice"></i> {{ __('Preview') }}
                                                             </a>
                                                             @elseif(isset($selectedCustomer) && isset($selectedType) && $selectedType == "Account Activity" && isset($from) && isset($to))
                                                             <a href="{{ route('customer_statements.preview.account', ['selectedCustomer' => $selectedCustomer, 'selectedType' => $selectedType, 'from' => $from, 'to' => $to]) }}"
                                                                class="btn btn-default border-primary btn-wide btn-rounded">
-                                                                <i class="fas fa-file-invoice"></i> Preview
+                                                                <i class="fas fa-file-invoice"></i> {{ __('Preview') }}
                                                             </a>
                                                             @endif
                                                         </div>
@@ -110,18 +110,18 @@
                                 {{-- =========== OUTSTANDING INVOICES =========== --}}
                                 @if ($selectedType == "Outstanding Invoices")
                                 <table id="invoicesTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
-                                    <caption>Outstanding Invoices for {{ App\Models\Customer::find($selectedCustomer)?->name }}</caption>
+                                    <caption>{{ __('Outstanding Invoices for') }} {{ App\Models\Customer::find($selectedCustomer)?->name }}</caption>
                                     <thead>
                                         <tr>
-                                            <th class="th-sm">Invoice#</th>
-                                            <th class="th-sm">Customer</th>
-                                            <th class="th-sm">Invoice Date</th>
-                                            <th class="th-sm">Due Date</th>
-                                            <th class="th-sm">Currency</th>
-                                            <th class="th-sm">Invoice Total</th>
-                                            <th class="th-sm">Amount Paid</th>
-                                            <th class="th-sm">Amount Due</th>
-                                            <th class="th-sm">Status</th>
+                                            <th class="th-sm">{{ __('Invoice#') }}</th>
+                                            <th class="th-sm">{{ __('Customer') }}</th>
+                                            <th class="th-sm">{{ __('Invoice Date') }}</th>
+                                            <th class="th-sm">{{ __('Due Date') }}</th>
+                                            <th class="th-sm">{{ __('Currency') }}</th>
+                                            <th class="th-sm">{{ __('Invoice Total') }}</th>
+                                            <th class="th-sm">{{ __('Amount Paid') }}</th>
+                                            <th class="th-sm">{{ __('Amount Due') }}</th>
+                                            <th class="th-sm">{{ __('Status') }}</th>
                                         </tr>
                                     </thead>
 
@@ -170,9 +170,9 @@
                                                 <div class="row">
                                                     <center>
                                                         <img style="width:25%; height:25%;" src="{{ asset('images/invoice.png') }}" alt="">
-                                                        <h3>Keep customers informed</h3>
-                                                        <p>Remind your customers about outstanding invoices or send details of their account activity.</p>
-                                                        <p>Create a statement by selecting a customer and statement type from the form above.</p>
+                                                        <h3>{{ __('Keep customers informed') }}</h3>
+                                                        <p>{{ __('Remind your customers about outstanding invoices or send details of their account activity.') }}</p>
+                                                        <p>{{ __('Create a statement by selecting a customer and statement type from the form above.') }}</p>
                                                     </center>
                                                 </div>
                                             </td>
@@ -196,14 +196,14 @@
                                         @if (isset($invoiced_currencies) && in_array($currency->id, $invoiced_currencies))
 
                                         <table id="invoicesTable_{{ $currency->id }}" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
-                                            <caption>Account Activity for {{ App\Models\Customer::find($selectedCustomer)?->name }} in {{ $currency->fullname }} {{ $currency->name }}</caption>
+                                            <caption>{{ __('Account Activity for') }} {{ App\Models\Customer::find($selectedCustomer)?->name }} in {{ $currency->fullname }} {{ $currency->name }}</caption>
                                             <thead>
                                                 <tr>
-                                                    <th class="th-sm">Date</th>
-                                                    <th class="th-sm">Item</th>
-                                                    <th class="th-sm">Currency</th>
-                                                    <th class="th-sm">Amount</th>
-                                                    <th class="th-sm">Accrual Balance</th>
+                                                    <th class="th-sm">{{ __('Date') }}</th>
+                                                    <th class="th-sm">{{ __('Item') }}</th>
+                                                    <th class="th-sm">{{ __('Currency') }}</th>
+                                                    <th class="th-sm">{{ __('Amount') }}</th>
+                                                    <th class="th-sm">{{ __('Accrual Balance') }}</th>
                                                 </tr>
                                             </thead>
 
@@ -217,7 +217,7 @@
                                                 @endphp
                                                 <tr class="table-active">
                                                     <td colspan="2"><strong>{{ date('F j, Y', strtotime($from)) }}</strong></td>
-                                                    <td colspan="2"><strong>Opening Balance {{ $currency->name }}</strong></td>
+                                                    <td colspan="2"><strong>{{ __('Opening Balance') }} {{ $currency->name }}</strong></td>
                                                     <td><strong>{{ $currency->symbol }}{{ number_format($opening_balance, 2) }}</strong></td>
                                                 </tr>
 
@@ -241,24 +241,24 @@
                                                             @elseif ($credit_note)
                                                                 Credit Note# {{ $result->number }}
                                                                 @if ($credit_note->invoice)
-                                                                    for <a href="{{ route('invoices.show', $credit_note->invoice->id) }}" target="_blank" rel="noopener noreferrer" style="color: blue">Invoice# {{ $credit_note->invoice->invoice_number }}</a>
+                                                                    for <a href="{{ route('invoices.show', $credit_note->invoice->id) }}" target="_blank" rel="noopener noreferrer" style="color: blue">{{ __('Invoice#') }} {{ $credit_note->invoice->invoice_number }}</a>
                                                                 @endif
                                                             @elseif ($invoice)
                                                                 <a href="{{ route('invoices.show', $invoice->id) }}" target="_blank" rel="noopener noreferrer" style="color: blue">
-                                                                    Invoice# {{ $result->number }}
+                                                                    {{ __('Invoice#') }} {{ $result->number }}
                                                                 </a><br>
-                                                                Due {{ $invoice->expiry }}
+                                                                {{ __('Due') }} {{ $invoice->expiry }}
                                                             @elseif ($payment)
                                                                 <a href="{{ route('payments.show', $payment->id) }}" target="_blank" rel="noopener noreferrer" style="color: blue">
                                                                     {{ $result->number }}
-                                                                </a> Payment made for
+                                                                </a> {{ __('Payment made for') }}
                                                                 @if (isset($payment->invoice))
                                                                     <a href="{{ route('invoices.show', $payment->invoice->id) }}" target="_blank" rel="noopener noreferrer" style="color: blue">
-                                                                        Invoice# {{ $payment->invoice->invoice_number }}
+                                                                        {{ __('Invoice#') }} {{ $payment->invoice->invoice_number }}
                                                                     </a>
                                                                 @elseif (isset($payment->invoice_payment))
                                                                     <a href="{{ route('invoices.show', $payment->invoice_payment->invoice->id) }}" target="_blank" rel="noopener noreferrer" style="color: blue">
-                                                                        Invoice# {{ $payment->invoice_payment->invoice ? $payment->invoice_payment->invoice->invoice_number : '' }}
+                                                                        {{ __('Invoice#') }} {{ $payment->invoice_payment->invoice ? $payment->invoice_payment->invoice->invoice_number : '' }}
                                                                     </a>
                                                                 @endif
                                                             @endif
@@ -272,7 +272,7 @@
                                                 {{-- Closing Balance row --}}
                                                 <tr class="table-active">
                                                     <td colspan="2"><strong>{{ date('F j, Y', strtotime($to)) }}</strong></td>
-                                                    <td colspan="2"><strong>Closing Balance {{ $currency->name }}</strong></td>
+                                                    <td colspan="2"><strong>{{ __('Closing Balance') }} {{ $currency->name }}</strong></td>
                                                     <td><strong>{{ $currency->symbol }}{{ number_format($closing_balance, 2) }}</strong></td>
                                                 </tr>
 
@@ -292,9 +292,9 @@
                                                         <div class="row">
                                                             <center>
                                                                 <img style="width:25%; height:25%;" src="{{ asset('images/invoice.png') }}" alt="">
-                                                                <h3>Keep customers informed</h3>
-                                                                <p>Remind your customers about outstanding invoices or send details of their account activity.</p>
-                                                                <p>Create a statement by selecting a customer and statement type from the form above.</p>
+                                                                <h3>{{ __('Keep customers informed') }}</h3>
+                                                                <p>{{ __('Remind your customers about outstanding invoices or send details of their account activity.') }}</p>
+                                                                <p>{{ __('Create a statement by selecting a customer and statement type from the form above.') }}</p>
                                                             </center>
                                                         </div>
                                                     </td>
@@ -311,9 +311,9 @@
                                 <div class="row">
                                     <center>
                                         <img style="width:25%; height:25%;" src="{{ asset('images/invoice.png') }}" alt="">
-                                        <h3>Keep customers informed</h3>
-                                        <p>Remind your customers about outstanding invoices or send details of their account activity.</p>
-                                        <p>Create a statement by selecting a customer and statement type from the form above.</p>
+                                        <h3>{{ __('Keep customers informed') }}</h3>
+                                        <p>{{ __('Remind your customers about outstanding invoices or send details of their account activity.') }}</p>
+                                        <p>{{ __('Create a statement by selecting a customer and statement type from the form above.') }}</p>
                                     </center>
                                 </div>
                                 @endif

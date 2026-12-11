@@ -15,7 +15,7 @@
                 </a>
                 <span class="small-nav-handle hidden-sm hidden-xs"><i class="fa fa-outdent"></i></span>
                 <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-1" aria-expanded="false">
-                    <span class="sr-only">Toggle navigation</span>
+                    <span class="sr-only">{{ __('Toggle navigation') }}</span>
                     <i class="fa fa-ellipsis-v"></i>
                 </button>
                 <button type="button" class="navbar-toggle mobile-nav-toggle" >
@@ -28,7 +28,7 @@
                 <ul class="nav navbar-nav" data-dropdown-in="fadeIn" data-dropdown-out="fadeOut">
                     <li class="hidden-sm hidden-xs"><a href="#" class="user-info-handle"><i class="fa fa-user"></i></a></li>
                     <li class="hidden-sm hidden-xs"><a href="#" class="full-screen-handle"><i class="fa fa-arrows-alt"></i></a></li>
-                    <li><a href="#">Version: {{config('app.version')}}</a></li>
+                    <li><a href="#">{{ __('Version:') }} {{config('app.version')}}</a></li>
                     {{-- <li class="hidden-sm hidden-xs"><a href="#"><i class="fa fa-search"></i></a></li>
                     <li class="hidden-xs hidden-xs"><!-- <a href="#">My Tasks</a> --></li> --}}
                 </ul>
@@ -59,10 +59,10 @@
                                     <div class="clearfix"></div>
                                 </div>
                             </li>
-                            <li><a href="#"><i class="fa fa-cog"></i> Settings</a></li>
-                            <li><a href="#"><i class="fa fa-sliders"></i> Account Details</a></li>
+                            <li><a href="#"><i class="fa fa-cog"></i> {{ __('Settings') }}</a></li>
+                            <li><a href="#"><i class="fa fa-sliders"></i> {{ __('Account Details') }}</a></li>
                             <li role="separator" class="divider"></li>
-                            <li><a href="{{route('logout')}}" class="color-danger text-center"><i class="fa fa-sign-out"></i> Logout</a></li>
+                            <li><a href="{{route('logout')}}" class="color-danger text-center"><i class="fa fa-sign-out"></i> {{ __('Logout') }}</a></li>
                         </ul>
                     </li>
                     <!-- /.dropdown -->

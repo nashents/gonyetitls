@@ -70,7 +70,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Team(s) Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Team(s) Added Successfully!!")
         ]);
 
     }
@@ -102,7 +102,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Team Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Team Updated Successfully!!")
         ]);
 
         }

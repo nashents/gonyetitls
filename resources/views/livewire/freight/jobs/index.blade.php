@@ -16,11 +16,11 @@
                         <div class="panel-body p-20">
                             <div class="row mb-20">
                                 <div class="col-md-4">
-                                    <input type="text" class="form-control" wire:model.debounce.300ms="search" placeholder="Search job #, customer ref, customer, origin, destination">
+                                    <input type="text" class="form-control" wire:model.debounce.300ms="search" placeholder="{{ __('Search job #, customer ref, customer, origin, destination') }}">
                                 </div>
                                 <div class="col-md-2">
                                     <select class="form-control" wire:model="filter_customer_id">
-                                        <option value="">All Customers</option>
+                                        <option value="">{{ __('All Customers') }}</option>
                                         @foreach ($customers as $customer)
                                             <option value="{{ $customer->id }}">{{ $customer->name }}</option>
                                         @endforeach
@@ -28,7 +28,7 @@
                                 </div>
                                 <div class="col-md-2">
                                     <select class="form-control" wire:model="filter_freight_service_type_id">
-                                        <option value="">All Service Types</option>
+                                        <option value="">{{ __('All Service Types') }}</option>
                                         @foreach ($freight_service_types as $type)
                                             <option value="{{ $type->id }}">{{ $type->name }}</option>
                                         @endforeach
@@ -36,7 +36,7 @@
                                 </div>
                                 <div class="col-md-1">
                                     <select class="form-control" wire:model="filter_status">
-                                        <option value="">All Statuses</option>
+                                        <option value="">{{ __('All Statuses') }}</option>
                                         @foreach (['draft','confirmed','in_progress','customs_clearance','port_storage','transport_arranged','delivered','invoiced','closed','cancelled'] as $status)
                                             <option value="{{ $status }}">{{ ucwords(str_replace('_', ' ', $status)) }}</option>
                                         @endforeach
@@ -45,20 +45,20 @@
                                 @unless ($lockedAuthorization)
                                     <div class="col-md-1">
                                         <select class="form-control" wire:model="filter_authorization">
-                                            <option value="">All Authorizations</option>
-                                            <option value="pending">Pending</option>
-                                            <option value="approved">Approved</option>
-                                            <option value="rejected">Rejected</option>
+                                            <option value="">{{ __('All Authorizations') }}</option>
+                                            <option value="pending">{{ __('Pending') }}</option>
+                                            <option value="approved">{{ __('Approved') }}</option>
+                                            <option value="rejected">{{ __('Rejected') }}</option>
                                         </select>
                                     </div>
                                 @endunless
                                 {{-- Remembered per user (user_preferences 'freight_jobs.sort') until they pick another. --}}
                                 <div class="col-md-2">
                                     <div class="input-group">
-                                        <select class="form-control" wire:model="sort_by" title="Sort by">
-                                            <option value="">Sort: Default</option>
+                                        <select class="form-control" wire:model="sort_by" title="{{ __('Sort by') }}">
+                                            <option value="">{{ __('Sort: Default') }}</option>
                                             @foreach (\App\Models\FreightJob::SORTS as $key => $label)
-                                                <option value="{{ $key }}">Sort: {{ $label }}</option>
+                                                <option value="{{ $key }}">{{ __('Sort:') }} {{ $label }}</option>
                                             @endforeach
                                         </select>
                                         <span class="input-group-btn">
@@ -74,21 +74,22 @@
                             {{-- Toolbar below the filters, same buttons as the other modules (e.g. + Trip on Trips). --}}
                             <div class="mb-20">
                                 @if ($this->canCreateHere)
-                                    <a href="{{ route('freight.jobs.create') }}" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-plus-square-o"></i>Freight Job</a>
+                                    <a href="{{ route('freight.jobs.create') }}" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-plus-square-o"></i>{{ __('Freight Job') }}</a>
                                 @endif
                                 <a href="#" wire:click.prevent="exportFreightJobsExcel()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                 <a href="#" wire:click.prevent="exportFreightJobsCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                 <a href="#" wire:click.prevent="exportFreightJobsPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
-                                @if (Auth::user()?->is_admin)
-                                    {{-- System administrators only: load / roll back sample jobs for new users. --}}
-                                    <a href="{{ route('freight.demo-data') }}" class="btn btn-default border-primary btn-rounded btn-wide pull-right" title="Load or roll back sample freight jobs"><i class="fa fa-flask"></i>Demo Data</a>
+                                @if (Auth::user()?->is_admin && ! $lockedAuthorization)
+                                    {{-- System administrators only, on Manage Jobs only (not the Pending/Approved/Rejected
+                                         lists that share this view): load / roll back sample jobs for new users. --}}
+                                    <a href="{{ route('freight.demo-data') }}" class="btn btn-default border-primary btn-rounded btn-wide pull-right" title="{{ __('Load or roll back sample freight jobs') }}"><i class="fa fa-flask"></i>{{ __('Demo Data') }}</a>
                                 @endif
                             </div>
 
                             @if ($pendingAuthorizationCount > 0 && $filter_authorization !== 'pending' && $lockedAuthorization !== 'pending')
                                 <div class="alert alert-warning">
                                     <i class="fa fa-gavel"></i> {{ $pendingAuthorizationCount }} freight job{{ $pendingAuthorizationCount > 1 ? 's are' : ' is' }} waiting for authorization.
-                                    <a href="{{ route('freight.jobs.pending') }}"><strong>Show them</strong></a>
+                                    <a href="{{ route('freight.jobs.pending') }}"><strong>{{ __('Show them') }}</strong></a>
                                 </div>
                             @endif
 
@@ -97,14 +98,14 @@
                                 <div class="mb-10">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-default border-primary btn-rounded btn-wide dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                            <i class="fa fa-bars"></i> Bulk Actions <span class="caret"></span>
+                                            <i class="fa fa-bars"></i> {{ __('Bulk Actions') }} <span class="caret"></span>
                                         </button>
                                         <ul class="dropdown-menu">
-                                            <li><a href="#" wire:click.prevent="showBulkAuthorize()"><i class="fa fa-gavel"></i> Authorize Jobs</a></li>
+                                            <li><a href="#" wire:click.prevent="showBulkAuthorize()"><i class="fa fa-gavel"></i> {{ __('Authorize Jobs') }}</a></li>
                                         </ul>
                                     </div>
-                                    <span style="margin-left:10px;">selected {{ count($selectedRows) }} job(s) to authorize.</span>
-                                    <a href="#" wire:click.prevent="$set('selectedRows', [])" style="margin-left:10px;">Clear selection</a>
+                                    <span style="margin-left:10px;">{{ __('selected') }} {{ count($selectedRows) }} job(s) to authorize.</span>
+                                    <a href="#" wire:click.prevent="$set('selectedRows', [])" style="margin-left:10px;">{{ __('Clear selection') }}</a>
                                 </div>
                             @endif
 
@@ -113,21 +114,21 @@
                                     <thead>
                                         <tr>
                                             @if ($this->showAuthorizeControls)
-                                                <th><input type="checkbox" wire:model="selectPageRows" title="Select all jobs on this page to authorize"></th>
+                                                <th><input type="checkbox" wire:model="selectPageRows" title="{{ __('Select all jobs on this page to authorize') }}"></th>
                                             @endif
-                                            <th>Job #</th>
-                                            <th>Customer</th>
-                                            <th>Service</th>
-                                            <th>Documents</th>
-                                            <th>Shipment</th>
+                                            <th>{{ __('Job #') }}</th>
+                                            <th>{{ __('Customer') }}</th>
+                                            <th>{{ __('Service') }}</th>
+                                            <th>{{ __('Documents') }}</th>
+                                            <th>{{ __('Shipment') }}</th>
                                             <th>Origin &rarr; Destination</th>
-                                            <th>Port Exposure</th>
+                                            <th>{{ __('Port Exposure') }}</th>
                                             @php $showCosting = \App\Models\Company::freightCostingVisibleTo(); @endphp
                                             @if ($showCosting)
-                                                <th title="Approved/invoiced charges vs verified/approved costs">Costing</th>
+                                                <th title="{{ __('Approved/invoiced charges vs verified/approved costs') }}">{{ __('Costing') }}</th>
                                             @endif
-                                            <th>Status</th>
-                                            <th>Actions</th>
+                                            <th>{{ __('Status') }}</th>
+                                            <th>{{ __('Actions') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -167,23 +168,23 @@
                                                 @endif
                                                 <td style="white-space:nowrap">
                                                     {{ $job->job_number }}
-                                                    <br><small class="text-muted">ETD: {{ $primaryShipment?->etd?->format('d M Y') ?? '-' }}</small>
-                                                    <br><small class="text-muted">ETA: {{ $primaryShipment?->eta?->format('d M Y') ?? '-' }}</small>
+                                                    <br><small class="text-muted">{{ __('ETD:') }} {{ $primaryShipment?->etd?->format('d M Y') ?? '-' }}</small>
+                                                    <br><small class="text-muted">{{ __('ETA:') }} {{ $primaryShipment?->eta?->format('d M Y') ?? '-' }}</small>
                                                 </td>
                                                 <td>{{ $job->customer_label }}</td>
                                                 <td>
-                                                    <strong>Type:</strong> {{ $job->freight_service_type?->name ?? '-' }}<br>
-                                                    <strong>Mode:</strong> {{ ucfirst($job->primary_transport_mode ?? '-') }}
+                                                    <strong>{{ __('Type:') }}</strong> {{ $job->freight_service_type?->name ?? '-' }}<br>
+                                                    <strong>{{ __('Mode:') }}</strong> {{ ucfirst($job->primary_transport_mode ?? '-') }}
                                                 </td>
                                                 <td>
-                                                    <strong>Master BL:</strong> {{ $masterBl?->document_number ?? '-' }}<br>
-                                                    <strong>Declaration:</strong> {{ $declaration?->declaration_number ?? '-' }}
+                                                    <strong>{{ __('Master BL:') }}</strong> {{ $masterBl?->document_number ?? '-' }}<br>
+                                                    <strong>{{ __('Declaration:') }}</strong> {{ $declaration?->declaration_number ?? '-' }}
                                                 </td>
                                                 <td>
-                                                    <strong>Consignee:</strong> {{ $consigneeName ?? '-' }}<br>
-                                                    <strong>Line:</strong> {{ $primaryContainer?->shipping_line?->name ?? '-' }}<br>
-                                                    <strong>Container Type:</strong> {{ $primaryContainer?->container_type ?? '-' }}<br>
-                                                    <strong>Container#:</strong> {{ $primaryContainer?->container_number ?? '-' }}
+                                                    <strong>{{ __('Consignee:') }}</strong> {{ $consigneeName ?? '-' }}<br>
+                                                    <strong>{{ __('Line:') }}</strong> {{ $primaryContainer?->shipping_line?->name ?? '-' }}<br>
+                                                    <strong>{{ __('Container Type:') }}</strong> {{ $primaryContainer?->container_type ?? '-' }}<br>
+                                                    <strong>{{ __('Container#:') }}</strong> {{ $primaryContainer?->container_number ?? '-' }}
                                                 </td>
                                                 <td>
                                                     @if ($job->fromDestination || $job->toDestination)
@@ -195,8 +196,8 @@
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    <strong>Storage Days:</strong> {{ $storageExposure?->chargeable_days ?? ($primaryContainer ? 0 : '-') }}<br>
-                                                    <strong>Demurrage Days:</strong> {{ $demurrageExposure?->chargeable_days ?? ($primaryContainer ? 0 : '-') }}
+                                                    <strong>{{ __('Storage Days:') }}</strong> {{ $storageExposure?->chargeable_days ?? ($primaryContainer ? 0 : '-') }}<br>
+                                                    <strong>{{ __('Demurrage Days:') }}</strong> {{ $demurrageExposure?->chargeable_days ?? ($primaryContainer ? 0 : '-') }}
                                                 </td>
                                                 @if ($showCosting)
                                                 <td style="white-space:nowrap">
@@ -208,20 +209,20 @@
                                                         $marginPct = $revenue != 0.0 ? round($profit / $revenue * 100, 1) : null;
                                                         $accrued = (float) ($job->accrued_cost ?? 0);
                                                     @endphp
-                                                    <a href="{{ route('freight.jobs.show', $job->id) }}#costing" title="Open the Costing tab" style="color:inherit; text-decoration:none;">
-                                                        <strong>Revenue:</strong> {{ $sym }}{{ number_format($revenue, 2) }}<br>
-                                                        <strong>Cost:</strong> {{ $sym }}{{ number_format($cost, 2) }}<br>
-                                                        <strong>GP:</strong>
+                                                    <a href="{{ route('freight.jobs.show', $job->id) }}#costing" title="{{ __('Open the Costing tab') }}" style="color:inherit; text-decoration:none;">
+                                                        <strong>{{ __('Revenue:') }}</strong> {{ $sym }}{{ number_format($revenue, 2) }}<br>
+                                                        <strong>{{ __('Cost:') }}</strong> {{ $sym }}{{ number_format($cost, 2) }}<br>
+                                                        <strong>{{ __('GP:') }}</strong>
                                                         <span style="color: {{ $profit < 0 ? '#d9534f' : ($profit > 0 ? '#3c763d' : 'inherit') }}; font-weight:600;">{{ $sym }}{{ number_format($profit, 2) }}</span>
                                                         @if ($marginPct !== null)
                                                             <small>({{ $marginPct }}%)</small>
                                                         @endif
                                                     </a>
                                                     @if ($accrued > 0)
-                                                        <br><small style="color:#c77a00;" title="Cost lines still Received / Pending Verification / Disputed - not yet in Cost">+ {{ $sym }}{{ number_format($accrued, 2) }} unverified cost</small>
+                                                        <br><small style="color:#c77a00;" title="{{ __('Cost lines still Received / Pending Verification / Disputed - not yet in Cost') }}">+ {{ $sym }}{{ number_format($accrued, 2) }} unverified cost</small>
                                                     @endif
                                                     @if ($job->estimated_revenue !== null || $job->estimated_cost !== null)
-                                                        <br><small class="text-muted" title="Estimated revenue / cost">Est. {{ $sym }}{{ number_format((float) $job->estimated_revenue, 2) }} / {{ $sym }}{{ number_format((float) $job->estimated_cost, 2) }}</small>
+                                                        <br><small class="text-muted" title="{{ __('Estimated revenue / cost') }}">{{ __('Est.') }} {{ $sym }}{{ number_format((float) $job->estimated_revenue, 2) }} / {{ $sym }}{{ number_format((float) $job->estimated_cost, 2) }}</small>
                                                     @endif
                                                 </td>
                                                 @endif
@@ -231,7 +232,7 @@
                                                     @if ($daysUntilArrival !== null)
                                                         <br><small class="text-muted">{{ $daysUntilArrival > 0 ? $daysUntilArrival . ' days until arrival' : ($daysUntilArrival === 0 ? 'Arriving today' : abs($daysUntilArrival) . ' days overdue' ) }}</small>
                                                     @endif
-                                                    <br><small class="text-muted">Created {{ $job->created_at->format('d M Y') }}</small>
+                                                    <br><small class="text-muted">{{ __('Created') }} {{ $job->created_at->format('d M Y') }}</small>
                                                 </td>
                                                 <td>
                                                     <div class="dropdown">
@@ -239,27 +240,27 @@
                                                             <i class="fa fa-bars"></i> <span class="caret"></span>
                                                         </button>
                                                         <ul class="dropdown-menu dropdown-menu-right">
-                                                            <li><a href="{{ route('freight.jobs.show', $job->id) }}"><i class="fa fa-eye color-default"></i> View</a></li>
-                                                            <li><a href="{{ route('freight.jobs.edit', $job->id) }}"><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                                            <li><a href="{{ route('freight.jobs.show', $job->id) }}"><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
+                                                            <li><a href="{{ route('freight.jobs.edit', $job->id) }}"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
                                                             @if ($this->showAuthorizeControls)
-                                                                <li><a href="#" wire:click.prevent="authorizeJob({{ $job->id }})"><i class="fas fa-gavel color-success"></i> Authorization</a></li>
+                                                                <li><a href="#" wire:click.prevent="authorizeJob({{ $job->id }})"><i class="fas fa-gavel color-success"></i> {{ __('Authorization') }}</a></li>
                                                             @endif
                                                             <li role="separator" class="divider"></li>
-                                                            <li class="dropdown-header">Documents</li>
-                                                            <li><a href="{{ route('freight.jobs.sheet', $job->id) }}" target="_blank"><i class="fa fa-file-text color-default"></i> Job Sheet</a></li>
-                                                            <li><a href="{{ route('freight.jobs.bill_of_lading', $job->id) }}" target="_blank"><i class="fa fa-file-text-o color-default"></i> Bill of Lading</a></li>
+                                                            <li class="dropdown-header">{{ __('Documents') }}</li>
+                                                            <li><a href="{{ route('freight.jobs.sheet', $job->id) }}" target="_blank"><i class="fa fa-file-text color-default"></i> {{ __('Job Sheet') }}</a></li>
+                                                            <li><a href="{{ route('freight.jobs.bill_of_lading', $job->id) }}" target="_blank"><i class="fa fa-file-text-o color-default"></i> {{ __('Bill of Lading') }}</a></li>
                                                             @foreach ($job->documents as $document)
                                                                 <li><a href="{{ asset('myfiles/documents/' . $document->filename) }}" target="_blank"><i class="fa fa-download color-default"></i> {{ $document->title ?: $document->filename }}</a></li>
                                                             @endforeach
                                                             <li role="separator" class="divider"></li>
-                                                            <li><a href="#" wire:click.prevent="delete({{ $job->id }})" wire:confirm="Delete freight job {{ $job->job_number }}? This cannot be undone."><i class="fa fa-trash color-danger"></i> Delete</a></li>
+                                                            <li><a href="#" wire:click.prevent="delete({{ $job->id }})" wire:confirm="Delete freight job {{ $job->job_number }}? This cannot be undone."><i class="fa fa-trash color-danger"></i> {{ __('Delete') }}</a></li>
                                                         </ul>
                                                     </div>
                                                 </td>
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="{{ ($this->showAuthorizeControls ? 11 : 10) - ($showCosting ? 0 : 1) }}" class="text-center">No freight jobs found.</td>
+                                                <td colspan="{{ ($this->showAuthorizeControls ? 11 : 10) - ($showCosting ? 0 : 1) }}" class="text-center">{{ __('No freight jobs found.') }}</td>
                                             </tr>
                                         @endforelse
                                     </tbody>

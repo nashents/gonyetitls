@@ -86,7 +86,7 @@ class StoreController extends Controller
     public function destroy(Store $store)
     {
         $store->delete();
-        Session::flash('success','Store successfully deleted');
+        Session::flash('success',\App\Support\Localization::msg('Store successfully deleted'));
         return redirect()->back();
     }
 }

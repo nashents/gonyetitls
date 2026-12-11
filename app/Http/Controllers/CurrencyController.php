@@ -82,7 +82,7 @@ class CurrencyController extends Controller
     public function destroy(Currency $currency)
     {
         $currency->delete();
-        Session::flash('success','Currency deleted successfully');
+        Session::flash('success',\App\Support\Localization::msg('Currency deleted successfully'));
         return redirect()->back();
         
     }

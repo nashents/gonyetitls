@@ -110,7 +110,7 @@ class TopUpController extends Controller
     public function destroy(TopUp $topUp)
     {
         $topUp->delete();
-        Session::flash('success','Top Up record deleted successfully');
+        Session::flash('success',\App\Support\Localization::msg('Top Up record deleted successfully'));
         return redirect()->back();
     }
 }

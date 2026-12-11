@@ -94,7 +94,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Action Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Action Created Successfully!!")
         ]);
     }
 
@@ -130,7 +130,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Action Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Action Updated Successfully!!")
         ]);
     }
 
@@ -140,7 +140,7 @@ class Index extends Component
         $sheq_action->update();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Action Marked In Progress!!"
+            'message'=>\App\Support\Localization::msg("Action Marked In Progress!!")
         ]);
     }
 
@@ -161,7 +161,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Action Completed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Action Completed Successfully!!")
         ]);
     }
 
@@ -183,7 +183,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Action Effectiveness Recorded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Action Effectiveness Recorded Successfully!!")
         ]);
     }
 
@@ -200,7 +200,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_actionDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Action Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Action Deleted Successfully!!")
         ]);
     }
 

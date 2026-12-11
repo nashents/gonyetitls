@@ -124,38 +124,38 @@ class RateCards extends Component
         );
 
         $this->resetForm();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Rate card saved.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Rate card saved.')]);
     }
 
     public function delete($id)
     {
         FreightRateCard::findOrFail($id)->delete();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Rate card removed.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Rate card removed.')]);
     }
 
     public function refresh($category)
     {
         if ($category === 'vendors') {
             $this->vendors = Vendor::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Vendors Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Vendors Refreshed Successfully!!.')]);
         } elseif ($category === 'customers') {
             $this->customers = Customer::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Customers Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Customers Refreshed Successfully!!.')]);
         } elseif ($category === 'charge_types') {
             $this->chargeTypes = ChargeType::selectable($this->charge_type_id ?? null)->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Charge Types Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Charge Types Refreshed Successfully!!.')]);
         } elseif ($category === 'service_types') {
             $this->serviceTypes = FreightServiceType::selectable($this->freight_service_type_id ?? null)->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Service Types Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Service Types Refreshed Successfully!!.')]);
         } elseif ($category === 'destinations') {
             $this->destinations = Destination::with('country')->orderBy('city', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Destinations Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Destinations Refreshed Successfully!!.')]);
         } elseif ($category === 'cargos') {
             $this->cargos = Cargo::selectable($this->cargo_id)->orderBy('name','asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Cargos Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Cargos Refreshed Successfully!!.')]);
         } elseif ($category === 'currencies') {
             $this->currencies = Currency::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Currencies Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Currencies Refreshed Successfully!!.')]);
         }
     }
 

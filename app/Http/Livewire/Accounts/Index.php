@@ -240,7 +240,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Account Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Account Created Successfully!!")
         ]);
 
         // return redirect()->route('accounts.index');
@@ -331,7 +331,7 @@ class Index extends Component
             if ($account->is_locked && $this->name !== $account->name) {
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"This account is a core system account - its name cannot be changed."
+                    'message'=>\App\Support\Localization::msg("This account is a core system account - its name cannot be changed.")
                 ]);
                 return;
             }
@@ -353,7 +353,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Account Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Account Updated Successfully!!")
             ]);
 
 
@@ -363,7 +363,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-accountEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating account!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating account!!")
             ]);
           }
         }
@@ -397,7 +397,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-transactionModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Transaction failed, amount to withdraw exceeds floating balance!!"
+                'message'=>\App\Support\Localization::msg("Transaction failed, amount to withdraw exceeds floating balance!!")
             ]);
             return;
         }

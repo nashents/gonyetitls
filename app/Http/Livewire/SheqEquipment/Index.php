@@ -89,7 +89,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Equipment Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Equipment Created Successfully!!")
         ]);
     }
 
@@ -131,7 +131,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Equipment Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Equipment Updated Successfully!!")
         ]);
     }
 
@@ -177,7 +177,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Inspection Recorded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Inspection Recorded Successfully!!")
         ]);
     }
 
@@ -194,7 +194,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_equipmentDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Equipment Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Equipment Deleted Successfully!!")
         ]);
     }
 

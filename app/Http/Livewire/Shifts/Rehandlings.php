@@ -85,7 +85,7 @@ class Rehandlings extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Rehandling Work Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Rehandling Work Updated Successfully!!")
         ]);
 
     }

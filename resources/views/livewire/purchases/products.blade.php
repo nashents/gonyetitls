@@ -8,19 +8,19 @@
         <br>
         <table id="productsTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead >
-                <th class="th-sm">Purchase Order#
+                <th class="th-sm">{{ __('Purchase Order#') }}
                 </th>
-                <th class="th-sm">Product
+                <th class="th-sm">{{ __('Product') }}
                 </th>
-                <th class="th-sm">Qty
+                <th class="th-sm">{{ __('Qty') }}
                 </th>
-                <th class="th-sm">Rate
+                <th class="th-sm">{{ __('Rate') }}
                 </th>
-                <th class="th-sm">Subtotal (Excl)
+                <th class="th-sm">{{ __('Subtotal (Excl)') }}
                 </th>
-                <th class="th-sm">Tax Amt
+                <th class="th-sm">{{ __('Tax Amt') }}
                 </th>
-                <th class="th-sm">Subtotal (Incl)
+                <th class="th-sm">{{ __('Subtotal (Incl)') }}
                 </th>
                 {{-- <th class="th-sm">Actions
                 </th> --}}
@@ -61,48 +61,48 @@
         <div class="modal-dialog" role="product">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Add Product(s) <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Add Product(s)') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-5">
                             <div class="form-group">
-                                <label for="title">Products<span class="required" style="color: red">*</span></label>
+                                <label for="title">{{ __('Products') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="selectedProduct.0" class="form-control" required>
-                                    <option value="">Select Product</option>
+                                    <option value="">{{ __('Select Product') }}</option>
                                     @foreach ($products as $product)
                                     <option value="{{$product->id}}">{{$product->product_number}} {{$product->brand ? $product->brand->name : ""}} {{$product->name}} {{$product->identification_number}}</option>
                                     @endforeach
                                 </select>
-                                <small>  <a href="{{ route('products.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Product</a></small> 
+                                <small>  <a href="{{ route('products.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Product') }}</a></small> 
                                 @error('selectedProduct.0') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         </div>
                         <div class="col-md-2">
                             <div class="form-group">
-                                <label for="Product">Qty<span class="required" style="color: red">*</span></label>
+                                <label for="Product">{{ __('Qty') }}<span class="required" style="color: red">*</span></label>
                                 <input type="number" step="any" min="1" class="form-control" wire:model.debounce.300ms="qty.0"  required>
                                 @error('qty.0') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         </div>
                         <div class="col-md-2">
                             <div class="form-group">
-                                <label for="Product">Rate<span class="required" style="color: red">*</span></label>
+                                <label for="Product">{{ __('Rate') }}<span class="required" style="color: red">*</span></label>
                                 <input type="number" step="any" min="0.01" class="form-control" wire:model.debounce.300ms="amount.0"   required>
                                 @error('amount.0') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         </div>
                         <div class="col-md-3">
                             <div class="form-group">
-                                <label for="subheading">Taxes</label>
+                                <label for="subheading">{{ __('Taxes') }}</label>
                                 <select wire:model.debounce.300ms="selectedTax.{{$value}}"  class="form-control">
-                                    <option value="">Select Tax</option>
+                                    <option value="">{{ __('Select Tax') }}</option>
                                         @foreach ($tax_accounts as $tax)
                                            <option value="{{$tax->id}}">{{$tax->abbreviation}} {{$tax->rate ? $tax->rate."%" : ""}}</option> 
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('taxes.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Tax</a></small> 
+                                    <small><a href="{{ route('taxes.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Tax') }}</a></small> 
                                 @error('selectedTax.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>      
@@ -113,9 +113,9 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="title">Products<span class="required" style="color: red">*</span></label>
+                                    <label for="title">{{ __('Products') }}<span class="required" style="color: red">*</span></label>
                                     <select wire:model.debounce.300ms="selectedProduct.{{$value}}" class="form-control" required>
-                                        <option value="">Select Product</option>
+                                        <option value="">{{ __('Select Product') }}</option>
                                         @foreach ($products as $product)
                                         <option value="{{$product->id}}">{{$product->product_number}} {{$product->brand ? $product->brand->name : ""}} {{$product->name}} {{$product->identification_number}}</option>
                                         @endforeach
@@ -125,28 +125,28 @@
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="Product">Qty<span class="required" style="color: red">*</span></label>
+                                    <label for="Product">{{ __('Qty') }}<span class="required" style="color: red">*</span></label>
                                     <input type="number" step="any" min="1" class="form-control" wire:model.debounce.300ms="qty.{{$value}}"  required>
                                     @error('qty.'.$value) <span class="text-danger error">{{ $message }}</span>@enderror
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="Product">Rate<span class="required" style="color: red">*</span></label>
+                                    <label for="Product">{{ __('Rate') }}<span class="required" style="color: red">*</span></label>
                                     <input type="number" step="any" min="0.01" class="form-control" wire:model.debounce.300ms="amount.{{$value}}"   required>
                                     @error('amount.'.$value) <span class="text-danger error">{{ $message }}</span>@enderror
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="subheading">Taxes</label>
+                                    <label for="subheading">{{ __('Taxes') }}</label>
                                     <select wire:model.debounce.300ms="selectedTax.{{$value}}"  class="form-control">
-                                        <option value="">Select Tax</option>
+                                        <option value="">{{ __('Select Tax') }}</option>
                                             @foreach ($tax_accounts as $tax)
                                                <option value="{{$tax->id}}">{{$tax->abbreviation}} {{$tax->rate ? $tax->rate."%" : ""}}</option> 
                                             @endforeach
                                         </select>
-                                        <small><a href="{{ route('taxes.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Tax</a></small> 
+                                        <small><a href="{{ route('taxes.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Tax') }}</a></small> 
                                     @error('selectedTax.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>      
@@ -163,15 +163,15 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> Product</button>
+                                    <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> {{ __('Product') }}</button>
                                 </div>
                             </div>
                         </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -184,16 +184,16 @@
         <div class="modal-dialog" role="product">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Edit Product <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> {{ __('Edit Product') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="title">Categories<span class="required" style="color: red">*</span></label>
+                                <label for="title">{{ __('Categories') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="selectedCategory" class="form-control" required>
-                                    <option value="">Select Category</option>
+                                    <option value="">{{ __('Select Category') }}</option>
                                     @foreach ($categories as $category)
                                     <option value="{{$category->id}}">{{$category->name}}</option>
                                     @endforeach
@@ -203,9 +203,9 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="title">Sub Categories</label>
+                                <label for="title">{{ __('Sub Categories') }}</label>
                                 <select wire:model.debounce.300ms="selectedCategoryValue" class="form-control">
-                                    <option value="">Select Sub Category</option>
+                                    <option value="">{{ __('Select Sub Category') }}</option>
                                     @if (!is_null($selectedCategory))
                                         @foreach ($category_values as $category_value)
                                             <option value="{{$category_value->id}}">{{$category_value->name}}</option>
@@ -221,9 +221,9 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="title">Products<span class="required" style="color: red">*</span></label>
+                                <label for="title">{{ __('Products') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="product_id" class="form-control" required>
-                                    <option value="">Select Product</option>
+                                    <option value="">{{ __('Select Product') }}</option>
                                     @foreach ($products as $product)
                                     <option value="{{$product->id}}">{{$product->name}} {{$product->brand ? $product->brand->name : ""}} ({{$product->product_number}})</option>
                                     @endforeach
@@ -233,15 +233,15 @@
                         </div>
                         <div class="col-md-3">
                             <div class="form-group">
-                                <label for="Product">Rate<span class="required" style="color: red">*</span></label>
-                                <input type="number" step="any" min="0.01" class="form-control" wire:model.debounce.300ms="rate"  placeholder="Enter Price " required>
+                                <label for="Product">{{ __('Rate') }}<span class="required" style="color: red">*</span></label>
+                                <input type="number" step="any" min="0.01" class="form-control" wire:model.debounce.300ms="rate"  placeholder="{{ __('Enter Price') }}" required>
                                 @error('rate') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         </div>
                         <div class="col-md-3">
                             <div class="form-group">
-                                <label for="Product">Qty<span class="required" style="color: red">*</span></label>
-                                <input type="number" step="any" min="1" class="form-control" wire:model.debounce.300ms="qty"  placeholder="Enter Qty " required>
+                                <label for="Product">{{ __('Qty') }}<span class="required" style="color: red">*</span></label>
+                                <input type="number" step="any" min="1" class="form-control" wire:model.debounce.300ms="qty"  placeholder="{{ __('Enter Qty') }}" required>
                                 @error('qty') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         </div>
@@ -249,8 +249,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

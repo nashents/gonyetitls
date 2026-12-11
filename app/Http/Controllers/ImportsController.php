@@ -55,7 +55,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new EmployeesImport;
         $import->import($file);
-        Session::flash('success','Employee(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Employee(s) Imported Successfully!!'));
         return redirect()->back();
     }
     public function importRacks(Request $request){
@@ -66,7 +66,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new RacksImport;
         $import->import($file);
-        Session::flash('success','Rack(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Rack(s) Imported Successfully!!'));
         return redirect()->back();
     }
     public function importBins(Request $request){
@@ -77,7 +77,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new BinsImport;
         $import->import($file);
-        Session::flash('success','Bin(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Bin(s) Imported Successfully!!'));
         return redirect()->back();
     }
 
@@ -89,7 +89,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new TrailersImport;
         $import->import($file);
-        Session::flash('success','Trailer(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Trailer(s) Imported Successfully!!'));
         if (!empty($import->skippedForLimit)) {
             Session::flash('warning', implode(' ', $import->skippedForLimit));
         }
@@ -149,7 +149,7 @@ class ImportsController extends Controller
                 ->implode(' | ');
             Session::flash('warning', count($skipped).' row(s) were skipped: '.$summary);
         } else {
-            Session::flash('success','Employee Leave Data Imported Successfully!!');
+            Session::flash('success',\App\Support\Localization::msg('Employee Leave Data Imported Successfully!!'));
         }
 
         return redirect()->back();
@@ -163,7 +163,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new ConsigneesImport;
         $import->import($file);
-        Session::flash('success','Consignees Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Consignees Imported Successfully!!'));
         return redirect()->back();
     }
 
@@ -174,7 +174,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new ConsignorsImport;
         $import->import($request->file);
-        Session::flash('success','Consignors Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Consignors Imported Successfully!!'));
         return redirect()->back();
     }
 
@@ -186,7 +186,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new ProvincesImport;
         $import->import($file);
-        Session::flash('success','Province(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Province(s) Imported Successfully!!'));
         return redirect()->back();
     }
 
@@ -200,7 +200,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new TyresImport;
         $import->import($file);
-        Session::flash('success','Tyre(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Tyre(s) Imported Successfully!!'));
         return redirect()->back();
     }
     public function importCountries(Request $request){
@@ -211,7 +211,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new CountriesImport;
         $import->import($file);
-        Session::flash('success','Countries Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Countries Imported Successfully!!'));
         return redirect()->back();
     }
     public function importCargos(Request $request){
@@ -222,7 +222,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new CargosImport;
         $import->import($file);
-        Session::flash('success','Cargo(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Cargo(s) Imported Successfully!!'));
         return redirect()->back();
     }
     public function importDestinations(Request $request){
@@ -233,7 +233,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new DestinationsImport;
         $import->import($file);
-        Session::flash('success','Destination(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Destination(s) Imported Successfully!!'));
         return redirect()->back();
     }
     public function importLoadingPoints(Request $request){
@@ -244,7 +244,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new LoadingPointsImport;
         $import->import($file);
-        Session::flash('success','LoadingsPoint(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('LoadingsPoint(s) Imported Successfully!!'));
         return redirect()->back();
     }
     public function importOffloadingPoints(Request $request){
@@ -255,7 +255,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new OffloadingPointsImport;
         $import->import($file);
-        Session::flash('success','OffloadingsPoint(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('OffloadingsPoint(s) Imported Successfully!!'));
         return redirect()->back();
     }
 
@@ -267,7 +267,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new VehiclesImport;
         $import->import($file);
-        Session::flash('success','Vehicle(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Vehicle(s) Imported Successfully!!'));
         if (!empty($import->skippedForLimit)) {
             Session::flash('warning', implode(' ', $import->skippedForLimit));
         }
@@ -281,7 +281,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new CustomersImport;
         $import->import($file);
-        Session::flash('success','Customer(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Customer(s) Imported Successfully!!'));
         return redirect()->back();
     }
     public function importBorders(Request $request){
@@ -292,7 +292,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new BordersImport;
         $import->import($file);
-        Session::flash('success','Border(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Border(s) Imported Successfully!!'));
         return redirect()->back();
     }
     public function importClearingAgents(Request $request){
@@ -305,7 +305,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new ClearingAgentsImport($request->input('border_ids', []));
         $import->import($file);
-        Session::flash('success','Clearing Agent(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Clearing Agent(s) Imported Successfully!!'));
         return redirect()->back();
     }
     public function importAgents(Request $request){
@@ -316,7 +316,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new AgentsImport;
         $import->import($file);
-        Session::flash('success','Agent(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Agent(s) Imported Successfully!!'));
         return redirect()->back();
     }
     public function importTransporters(Request $request){
@@ -327,7 +327,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new TransportersImport;
         $import->import($file);
-        Session::flash('success','Transporter(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Transporter(s) Imported Successfully!!'));
         return redirect()->back();
     }
     public function importHorses(Request $request){
@@ -338,7 +338,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new HorsesImport;
         $import->import($file);
-        Session::flash('success','Horse(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Horse(s) Imported Successfully!!'));
         if (!empty($import->skippedForLimit)) {
             Session::flash('warning', implode(' ', $import->skippedForLimit));
         }
@@ -352,7 +352,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new DriversImport;
         $import->import($file);
-        Session::flash('success','Driver(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Driver(s) Imported Successfully!!'));
         return redirect()->back();
     }
     public function importVendors(Request $request){
@@ -363,7 +363,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new VendorsImport;
         $import->import($file);
-        Session::flash('success','Vendor(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Vendor(s) Imported Successfully!!'));
         return redirect()->back();
     }
     public function importBrokers(Request $request){
@@ -374,7 +374,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new BrokersImport;
         $import->import($file);
-        Session::flash('success','Broker(s) Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Broker(s) Imported Successfully!!'));
         return redirect()->back();
     }
     public function importCompanies(Request $request){
@@ -385,7 +385,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new CompaniesImport;
         $import->import($file);
-        Session::flash('success','Companies Imported Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Companies Imported Successfully!!'));
         return redirect()->back();
     }
 
@@ -396,7 +396,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new LocationsImport;
         $import->import($request->file);
-        Session::flash('success', "Worksite(s) Imported Successfully!! ({$import->created} created, {$import->updated} updated)");
+        Session::flash('success', \App\Support\Localization::msg('Worksite(s) Imported Successfully!! (:p1 created, :p2 updated)', ['p1' => $import->created, 'p2' => $import->updated]));
         $this->flashSkipped($import->skipped);
         return redirect()->back();
     }
@@ -408,7 +408,7 @@ class ImportsController extends Controller
         ini_set('max_execution_time', 300);
         $import = new RentalsImport;
         $import->import($request->file);
-        Session::flash('success', "Rental(s) Imported Successfully!! ({$import->created} created)");
+        Session::flash('success', \App\Support\Localization::msg('Rental(s) Imported Successfully!! (:p1 created)', ['p1' => $import->created]));
         $this->flashSkipped($import->skipped);
         return redirect()->back();
     }
@@ -426,13 +426,13 @@ class ImportsController extends Controller
             'file' => 'required|file|mimes:xls,xlsx'
         ]);
         if (!$request->user()->employee?->company) {
-            Session::flash('error', 'Your user account is not linked to an employee record with a company, so salaries cannot be imported.');
+            Session::flash('error', \App\Support\Localization::msg('Your user account is not linked to an employee record with a company, so salaries cannot be imported.'));
             return redirect()->back();
         }
         ini_set('max_execution_time', 300);
         $import = new \App\Imports\SalariesImport;
         $import->import($request->file);
-        Session::flash('success', "Salaries Imported Successfully!! ({$import->created} created, {$import->updated} updated)");
+        Session::flash('success', \App\Support\Localization::msg('Salaries Imported Successfully!! (:p1 created, :p2 updated)', ['p1' => $import->created, 'p2' => $import->updated]));
 
         $warnings = [];
         if (!empty($import->unknownColumns)) {

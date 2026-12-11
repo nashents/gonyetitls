@@ -97,7 +97,7 @@ class VendorController extends Controller
     {
       
         $vendor->delete();
-        Session::flash('success','Vendor Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Vendor Deleted Successfully!!'));
         return redirect()->back();
     }
 }

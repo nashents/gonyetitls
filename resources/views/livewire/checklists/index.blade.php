@@ -16,11 +16,11 @@
                                 <div class="col-lg-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  Filter By
+                                  {{ __('Filter By') }}
                                   </span>
                                   <select wire:model.debounce.300ms="checklist_filter" class="form-control" aria-label="..." >
-                                    <option value="created_at">Inspection Created At</option>
-                                    <option value="date">Inspection Date</option>
+                                    <option value="created_at">{{ __('Inspection Created At') }}</option>
+                                    <option value="date">{{ __('Inspection Date') }}</option>
                                 </select>
                                     </div>
 
@@ -31,7 +31,7 @@
                                 <div class="col-lg-2" style="margin-right: 7px; margin-left:-15px;">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                From
+                                {{ __('From') }}
                                 </span>
                                 <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                     </div>
@@ -40,7 +40,7 @@
                                 <div class="col-lg-2" style="margin-left: 7px">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                To
+                                {{ __('To') }}
                                 </span>
                                 <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                     </div>
@@ -56,34 +56,34 @@
                             </div>
 
                             <div class="panel-title">
-                                <a href="{{ route('checklists.create') }}" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Inspection</a>
+                                <a href="{{ route('checklists.create') }}" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Inspection') }}</a>
                                
                             </div>
                         </div>
                        
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
-                                 <small style="color: green"> PS: you can only edit inspection results within 10 Minutes after inspection.</small>
+                                 <small style="color: green"> {{ __('PS: you can only edit inspection results within 10 Minutes after inspection.') }}</small>
                             <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search inspection...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search inspection...') }}">
                                 </div>
                             </div>
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Inspection#
+                                    <th class="th-sm">{{ __('Inspection#') }}
                                     </th>
-                                    <th class="th-sm">Inspected On
+                                    <th class="th-sm">{{ __('Inspected On') }}
                                     </th>
-                                      <th class="th-sm">Inspected By
+                                      <th class="th-sm">{{ __('Inspected By') }}
                                     </th>
-                                    <th class="th-sm">Checklist
+                                    <th class="th-sm">{{ __('Checklist') }}
                                     </th>
-                                    <th class="th-sm">Driver
+                                    <th class="th-sm">{{ __('Driver') }}
                                     </th>
-                                    <th class="th-sm">Inpection For
+                                    <th class="th-sm">{{ __('Inpection For') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -118,7 +118,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{ route('checklists.show', $checklist->id) }}" ><i class="fa fa-eye color-default"></i> View</a></li>
+                                                <li><a href="{{ route('checklists.show', $checklist->id) }}" ><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                 @php
                                                     $canEdit = \Carbon\Carbon::parse($checklist->created_at)->diffInMinutes(now()) <= 10;
                                                 @endphp
@@ -126,23 +126,23 @@
                                                 @if($canEdit)
                                                     <li>
                                                         <a href="{{ route('checklists.edit', $checklist->id) }}">
-                                                            <i class="fa fa-edit color-success"></i> Edit
+                                                            <i class="fa fa-edit color-success"></i> {{ __('Edit') }}
                                                         </a>
                                                     </li>
                                                     <li>
                                                         <a href="#" data-toggle="modal" data-target="#checklistDeleteModal{{ $checklist->id }}">
-                                                            <i class="fa fa-trash color-danger"></i> Delete
+                                                            <i class="fa fa-trash color-danger"></i> {{ __('Delete') }}
                                                         </a>
                                                     </li>
                                                 @elseif(Auth::user()->is_admin())
                                                  <li>
                                                         <a href="{{ route('checklists.edit', $checklist->id) }}">
-                                                            <i class="fa fa-edit color-success"></i> Edit
+                                                            <i class="fa fa-edit color-success"></i> {{ __('Edit') }}
                                                         </a>
                                                     </li>
                                                     <li>
                                                         <a href="#" data-toggle="modal" data-target="#checklistDeleteModal{{ $checklist->id }}">
-                                                            <i class="fa fa-trash color-danger"></i> Delete
+                                                            <i class="fa fa-trash color-danger"></i> {{ __('Delete') }}
                                                         </a>
                                                     </li>
                                                 @endif
@@ -155,7 +155,7 @@
                                   <tr>
                                     <td colspan="8">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Inspections Found ....
+                                            {{ __('No Inspections Found ....') }}
                                         </div>
                                        
                                     </td>

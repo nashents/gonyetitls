@@ -29,9 +29,9 @@ Quotations | @if (isset(Auth::user()->employee->company))
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('quotations.index')}}"><i class="fa fa-list"></i>Quotations</a></li>
-            							<li class="active"> <i class="fas fa-eye"></i> Quotation</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('quotations.index')}}"><i class="fa fa-list"></i>{{ __('Quotations') }}</a></li>
+            							<li class="active"> <i class="fas fa-eye"></i> {{ __('Quotation') }}</li>
             						</ul>
                                 </div>
                             </div>

@@ -101,7 +101,7 @@ class WorkshopServiceController extends Controller
         }
       
         $workshopService->delete();
-        Session::flash('success','Service Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Service Deleted Successfully!!'));
         return redirect()->back();
     }
 }

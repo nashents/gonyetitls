@@ -30,6 +30,20 @@ class ConsolidationCostAllocator
 
     const DEFAULT_BASIS = 'cbm';
 
+    /** What the allocation basis setting means, shown as a tooltip on the consolidation pages. */
+    const BASIS_HELP = 'Allocation Basis decides how the shared container cost (the master job\'s confirmed costs) is split across the client jobs. '
+        . 'Each client pays: total cost x (their value / all clients\' values). The total never changes; switching the basis only changes who pays how much.';
+
+    /** One line per basis, shown under the selector for the one picked. */
+    const BASIS_DESCRIPTIONS = [
+        'cbm' => 'Split by space used: each client\'s share of the total CBM on the cargo. Best for bulky, light cargo (most sea LCL).',
+        'weight' => 'Split by actual weight: each client\'s share of the total gross weight. Best for dense, heavy cargo.',
+        'chargeable_weight' => 'Split by the weight the carrier bills on (the greater of actual and volumetric weight). Uses gross weight where no chargeable weight is captured. Best for air freight.',
+        'container' => 'Every client job pays the same amount, whatever their cargo.',
+        'fixed_percentage' => 'Enter the % of the master cost each client pays. Anything not given out stays on the master job.',
+        'manual' => 'Enter a ratio per client: a client with 2 pays twice what a client with 1 pays.',
+    ];
+
     /** Hint shown next to the per-house "allocation value" input. */
     const VALUE_HINTS = [
         'fixed_percentage' => '% of master cost',

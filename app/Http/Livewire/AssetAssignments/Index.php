@@ -138,7 +138,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Asset UnAssigned Successfully!!"
+            'message'=>\App\Support\Localization::msg("Asset UnAssigned Successfully!!")
         ]);
     }
 
@@ -197,7 +197,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Asset Assigned Successfully!!"
+            'message'=>\App\Support\Localization::msg("Asset Assigned Successfully!!")
         ]);
 
 
@@ -260,7 +260,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Asset Assignment Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Asset Assignment Updated Successfully!!")
         ]);
 
 
@@ -269,7 +269,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating cargo!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating cargo!!")
         ]);
     }
     }

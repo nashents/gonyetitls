@@ -102,7 +102,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Non-Conformity Raised Successfully!!"
+            'message'=>\App\Support\Localization::msg("Non-Conformity Raised Successfully!!")
         ]);
     }
 
@@ -145,7 +145,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Non-Conformity Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Non-Conformity Updated Successfully!!")
         ]);
     }
 
@@ -194,7 +194,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Corrective Action Raised Successfully!!"
+            'message'=>\App\Support\Localization::msg("Corrective Action Raised Successfully!!")
         ]);
     }
 
@@ -211,7 +211,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_non_conformityDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Non-Conformity Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Non-Conformity Deleted Successfully!!")
         ]);
     }
 

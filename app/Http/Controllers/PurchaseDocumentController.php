@@ -85,10 +85,10 @@ class PurchaseDocumentController extends Controller
         $purchase = Purchase::find($purchaseDocument->purchase_id);
         if ($purchase->authorization == "pending") {
             $purchaseDocument->delete();
-            Session::flash('success','Quotation Deleted Successfully!!');
+            Session::flash('success',\App\Support\Localization::msg('Quotation Deleted Successfully!!'));
             return redirect()->back();
         }else {
-            Session::flash('error','Cannot delete quotation. Purchase Order already authorized!!');
+            Session::flash('error',\App\Support\Localization::msg('Cannot delete quotation. Purchase Order already authorized!!'));
             return redirect()->back();
         }
 

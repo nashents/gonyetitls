@@ -138,7 +138,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Budget Created Successfully!!'
+            'message' => \App\Support\Localization::msg('Budget Created Successfully!!')
         ]);
     }
     public function edit($id)
@@ -193,7 +193,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Budget Updated Successfully!!'
+            'message' => \App\Support\Localization::msg('Budget Updated Successfully!!')
         ]);
     }
 

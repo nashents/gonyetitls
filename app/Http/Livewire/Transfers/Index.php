@@ -310,7 +310,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transfer Record Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Transfer Record Created Successfully!!")
             ]);
 
         });
@@ -331,7 +331,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Transfer Record Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Transfer Record Deleted Successfully!!")
         ]);
     }
 
@@ -387,7 +387,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item Deleted Successfully!!")
         ]);
        
     }
@@ -459,7 +459,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transfer Record Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Transfer Record Updated Successfully!!")
             ]);
 
         });

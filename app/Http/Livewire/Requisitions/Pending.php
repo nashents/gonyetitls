@@ -93,7 +93,7 @@ class Pending extends Component
         if (! $requisition?->canBeAuthorizedBy(Auth::user())) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => "Only Finance can authorize payment requisitions.",
+                'message' => \App\Support\Localization::msg("Only Finance can authorize payment requisitions."),
             ]);
             return;
         }
@@ -116,7 +116,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert', [
                     'type' => 'error',
-                    'message' => "Only Finance can authorize payment requisitions.",
+                    'message' => \App\Support\Localization::msg("Only Finance can authorize payment requisitions."),
                 ]);
                 return;
             }
@@ -151,7 +151,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert', [
                     'type' => 'success',
-                    'message' => "Requisition Rejected Successfully"
+                    'message' => \App\Support\Localization::msg("Requisition Rejected Successfully")
                 ]);
 
                 return $this->redirectOrStay('requisitions.rejected');
@@ -178,7 +178,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert', [
                     'type' => 'success',
-                    'message' => "Requisition Approved Successfully"
+                    'message' => \App\Support\Localization::msg("Requisition Approved Successfully")
                 ]);
 
                 return $this->redirectOrStay('requisitions.approved');
@@ -201,7 +201,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert', [
                     'type' => 'success',
-                    'message' => "First Authorization Captured. Awaiting Second Authorization."
+                    'message' => \App\Support\Localization::msg("First Authorization Captured. Awaiting Second Authorization.")
                 ]);
 
                 return $this->redirectOrStay('requisitions.pending');
@@ -220,7 +220,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert', [
                     'type' => 'error',
-                    'message' => "Dual authorization requires two different users."
+                    'message' => \App\Support\Localization::msg("Dual authorization requires two different users.")
                 ]);
 
                 return;
@@ -246,7 +246,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert', [
                     'type' => 'success',
-                    'message' => "Requisition Fully Approved Successfully"
+                    'message' => \App\Support\Localization::msg("Requisition Fully Approved Successfully")
                 ]);
 
                 return $this->redirectOrStay('requisitions.approved');

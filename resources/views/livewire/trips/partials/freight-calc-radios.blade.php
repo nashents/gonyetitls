@@ -1,5 +1,5 @@
 {{-- resources/views/livewire/trips/partials/freight-calc-radios.blade.php --}}
-<h6 class="font-weight-bold mt-1 mb-2 border-bottom pb-1">Freight Calculation Method</h6>
+<h6 class="font-weight-bold mt-1 mb-2 border-bottom pb-1">{{ __('Freight Calculation Method') }}</h6>
 <div class="mb-3">
     @foreach ([
         'flat_rate'            => 'Flat Rate',
@@ -19,7 +19,7 @@
 </div>
 @if (($cargo_type ?: $trip_cargo_type) === 'Liquid' && in_array($freight_calculation, ['rate_weight', 'rate_weight_distance']))
     <div class="mb-3">
-        <small class="d-block text-success mb-1">Litreage reading to calculate freight on</small>
+        <small class="d-block text-success mb-1">{{ __('Litreage reading to calculate freight on') }}</small>
         @foreach ([
             'litreage_at_ambient' => 'Litreage @ Ambient Temp',
             'litreage_at_20'      => 'Litreage @ 20 Degrees',

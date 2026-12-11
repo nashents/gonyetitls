@@ -29,9 +29,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('allocations.manage')}}"><i class="fa fa-list"></i> Allocations</a></li>
-            							<li class="active"> <i class="fas fa-eye"></i> Allocation</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('allocations.manage')}}"><i class="fa fa-list"></i> {{ __('Allocations') }}</a></li>
+            							<li class="active"> <i class="fas fa-eye"></i> {{ __('Allocation') }}</li>
             						</ul>
                                 </div>
                             </div>

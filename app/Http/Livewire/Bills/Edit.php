@@ -241,7 +241,7 @@ class Edit extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Item Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Item Created Successfully!!")
             ]);
     
             // }
@@ -383,7 +383,7 @@ class Edit extends Component
         if ($editAuthService->hasPendingRequest($this->bill, Auth::user())) {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"You already have a pending authorization request for this bill."
+                'message'=>\App\Support\Localization::msg("You already have a pending authorization request for this bill.")
             ]);
             return;
         }
@@ -395,7 +395,7 @@ class Edit extends Component
         $this->dispatchBrowserEvent('hide-editAuthorizationRequestModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Authorization Request Submitted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Authorization Request Submitted Successfully!!")
         ]);
     }
 
@@ -477,7 +477,7 @@ class Edit extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item Deleted Successfully!!")
         ]);
     
 
@@ -563,7 +563,7 @@ class Edit extends Component
             if (!$grant) {
                 $this->dispatchBrowserEvent('alert', [
                     'type'    => 'error',
-                    'message' => 'This bill is approved and locked. Request authorization before editing financial line items.'
+                    'message' => \App\Support\Localization::msg('This bill is approved and locked. Request authorization before editing financial line items.')
                 ]);
 
                 return redirect()->route('bills.index');
@@ -727,7 +727,7 @@ class Edit extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Bill Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Bill Updated Successfully!!")
         ]);
 
         return redirect()->route('bills.index');

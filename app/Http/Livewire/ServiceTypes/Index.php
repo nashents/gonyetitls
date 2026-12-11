@@ -46,7 +46,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Job Type Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Job Type Created Successfully!!")
         ]);
       
 
@@ -77,7 +77,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Service Type Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Service Type Updated Successfully!!")
             ]);
       
         }

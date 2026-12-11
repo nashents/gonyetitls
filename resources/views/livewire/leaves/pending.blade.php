@@ -17,16 +17,16 @@
                                 <div class="col-lg-2">
                                     <div class="dropdown">
                                         <button class="btn btn-default border-primary btn-rounded btn-wide dropdown-toggle" type="button" id="leaveBulkMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-                                            <i class="fa fa-bars"></i> Bulk Actions
+                                            <i class="fa fa-bars"></i> {{ __('Bulk Actions') }}
                                             <span class="caret"></span>
                                         </button>
                                         <ul class="dropdown-menu bg-gray" aria-labelledby="leaveBulkMenu">
-                                            <li><a href="#" wire:click.prevent="showBulkyAuthorize()"><i class="fa fa-gavel"></i> Authorize Leave Applications</a></li>
+                                            <li><a href="#" wire:click.prevent="showBulkyAuthorize()"><i class="fa fa-gavel"></i> {{ __('Authorize Leave Applications') }}</a></li>
                                         </ul>
                                     </div>
                                 </div>
                                 <div class="col-lg-6" style="margin-top: 3px; margin-left: -20px;">
-                                    <span>selected {{ count($selectedRows) }} leave application(s) to authorize.</span>
+                                    <span>{{ __('selected') }} {{ count($selectedRows) }} leave application(s) to authorize.</span>
                                 </div>
                             </div>
                             @endif
@@ -35,31 +35,31 @@
                                 <thead>
                                     <tr>
                                         <th class="th-sm">
-                                            <input type="checkbox" wire:model="selectPageRows" title="Select all on this page">
+                                            <input type="checkbox" wire:model="selectPageRows" title="{{ __('Select all on this page') }}">
                                         </th>
-                                         <th class="th-sm">Employee
+                                         <th class="th-sm">{{ __('Employee') }}
                                         </th>
-                                        <th class="th-sm">Type
+                                        <th class="th-sm">{{ __('Type') }}
                                         </th>
-                                        <th class="th-sm">CreatedOn
+                                        <th class="th-sm">{{ __('CreatedOn') }}
                                         </th>
-                                        <th class="th-sm">Start Date
+                                        <th class="th-sm">{{ __('Start Date') }}
                                         </th>
-                                        <th class="th-sm">End Date
+                                        <th class="th-sm">{{ __('End Date') }}
                                         </th>
-                                        <th class="th-sm">Duration
+                                        <th class="th-sm">{{ __('Duration') }}
                                         </th>
-                                        <th class="th-sm">Reason
+                                        <th class="th-sm">{{ __('Reason') }}
                                         </th>
-                                        <th class="th-sm">Flags
+                                        <th class="th-sm">{{ __('Flags') }}
                                         </th>
-                                        <th class="th-sm">HR Auth
+                                        <th class="th-sm">{{ __('HR Auth') }}
                                         </th>
-                                        <th class="th-sm">HOD Auth
+                                        <th class="th-sm">{{ __('HOD Auth') }}
                                         </th>
-                                        <th class="th-sm">Status
+                                        <th class="th-sm">{{ __('Status') }}
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
                                       </tr>
                                 </thead>
@@ -88,10 +88,10 @@
                                     <td>{{$leave->reason}}</td>
                                     <td>
                                         @if ($leave->is_backdated)
-                                            <span class="badge bg-danger">Backdated</span>
+                                            <span class="badge bg-danger">{{ __('Backdated') }}</span>
                                         @endif    
                                         @if ($leave->is_emergency)
-                                            <span class="badge bg-warning">Emergency</span>
+                                            <span class="badge bg-warning">{{ __('Emergency') }}</span>
                                         @endif    
                                     </td>
                                   <td><span class="badge bg-{{($leave->management_decision == 'approved') ? 'success' : (($leave->management_decision == 'rejected') ? 'danger' : 'warning') }}">{{($leave->management_decision == 'approved') ? 'approved' : (($leave->management_decision == 'rejected') ? 'rejected' : 'pending' )}}</span></td>
@@ -121,13 +121,13 @@
                                                 }
                                                 @endphp
                                           
-                                                <li><a href="{{route('leaves.show',$leave->id)}}"  ><i class="fa fa-eye color-default"></i>View</a></li>
+                                                <li><a href="{{route('leaves.show',$leave->id)}}"  ><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 @if (Auth::user()->employee->id !== $leave->employee_id)
                                                     @if (isset($hod))
-                                                        <li><a href="#"  wire:click="authorize({{$leave->id}},'hod')" ><i class="fa fa-gavel color-default"></i> HOD Auth</a></li>
+                                                        <li><a href="#"  wire:click="authorize({{$leave->id}},'hod')" ><i class="fa fa-gavel color-default"></i> {{ __('HOD Auth') }}</a></li>
                                                     @endif
                                                     @if ((in_array('Management', $rank_names) && in_array('Human Resources', $department_names)) || (in_array('Admin', $role_names) && in_array('Human Resources', $department_names)) || in_array('Super Admin', $role_names))
-                                                        <li><a href="#"  wire:click="authorize({{$leave->id}},'hr')" ><i class="fa fa-gavel color-default"></i> HR Auth</a></li>
+                                                        <li><a href="#"  wire:click="authorize({{$leave->id}},'hr')" ><i class="fa fa-gavel color-default"></i> {{ __('HR Auth') }}</a></li>
                                                     @endif
                                                 @endif
                                             </ul>
@@ -138,7 +138,7 @@
                                   <tr>
                                     <td colspan="13">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Leave Applications Found ....
+                                            {{ __('No Leave Applications Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -200,16 +200,16 @@
                 @endphp
                 @if (Auth::user()->employee->department_head)
                 <div class="panel-title">
-                    HOD Decision
+                    {{ __('HOD Decision') }}
                  </div>
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="name">Decision</label>
+                                <label for="name">{{ __('Decision') }}</label>
                               <select wire:model.debounce.300ms="decision" class="form-control" >
-                                <option value=""> Select Decision</option>
-                                <option value="approved">Approve</option>
-                                <option value="rejected">Reject</option>
+                                <option value=""> {{ __('Select Decision') }}</option>
+                                <option value="approved">{{ __('Approve') }}</option>
+                                <option value="rejected">{{ __('Reject') }}</option>
                               </select>
                                 @error('decision') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
@@ -218,7 +218,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="name">Reason</label>
+                                <label for="name">{{ __('Reason') }}</label>
                                <textarea wire:model.debounce.300ms="reason" class="form-control"  cols="30" rows="5"></textarea>
                                 @error('reason') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
@@ -227,16 +227,16 @@
                 @endif
                 @if ((in_array('Management',$rank_names)))
                 <div class="panel-title">
-                    Management Decision
+                    {{ __('Management Decision') }}
                  </div>
                  <div class="row">
                     <div class="col-md-12">
                         <div class="form-group">
-                            <label for="name">Decision</label>
+                            <label for="name">{{ __('Decision') }}</label>
                           <select wire:model.debounce.300ms="decision" class="form-control" >
-                            <option value=""> Select Decision</option>
-                            <option value="approved">Approve</option>
-                            <option value="rejected">Reject</option>
+                            <option value=""> {{ __('Select Decision') }}</option>
+                            <option value="approved">{{ __('Approve') }}</option>
+                            <option value="rejected">{{ __('Reject') }}</option>
                           </select>
                             @error('decision') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
@@ -245,7 +245,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="form-group">
-                            <label for="name">Reason</label>
+                            <label for="name">{{ __('Reason') }}</label>
                            <textarea wire:model.debounce.300ms="reason" class="form-control"  cols="30" rows="5"></textarea>
                             @error('reason') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
@@ -259,8 +259,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -273,22 +273,22 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="leaveBulkModalLabel"><i class="fa fa-gavel"></i> Bulk Authorize Leave Applications<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="leaveBulkModalLabel"><i class="fa fa-gavel"></i> {{ __('Bulk Authorize Leave Applications') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="authorizeSelectedRows">
                 <div class="modal-body">
                     <p><small>{{ count($selectedRows ?? []) }} application(s) selected. Your decision is recorded at your authorization level (HR or HOD); your own applications are skipped.</small></p>
                     <div class="form-group">
-                        <label for="bulk_decision">Decision</label>
+                        <label for="bulk_decision">{{ __('Decision') }}</label>
                         <select id="bulk_decision" wire:model.defer="decision" class="form-control" required>
-                            <option value="">Select Decision</option>
-                            <option value="approved">Approve</option>
-                            <option value="rejected">Reject</option>
+                            <option value="">{{ __('Select Decision') }}</option>
+                            <option value="approved">{{ __('Approve') }}</option>
+                            <option value="rejected">{{ __('Reject') }}</option>
                         </select>
                         @error('decision') <span class="text-danger error">{{ $message }}</span>@enderror
                     </div>
                     <div class="form-group">
-                        <label for="bulk_reason">Reason</label>
+                        <label for="bulk_reason">{{ __('Reason') }}</label>
                         <textarea id="bulk_reason" wire:model.defer="reason" class="form-control" cols="30" rows="4"></textarea>
                         @error('reason') <span class="text-danger error">{{ $message }}</span>@enderror
                     </div>
@@ -299,8 +299,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="authorizeSelectedRows"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="authorizeSelectedRows"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                 </div>
             </form>

@@ -3,8 +3,8 @@
     <div id="invoice">
         <div class="toolbar hidden-print">
             <div class="text-end">
-                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color: black"></i> Back</button>
-                <a href="{{route('receipts.print',$receipt->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fas fa-print" style="color: black"></i> Print</a>
+                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color: black"></i> {{ __('Back') }}</button>
+                <a href="{{route('receipts.print',$receipt->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fas fa-print" style="color: black"></i> {{ __('Print') }}</a>
                 {{-- <a href="{{route('receipts.pdf', $receipt->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color: red"></i> Export as PDF</a> --}}
             </div>
             <hr>
@@ -56,13 +56,13 @@
                         </div>
                     </div>
                     <div style="padding-top: 25px; padding-bottom:15px">
-                        <center><h2>Receipt</h2>  </center>
+                        <center><h2>{{ __('Receipt') }}</h2>  </center>
                     </div>
                 </header>
                 <main>
                     <div class="row contacts">
                         <div class="col invoice-to">
-                            <div class="text-gray-light">Receipt For:</div>
+                            <div class="text-gray-light">{{ __('Receipt For:') }}</div>
                             <h4 class="to">{{$receipt->payment->customer ? $receipt->payment->customer->name : ""}}</h4>
                           
                             <div class="address" >
@@ -88,9 +88,9 @@
                             </div>
                         </div>
                         <div class="col invoice-details">
-                            <div class="date" style="padding-bottom: 3px"> <strong>Receipt Number: </strong>{{$receipt->receipt_number}}</div>
-                            <div class="date" style="padding-bottom: 3px"> <strong>Payment Date:</strong> {{$receipt->date}}</div>
-                            <div class="date" style="padding-bottom: 3px"> <strong>Currency:</strong> {{$receipt->currency ? $receipt->currency->name : ""}}</div>
+                            <div class="date" style="padding-bottom: 3px"> <strong>{{ __('Receipt Number:') }} </strong>{{$receipt->receipt_number}}</div>
+                            <div class="date" style="padding-bottom: 3px"> <strong>{{ __('Payment Date:') }}</strong> {{$receipt->date}}</div>
+                            <div class="date" style="padding-bottom: 3px"> <strong>{{ __('Currency:') }}</strong> {{$receipt->currency ? $receipt->currency->name : ""}}</div>
                         </div>
                     </div>
                 
@@ -98,12 +98,12 @@
                         <thead>
                             <tr>
                                 <tr class="text-center">
-                                    <th class="text-center"> <strong>Description</strong></th>
-                                    <th class="text-center"><strong>Qty</strong></th>
-                                    <th class="text-center"><strong>Price</strong></th>
-                                    <th class="text-center"><strong>Total</strong><small>(Excl)</small></th>
-                                    <th class="text-center"><strong>VAT AMT</strong></th>
-                                    <th class="text-center"><strong>Total</strong><small>(Incl)</small></th>
+                                    <th class="text-center"> <strong>{{ __('Description') }}</strong></th>
+                                    <th class="text-center"><strong>{{ __('Qty') }}</strong></th>
+                                    <th class="text-center"><strong>{{ __('Price') }}</strong></th>
+                                    <th class="text-center"><strong>{{ __('Total') }}</strong><small>{{ __('(Excl)') }}</small></th>
+                                    <th class="text-center"><strong>{{ __('VAT AMT') }}</strong></th>
+                                    <th class="text-center"><strong>{{ __('Total') }}</strong><small>{{ __('(Incl)') }}</small></th>
                                 </tr>
                             </tr>
                         </thead>
@@ -135,7 +135,7 @@
                         <tfoot>
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">Sub Total {{ $invoice->currency ? $invoice->currency->name : "" }} <small>(Excl)</small></td>
+                                <td colspan="2">{{ __('Sub Total') }} {{ $invoice->currency ? $invoice->currency->name : "" }} <small>{{ __('(Excl)') }}</small></td>
                                 <td class="unit text-center">  
                                     @if (isset($invoice->invoice_items))
                                         {{ $invoice->currency ? $invoice->currency->symbol : "" }}{{number_format($invoice->invoice_items->where('subtotal','!=',Null)->where('subtotal','!=','')->sum('subtotal'),2)}}  
@@ -145,7 +145,7 @@
                           
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">VAT Total</td>
+                                <td colspan="2">{{ __('VAT Total') }}</td>
                                  
                                 <td class="unit text-center">
                                     @if (isset($invoice->tax_amount) && $invoice->tax_amount > 0) 
@@ -157,7 +157,7 @@
                             </tr>
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">Grand Total {{ $invoice->currency ? $invoice->currency->name : "" }} </td>
+                                <td colspan="2">{{ __('Grand Total') }} {{ $invoice->currency ? $invoice->currency->name : "" }} </td>
                                 <td class="unit text-center">
                                     @if ($invoice->total)
                                           {{ $invoice->currency ? $invoice->currency->symbol : "" }}{{number_format($invoice->total,2)}}
@@ -166,12 +166,12 @@
                             </tr>
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">Amount Paid {{ $invoice->currency ? $invoice->currency->name : "" }}</td>
+                                <td colspan="2">{{ __('Amount Paid') }} {{ $invoice->currency ? $invoice->currency->name : "" }}</td>
                                 <td class="unit text-center">  {{ $invoice->currency ? $invoice->currency->symbol : "" }}{{number_format($receipt->amount,2)}}</td>
                             </tr>
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">Balance {{ $invoice->currency ? $invoice->currency->name : "" }}</td>
+                                <td colspan="2">{{ __('Balance') }} {{ $invoice->currency ? $invoice->currency->name : "" }}</td>
                                 <td class="unit text-center">  {{ $invoice->currency ? $invoice->currency->symbol : "" }}{{number_format($receipt->balance,2)}}</td>
                             </tr>
                         </tfoot>
@@ -198,7 +198,7 @@
                         <tfoot>
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">Sub Total {{ $sale->currency ? $sale->currency->name : "" }} <small>(Excl)</small></td>
+                                <td colspan="2">{{ __('Sub Total') }} {{ $sale->currency ? $sale->currency->name : "" }} <small>{{ __('(Excl)') }}</small></td>
                                 <td>  
                                     @if (isset($sale->sale_items))
                                         {{ $sale->currency ? $sale->currency->symbol : "" }}{{number_format($sale->sale_items->where('subtotal','!=',Null)->where('subtotal','!=','')->sum('subtotal'),2)}}  
@@ -208,7 +208,7 @@
                           
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">VAT Total</td>
+                                <td colspan="2">{{ __('VAT Total') }}</td>
                                  
                                 <td>
                                     @if (isset($sale->tax_amount) && $sale->tax_amount > 0) 
@@ -220,7 +220,7 @@
                             </tr>
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">Grand Total {{ $sale->currency ? $sale->currency->name : "" }} </td>
+                                <td colspan="2">{{ __('Grand Total') }} {{ $sale->currency ? $sale->currency->name : "" }} </td>
                                 <td>
                                     @if ($sale->total)
                                           {{ $sale->currency ? $sale->currency->symbol : "" }}{{number_format($sale->total,2)}}
@@ -229,19 +229,19 @@
                             </tr>
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">Amount Paid {{ $sale->currency ? $sale->currency->name : "" }}</td>
+                                <td colspan="2">{{ __('Amount Paid') }} {{ $sale->currency ? $sale->currency->name : "" }}</td>
                                 <td>  {{ $sale->currency ? $sale->currency->symbol : "" }}{{number_format($receipt->amount,2)}}</td>
                             </tr>
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">Balance {{ $sale->currency ? $sale->currency->name : "" }}</td>
+                                <td colspan="2">{{ __('Balance') }} {{ $sale->currency ? $sale->currency->name : "" }}</td>
                                 <td>  {{ $sale->currency ? $sale->currency->symbol : "" }}{{number_format($receipt->balance,2)}}</td>
                             </tr>
                         </tfoot>
                         @else
                         <tbody>
                             <tr>
-                                <td class="text-center">Customer Deposit</td>
+                                <td class="text-center">{{ __('Customer Deposit') }}</td>
                                 <td class="qty text-center">1</td>
                                 <td class="unit text-center">{{ $receipt->currency ? $receipt->currency->symbol : "" }}{{number_format($receipt->amount,2)}}</td>
                                 <td class="unit text-center">{{ $receipt->currency ? $receipt->currency->symbol : "" }}{{number_format($receipt->amount,2)}}</td>
@@ -252,12 +252,12 @@
                         <tfoot>
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">Payment Method</td>
+                                <td colspan="2">{{ __('Payment Method') }}</td>
                                 <td class="unit text-center">{{$receipt->payment ? $receipt->payment->mode_of_payment : ""}}</td>
                             </tr>
                             <tr>
                                 <td colspan="3"></td>
-                                <td colspan="2">Amount Paid {{ $receipt->currency ? $receipt->currency->name : "" }}</td>
+                                <td colspan="2">{{ __('Amount Paid') }} {{ $receipt->currency ? $receipt->currency->name : "" }}</td>
                                 <td class="unit text-center">{{ $receipt->currency ? $receipt->currency->symbol : "" }}{{number_format($receipt->amount,2)}}</td>
                             </tr>
                         </tfoot>
@@ -271,7 +271,7 @@
                     <br>
                     @if ($receipt->receipt_memo)
                     <div class="notices">
-                        <div><strong>Notes / Terms & Conditions</strong></div>
+                        <div><strong>{{ __('Notes / Terms & Conditions') }}</strong></div>
                         <div class="notice">{{$company->receipt_memo}}</div>
                     </div>
                     @endif           
@@ -282,7 +282,7 @@
                     {{$receipt->footer}}
                     @if ($company->show_branding ?? true)
                         <br>
-                        <strong style="font-size: 18px;">Powered By</strong> <img src="{{asset('images/logo.png')}}" alt="" style="width: 20%; height:20%">
+                        <strong style="font-size: 18px;">{{ __('Powered By') }}</strong> <img src="{{asset('images/logo.png')}}" alt="" style="width: 20%; height:20%">
                     @endif
                 </footer>
             </center>  

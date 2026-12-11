@@ -28,8 +28,8 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-                                        <li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-                                        <li><a href="{{ route('documents.custody.mine') }}"><i class="fa fa-exchange"></i> My Document Hand-overs</a></li>
+                                        <li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+                                        <li><a href="{{ route('documents.custody.mine') }}"><i class="fa fa-exchange"></i> {{ __('My Document Hand-overs') }}</a></li>
                                         @if($document->category === 'trip' && $document->trip)
                                             <li><a href="{{ route('trips.show', $document->trip_id) }}"><i class="fa fa-truck"></i> {{ $document->trip->trip_number ?: 'Trip #'.$document->trip_id }}</a></li>
                                         @endif

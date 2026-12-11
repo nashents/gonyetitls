@@ -90,7 +90,7 @@ class TripGroupController extends Controller
             }
         }
         $tripGroup->delete();
-        Session::flash('success','Tracking Group Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Tracking Group Deleted Successfully!!'));
         return redirect()->back();
     }
 }

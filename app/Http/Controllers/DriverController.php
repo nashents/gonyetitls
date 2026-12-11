@@ -82,7 +82,7 @@ class DriverController extends Controller
         $driver->archive = 1;
         $driver->status = 0;
         $driver->update();
-        Session::flash('success','Driver Archived Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Driver Archived Successfully!!'));
         return redirect(route('drivers.archived'));
     }
 
@@ -95,7 +95,7 @@ class DriverController extends Controller
         $driver->status = 0 ;
         $driver->deactivated_at = now();
         $driver->update();
-        Session::flash('success','Driver Successfully Deactivated');
+        Session::flash('success',\App\Support\Localization::msg('Driver Successfully Deactivated'));
         return redirect(route('drivers.index'));
     }
 
@@ -108,7 +108,7 @@ class DriverController extends Controller
         $driver->status = 1 ;
         $driver->deactivated_at = null;
         $driver->update();
-        Session::flash('success','Driver Successfully Activated');
+        Session::flash('success',\App\Support\Localization::msg('Driver Successfully Activated'));
         return redirect(route('drivers.index'));
     }
     /**
@@ -184,7 +184,7 @@ class DriverController extends Controller
             $employee->delete();
         }
         $driver->delete();
-        Session::flash('success','Driver Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Driver Deleted Successfully!!'));
         return redirect()->back();
 
     }

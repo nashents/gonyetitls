@@ -15,9 +15,9 @@
         <div class="row breadcrumb-div">
             <div class="col-md-6">
                 <ul class="breadcrumb">
-                    <li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-                    <li><a href="{{route('products.index')}}">Products</a></li>
-                    <li class="active"><i class="fas fa-archive"></i> Archived Products</li>
+                    <li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+                    <li><a href="{{route('products.index')}}">{{ __('Products') }}</a></li>
+                    <li class="active"><i class="fas fa-archive"></i> {{ __('Archived Products') }}</li>
                 </ul>
             </div>
         </div>

@@ -40,13 +40,13 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Trip Type Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Trip Type Created Successfully!!")
             ]);
         } catch(\Exception $e){
             $this->dispatchBrowserEvent('hide-trip_typeModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating trip type!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating trip type!!")
             ]);
           }
 
@@ -73,7 +73,7 @@ class Index extends Component
             if ($trip_type->is_locked && $this->name !== $trip_type->name) {
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"This trip type is a core system trip type - its name cannot be changed."
+                    'message'=>\App\Support\Localization::msg("This trip type is a core system trip type - its name cannot be changed.")
                 ]);
                 return;
             }
@@ -85,13 +85,13 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Trip Type Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Trip Type Updated Successfully!!")
             ]);
             } catch(\Exception $e){
                 $this->dispatchBrowserEvent('hide-trip_typeEditModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something goes wrong while updating trip type!!"
+                    'message'=>\App\Support\Localization::msg("Something goes wrong while updating trip type!!")
                 ]);
             }
         }

@@ -293,7 +293,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Customer Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Customer Created Successfully!!")
         ]);
 
 
@@ -413,7 +413,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Customer Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Customer Updated Successfully!!")
             ]);
           
         }
@@ -434,7 +434,7 @@ class Index extends Component
             $customer->archive = 1;
             $customer->status  = 0;
             $customer->save();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Customer archived.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Customer archived.')]);
         }
     }
 

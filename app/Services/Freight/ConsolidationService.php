@@ -6,6 +6,7 @@ use App\Models\Consolidation;
 use App\Models\Shipment;
 use App\Services\NumberGeneratorService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class ConsolidationService
 {
@@ -25,8 +26,31 @@ class ConsolidationService
         });
     }
 
+    /** Move the consolidation to another lifecycle status (any direction; audited). */
+    public function setStatus(Consolidation $consolidation, string $status): Consolidation
+    {
+        if (!array_key_exists($status, Consolidation::STATUSES)) {
+            throw ValidationException::withMessages(['status' => 'Unknown consolidation status.']);
+        }
+
+        $consolidation->status = $status;
+        $consolidation->save();
+
+        return $consolidation;
+    }
+
+    /** House shipments can only change while the consolidation is Draft or Open. */
+    public function assertMembershipOpen(Consolidation $consolidation): void
+    {
+        if ($reason = $consolidation->membershipLockedReason()) {
+            throw ValidationException::withMessages(['house_shipment_id' => $reason]);
+        }
+    }
+
     public function attachShipment(Consolidation $consolidation, int $shipmentId, array $pivotData = []): void
     {
+        $this->assertMembershipOpen($consolidation);
+
         DB::transaction(function () use ($consolidation, $shipmentId, $pivotData) {
             $consolidation->house_shipments()->syncWithoutDetaching([
                 $shipmentId => $pivotData,
@@ -42,6 +66,8 @@ class ConsolidationService
         if (!$shipmentIds) {
             return;
         }
+
+        $this->assertMembershipOpen($consolidation);
 
         DB::transaction(function () use ($consolidation, $shipmentIds) {
             $consolidation->house_shipments()->syncWithoutDetaching(
@@ -73,6 +99,8 @@ class ConsolidationService
 
     public function detachShipment(Consolidation $consolidation, int $shipmentId): void
     {
+        $this->assertMembershipOpen($consolidation);
+
         DB::transaction(function () use ($consolidation, $shipmentId) {
             // Capture the jobs first so the detached job's share is cleared too.
             $jobIds = $this->jobIds($consolidation);

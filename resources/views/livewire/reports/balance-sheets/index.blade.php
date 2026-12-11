@@ -17,7 +17,7 @@
                                     <div class="panel">
                                         <div class="panel-heading">
                                             <div class="panel-title">
-                                                <h5>Balance Sheet</h5>
+                                                <h5>{{ __('Balance Sheet') }}</h5>
                                             </div>
                                         </div>
                                         <div class="panel-body">
@@ -27,7 +27,7 @@
                                                 <div class="col-lg-2">
                                                     <div class="input-group">
                                                         <span class="input-group-addon">
-                                                  As Of
+                                                  {{ __('As Of') }}
                                                   </span>
                                                   <input type="date" wire:model.debounce.300ms="as_of_date" class="form-control" aria-label="...">
                                                     </div>
@@ -43,21 +43,21 @@
                                                 <div class="col-md-12 text-center">
                                                     <div class="btn-group">
                                                         <button wire:click.prevent="set_report('summary')" class="btn btn-default {{$summary == "summary" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button" aria-haspopup="true" aria-expanded="true">
-                                                            Summary
+                                                            {{ __('Summary') }}
                                                         </button>
                                                         <button wire:click.prevent="set_report('details')" class="btn btn-default {{$details == "details" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button" aria-haspopup="true" aria-expanded="true">
-                                                            Details
+                                                            {{ __('Details') }}
                                                         </button>
                                                     </div>
                                                     <div class="btn-group" style="margin-left: 25px">
                                                         <a href="{{ route('reports.balance_sheet.print', ['as_of_date' => $as_of_date, 'view' => $this->viewMode()]) }}" target="_blank" class="btn btn-default btn-wide btn-rounded">
-                                                            <i class="fa fa-print"></i> Print
+                                                            <i class="fa fa-print"></i> {{ __('Print') }}
                                                         </a>
                                                         <a href="{{ route('reports.balance_sheet.pdf', ['as_of_date' => $as_of_date, 'view' => $this->viewMode()]) }}" target="_blank" class="btn btn-default btn-wide btn-rounded">
-                                                            <i class="fa fa-file-pdf-o"></i> Export PDF
+                                                            <i class="fa fa-file-pdf-o"></i> {{ __('Export PDF') }}
                                                         </a>
                                                         <a href="{{ route('reports.balance_sheet.excel', ['as_of_date' => $as_of_date, 'view' => $this->viewMode()]) }}" class="btn btn-default btn-wide btn-rounded">
-                                                            <i class="fa fa-file-excel-o"></i> Export Excel
+                                                            <i class="fa fa-file-excel-o"></i> {{ __('Export Excel') }}
                                                         </a>
                                                     </div>
                                                 </div>
@@ -66,11 +66,11 @@
                                                 <div class="col-md-12 text-center hidden-print">
                                                     @if ($is_balanced)
                                                         <span class="badge badge-success px-3 py-2">
-                                                            <i class="fas fa-check-circle"></i> Balance Sheet is Balanced
+                                                            <i class="fas fa-check-circle"></i> {{ __('Balance Sheet is Balanced') }}
                                                         </span>
                                                     @else
                                                         <span class="badge badge-danger px-3 py-2">
-                                                            <i class="fas fa-exclamation-triangle"></i> Out of Balance
+                                                            <i class="fas fa-exclamation-triangle"></i> {{ __('Out of Balance') }}
                                                         </span>
                                                     @endif
                                                 </div>
@@ -80,22 +80,22 @@
                                                 <div class="col-md-10 col-md-offset-1">
                                                     <div class="row text-center">
                                                         <div class="col-md-3">
-                                                            <h5>Total Assets</h5>
+                                                            <h5>{{ __('Total Assets') }}</h5>
                                                             <br>
                                                             <h4 style="margin-top:-15px" class="{{ $total_assets < 0 ? 'text-danger' : '' }}">{{$default_currency->name}} {{$default_currency->symbol}}{{$this->fmt($total_assets)}}</h4>
                                                         </div>
                                                         <div class="col-md-3">
-                                                            <h5>Total Liabilities</h5>
+                                                            <h5>{{ __('Total Liabilities') }}</h5>
                                                             <br>
                                                             <h4 style="margin-top:-15px" class="{{ $total_liabilities < 0 ? 'text-danger' : '' }}">{{$default_currency->name}} {{$default_currency->symbol}}{{$this->fmt($total_liabilities)}}</h4>
                                                         </div>
                                                         <div class="col-md-3">
-                                                            <h5>Total Equity</h5>
+                                                            <h5>{{ __('Total Equity') }}</h5>
                                                             <br>
                                                             <h4 style="margin-top:-15px" class="{{ $total_equity < 0 ? 'text-danger' : '' }}">{{$default_currency->name}} {{$default_currency->symbol}}{{$this->fmt($total_equity)}}</h4>
                                                         </div>
                                                         <div class="col-md-3">
-                                                            <h5>Net Income</h5>
+                                                            <h5>{{ __('Net Income') }}</h5>
                                                             <br>
                                                             <h4 style="margin-top:-15px" class="{{ $net_income < 0 ? 'text-danger' : '' }}">{{$default_currency->name}} {{$default_currency->symbol}}{{ $this->fmt($net_income)}}</h4>
                                                         </div>
@@ -117,10 +117,10 @@
                                         <div class="panel-heading">
                                             <div class="panel-title" >
                                                 <div class="col-xs-5 p-n">
-                                                   <strong>ACCOUNTS</strong>
+                                                   <strong>{{ __('ACCOUNTS') }}</strong>
                                                 </div>
                                                 <div class="col-xs-6 p-n">
-                                                    <p style="font-size: 15px;"><strong><span style="float: right" >As of: {{$as_of_date}}</span></strong></p>
+                                                    <p style="font-size: 15px;"><strong><span style="float: right" >{{ __('As of:') }} {{$as_of_date}}</span></strong></p>
                                                 </div>
 
                                             </div>
@@ -135,7 +135,7 @@
 
                                             <div class="col-xs-12 p-n" style="background-color: #D3D3D3">
                                                 <div class="col-xs-5 p-n">
-                                                  <strong><span style="margin-left:5px">Assets</span></strong>
+                                                  <strong><span style="margin-left:5px">{{ __('Assets') }}</span></strong>
                                                 </div>
                                             </div>
                                             <hr style="width:100%;", size="3", color=black>
@@ -156,7 +156,7 @@
 
                                             <div class="col-xs-12 p-n">
                                                 <div class="col-xs-5 p-n">
-                                                    <strong><span style="margin-left:5px">Total Assets</span></strong>
+                                                    <strong><span style="margin-left:5px">{{ __('Total Assets') }}</span></strong>
                                                 </div>
                                                 <div class="col-xs-6 p-n">
                                                 <span style="float: right">{{$default_currency->name}} {{$default_currency->symbol}}{{$this->fmt($total_assets)}}</span>
@@ -166,7 +166,7 @@
 
                                             <div class="col-xs-12 p-n" style="background-color: #D3D3D3">
                                                 <div class="col-xs-5 p-n">
-                                                 <strong><span style="margin-left:5px">Liabilities</span></strong>
+                                                 <strong><span style="margin-left:5px">{{ __('Liabilities') }}</span></strong>
                                                 </div>
                                             </div>
                                             <hr style="width:100%", size="3", color=black>
@@ -187,7 +187,7 @@
 
                                             <div class="col-xs-12 p-n">
                                                 <div class="col-xs-5 p-n">
-                                                    <strong><span style="margin-left:5px">Total Liabilities</span></strong>
+                                                    <strong><span style="margin-left:5px">{{ __('Total Liabilities') }}</span></strong>
                                                 </div>
                                                 <div class="col-xs-6 p-n">
                                                 <span style="float: right">{{$default_currency->name}} {{$default_currency->symbol}}{{$this->fmt($total_liabilities)}}</span>
@@ -197,7 +197,7 @@
 
                                             <div class="col-xs-12 p-n" style="background-color: #D3D3D3">
                                                 <div class="col-xs-5 p-n">
-                                                  <strong><span style="margin-left:5px">Equity</span></strong>
+                                                  <strong><span style="margin-left:5px">{{ __('Equity') }}</span></strong>
                                                 </div>
                                             </div>
                                             <hr style="width:100%", size="3", color=black>
@@ -218,7 +218,7 @@
 
                                             <div class="col-xs-12 p-n">
                                                 <div class="col-xs-5 p-n">
-                                                    <strong><span style="margin-left:5px">Total Equity</span></strong>
+                                                    <strong><span style="margin-left:5px">{{ __('Total Equity') }}</span></strong>
                                                 </div>
                                                 <div class="col-xs-6 p-n">
                                                 <span style="float: right">{{$default_currency->name}} {{$default_currency->symbol}}{{$this->fmt($total_equity)}}</span>
@@ -228,7 +228,7 @@
 
                                             <div class="col-xs-12 p-n" style="background-color: #D3D3D3; ">
                                                 <div class="col-xs-5 p-n" style="margin-top: 10px; margin-bottom: -10px;">
-                                                    <strong><span style="margin-left:5px">TOTAL LIABILITIES AND EQUITY</span></strong>
+                                                    <strong><span style="margin-left:5px">{{ __('TOTAL LIABILITIES AND EQUITY') }}</span></strong>
                                                 </div>
                                                 <div class="col-xs-6 p-n" style="margin-top: 10px; margin-bottom: -10px;" >
                                                     <strong><span style="float: right">{{$default_currency->name}} {{$default_currency->symbol}}{{$this->fmt($total_liabilities_and_equity)}}</span></strong>

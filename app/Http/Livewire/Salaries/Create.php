@@ -341,14 +341,14 @@ class Create extends Component
             $this->allowances = Earning::where('status',1)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Earnings Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Earnings Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "deductions"){
             $this->deductions = Deduction::where('status',1)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Deductions Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Deductions Refreshed Successfully!!.")
             ]);
         }
     }
@@ -364,7 +364,7 @@ class Create extends Component
             if ($existingSalary) {
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Salary record already exists for this employee."
+                    'message'=>\App\Support\Localization::msg("Salary record already exists for this employee.")
                 ]);
                 return;
             }
@@ -471,7 +471,7 @@ class Create extends Component
 
                  });
                 
-                Session::flash('success','Salary Created Successfully!!');
+                Session::flash('success',\App\Support\Localization::msg('Salary Created Successfully!!'));
                 return redirect()->route('salaries.index');
 
         

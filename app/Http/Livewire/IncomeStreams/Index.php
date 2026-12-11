@@ -48,14 +48,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Income Stream Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Income Stream Created Successfully!!")
         ]);
         }
         catch(\Exception $e){
         $this->dispatchBrowserEvent('hide-income_streamModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating Income Stream!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating Income Stream!!")
         ]);
     }
 
@@ -87,14 +87,14 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Income Stream Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Income Stream Updated Successfully!!")
             ]);
             }
             catch(\Exception $e){
             $this->dispatchBrowserEvent('hide-income_streamEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while updating income_streams!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while updating income_streams!!")
             ]);
         }
         }

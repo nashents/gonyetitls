@@ -72,7 +72,7 @@ class Rejected extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Waste Collection Approved Successfully!!"
+                'message'=>\App\Support\Localization::msg("Waste Collection Approved Successfully!!")
             ]);
              return redirect()->route('waste_collections.approved');
 
@@ -82,7 +82,7 @@ class Rejected extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Waste Collection Rejected Successfully!!"
+                'message'=>\App\Support\Localization::msg("Waste Collection Rejected Successfully!!")
             ]);
              return redirect()->route('waste_collections.rejected');
 

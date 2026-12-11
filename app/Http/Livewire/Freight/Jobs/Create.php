@@ -113,6 +113,7 @@ class Create extends Component
             'estimated_revenue' => 'nullable|numeric|min:0',
             'estimated_cost' => 'nullable|numeric|min:0',
             'cargo_rows.*.commodity' => 'nullable|string',
+            'cargo_rows.*.chargeable_weight' => 'nullable|numeric|min:0',
             'party_rows.*.party_id' => 'required_with:party_rows.*.party_type',
             'party_rows.*.role' => 'nullable|string|required_with:party_rows.*.party_id',
         ];

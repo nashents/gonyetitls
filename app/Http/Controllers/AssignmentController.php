@@ -84,7 +84,7 @@ class AssignmentController extends Controller
     public function destroy(Assignment $assignment)
     {
         $assignment->delete();
-        Session::flash('success','Assignment deleted successfully');
+        Session::flash('success',\App\Support\Localization::msg('Assignment deleted successfully'));
         return redirect()->back();
     }
 }

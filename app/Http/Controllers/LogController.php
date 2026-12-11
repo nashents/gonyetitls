@@ -87,7 +87,7 @@ class LogController extends Controller
     public function destroy(Log $log)
     {
         $log->delete();
-        Session::flash('success','Trip Log Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Trip Log Deleted Successfully!!'));
         return redirect()->back();
     }
 }

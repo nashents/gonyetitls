@@ -41,14 +41,14 @@ class Index extends Component
 
         $issuer = $billing->issuer();
         if (! $issuer) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'No Admin company found to store the payment details on.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('No Admin company found to store the payment details on.')]);
             return;
         }
 
         $issuer->billing_payment_details = trim((string) $this->payment_details) ?: null;
         $issuer->save();
 
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Payment details saved - they print on every invoice from now on.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Payment details saved - they print on every invoice from now on.')]);
     }
 
     public function updatedStatus()
@@ -69,7 +69,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Billing run complete: {$result['generated']} invoice(s) raised, {$result['sent']} delivered, {$result['reminders']} reminder(s) sent.",
+            'message' => \App\Support\Localization::msg('Billing run complete: :p1 invoice(s) raised, :p2 delivered, :p3 reminder(s) sent.', ['p1' => $result['generated'], 'p2' => $result['sent'], 'p3' => $result['reminders']]),
         ]);
     }
 

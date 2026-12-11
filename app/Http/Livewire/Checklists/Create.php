@@ -118,7 +118,7 @@ class Create extends Component
             $this->checklist_categories = ChecklistCategory::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Checklist Categories Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Checklist Categories Refreshed Successfully!!.")
             ]);
         }
        
@@ -309,7 +309,7 @@ class Create extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Checklist Completed Successfully!!"
+                'message'=>\App\Support\Localization::msg("Checklist Completed Successfully!!")
             ]);
 
             return redirect(route('checklists.index'));
@@ -319,7 +319,7 @@ class Create extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating checklist!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating checklist!!")
         ]);
         }
         });

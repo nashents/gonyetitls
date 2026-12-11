@@ -95,7 +95,7 @@ class ContainerController extends Controller
     public function destroy(Container $container)
     {
         $container->delete();
-        Session::flash('success','Fuel Supplier Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Fuel Supplier Deleted Successfully!!'));
         return redirect()->back();
     }
 }

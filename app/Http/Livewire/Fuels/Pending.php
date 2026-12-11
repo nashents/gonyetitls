@@ -76,7 +76,7 @@ class Pending extends Component
             $this->update();
 
             if($this->authorize == "approved"){
-                session()->flash('success', 'Fuel Order Approved Successfully !!');
+                session()->flash('success', \App\Support\Localization::msg('Fuel Order Approved Successfully !!'));
                 return $this->redirectOrStay('fuels.approved');
             }
         }
@@ -330,7 +330,7 @@ class Pending extends Component
                         $this->dispatchBrowserEvent('hide-fuelAuthorizationModal');
                         $this->dispatchBrowserEvent('alert',[
                             'type'=>'error',
-                            'message'=>"Please select fueling station to proceed!!"
+                            'message'=>\App\Support\Localization::msg("Please select fueling station to proceed!!")
                         ]);
                     }
 
@@ -343,7 +343,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-fuelAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Bulk Fuel Order(s) Approved Successfully !!"
+                    'message'=>\App\Support\Localization::msg("Bulk Fuel Order(s) Approved Successfully !!")
                 ]);
                 return $this->redirectOrStay('fuels.approved');
             }else {
@@ -351,7 +351,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-fuelAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Bulk Fuel Order(s) Rejected Successfully"
+                    'message'=>\App\Support\Localization::msg("Bulk Fuel Order(s) Rejected Successfully")
                 ]);
                 return $this->redirectOrStay('fuels.rejected');
             }
@@ -539,7 +539,7 @@ class Pending extends Component
                             $this->dispatchBrowserEvent('hide-fuelAuthorizationModal');
                             $this->dispatchBrowserEvent('alert',[
                                 'type'=>'success',
-                                'message'=>"Fuel Order Approved & Email to Station Sent Successfully"
+                                'message'=>\App\Support\Localization::msg("Fuel Order Approved & Email to Station Sent Successfully")
                             ]);
                             return $this->redirectOrStay('fuels.approved');
 
@@ -547,7 +547,7 @@ class Pending extends Component
                             $this->dispatchBrowserEvent('hide-fuelAuthorizationModal');
                             $this->dispatchBrowserEvent('alert',[
                                 'type'=>'success',
-                                'message'=>"Fuel Order Approved But Email Not Sent."
+                                'message'=>\App\Support\Localization::msg("Fuel Order Approved But Email Not Sent.")
                             ]);
                             return $this->redirectOrStay('fuels.approved');
                         }
@@ -561,7 +561,7 @@ class Pending extends Component
 
                     $this->dispatchBrowserEvent('alert',[
                         'type'=>'success',
-                        'message'=>"Fuel Order Approved Successfully !!"
+                        'message'=>\App\Support\Localization::msg("Fuel Order Approved Successfully !!")
                     ]);
 
                     return $this->redirectOrStay('fuels.approved');
@@ -572,7 +572,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-fuelAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Please select fueling station to proceed!!"
+                    'message'=>\App\Support\Localization::msg("Please select fueling station to proceed!!")
                 ]);
             }
 
@@ -587,7 +587,7 @@ class Pending extends Component
             $this->dispatchBrowserEvent('hide-fuelAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Fuel Order Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Fuel Order Rejected Successfully")
             ]);
             return $this->redirectOrStay('fuels.rejected');
         }

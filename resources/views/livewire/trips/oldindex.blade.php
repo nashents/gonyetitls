@@ -1,55 +1,55 @@
                                 <table class="table  table-striped table-bordered table-sm table-responsive sortable" cellspacing="0" width="100%" style=" width:100%; height:100%;  font-size: 13px;">
                                     <thead >
-                                        <th class="th-sm">Trip#
+                                        <th class="th-sm">{{ __('Trip#') }}
                                             <hr style="margin-top:2px; margin-bottom:2px">
-                                            Type
+                                            {{ __('Type') }}
                                         </th>
-                                        <th class="th-sm">CreatedBy
+                                        <th class="th-sm">{{ __('CreatedBy') }}
                                         </th>
                                         <th class="th-sm">
-                                            Departure 
+                                            {{ __('Departure') }} 
                                             <hr style="margin-top:2px; margin-bottom:2px">
-                                            Offloaded
+                                            {{ __('Offloaded') }}
                                         </th>
                                         </th>
                                         <th class="th-sm">
-                                            Customer
+                                            {{ __('Customer') }}
                                             <hr style="margin-top:2px; margin-bottom:2px">
-                                            Cargo
+                                            {{ __('Cargo') }}
                                         </th>
                                         <th class="th-sm">
-                                            Transporter
+                                            {{ __('Transporter') }}
                                             <hr style="margin-top:2px; margin-bottom:2px">
-                                            Driver
+                                            {{ __('Driver') }}
 
                                         </th>
                                         <th class="th-sm">
-                                            Horse/Vehicle
+                                            {{ __('Horse/Vehicle') }}
                                             <hr style="margin-top:2px; margin-bottom:2px">
-                                            Trailer
+                                            {{ __('Trailer') }}
                                         </th>
-                                        <th class="th-sm">From
+                                        <th class="th-sm">{{ __('From') }}
                                         </th>
-                                        <th class="th-sm">To
+                                        <th class="th-sm">{{ __('To') }}
                                         </th>
-                                        <th class="th-sm">Status
+                                        <th class="th-sm">{{ __('Status') }}
                                         </th>
                                         @if ($company->rates_managed_by_finance == True)
                                             @if (in_array('Finance', $department_names) ||  in_array('Super Admin', $role_names))
-                                                <th>Freight</th>
+                                                <th>{{ __('Freight') }}</th>
                                                 @endif
                                         @else 
-                                            <th>Freight</th>
+                                            <th>{{ __('Freight') }}</th>
                                         @endif
                                         <th class="th-sm">
-                                            Invoice
+                                            {{ __('Invoice') }}
                                             <hr style="margin-top:2px; margin-bottom:2px">
-                                            PODS
+                                            {{ __('PODS') }}
                                         </th>
                                      
                                         <th class="th-sm">Auth
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
 
                                       </tr>
@@ -79,7 +79,7 @@
                                         <td>
                                             {{ $trip->user?->name}} {{ $trip->user?->surname}}
                                             <br>
-                                            <small>CreatedOn: {{$trip->created_at}}</small>
+                                            <small>{{ __('CreatedOn:') }} {{$trip->created_at}}</small>
                                         </td>
                                         <td>
                                             @php
@@ -224,15 +224,15 @@
                                         <td> 
                                             
                                             @if (isset($trip->invoices) && $trip->invoices->count() > 0)
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                                 <small>
-                                                    <strong>Invoice#(s):</strong>
+                                                    <strong>{{ __('Invoice#(s):') }}</strong>
                                                     @foreach ($trip->invoices as $invoice)
                                                         {{$invoice->invoice_number}} @if (!$loop->last),@endif
                                                     @endforeach
                                                 </small>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -249,15 +249,15 @@
                                             <span class="label label-{{($trip->authorization == 'approved') ? 'success' : (($trip->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($trip->authorization == 'approved') ? 'approved' : (($trip->authorization == 'rejected') ? 'rejected' : 'pending') }}</span>
                                             @if ($trip->authorization_date)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedOn: {{$trip->authorization_date}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedOn:') }} {{$trip->authorization_date}}</strong></small>  
                                             @endif
                                             @if ($trip->authorized_by_id)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedBy: {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedBy:') }} {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
                                             @endif
                                             @if ($trip->reason)
                                                 <br>
-                                                <small><strong style="background-color: orange">Comments: {{$trip->reason}}</strong></small>  
+                                                <small><strong style="background-color: orange">{{ __('Comments:') }} {{$trip->reason}}</strong></small>  
                                             @endif 
                                         </td>
                                          <td class="w-10 line-height-35 table-dropdown">
@@ -267,19 +267,19 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                     @if ($user->is_admin())
-                                                        <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> Audits</a></li>
+                                                        <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> {{ __('Audits') }}</a></li>
                                                     @endif
                                                     @if ($employee)
                                                     @if ($trip->authorization == "approved")
-                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> Transport Order</a></li>
-                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
-                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> Manifest</a></li>
+                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> {{ __('Transport Order') }}</a></li>
+                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
+                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Manifest') }}</a></li>
                                                     @endif
                                                    
-                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> Delete</a></li>
+                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> {{ __('Delete') }}</a></li>
                                                     @endif
                                                    
 
@@ -305,7 +305,7 @@
                                         </td>
                                         <td>  {{ $trip->user?->name}} {{ $trip->user?->surname}}
                                              <br>
-                                            <small>CreatedOn: {{$trip->created_at}}</small>
+                                            <small>{{ __('CreatedOn:') }} {{$trip->created_at}}</small>
                                         </td>
                                         <td>
                                             @php
@@ -444,15 +444,15 @@
                                         <td> 
                                              @if (isset($trip->invoices) && $trip->invoices->count() > 0)
                                            
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                                 <small>
-                                                    <strong>Invoice#(s):</strong>
+                                                    <strong>{{ __('Invoice#(s):') }}</strong>
                                                     @foreach ($trip->invoices as $invoice)
                                                         {{$invoice->invoice_number}} @if (!$loop->last),@endif
                                                     @endforeach
                                                 </small>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -470,16 +470,16 @@
                                             <span class="label label-{{($trip->authorization == 'approved') ? 'success' : (($trip->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($trip->authorization == 'approved') ? 'approved' : (($trip->authorization == 'rejected') ? 'rejected' : 'pending') }}</span>
                                             @if ($trip->authorization_date)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedOn: {{$trip->authorization_date}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedOn:') }} {{$trip->authorization_date}}</strong></small>  
                                                
                                             @endif
                                              @if ($trip->authorized_by_id)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedBy: {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedBy:') }} {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
                                             @endif
                                             @if ($trip->reason)
                                                 <br>
-                                                <small><strong style="background-color: orange">Comments: {{$trip->reason}}</strong></small>  
+                                                <small><strong style="background-color: orange">{{ __('Comments:') }} {{$trip->reason}}</strong></small>  
                                             @endif 
                                         </td>
                                          <td class="w-10 line-height-35 table-dropdown">
@@ -489,18 +489,18 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                     @if ($user->is_admin())
-                                                        <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> Audits</a></li>
+                                                        <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> {{ __('Audits') }}</a></li>
                                                     @endif
                                                     @if ($employee)
                                                      @if ($trip->authorization == "approved")
-                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> Transport Order</a></li>
-                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
-                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> Manifest</a></li>
+                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> {{ __('Transport Order') }}</a></li>
+                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
+                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Manifest') }}</a></li>
                                                     @endif
-                                                   <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                   <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> Delete</a></li>
+                                                   <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                   <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> {{ __('Delete') }}</a></li>
                                                    @endif
                                                
                                                 </ul>
@@ -525,7 +525,7 @@
                                         </td>
                                         <td>  {{ $trip->user?->name}} {{ $trip->user?->surname}}
                                              <br>
-                                            <small>CreatedOn: {{$trip->created_at}}</small>
+                                            <small>{{ __('CreatedOn:') }} {{$trip->created_at}}</small>
                                         </td>
                                         <td>
                                             @php
@@ -664,15 +664,15 @@
                                         <td> 
                                              @if (isset($trip->invoices) && $trip->invoices->count() > 0)
                                            
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                                   <small>
-                                                    <strong>Invoice#(s):</strong>
+                                                    <strong>{{ __('Invoice#(s):') }}</strong>
                                                     @foreach ($trip->invoices as $invoice)
                                                         {{$invoice->invoice_number}} @if (!$loop->last),@endif
                                                     @endforeach
                                                 </small>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -689,16 +689,16 @@
                                             <span class="label label-{{($trip->authorization == 'approved') ? 'success' : (($trip->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($trip->authorization == 'approved') ? 'approved' : (($trip->authorization == 'rejected') ? 'rejected' : 'pending') }}</span>
                                             @if ($trip->authorization_date)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedOn: {{$trip->authorization_date}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedOn:') }} {{$trip->authorization_date}}</strong></small>  
                                                
                                             @endif
                                              @if ($trip->authorized_by_id)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedBy: {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedBy:') }} {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
                                             @endif
                                             @if ($trip->reason)
                                                 <br>
-                                                <small><strong style="background-color: orange">Comments: {{$trip->reason}}</strong></small>  
+                                                <small><strong style="background-color: orange">{{ __('Comments:') }} {{$trip->reason}}</strong></small>  
                                             @endif 
                                         </td>
                                          <td class="w-10 line-height-35 table-dropdown">
@@ -708,18 +708,18 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                     @if ($user->is_admin())
-                                                    <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> Audits</a></li>
+                                                    <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> {{ __('Audits') }}</a></li>
                                                 @endif
                                                    @if ($employee)
                                                    @if ($trip->authorization == "approved")
-                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> Transport Order</a></li>
-                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
-                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-secondary"></i> Manifest</a></li>
+                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> {{ __('Transport Order') }}</a></li>
+                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
+                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-secondary"></i> {{ __('Manifest') }}</a></li>
                                                     @endif
-                                                   <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                   <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> Delete</a></li>
+                                                   <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                   <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> {{ __('Delete') }}</a></li>
                                                    @endif
                                                
                                                 </ul>
@@ -744,7 +744,7 @@
                                         </td>
                                     <td>  {{ $trip->user?->name}} {{ $trip->user?->surname}}
                                          <br>
-                                            <small>CreatedOn: {{$trip->created_at}}</small>
+                                            <small>{{ __('CreatedOn:') }} {{$trip->created_at}}</small>
                                     </td>
                                     <td>
                                         @php
@@ -882,15 +882,15 @@
                                     <td> 
                                         @if (isset($trip->invoices) && $trip->invoices->count() > 0)
                                            
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                                  <small>
-                                                    <strong>Invoice#(s):</strong>
+                                                    <strong>{{ __('Invoice#(s):') }}</strong>
                                                     @foreach ($trip->invoices as $invoice)
                                                         {{$invoice->invoice_number}} @if (!$loop->last),@endif
                                                     @endforeach
                                                 </small>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                         <hr style="margin-top:5px; margin-bottom:5px">
                                         @php
@@ -907,16 +907,16 @@
                                             <span class="label label-{{($trip->authorization == 'approved') ? 'success' : (($trip->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($trip->authorization == 'approved') ? 'approved' : (($trip->authorization == 'rejected') ? 'rejected' : 'pending') }}</span>
                                             @if ($trip->authorization_date)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedOn: {{$trip->authorization_date}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedOn:') }} {{$trip->authorization_date}}</strong></small>  
                                                
                                             @endif
                                              @if ($trip->authorized_by_id)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedBy: {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedBy:') }} {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
                                             @endif
                                             @if ($trip->reason)
                                                 <br>
-                                                <small><strong style="background-color: orange">Comments: {{$trip->reason}}</strong></small>  
+                                                <small><strong style="background-color: orange">{{ __('Comments:') }} {{$trip->reason}}</strong></small>  
                                             @endif 
                                         </td>
                                      <td class="w-10 line-height-35 table-dropdown">
@@ -926,18 +926,18 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                 @if ($user->is_admin())
-                                                    <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> Audits</a></li>
+                                                    <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> {{ __('Audits') }}</a></li>
                                                 @endif
                                                 @if ($employee)
                                                   @if ($trip->authorization == "approved")
-                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> Transport Order</a></li>
-                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
-                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> Manifest</a></li>
+                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> {{ __('Transport Order') }}</a></li>
+                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
+                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Manifest') }}</a></li>
                                                     @endif
-                                                <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> Delete</a></li>
+                                                <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> {{ __('Delete') }}</a></li>
                                                 @endif
                                               
 
@@ -963,7 +963,7 @@
                                         </td>
                                         <td>  {{ $trip->user?->name}} {{ $trip->user?->surname}}
                                              <br>
-                                            <small>CreatedOn: {{$trip->created_at}}</small>
+                                            <small>{{ __('CreatedOn:') }} {{$trip->created_at}}</small>
                                         </td>
                                         <td>
                                             @php
@@ -1101,15 +1101,15 @@
                                         <td> 
                                            @if (isset($trip->invoices) && $trip->invoices->count() > 0)
                                            
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                                 <small>
-                                                    <strong>Invoice#(s):</strong>
+                                                    <strong>{{ __('Invoice#(s):') }}</strong>
                                                     @foreach ($trip->invoices as $invoice)
                                                         {{$invoice->invoice_number}} @if (!$loop->last),@endif
                                                     @endforeach
                                                 </small>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -1126,16 +1126,16 @@
                                             <span class="label label-{{($trip->authorization == 'approved') ? 'success' : (($trip->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($trip->authorization == 'approved') ? 'approved' : (($trip->authorization == 'rejected') ? 'rejected' : 'pending') }}</span>
                                             @if ($trip->authorization_date)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedOn: {{$trip->authorization_date}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedOn:') }} {{$trip->authorization_date}}</strong></small>  
                                                
                                             @endif
                                              @if ($trip->authorized_by_id)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedBy: {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedBy:') }} {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
                                             @endif
                                             @if ($trip->reason)
                                                 <br>
-                                                <small><strong style="background-color: orange">Comments: {{$trip->reason}}</strong></small>  
+                                                <small><strong style="background-color: orange">{{ __('Comments:') }} {{$trip->reason}}</strong></small>  
                                             @endif 
                                         </td>
                                          <td class="w-10 line-height-35 table-dropdown">
@@ -1145,18 +1145,18 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                     @if ($user->is_admin())
-                                                    <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> Audits</a></li>
+                                                    <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> {{ __('Audits') }}</a></li>
                                                 @endif
                                                     @if ($employee)
                                                      @if ($trip->authorization == "approved")
-                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> Transport Order</a></li>
-                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
-                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> Manifest</a></li>
+                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> {{ __('Transport Order') }}</a></li>
+                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
+                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Manifest') }}</a></li>
                                                     @endif
-                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> Delete</a></li>
+                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> {{ __('Delete') }}</a></li>
                                                     @endif
                                                   
 
@@ -1182,7 +1182,7 @@
                                         </td>
                                         <td>  {{ $trip->user?->name}} {{ $trip->user?->surname}}
                                              <br>
-                                            <small>CreatedOn: {{$trip->created_at}}</small>
+                                            <small>{{ __('CreatedOn:') }} {{$trip->created_at}}</small>
                                         </td>
                                         <td>
                                             @php
@@ -1320,15 +1320,15 @@
                                         <td> 
                                            @if (isset($trip->invoices) && $trip->invoices->count() > 0)
                                            
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                                 <small>
-                                                    <strong>Invoice#(s):</strong>
+                                                    <strong>{{ __('Invoice#(s):') }}</strong>
                                                     @foreach ($trip->invoices as $invoice)
                                                         {{$invoice->invoice_number}} @if (!$loop->last),@endif
                                                     @endforeach
                                                 </small>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -1345,16 +1345,16 @@
                                             <span class="label label-{{($trip->authorization == 'approved') ? 'success' : (($trip->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($trip->authorization == 'approved') ? 'approved' : (($trip->authorization == 'rejected') ? 'rejected' : 'pending') }}</span>
                                             @if ($trip->authorization_date)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedOn: {{$trip->authorization_date}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedOn:') }} {{$trip->authorization_date}}</strong></small>  
                                                
                                             @endif
                                              @if ($trip->authorized_by_id)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedBy: {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedBy:') }} {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
                                             @endif
                                             @if ($trip->reason)
                                                 <br>
-                                                <small><strong style="background-color: orange">Comments: {{$trip->reason}}</strong></small>  
+                                                <small><strong style="background-color: orange">{{ __('Comments:') }} {{$trip->reason}}</strong></small>  
                                             @endif 
                                         </td>
                                          <td class="w-10 line-height-35 table-dropdown">
@@ -1364,18 +1364,18 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                     @if ($user->is_admin())
-                                                        <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> Audits</a></li>
+                                                        <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> {{ __('Audits') }}</a></li>
                                                     @endif
                                                     @if ($employee)
                                                      @if ($trip->authorization == "approved")
-                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> Transport Order</a></li>
-                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
-                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> Manifest</a></li>
+                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> {{ __('Transport Order') }}</a></li>
+                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
+                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Manifest') }}</a></li>
                                                     @endif
-                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                     @endif
                                                 </ul>
                                             </div>
@@ -1399,7 +1399,7 @@
                                         </td>
                                         <td>  {{ $trip->user?->name}} {{ $trip->user?->surname}}
                                              <br>
-                                            <small>CreatedOn: {{$trip->created_at}}</small>
+                                            <small>{{ __('CreatedOn:') }} {{$trip->created_at}}</small>
                                         </td>
                                         <td>
                                             @php
@@ -1537,15 +1537,15 @@
                                         <td> 
                                              @if (isset($trip->invoices) && $trip->invoices->count() > 0)
                                            
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                                  <small>
-                                                    <strong>Invoice#(s):</strong>
+                                                    <strong>{{ __('Invoice#(s):') }}</strong>
                                                     @foreach ($trip->invoices as $invoice)
                                                         {{$invoice->invoice_number}} @if (!$loop->last),@endif
                                                     @endforeach
                                                 </small>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -1562,16 +1562,16 @@
                                             <span class="label label-{{($trip->authorization == 'approved') ? 'success' : (($trip->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($trip->authorization == 'approved') ? 'approved' : (($trip->authorization == 'rejected') ? 'rejected' : 'pending') }}</span>
                                             @if ($trip->authorization_date)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedOn: {{$trip->authorization_date}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedOn:') }} {{$trip->authorization_date}}</strong></small>  
                                                
                                             @endif
                                              @if ($trip->authorized_by_id)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedBy: {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedBy:') }} {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
                                             @endif
                                             @if ($trip->reason)
                                                 <br>
-                                                <small><strong style="background-color: orange">Comments: {{$trip->reason}}</strong></small>  
+                                                <small><strong style="background-color: orange">{{ __('Comments:') }} {{$trip->reason}}</strong></small>  
                                             @endif 
                                         </td>
                                          <td class="w-10 line-height-35 table-dropdown">
@@ -1581,18 +1581,18 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                     @if ($user->is_admin())
-                                                    <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> Audits</a></li>
+                                                    <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> {{ __('Audits') }}</a></li>
                                                 @endif
                                                     @if ($employee)
                                                       @if ($trip->authorization == "approved")
-                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> Transport Order</a></li>
-                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
-                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> Manifest</a></li>
+                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> {{ __('Transport Order') }}</a></li>
+                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
+                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Manifest') }}</a></li>
                                                     @endif
-                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> Delete</a></li>
+                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> {{ __('Delete') }}</a></li>
                                                     @endif
                                                 </ul>
                                             </div>
@@ -1616,7 +1616,7 @@
                                         </td>
                                         <td>  {{ $trip->user?->name}} {{ $trip->user?->surname}}
                                              <br>
-                                            <small>CreatedOn: {{$trip->created_at}}</small>
+                                            <small>{{ __('CreatedOn:') }} {{$trip->created_at}}</small>
                                         </td>
                                         <td>
                                             @php
@@ -1754,16 +1754,16 @@
                                         @endif
                                         <td> 
                                             @if (isset($trip->invoices) && $trip->invoices->count() > 0)
-                                                <span class="label label-success"> issued</span>
-                                                <strong>Invoice#(s):</strong>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
+                                                <strong>{{ __('Invoice#(s):') }}</strong>
                                                   <small>
-                                                    <strong>Invoice#(s):</strong>
+                                                    <strong>{{ __('Invoice#(s):') }}</strong>
                                                     @foreach ($trip->invoices as $invoice)
                                                         {{$invoice->invoice_number}} @if (!$loop->last),@endif
                                                     @endforeach
                                                 </small>
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -1780,16 +1780,16 @@
                                             <span class="label label-{{($trip->authorization == 'approved') ? 'success' : (($trip->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($trip->authorization == 'approved') ? 'approved' : (($trip->authorization == 'rejected') ? 'rejected' : 'pending') }}</span>
                                             @if ($trip->authorization_date)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedOn: {{$trip->authorization_date}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedOn:') }} {{$trip->authorization_date}}</strong></small>  
                                                
                                             @endif
                                              @if ($trip->authorized_by_id)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedBy: {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedBy:') }} {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
                                             @endif
                                             @if ($trip->reason)
                                                 <br>
-                                                <small><strong style="background-color: orange">Comments: {{$trip->reason}}</strong></small>  
+                                                <small><strong style="background-color: orange">{{ __('Comments:') }} {{$trip->reason}}</strong></small>  
                                             @endif 
                                         </td>
                                          <td class="w-10 line-height-35 table-dropdown">
@@ -1799,18 +1799,18 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                     @if ($user->is_admin())
-                                                        <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> Audits</a></li>
+                                                        <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> {{ __('Audits') }}</a></li>
                                                     @endif
                                                    @if ($employee)
                                                     @if ($trip->authorization == "approved")
-                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> Transport Order</a></li>
-                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
-                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> Manifest</a></li>
+                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> {{ __('Transport Order') }}</a></li>
+                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
+                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Manifest') }}</a></li>
                                                     @endif
-                                                   <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                   <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> Delete</a></li>
+                                                   <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                   <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> {{ __('Delete') }}</a></li>
                                                    @endif
                                                    
 
@@ -1836,7 +1836,7 @@
                                         </td>
                                         <td>  {{ $trip->user?->name}} {{ $trip->user?->surname}}
                                              <br>
-                                            <small>CreatedOn: {{$trip->created_at}}</small>
+                                            <small>{{ __('CreatedOn:') }} {{$trip->created_at}}</small>
                                         </td>
                                         <td>
                                             @php
@@ -1973,16 +1973,16 @@
                                         @endif
                                         <td> 
                                             @if (isset($trip->invoices) && $trip->invoices->count() > 0)
-                                                <span class="label label-success"> issued</span>
+                                                <span class="label label-success"> {{ __('issued') }}</span>
                                                 <small>
-                                                    <strong>Invoice#(s):</strong>
+                                                    <strong>{{ __('Invoice#(s):') }}</strong>
                                                     @foreach ($trip->invoices as $invoice)
                                                         {{$invoice->invoice_number}} @if (!$loop->last),@endif
                                                     @endforeach
                                                 </small>
                                                 
                                             @else   
-                                                <span class="label label-warning"> pending</span> 
+                                                <span class="label label-warning"> {{ __('pending') }}</span> 
                                             @endif
                                             <hr style="margin-top:5px; margin-bottom:5px">
                                             @php
@@ -1999,16 +1999,16 @@
                                             <span class="label label-{{($trip->authorization == 'approved') ? 'success' : (($trip->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($trip->authorization == 'approved') ? 'approved' : (($trip->authorization == 'rejected') ? 'rejected' : 'pending') }}</span>
                                             @if ($trip->authorization_date)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedOn: {{$trip->authorization_date}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedOn:') }} {{$trip->authorization_date}}</strong></small>  
                                                
                                             @endif
                                              @if ($trip->authorized_by_id)
                                                 <br>
-                                                 <small><strong style="background-color: orange">AuthorizedBy: {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
+                                                 <small><strong style="background-color: orange">{{ __('AuthorizedBy:') }} {{$this->getAuthorizer($trip->authorized_by_id)}}</strong></small>  
                                             @endif
                                             @if ($trip->reason)
                                                 <br>
-                                                <small><strong style="background-color: orange">Comments: {{$trip->reason}}</strong></small>  
+                                                <small><strong style="background-color: orange">{{ __('Comments:') }} {{$trip->reason}}</strong></small>  
                                             @endif 
                                         </td>
                                          <td class="w-10 line-height-35 table-dropdown">
@@ -2018,19 +2018,19 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                     
                                                     @if ($user->is_admin())
-                                                        <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> Audits</a></li>
+                                                        <li><a href="{{route('audits.index', ['id' =>$trip->id, 'category' => 'trip'])}}"><i class="fas fa-list color-default"></i> {{ __('Audits') }}</a></li>
                                                     @endif
                                                     @if ($employee)
                                                     @if ($trip->authorization == "approved")
-                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> Transport Order</a></li>
-                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
-                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> Manifest</a></li>
+                                                        <li><a href="{{route('transport_orders.preview',$trip->id)}}"   ><i class="fas fa-file color-warning"></i> {{ __('Transport Order') }}</a></li>
+                                                        <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
+                                                        <li><a href="{{route('trips.manifest', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Manifest') }}</a></li>
                                                     @endif
-                                                        <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                        <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> Delete</a></li>
+                                                        <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                        <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i> {{ __('Delete') }}</a></li>
                                                     @endif
                                                 </ul>
                                             </div>
@@ -2043,7 +2043,7 @@
                                       <tr>
                                         <td colspan="15">
                                             <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                No Trips Found ....
+                                                {{ __('No Trips Found ....') }}
                                             </div>
                                            
                                         </td>

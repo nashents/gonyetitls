@@ -11,7 +11,7 @@
                             </div>
 
                             <div class="panel-title">
-                                <a href="#" data-toggle="modal" data-target="#inspection_typeModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Service Checklist Item</a>
+                                <a href="#" data-toggle="modal" data-target="#inspection_typeModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Service Checklist Item') }}</a>
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
@@ -19,15 +19,15 @@
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Category
+                                    <th class="th-sm">{{ __('Category') }}
                                     </th>
-                                    <th class="th-sm">Service Type
+                                    <th class="th-sm">{{ __('Service Type') }}
                                     </th>
-                                    <th class="th-sm">Inspection Group
+                                    <th class="th-sm">{{ __('Inspection Group') }}
                                     </th>
-                                    <th class="th-sm">Inspection Item
+                                    <th class="th-sm">{{ __('Inspection Item') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -46,8 +46,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#"  wire:click="edit({{$inspection_service->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#inspection_serviceDeleteModal{{ $inspection_service->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#"  wire:click="edit({{$inspection_service->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#inspection_serviceDeleteModal{{ $inspection_service->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('inspection_services.delete')
@@ -81,28 +81,28 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Service Checklist Item <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Add Service Checklist Item') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Category<span class="required" style="color: red">*</span></label>
+                                <label for="name">{{ __('Category') }}<span class="required" style="color: red">*</span></label>
                                <select class="form-control"  wire:model.debounce.300ms="category" required>
-                                <option value="">Select Category</option>
-                                    <option value="Horse">Horse</option>
-                                    <option value="Trailer">Trailer</option>
-                                    <option value="Vehicle">Vehicle</option>
+                                <option value="">{{ __('Select Category') }}</option>
+                                    <option value="Horse">{{ __('Horse') }}</option>
+                                    <option value="Trailer">{{ __('Trailer') }}</option>
+                                    <option value="Vehicle">{{ __('Vehicle') }}</option>
                                </select>
                                 @error('category') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Service Types<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Service Types') }}<span class="required" style="color: red">*</span></label>
                                <select wire:model.debounce.300ms="service_type_id" class="form-control" required>
-                                   <option value="">Select Service Type</option>
+                                   <option value="">{{ __('Select Service Type') }}</option>
                                    @foreach ($service_types as $service_type)
                                         <option value="{{$service_type->id}}">{{$service_type->name}}</option>
                                    @endforeach
@@ -114,9 +114,9 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Inspection Groups</label>
+                                <label for="country">{{ __('Inspection Groups') }}</label>
                                <select wire:model.debounce.300ms="selectedInspectionGroup" class="form-control">
-                                   <option value="">Select Inspection Group</option>
+                                   <option value="">{{ __('Select Inspection Group') }}</option>
                                    @foreach ($inspection_groups as $inspection_group)
                                         <option value="{{$inspection_group->id}}">{{$inspection_group->name}}</option>
                                    @endforeach
@@ -126,9 +126,9 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Inspection Items<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Inspection Items') }}<span class="required" style="color: red">*</span></label>
                                <select wire:model.debounce.300ms="inspection_type_id" class="form-control" required>
-                                   <option value="">Select Inspection Item</option>
+                                   <option value="">{{ __('Select Inspection Item') }}</option>
                                    @foreach ($inspection_types as $inspection_type)
                                         <option value="{{$inspection_type->id}}">{{$inspection_type->name}}</option>
                                    @endforeach
@@ -141,8 +141,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -154,7 +154,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Service Checklist Item <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Edit Service Checklist Item') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
 
@@ -162,21 +162,21 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Category<span class="required" style="color: red">*</span></label>
+                                <label for="name">{{ __('Category') }}<span class="required" style="color: red">*</span></label>
                                <select class="form-control"  wire:model.debounce.300ms="category" required>
-                                    <option value="">Select Category</option>
-                                    <option value="Horse">Horse</option>
-                                    <option value="Trailer">Trailer</option>
-                                    <option value="Vehicle">Vehicle</option>
+                                    <option value="">{{ __('Select Category') }}</option>
+                                    <option value="Horse">{{ __('Horse') }}</option>
+                                    <option value="Trailer">{{ __('Trailer') }}</option>
+                                    <option value="Vehicle">{{ __('Vehicle') }}</option>
                                </select>
                                 @error('category') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Service Types<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Service Types') }}<span class="required" style="color: red">*</span></label>
                                <select wire:model.debounce.300ms="service_type_id" class="form-control" required>
-                                   <option value="">Select Service Type</option>
+                                   <option value="">{{ __('Select Service Type') }}</option>
                                    @foreach ($service_types as $service_type)
                                         <option value="{{$service_type->id}}">{{$service_type->name}}</option>
                                    @endforeach
@@ -188,9 +188,9 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Inspection Groups</label>
+                                <label for="country">{{ __('Inspection Groups') }}</label>
                                <select wire:model.debounce.300ms="selectedInspectionGroup" class="form-control" >
-                                   <option value="">Select Inspection Group</option>
+                                   <option value="">{{ __('Select Inspection Group') }}</option>
                                    @foreach ($inspection_groups as $inspection_group)
                                         <option value="{{$inspection_group->id}}">{{$inspection_group->name}}</option>
                                    @endforeach
@@ -200,9 +200,9 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Inspection Items<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Inspection Items') }}<span class="required" style="color: red">*</span></label>
                                <select wire:model.debounce.300ms="inspection_type_id" class="form-control"  required>
-                                   <option value="">Select Inspection Item</option>
+                                   <option value="">{{ __('Select Inspection Item') }}</option>
                                    @foreach ($inspection_types as $inspection_type)
                                         <option value="{{$inspection_type->id}}">{{$inspection_type->name}}</option>
                                    @endforeach
@@ -216,8 +216,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

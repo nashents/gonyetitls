@@ -12,23 +12,24 @@
                     </div>
                 </div>
                 <div class="panel-body">
+                    @if ($lockedReason = $consolidation->membershipLockedReason())
+                        <div class="alert alert-warning"><i class="fa fa-lock"></i> {{ $lockedReason }}</div>
+                    @endif
                     <div class="alert alert-info">
-                        Each client gets their own freight job with an <strong>LCL</strong> shipment, added to this consolidation.
-                        Route, mode, currency, team, loading/offloading points and ETD/ETA are copied from master job
+                        {{ __('Each client gets their own freight job with an') }} <strong>{{ __('LCL') }}</strong> {{ __('shipment, added to this consolidation. Route, mode, currency, team, loading/offloading points and ETD/ETA are copied from master job') }}
                         <strong>{{ $masterJob?->job_number ?? '-' }}</strong>
                         @if ($master?->containers?->isNotEmpty())
                             (container {{ $master->containers->pluck('container_number')->implode(', ') }})
                         @endif.
-                        Rows with the same client, reference and service type become <strong>one job</strong> with several cargo lines -
-                        use <i class="fa fa-copy"></i> to add another commodity for the same client.
+                        Rows with the same client, reference and service type become <strong>{{ __('one job') }}</strong> {{ __('with several cargo lines - use') }} <i class="fa fa-copy"></i> {{ __('to add another commodity for the same client.') }}
                     </div>
 
                     <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label>Default Service Type <small class="text-muted">(applies to rows without a client yet)</small></label>
+                                <label>{{ __('Default Service Type') }} <small class="text-muted">{{ __('(applies to rows without a client yet)') }}</small></label>
                                 <select class="form-control" wire:model="default_service_type_id">
-                                    <option value="">None</option>
+                                    <option value="">{{ __('None') }}</option>
                                     @foreach ($serviceTypes as $type)
                                         <option value="{{ $type->id }}">{{ $type->name }}</option>
                                     @endforeach
@@ -43,18 +44,18 @@
                                 <thead>
                                     <tr>
                                         <th style="width:30px">#</th>
-                                        <th style="min-width:180px">Client <span class="text-danger">*</span>
-                                            <a href="{{ route('customers.index') }}" target="_blank" title="New customer"><i class="fa fa-plus-square-o"></i></a>
-                                            <a href="#" wire:click.prevent="refresh('customers')" title="Refresh"><i class="fa fa-refresh"></i></a>
+                                        <th style="min-width:180px">{{ __('Client') }} <span class="text-danger">*</span>
+                                            <a href="{{ route('customers.index') }}" target="_blank" title="{{ __('New customer') }}"><i class="fa fa-plus-square-o"></i></a>
+                                            <a href="#" wire:click.prevent="refresh('customers')" title="{{ __('Refresh') }}"><i class="fa fa-refresh"></i></a>
                                         </th>
-                                        <th style="min-width:110px">Client Ref</th>
-                                        <th style="min-width:170px">Service Type</th>
-                                        <th style="min-width:150px">Commodity</th>
-                                        <th style="min-width:150px">Description</th>
-                                        <th style="min-width:90px">HS Code</th>
-                                        <th style="min-width:80px">Packages</th>
-                                        <th style="min-width:90px">Gross Wt (kg)</th>
-                                        <th style="min-width:80px">CBM <span class="text-danger">*</span></th>
+                                        <th style="min-width:110px">{{ __('Client Ref') }}</th>
+                                        <th style="min-width:170px">{{ __('Service Type') }}</th>
+                                        <th style="min-width:150px">{{ __('Commodity') }}</th>
+                                        <th style="min-width:150px">{{ __('Description') }}</th>
+                                        <th style="min-width:90px">{{ __('HS Code') }}</th>
+                                        <th style="min-width:80px">{{ __('Packages') }}</th>
+                                        <th style="min-width:90px">{{ __('Gross Wt (kg)') }}</th>
+                                        <th style="min-width:80px">{{ __('CBM') }} <span class="text-danger">*</span></th>
                                         <th style="min-width:120px">Marks &amp; Nos</th>
                                         <th style="width:70px"></th>
                                     </tr>
@@ -65,7 +66,7 @@
                                             <td>{{ $i + 1 }}</td>
                                             <td>
                                                 <select class="form-control input-sm" wire:model="rows.{{ $i }}.customer_id">
-                                                    <option value="">Select client</option>
+                                                    <option value="">{{ __('Select client') }}</option>
                                                     @foreach ($customers as $customer)
                                                         <option value="{{ $customer->id }}">{{ $customer->name }}</option>
                                                     @endforeach
@@ -75,7 +76,7 @@
                                             <td><input type="text" class="form-control input-sm" wire:model.defer="rows.{{ $i }}.customer_reference"></td>
                                             <td>
                                                 <select class="form-control input-sm" wire:model.defer="rows.{{ $i }}.freight_service_type_id">
-                                                    <option value="">None</option>
+                                                    <option value="">{{ __('None') }}</option>
                                                     @foreach ($serviceTypes as $type)
                                                         <option value="{{ $type->id }}">{{ $type->name }}</option>
                                                     @endforeach
@@ -83,14 +84,14 @@
                                             </td>
                                             <td>
                                                 <select class="form-control input-sm" wire:model.defer="rows.{{ $i }}.cargo_id">
-                                                    <option value="">Select</option>
+                                                    <option value="">{{ __('Select') }}</option>
                                                     @foreach ($cargos as $cargo)
                                                         <option value="{{ $cargo->id }}">{{ $cargo->name }}</option>
                                                     @endforeach
                                                 </select>
                                             </td>
                                             <td>
-                                                <input type="text" class="form-control input-sm" wire:model.defer="rows.{{ $i }}.commodity" placeholder="e.g. 5 x motorbikes">
+                                                <input type="text" class="form-control input-sm" wire:model.defer="rows.{{ $i }}.commodity" placeholder="{{ __('e.g. 5 x motorbikes') }}">
                                                 @error("rows.$i.commodity") <span class="text-danger error">{{ $message }}</span> @enderror
                                             </td>
                                             <td><input type="text" class="form-control input-sm" wire:model.defer="rows.{{ $i }}.hs_code"></td>
@@ -108,8 +109,8 @@
                                             </td>
                                             <td><input type="text" class="form-control input-sm" wire:model.defer="rows.{{ $i }}.marks_and_numbers"></td>
                                             <td class="text-nowrap">
-                                                <a href="#" wire:click.prevent="duplicateRow({{ $i }})" class="btn btn-xs btn-default" title="Another commodity for this client"><i class="fa fa-copy"></i></a>
-                                                <a href="#" wire:click.prevent="removeRow({{ $i }})" class="btn btn-xs btn-danger" title="Remove row"><i class="fa fa-trash"></i></a>
+                                                <a href="#" wire:click.prevent="duplicateRow({{ $i }})" class="btn btn-xs btn-default" title="{{ __('Another commodity for this client') }}"><i class="fa fa-copy"></i></a>
+                                                <a href="#" wire:click.prevent="removeRow({{ $i }})" class="btn btn-xs btn-danger" title="{{ __('Remove row') }}"><i class="fa fa-trash"></i></a>
                                             </td>
                                         </tr>
                                     @endforeach
@@ -126,13 +127,13 @@
                             </table>
                         </div>
 
-                        <a href="#" wire:click.prevent="addRow" class="btn btn-xs btn-info mb-20"><i class="fa fa-plus"></i> Add Row</a>
+                        <a href="#" wire:click.prevent="addRow" class="btn btn-xs btn-info mb-20"><i class="fa fa-plus"></i> {{ __('Add Row') }}</a>
 
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="btn-group pull-right mt-10">
-                                    <a href="{{ route('freight.consolidations.show', $consolidation->id) }}" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i> Cancel</a>
-                                    <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="save"><i class="fa fa-save"></i> Create Client Jobs</button>
+                                    <a href="{{ route('freight.consolidations.show', $consolidation->id) }}" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i> {{ __('Cancel') }}</a>
+                                    <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="save"><i class="fa fa-save"></i> {{ __('Create Client Jobs') }}</button>
                                 </div>
                             </div>
                         </div>

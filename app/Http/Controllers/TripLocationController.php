@@ -83,7 +83,7 @@ class TripLocationController extends Controller
     public function destroy(TripLocation $tripLocation)
     {
         $tripLocation->delete();
-        Session::flash('success','Location Updated Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Location Updated Deleted Successfully'));
         return redirect()->back();
     }
 }

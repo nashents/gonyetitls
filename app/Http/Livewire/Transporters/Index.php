@@ -174,7 +174,7 @@ class Index extends Component
         $this->customers = Customer::orderBy('name','asc')->get();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Customer list refreshed!"
+            'message'=>\App\Support\Localization::msg("Customer list refreshed!")
         ]);
     }
 
@@ -195,7 +195,7 @@ class Index extends Component
         if (! $customer) {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"No customer named '{$transporter->name}' was found. Please link one manually."
+                'message'=>\App\Support\Localization::msg('No customer named \':p1\' was found. Please link one manually.', ['p1' => $transporter->name])
             ]);
             return;
         }
@@ -205,7 +205,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Transporter Linked to Customer Successfully!!"
+            'message'=>\App\Support\Localization::msg("Transporter Linked to Customer Successfully!!")
         ]);
     }
 
@@ -438,7 +438,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Transporter Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Transporter Created Successfully!!")
         ]);
 
         // return redirect(request()->header('Referer'));
@@ -504,7 +504,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transporter Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Transporter Updated Successfully!!")
             ]);
          
             // return redirect(request()->header('Referer'));
@@ -532,7 +532,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "{$transporter->name} is now the default transporter.",
+            'message' => \App\Support\Localization::msg(':p1 is now the default transporter.', ['p1' => $transporter->name]),
         ]);
     }
 
@@ -544,7 +544,7 @@ class Index extends Component
             $transporter->archive = 1;
             $transporter->status  = 0;
             $transporter->save();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Transporter archived.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Transporter archived.')]);
         }
     }
 

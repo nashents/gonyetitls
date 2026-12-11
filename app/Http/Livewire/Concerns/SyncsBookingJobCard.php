@@ -31,13 +31,13 @@ trait SyncsBookingJobCard
 
         // Syncing is locked to authorized bookings — no push while pending/rejected.
         if (! $booking || strcasecmp((string) $booking->authorization, 'approved') !== 0) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'warning', 'message' => 'The booking must be authorized before its job card can sync to Sage.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'warning', 'message' => \App\Support\Localization::msg('The booking must be authorized before its job card can sync to Sage.')]);
             return;
         }
 
         $ticket = $booking->ticket;
         if (! $ticket) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'warning', 'message' => 'This booking has no job card ticket to sync.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'warning', 'message' => \App\Support\Localization::msg('This booking has no job card ticket to sync.')]);
             return;
         }
 

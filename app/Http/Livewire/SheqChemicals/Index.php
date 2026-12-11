@@ -88,7 +88,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Chemical Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Chemical Created Successfully!!")
         ]);
     }
 
@@ -146,7 +146,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Chemical Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Chemical Updated Successfully!!")
         ]);
     }
 
@@ -163,7 +163,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_chemicalDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Chemical Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Chemical Deleted Successfully!!")
         ]);
     }
 

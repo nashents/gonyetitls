@@ -83,7 +83,7 @@ class TransporterCorridorController extends Controller
     public function destroy(TransporterCorridor $transporterCorridor)
     {
         $transporterCorridor->delete();
-        Session::flash('success','Corridor Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Corridor Deleted Successfully!!'));
         return redirect()->back();
     }
 }

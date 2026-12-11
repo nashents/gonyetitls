@@ -7,7 +7,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Free Day Policies</h5>
+                                <h5>{{ __('Free Day Policies') }}</h5>
                                 <small style="color: green">Leave "Shipping Line" blank for a generic default that applies when no line-specific policy exists.</small>
                             </div>
                         </div>
@@ -16,41 +16,41 @@
                                 <div class="row">
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Charge Type</label>
+                                            <label>{{ __('Charge Type') }}</label>
                                             <select class="form-control" wire:model="policy_charge_type">
-                                                <option value="">Select</option>
+                                                <option value="">{{ __('Select') }}</option>
                                                 @foreach ($chargeTypes as $code => $label)
                                                     <option value="{{ $code }}">{{ $label }}</option>
                                                 @endforeach
                                             </select>
-                                            <small><a href="{{ route('freight.settings.charge-types') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New</a></small>
+                                            <small><a href="{{ route('freight.settings.charge-types') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New') }}</a></small>
                                             <a href="#" wire:click.prevent="refresh('charge_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                             @error('policy_charge_type') <span class="text-danger error">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Shipping Line</label>
+                                            <label>{{ __('Shipping Line') }}</label>
                                             @if (!$policyLineAllowed)
                                                 <select class="form-control" disabled>
-                                                    <option>Generic Default (port authority charge)</option>
+                                                    <option>{{ __('Generic Default (port authority charge)') }}</option>
                                                 </select>
-                                                <small style="color: #c77a00">This charge is levied by the port/terminal, not the shipping line.</small>
+                                                <small style="color: #c77a00">{{ __('This charge is levied by the port/terminal, not the shipping line.') }}</small>
                                             @else
                                                 <select class="form-control" wire:model="policy_shipping_line_id">
-                                                    <option value="">Generic Default</option>
+                                                    <option value="">{{ __('Generic Default') }}</option>
                                                     @foreach ($shippingLines as $line)
                                                         <option value="{{ $line->id }}">{{ $line->name }}</option>
                                                     @endforeach
                                                 </select>
-                                                <small><a href="{{ route('freight.settings.shipping-lines') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New</a></small>
+                                                <small><a href="{{ route('freight.settings.shipping-lines') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New') }}</a></small>
                                                 <a href="#" wire:click.prevent="refresh('shipping_lines')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                             @endif
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Free Days</label>
+                                            <label>{{ __('Free Days') }}</label>
                                             <input type="number" class="form-control" wire:model="policy_free_days">
                                             @error('policy_free_days') <span class="text-danger error">{{ $message }}</span> @enderror
                                         </div>
@@ -64,7 +64,7 @@
 
                             <table class="table table-striped table-bordered">
                                 <thead>
-                                    <tr><th>Charge Type</th><th>Shipping Line</th><th>Free Days</th><th></th></tr>
+                                    <tr><th>{{ __('Charge Type') }}</th><th>{{ __('Shipping Line') }}</th><th>{{ __('Free Days') }}</th><th></th></tr>
                                 </thead>
                                 <tbody>
                                     @forelse ($policies as $policy)
@@ -78,7 +78,7 @@
                                             </td>
                                         </tr>
                                     @empty
-                                        <tr><td colspan="4" class="text-center">No free day policies configured yet.</td></tr>
+                                        <tr><td colspan="4" class="text-center">{{ __('No free day policies configured yet.') }}</td></tr>
                                     @endforelse
                                 </tbody>
                             </table>
@@ -91,7 +91,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Rate Tiers</h5>
+                                <h5>{{ __('Rate Tiers') }}</h5>
                                 <small style="color: green">Leave "Day To" blank for the final, open-ended tier.</small>
                             </div>
                         </div>
@@ -100,34 +100,34 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Charge Type</label>
+                                            <label>{{ __('Charge Type') }}</label>
                                             <select class="form-control" wire:model="tier_charge_type">
-                                                <option value="">Select</option>
+                                                <option value="">{{ __('Select') }}</option>
                                                 @foreach ($chargeTypes as $code => $label)
                                                     <option value="{{ $code }}">{{ $label }}</option>
                                                 @endforeach
                                             </select>
-                                            <small><a href="{{ route('freight.settings.charge-types') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New</a></small>
+                                            <small><a href="{{ route('freight.settings.charge-types') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New') }}</a></small>
                                             <a href="#" wire:click.prevent="refresh('charge_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                             @error('tier_charge_type') <span class="text-danger error">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Shipping Line</label>
+                                            <label>{{ __('Shipping Line') }}</label>
                                             @if (!$tierLineAllowed)
                                                 <select class="form-control" disabled>
-                                                    <option>Generic Default (port authority charge)</option>
+                                                    <option>{{ __('Generic Default (port authority charge)') }}</option>
                                                 </select>
-                                                <small style="color: #c77a00">This charge is levied by the port/terminal, not the shipping line.</small>
+                                                <small style="color: #c77a00">{{ __('This charge is levied by the port/terminal, not the shipping line.') }}</small>
                                             @else
                                                 <select class="form-control" wire:model="tier_shipping_line_id">
-                                                    <option value="">Generic Default</option>
+                                                    <option value="">{{ __('Generic Default') }}</option>
                                                     @foreach ($shippingLines as $line)
                                                         <option value="{{ $line->id }}">{{ $line->name }}</option>
                                                     @endforeach
                                                 </select>
-                                                <small><a href="{{ route('freight.settings.shipping-lines') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New</a></small>
+                                                <small><a href="{{ route('freight.settings.shipping-lines') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New') }}</a></small>
                                                 <a href="#" wire:click.prevent="refresh('shipping_lines')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                             @endif
                                         </div>
@@ -136,45 +136,45 @@
                                 <div class="row">
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Day From</label>
+                                            <label>{{ __('Day From') }}</label>
                                             <input type="number" class="form-control" wire:model="tier_day_from">
                                             @error('tier_day_from') <span class="text-danger error">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Day To</label>
+                                            <label>{{ __('Day To') }}</label>
                                             <input type="number" class="form-control" wire:model="tier_day_to">
                                             @error('tier_day_to') <span class="text-danger error">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Rate/Day</label>
+                                            <label>{{ __('Rate/Day') }}</label>
                                             <input type="number" step="any" class="form-control" wire:model="tier_rate">
                                             @error('tier_rate') <span class="text-danger error">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Currency</label>
+                                            <label>{{ __('Currency') }}</label>
                                             <select class="form-control" wire:model="tier_currency_id">
-                                                <option value="">Select</option>
+                                                <option value="">{{ __('Select') }}</option>
                                                 @foreach ($currencies as $currency)
-                                                    <option value="{{ $currency->id }}">{{ $currency->name }}</option>
+                                                    <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>
                                                 @endforeach
                                             </select>
-                                            <small><a href="{{ route('currencies.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New</a></small>
+                                            <small><a href="{{ route('currencies.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New') }}</a></small>
                                             <a href="#" wire:click.prevent="refresh('currencies')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                         </div>
                                     </div>
                                 </div>
-                                <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Tier</button>
+                                <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ __('Save Tier') }}</button>
                             </form>
 
                             <table class="table table-striped table-bordered">
                                 <thead>
-                                    <tr><th>Charge Type</th><th>Shipping Line</th><th>Days</th><th>Rate</th><th></th></tr>
+                                    <tr><th>{{ __('Charge Type') }}</th><th>{{ __('Shipping Line') }}</th><th>{{ __('Days') }}</th><th>{{ __('Rate') }}</th><th></th></tr>
                                 </thead>
                                 <tbody>
                                     @forelse ($tiers as $tier)
@@ -189,7 +189,7 @@
                                             </td>
                                         </tr>
                                     @empty
-                                        <tr><td colspan="5" class="text-center">No rate tiers configured yet.</td></tr>
+                                        <tr><td colspan="5" class="text-center">{{ __('No rate tiers configured yet.') }}</td></tr>
                                     @endforelse
                                 </tbody>
                             </table>

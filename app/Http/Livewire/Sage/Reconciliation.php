@@ -106,7 +106,7 @@ class Reconciliation extends Component
         try {
             $model = $mapping->local_model::find($mapping->local_id);
             if (! $model) {
-                $this->dispatchBrowserEvent('alert', ['type' => 'warning', 'message' => 'The source record no longer exists.']);
+                $this->dispatchBrowserEvent('alert', ['type' => 'warning', 'message' => \App\Support\Localization::msg('The source record no longer exists.')]);
                 return;
             }
             $result = app(SageSyncService::class)->retry($model);
@@ -117,7 +117,7 @@ class Reconciliation extends Component
             ]);
         } catch (\Throwable $e) {
             Log::warning('Sage reconciliation retry failed: ' . $e->getMessage());
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Retry failed for this record.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Retry failed for this record.')]);
         }
     }
 
@@ -141,14 +141,14 @@ class Reconciliation extends Component
 
         $fuel = \App\Models\Fuel::find($mapping->local_id);
         if (! $fuel) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'warning', 'message' => 'The source fuel order no longer exists.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'warning', 'message' => \App\Support\Localization::msg('The source fuel order no longer exists.')]);
             return;
         }
 
         try {
             $integration = $mapping->company_integration;
             if (! $integration) {
-                $this->dispatchBrowserEvent('alert', ['type' => 'warning', 'message' => 'Sage Intacct integration is not active for this company.']);
+                $this->dispatchBrowserEvent('alert', ['type' => 'warning', 'message' => \App\Support\Localization::msg('Sage Intacct integration is not active for this company.')]);
                 return;
             }
 
@@ -163,7 +163,7 @@ class Reconciliation extends Component
             ]);
         } catch (\Throwable $e) {
             Log::warning('Sage reconciliation repairTripProject failed: ' . $e->getMessage());
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Repair failed for this record.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Repair failed for this record.')]);
         }
     }
 

@@ -82,7 +82,7 @@ class OffloadingPointController extends Controller
     public function destroy(OffloadingPoint $offloadingPoint)
     {
         $offloadingPoint->delete();
-        Session::flash('success','Offloading Point Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Offloading Point Deleted Successfully!!'));
         return redirect()->back();
     }
 }

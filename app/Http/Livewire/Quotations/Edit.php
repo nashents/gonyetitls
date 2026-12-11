@@ -226,42 +226,42 @@ class Edit extends Component
             $this->customers = Customer::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Customers Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Customers Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "destinations"){
             $this->destinations = Destination::with('country')->get()->sortBy('city')->sortBy('country.name');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Destinations Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Destinations Refreshed Successfully!!.")
             ]);
         }
          elseif($category == 'loading_points'){
             $this->loading_points = LoadingPoint::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Loading Points Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Loading Points Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'offloading_points'){
             $this->offloading_points = OffloadingPoint::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Offloading Points Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Offloading Points Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'cargos'){
             $this->cargos = Cargo::selectable($this->selectedCargo)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Cargos Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Cargos Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'products'){
             $this->products = Product::where('sell',True)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Products Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Products Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'taxes'){
@@ -270,7 +270,7 @@ class Edit extends Component
         })->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Sales Taxes Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Sales Taxes Refreshed Successfully!!.")
             ]);
         }
     }
@@ -604,7 +604,7 @@ class Edit extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Item Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Item Created Successfully!!")
             ]);
     
             }
@@ -612,7 +612,7 @@ class Edit extends Component
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while creating item!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while creating item!!")
                 ]);
              }
         }
@@ -641,13 +641,13 @@ class Edit extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bank Account(s) Uploaded Successfully!!"
+                'message'=>\App\Support\Localization::msg("Bank Account(s) Uploaded Successfully!!")
             ]);
         }catch(\Exception $e){
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while creating bank account(s)!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while creating bank account(s)!!")
             ]);
         }
     }
@@ -673,7 +673,7 @@ class Edit extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Customer Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Customer Created Successfully!!")
             ]);
          
 
@@ -1192,7 +1192,7 @@ class Edit extends Component
     }
         
     
-        Session::flash('success','Quotation Updated Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Quotation Updated Successfully!!'));
         return redirect()->route('quotations.index');
 
     } );
@@ -1229,7 +1229,7 @@ class Edit extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item Deleted Successfully!!")
         ]);
 
         return redirect(request()->header('Referer'));

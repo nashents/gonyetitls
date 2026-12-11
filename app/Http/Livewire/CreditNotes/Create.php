@@ -193,7 +193,7 @@ class Create extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Product Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Product Created Successfully!!")
             ]);
     
             }
@@ -201,7 +201,7 @@ class Create extends Component
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while creating product!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while creating product!!")
                 ]);
              }
         }
@@ -402,7 +402,7 @@ class Create extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Credit Note Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Credit Note Created Successfully!!")
         ]);
 
         return redirect()->route('credit_notes.index');

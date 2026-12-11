@@ -34,6 +34,9 @@ class ConsolidationClientService
      */
     public function addClients(Consolidation $consolidation, array $rows): array
     {
+        // Fail before creating any client jobs if the consolidation is closed.
+        $this->consolidations->assertMembershipOpen($consolidation);
+
         $consolidation->loadMissing('master_shipment.freight_job');
         $master = $consolidation->master_shipment;
         $masterJob = $master?->freight_job;

@@ -7,6 +7,19 @@
     @elseif (Auth::user()->company)
     <link rel="shortcut icon" type = "image/png" href="{!! asset('images/uploads/'.Auth::user()->company->logo)!!}">
     @endif
+
+    <style>
+        .pin-blur {
+            display: inline-block;
+            filter: blur(6px);
+            transition: 0.2s ease-in-out;
+            cursor: pointer;
+        }
+
+        .pin-blur:hover {
+            filter: blur(0);
+        }
+    </style>
 @endsection
 @section('title')
     Customers | @if (Auth::user()->employee->company)
@@ -31,9 +44,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('customers.index')}}"><i class="fa fa-list"></i>Customers</a></li>
-            							<li class="active"> <i class="fa fa-eye"></i>Customer</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('customers.index')}}"><i class="fa fa-list"></i>{{ __('Customers') }}</a></li>
+            							<li class="active"> <i class="fa fa-eye"></i>{{ __('Customer') }}</li>
             						</ul>
                                 </div>
                             </div>

@@ -29,7 +29,7 @@ class Deleted extends Component
     }
     public function update(){
         Transporter::withTrashed()->find($this->trip_id)->restore();
-        Session::flash('success','Trip Restored Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Trip Restored Successfully'));
         $this->dispatchBrowserEvent('hide-tripRestoreModal');
         return redirect()->route('transporters.deleted');
     }

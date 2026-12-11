@@ -21,8 +21,8 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-                                        <li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-                                        <li class="active"><i class="fa fa-exchange"></i> My Document Hand-overs</li>
+                                        <li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+                                        <li class="active"><i class="fa fa-exchange"></i> {{ __('My Document Hand-overs') }}</li>
                                     </ul>
                                 </div>
                             </div>

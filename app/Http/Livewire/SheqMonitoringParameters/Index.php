@@ -62,7 +62,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Monitoring Parameter Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Monitoring Parameter Created Successfully!!")
         ]);
     }
 
@@ -98,7 +98,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Monitoring Parameter Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Monitoring Parameter Updated Successfully!!")
         ]);
     }
 
@@ -115,7 +115,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_monitoring_parameterDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Monitoring Parameter Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Monitoring Parameter Deleted Successfully!!")
         ]);
     }
 

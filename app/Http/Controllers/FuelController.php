@@ -155,7 +155,7 @@ class FuelController extends Controller
             return redirect()->back();
         }
         $fuel->delete();
-        Session::flash('success','Fuel Order Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Fuel Order Deleted Successfully!!'));
         return redirect()->back();
     }
 }

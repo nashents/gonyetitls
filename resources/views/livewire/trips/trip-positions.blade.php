@@ -45,23 +45,23 @@
 
                                         <div class="card">
                                             <div class="card-header" data-toggle="collapse" data-target="#tdDriver">
-                                                <span>Driver <span class="muted">{{ $trip->driver?->employee ? strtoupper(trim($trip->driver->employee->name . ' ' . $trip->driver->employee->surname)) : 'NOT ASSIGNED' }}</span></span>
+                                                <span>{{ __('Driver') }} <span class="muted">{{ $trip->driver?->employee ? strtoupper(trim($trip->driver->employee->name . ' ' . $trip->driver->employee->surname)) : 'NOT ASSIGNED' }}</span></span>
                                                 <i class="fa fa-plus toggle-icon"></i>
                                             </div>
                                             <div class="collapse" id="tdDriver">
                                                 <div class="card-body">
                                                     @if ($trip->driver)
-                                                        <div class="detail-row"><span class="label">Driver Name</span><span class="value">{{ trim($trip->driver->employee?->name . ' ' . $trip->driver->employee?->surname) }}</span></div>
-                                                        <div class="detail-row"><span class="label">Passport Number</span><span class="value">{{ $trip->driver->passport_number ?: '-' }}</span></div>
-                                                        <div class="detail-heading">Driver Numbers</div>
-                                                        <div class="detail-row"><span class="label">Mobile</span><span class="value">{{ $trip->driver->employee?->phonenumber ?: '-' }}</span></div>
-                                                        <div class="detail-row"><span class="label">Reference Mobile</span><span class="value">{{ $trip->driver->reference_phonenumber ?: '-' }}</span></div>
-                                                        <div class="detail-heading">Driver Ranking (distance travelled)</div>
+                                                        <div class="detail-row"><span class="label">{{ __('Driver Name') }}</span><span class="value">{{ trim($trip->driver->employee?->name . ' ' . $trip->driver->employee?->surname) }}</span></div>
+                                                        <div class="detail-row"><span class="label">{{ __('Passport Number') }}</span><span class="value">{{ $trip->driver->passport_number ?: '-' }}</span></div>
+                                                        <div class="detail-heading">{{ __('Driver Numbers') }}</div>
+                                                        <div class="detail-row"><span class="label">{{ __('Mobile') }}</span><span class="value">{{ $trip->driver->employee?->phonenumber ?: '-' }}</span></div>
+                                                        <div class="detail-row"><span class="label">{{ __('Reference Mobile') }}</span><span class="value">{{ $trip->driver->reference_phonenumber ?: '-' }}</span></div>
+                                                        <div class="detail-heading">{{ __('Driver Ranking (distance travelled)') }}</div>
                                                         @foreach ($driverRanking as $label => $km)
                                                             <div class="detail-row"><span class="label">{{ $label }}</span><span class="value">{{ number_format($km, 2) }}km</span></div>
                                                         @endforeach
                                                     @else
-                                                        <div class="empty-state">No driver assigned to this trip.</div>
+                                                        <div class="empty-state">{{ __('No driver assigned to this trip.') }}</div>
                                                     @endif
                                                 </div>
                                             </div>
@@ -69,18 +69,18 @@
 
                                         <div class="card">
                                             <div class="card-header" data-toggle="collapse" data-target="#tdTrailers">
-                                                <span>Trailers <span class="muted">{{ $trip->trailers->pluck('registration_number')->implode(', ') ?: 'NONE' }}</span></span>
+                                                <span>{{ __('Trailers') }} <span class="muted">{{ $trip->trailers->pluck('registration_number')->implode(', ') ?: 'NONE' }}</span></span>
                                                 <i class="fa fa-plus toggle-icon"></i>
                                             </div>
                                             <div class="collapse" id="tdTrailers">
                                                 <div class="card-body">
                                                     @forelse ($trip->trailers as $trailer)
                                                         <div class="detail-row">
-                                                            <span class="label">Trailer{{ !$loop->first ? ' #' . ($loop->index + 1) : '' }}</span>
+                                                            <span class="label">{{ __('Trailer') }}{{ !$loop->first ? ' #' . ($loop->index + 1) : '' }}</span>
                                                             <span class="value">{{ $trailer->identifier_label }} {{ $trailer->trailer_type?->name }}</span>
                                                         </div>
                                                     @empty
-                                                        <div class="empty-state">No trailers on this trip.</div>
+                                                        <div class="empty-state">{{ __('No trailers on this trip.') }}</div>
                                                     @endforelse
                                                 </div>
                                             </div>
@@ -88,18 +88,18 @@
 
                                         <div class="card">
                                             <div class="card-header" data-toggle="collapse" data-target="#tdTrip">
-                                                <span>Trip <a href="{{ route('trips.show', $trip->id) }}" target="_blank" rel="noopener" onclick="event.stopPropagation()">{{ $refNumbers ?: $trip->trip_number }}</a></span>
+                                                <span>{{ __('Trip') }} <a href="{{ route('trips.show', $trip->id) }}" target="_blank" rel="noopener" onclick="event.stopPropagation()">{{ $refNumbers ?: $trip->trip_number }}</a></span>
                                                 <i class="fa fa-plus toggle-icon"></i>
                                             </div>
                                             <div class="collapse" id="tdTrip">
                                                 <div class="card-body">
-                                                    <div class="detail-row"><span class="label">Trip Number</span><span class="value"><a href="{{ route('trips.show', $trip->id) }}" target="_blank" rel="noopener">{{ $trip->trip_number }}</a></span></div>
-                                                    <div class="detail-row"><span class="label">Origin</span><span class="value">{{ $trip->loading_point?->name ?: '-' }}</span></div>
-                                                    <div class="detail-row"><span class="label">Destination</span><span class="value">{{ $trip->offloading_point?->name ?: '-' }}</span></div>
-                                                    <div class="detail-row"><span class="label">Customer</span><span class="value">{{ $trip->customer?->name ?? $trip->consignee?->name ?? '-' }}</span></div>
-                                                    <div class="detail-row"><span class="label">Commodities</span><span class="value">{{ $trip->cargo?->name ?: '-' }}</span></div>
+                                                    <div class="detail-row"><span class="label">{{ __('Trip Number') }}</span><span class="value"><a href="{{ route('trips.show', $trip->id) }}" target="_blank" rel="noopener">{{ $trip->trip_number }}</a></span></div>
+                                                    <div class="detail-row"><span class="label">{{ __('Origin') }}</span><span class="value">{{ $trip->loading_point?->name ?: '-' }}</span></div>
+                                                    <div class="detail-row"><span class="label">{{ __('Destination') }}</span><span class="value">{{ $trip->offloading_point?->name ?: '-' }}</span></div>
+                                                    <div class="detail-row"><span class="label">{{ __('Customer') }}</span><span class="value">{{ $trip->customer?->name ?? $trip->consignee?->name ?? '-' }}</span></div>
+                                                    <div class="detail-row"><span class="label">{{ __('Commodities') }}</span><span class="value">{{ $trip->cargo?->name ?: '-' }}</span></div>
                                                     <div class="detail-row">
-                                                        <span class="label">DN</span>
+                                                        <span class="label">{{ __('DN') }}</span>
                                                         <span class="value">
                                                             @if ($trip->delivery_note)
                                                                 {{ $trip->delivery_note->status ? 'Completed' : 'Draft' }}
@@ -109,14 +109,14 @@
                                                             @endif
                                                         </span>
                                                     </div>
-                                                    <div class="detail-row"><span class="label">Ref No</span><span class="value">{{ $refNumbers ?: '-' }}</span></div>
+                                                    <div class="detail-row"><span class="label">{{ __('Ref No') }}</span><span class="value">{{ $refNumbers ?: '-' }}</span></div>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div class="card">
                                             <div class="card-header" data-toggle="collapse" data-target="#tdTruckDocs">
-                                                <span>Documents for this Truck</span>
+                                                <span>{{ __('Documents for this Truck') }}</span>
                                                 <i class="fa fa-plus toggle-icon"></i>
                                             </div>
                                             <div class="collapse" id="tdTruckDocs">
@@ -124,7 +124,7 @@
                                                     @forelse ($truckDocuments as $doc)
                                                         <div class="detail-row"><span class="label">{{ $doc->title ?: 'Document' }}</span><span class="value">{{ $doc->filename ?: '-' }}</span></div>
                                                     @empty
-                                                        <div class="empty-state">No documents.</div>
+                                                        <div class="empty-state">{{ __('No documents.') }}</div>
                                                     @endforelse
                                                 </div>
                                             </div>
@@ -135,28 +135,28 @@
 
                                         <div class="card">
                                             <div class="card-header" data-toggle="collapse" data-target="#tdSms">
-                                                <span>Last SMS Sent</span>
+                                                <span>{{ __('Last SMS Sent') }}</span>
                                                 <i class="fa fa-plus toggle-icon"></i>
                                             </div>
                                             <div class="collapse" id="tdSms">
                                                 <div class="card-body">
-                                                    <div class="empty-state">No SMS system configured for this fleet.</div>
+                                                    <div class="empty-state">{{ __('No SMS system configured for this fleet.') }}</div>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div class="card">
                                             <div class="card-header" data-toggle="collapse" data-target="#tdGps">
-                                                <span>GPS</span>
+                                                <span>{{ __('GPS') }}</span>
                                                 <i class="fa fa-plus toggle-icon"></i>
                                             </div>
                                             <div class="collapse" id="tdGps">
                                                 <div class="card-body">
                                                     @if ($gpsStatus['sat_report'])
-                                                        <div class="detail-row"><span class="label">Sat. report</span><span class="value">{{ \Carbon\Carbon::parse($gpsStatus['sat_report'])->format('d/m/Y H:i') }}</span></div>
-                                                        <div class="detail-row"><span class="label">Moved at</span><span class="value">{{ $gpsStatus['moved_at'] ? \Carbon\Carbon::parse($gpsStatus['moved_at'])->format('d/m/Y H:i') : '-' }}</span></div>
+                                                        <div class="detail-row"><span class="label">{{ __('Sat. report') }}</span><span class="value">{{ \Carbon\Carbon::parse($gpsStatus['sat_report'])->format('d/m/Y H:i') }}</span></div>
+                                                        <div class="detail-row"><span class="label">{{ __('Moved at') }}</span><span class="value">{{ $gpsStatus['moved_at'] ? \Carbon\Carbon::parse($gpsStatus['moved_at'])->format('d/m/Y H:i') : '-' }}</span></div>
                                                     @else
-                                                        <div class="empty-state">No GPS data logged for this truck yet.</div>
+                                                        <div class="empty-state">{{ __('No GPS data logged for this truck yet.') }}</div>
                                                     @endif
                                                 </div>
                                             </div>
@@ -164,17 +164,17 @@
 
                                         <div class="card">
                                             <div class="card-header" data-toggle="collapse" data-target="#tdDn">
-                                                <span>DN Details</span>
+                                                <span>{{ __('DN Details') }}</span>
                                                 <i class="fa fa-plus toggle-icon"></i>
                                             </div>
                                             <div class="collapse" id="tdDn">
                                                 <div class="card-body">
                                                     @if ($trip->delivery_note)
-                                                        <div class="detail-row"><span class="label">Status</span><span class="value">{{ $trip->delivery_note->status ? 'Completed' : 'Draft' }}</span></div>
-                                                        <div class="detail-row"><span class="label">Loaded</span><span class="value">{{ $trip->delivery_note->loaded_quantity ?: '-' }} on {{ $trip->delivery_note->loaded_date ?: '-' }}</span></div>
-                                                        <div class="detail-row"><span class="label">Offloaded</span><span class="value">{{ $trip->delivery_note->offloaded_quantity ?: '-' }} on {{ $trip->delivery_note->offloaded_date ?: '-' }}</span></div>
+                                                        <div class="detail-row"><span class="label">{{ __('Status') }}</span><span class="value">{{ $trip->delivery_note->status ? 'Completed' : 'Draft' }}</span></div>
+                                                        <div class="detail-row"><span class="label">{{ __('Loaded') }}</span><span class="value">{{ $trip->delivery_note->loaded_quantity ?: '-' }} on {{ $trip->delivery_note->loaded_date ?: '-' }}</span></div>
+                                                        <div class="detail-row"><span class="label">{{ __('Offloaded') }}</span><span class="value">{{ $trip->delivery_note->offloaded_quantity ?: '-' }} on {{ $trip->delivery_note->offloaded_date ?: '-' }}</span></div>
                                                     @else
-                                                        <div class="empty-state">No DN assigned</div>
+                                                        <div class="empty-state">{{ __('No DN assigned') }}</div>
                                                     @endif
                                                 </div>
                                             </div>
@@ -182,7 +182,7 @@
 
                                         <div class="card">
                                             <div class="card-header" data-toggle="collapse" data-target="#tdTripDocs">
-                                                <span>Documents for this trip</span>
+                                                <span>{{ __('Documents for this trip') }}</span>
                                                 <i class="fa fa-plus toggle-icon"></i>
                                             </div>
                                             <div class="collapse" id="tdTripDocs">
@@ -190,7 +190,7 @@
                                                     @forelse ($trip->tripDocuments as $doc)
                                                         <div class="detail-row"><span class="label">{{ $doc->title ?: 'Document' }}</span><span class="value">{{ $doc->filename ?: $doc->document_number ?: '-' }}</span></div>
                                                     @empty
-                                                        <div class="empty-state">No documents.</div>
+                                                        <div class="empty-state">{{ __('No documents.') }}</div>
                                                     @endforelse
                                                 </div>
                                             </div>
@@ -205,11 +205,11 @@
                             <div class="trip-positions-filter">
                                 <div class="form-row align-items-end">
                                     <div class="col-auto">
-                                        <label class="small text-muted mb-1">From:</label>
+                                        <label class="small text-muted mb-1">{{ __('From:') }}</label>
                                         <input type="datetime-local" wire:model="from" class="form-control form-control-sm">
                                     </div>
                                     <div class="col-auto">
-                                        <label class="small text-muted mb-1">To:</label>
+                                        <label class="small text-muted mb-1">{{ __('To:') }}</label>
                                         <input type="datetime-local" wire:model="to" class="form-control form-control-sm">
                                     </div>
                                 </div>
@@ -217,18 +217,18 @@
 
                             @if ($points->isEmpty())
                                 <p class="text-muted text-center">
-                                    No positions logged for this trip yet. Positions are logged automatically every ~10 minutes while the trip is in an active status (Started through Offloaded).
+                                    {{ __('No positions logged for this trip yet. Positions are logged automatically every ~10 minutes while the trip is in an active status (Started through Offloaded).') }}
                                 </p>
                             @else
                                 <div class="table-responsive">
                                     <table class="table table-hover table-bordered table-sm trip-positions-table">
                                         <thead class="thead-light">
                                             <tr>
-                                                <th>Time</th>
-                                                <th>Source</th>
-                                                <th>Speed</th>
-                                                <th>Position</th>
-                                                <th>Odometer</th>
+                                                <th>{{ __('Time') }}</th>
+                                                <th>{{ __('Source') }}</th>
+                                                <th>{{ __('Speed') }}</th>
+                                                <th>{{ __('Position') }}</th>
+                                                <th>{{ __('Odometer') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>

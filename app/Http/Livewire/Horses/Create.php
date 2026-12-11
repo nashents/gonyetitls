@@ -394,7 +394,7 @@ class Create extends Component
                    # code...
           }
 
-        Session::flash('success','Horse Created Successfully !!');
+        Session::flash('success',\App\Support\Localization::msg('Horse Created Successfully !!'));
         return redirect()->route('horses.index');
     }
     public function render()

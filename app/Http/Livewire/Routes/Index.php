@@ -215,7 +215,7 @@ class Index extends Component
         $this->resetRouteExpenseFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Expense Added to Route Successfully!!"
+            'message'=>\App\Support\Localization::msg("Expense Added to Route Successfully!!")
         ]);
     }
 
@@ -356,7 +356,7 @@ class Index extends Component
         if ((int) $this->stop_id === (int) $stopId) {
             $this->resetStopForm();
         }
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => "Truck Stop {$stop->name} Deleted Successfully!!"]);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Truck Stop :p1 Deleted Successfully!!', ['p1' => $stop->name])]);
     }
 
     // ── Clearing Agents column: tick the agents used on a route ──
@@ -482,7 +482,7 @@ class Index extends Component
 
         $this->resetPointForm();
         $this->point_type = 'border';
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Border Added to Route Successfully!!']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Border Added to Route Successfully!!')]);
     }
 
     public function removeRouteBorder($borderId){
@@ -491,7 +491,7 @@ class Index extends Component
             return;
         }
         $route->borders()->detach($borderId);
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Border Removed from Route Successfully!!']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Border Removed from Route Successfully!!')]);
     }
 
     public function editRoutePoint($pointId){
@@ -628,7 +628,7 @@ class Index extends Component
         if ((int) $this->point_id === (int) $pointId) {
             $this->resetPointForm();
         }
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Route Point Removed Successfully!!']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Route Point Removed Successfully!!')]);
     }
 
     /** Reorder within the route (the order the truck meets the points). */
@@ -759,7 +759,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Route Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Route Created Successfully!!")
         ]);
 
         // return redirect()->route('routes.index');
@@ -769,7 +769,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something went wrong while creating route!!"
+            'message'=>\App\Support\Localization::msg("Something went wrong while creating route!!")
         ]);
     }
     }
@@ -804,14 +804,14 @@ class Index extends Component
             $this->destinations = Destination::with('country')->get()->sortBy('city')->sortBy('country.name');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Destinations Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Destinations Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "borders"){
             $this->borders = Border::with('clearing_agents:id,name')->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Borders Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Borders Refreshed Successfully!!.")
             ]);
         }
     }
@@ -846,7 +846,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Route Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Route Updated Successfully!!")
             ]);
 
 
@@ -856,7 +856,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-routeEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while creating route!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while creating route!!")
             ]);
           }
         }

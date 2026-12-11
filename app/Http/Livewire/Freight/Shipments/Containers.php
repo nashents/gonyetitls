@@ -72,7 +72,7 @@ class Containers extends Component
     public function store(ShippingContainerService $service)
     {
         if ($this->isHouseShipment()) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'This shipment is consolidated - add the container on the master job.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('This shipment is consolidated - add the container on the master job.')]);
             return;
         }
 
@@ -184,7 +184,7 @@ class Containers extends Component
     {
         if ($category === 'shipping_lines') {
             $this->shippingLines = ShippingLine::where('is_active', true)->orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Shipping Lines Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Shipping Lines Refreshed Successfully!!.')]);
         }
     }
 

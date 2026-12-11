@@ -21,26 +21,26 @@
                                 <table class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
                                         <tr>
-                                        <th class="th-sm">Horse#
+                                        <th class="th-sm">{{ __('Horse#') }}
                                         </th>
-                                        <th class="th-sm">Transporter
+                                        <th class="th-sm">{{ __('Transporter') }}
                                         </th>
-                                        <th class="th-sm">Make
+                                        <th class="th-sm">{{ __('Make') }}
                                         </th>
-                                        <th class="th-sm">HRN
+                                        <th class="th-sm">{{ __('HRN') }}
                                         </th>
                                         <th class="th-sm">
-                                            Mileage
+                                            {{ __('Mileage') }}
                                             <hr style="margin-top:2px; margin-bottom:2px">
-                                            Next Service
+                                            {{ __('Next Service') }}
 
                                         </th>
-                                        <th class="th-sm">Fitness
+                                        <th class="th-sm">{{ __('Fitness') }}
                                         </th>
-                                        <th class="th-sm">Availability
+                                        <th class="th-sm">{{ __('Availability') }}
                                         </th>
                                        
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
                                       </tr>
                                     </thead>
@@ -71,7 +71,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="#" wire:click="restore({{$horse->id}})"><i class="fas fa-undo color-default"></i> Restore</a></li>
+                                                    <li><a href="#" wire:click="restore({{$horse->id}})"><i class="fas fa-undo color-default"></i> {{ __('Restore') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('horses.delete')
@@ -82,7 +82,7 @@
                                   <tr>
                                     <td colspan="12">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Horses Found ....
+                                            {{ __('No Horses Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -120,13 +120,13 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-danger">
                     <div class="modal-body">
-                       <center> <strong>Are you sure you want to restore this Horse?</strong> </center>
+                       <center> <strong>{{ __('Are you sure you want to restore this Horse?') }}</strong> </center>
                     </div>
                     <form wire:submit.prevent="update()">
                     <div class="modal-footer no-border">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i> Restore</button>
+                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i> {{ __('Restore') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

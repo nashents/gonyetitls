@@ -81,7 +81,7 @@ class Index extends Component
             $this->destinations = Destination::with('country')->get()->sortBy('city')->sortBy('country.name');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Destinations Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Destinations Refreshed Successfully!!.")
             ]);
         }
        
@@ -114,7 +114,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip Tracking Group Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trip Tracking Group Created Successfully!!")
         ]);
 
         // return redirect()->route('trip_groups.index');
@@ -182,7 +182,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Trip Tracking Group Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Trip Tracking Group Updated Successfully!!")
             ]);
 
 
@@ -192,7 +192,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-trip_groupEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating trip tacking group!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating trip tacking group!!")
             ]);
           }
         }
@@ -234,7 +234,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip Tracking Group marked as completed successfully!!"
+            'message'=>\App\Support\Localization::msg("Trip Tracking Group marked as completed successfully!!")
         ]);
 
     }

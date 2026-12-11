@@ -87,14 +87,14 @@ class Rejected extends Component
                 $this->dispatchBrowserEvent('hide-bulkyAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Bulk Invoice(s) Approved Successfully"
+                    'message'=>\App\Support\Localization::msg("Bulk Invoice(s) Approved Successfully")
                 ]);
                 return redirect()->route('invoices.approved');
             }else {
                 $this->dispatchBrowserEvent('hide-bulkyAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Bulk Invoice(s) Rejected Successfully"
+                    'message'=>\App\Support\Localization::msg("Bulk Invoice(s) Rejected Successfully")
                 ]);
                 return redirect()->route('invoices.rejected');
             }
@@ -141,14 +141,14 @@ class Rejected extends Component
             $this->dispatchBrowserEvent('hide-invoiceAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Invoice Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Invoice Approved Successfully")
             ]);
             return redirect()->route('invoices.approved');
         }else {
             $this->dispatchBrowserEvent('hide-invoiceAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Invoice Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Invoice Rejected Successfully")
             ]);
             return redirect()->route('invoices.rejected');
         }
@@ -157,7 +157,7 @@ catch(\Exception $e){
     $this->dispatchBrowserEvent('hide-invoiceEditModal');
     $this->dispatchBrowserEvent('alert',[
         'type'=>'error',
-        'message'=>"Something went wrong while trying to authorize an invoice!!"
+        'message'=>\App\Support\Localization::msg("Something went wrong while trying to authorize an invoice!!")
     ]);
     }
 

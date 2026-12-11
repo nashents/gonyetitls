@@ -83,14 +83,14 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-decisionModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Application Approved Successfully!!"
+                'message'=>\App\Support\Localization::msg("Application Approved Successfully!!")
             ]);
             return redirect()->route('leaves.approved');
         }else {
             $this->dispatchBrowserEvent('hide-decisionModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Application Rejected Successfully!!"
+                'message'=>\App\Support\Localization::msg("Application Rejected Successfully!!")
             ]);
             return redirect()->route('leaves.rejected');
 

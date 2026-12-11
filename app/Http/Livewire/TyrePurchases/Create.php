@@ -143,7 +143,7 @@ class Create extends Component
           return redirect(route('purchases.index'));
           $this->dispatchBrowserEvent('alert',[
               'type'=>'success',
-              'message'=>"Purchase Order Created Successfully!!"
+              'message'=>\App\Support\Localization::msg("Purchase Order Created Successfully!!")
           ]);
     }
     public function render()

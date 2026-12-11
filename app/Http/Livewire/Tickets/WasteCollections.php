@@ -154,7 +154,7 @@ class WasteCollections extends Component
           $this->resetWasteCollectionInputFields();
           $this->dispatchBrowserEvent('alert',[
               'type'=>'success',
-              'message'=>"Waste Collection Record Created Successfully!!"
+              'message'=>\App\Support\Localization::msg("Waste Collection Record Created Successfully!!")
           ]);
 
      });
@@ -166,7 +166,7 @@ class WasteCollections extends Component
             $this->waste_types = WasteType::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Waste Types Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Waste Types Refreshed Successfully!!.")
             ]);
         }
      }
@@ -235,7 +235,7 @@ class WasteCollections extends Component
           $this->resetWasteCollectionInputFields();
           $this->dispatchBrowserEvent('alert',[
               'type'=>'success',
-              'message'=>"Waste Collection Record Updated Successfully!!"
+              'message'=>\App\Support\Localization::msg("Waste Collection Record Updated Successfully!!")
           ]);
 
      });

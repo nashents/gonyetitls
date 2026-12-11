@@ -56,7 +56,7 @@ class Approved extends Component
 
          $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Filters Cleared Successfully!!"
+            'message'=>\App\Support\Localization::msg("Filters Cleared Successfully!!")
         ]);
     }
 
@@ -143,7 +143,7 @@ class Approved extends Component
         $trip->authorization = $this->authorize;
         $trip->reason = $this->comments;
         $trip->update();
-        Session::flash('success','Authorization decision effected successfully');
+        Session::flash('success',\App\Support\Localization::msg('Authorization decision effected successfully'));
         $this->dispatchBrowserEvent('hide-authorizationModal');
         if ($this->authorize == 'approved') {
             return redirect()->route('trips.approved');
@@ -155,7 +155,7 @@ class Approved extends Component
     // Set Flash Message
     $this->dispatchBrowserEvent('alert',[
         'type'=>'error',
-        'message'=>"Something goes wrong while updating trip!!"
+        'message'=>\App\Support\Localization::msg("Something goes wrong while updating trip!!")
     ]);
 }
       }

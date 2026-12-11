@@ -22,15 +22,15 @@
                             <table id="vendorsTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Vendor
+                                    <th class="th-sm">{{ __('Vendor') }}
                                     </th>
-                                    <th class="th-sm">Start of Contract
+                                    <th class="th-sm">{{ __('Start of Contract') }}
                                     </th>
-                                    <th class="th-sm">End of Contract
+                                    <th class="th-sm">{{ __('End of Contract') }}
                                     </th>
-                                    <th class="th-sm">Contract Duration
+                                    <th class="th-sm">{{ __('Contract Duration') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -84,12 +84,12 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Update {{$vendor->registration_number ? $vendor->registration_number : ""}} Age <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Update') }} {{$vendor->registration_number ? $vendor->registration_number : ""}} Age <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="country">Year<span class="required" style="color: red">*</span></label>
+                        <label for="country">{{ __('Year') }}<span class="required" style="color: red">*</span></label>
                       <input type="date" wire:model.debounce.300ms="year" class="form-control" required>
                         @error('year') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
@@ -97,8 +97,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

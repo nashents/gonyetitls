@@ -78,7 +78,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Hygiene Survey Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Hygiene Survey Created Successfully!!")
         ]);
     }
 
@@ -124,7 +124,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Hygiene Survey Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Hygiene Survey Updated Successfully!!")
         ]);
     }
 
@@ -141,7 +141,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_hygiene_surveyDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Hygiene Survey Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Hygiene Survey Deleted Successfully!!")
         ]);
     }
 

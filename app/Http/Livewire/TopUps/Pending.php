@@ -144,7 +144,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-fuelAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Bulk Fuel Top Up(s) Approved Successfully !!"
+                    'message'=>\App\Support\Localization::msg("Bulk Fuel Top Up(s) Approved Successfully !!")
                 ]);
                 return $this->redirectOrStay('top_ups.approved');
             }else {
@@ -152,7 +152,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-fuelAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Bulk Fuel Top Up(s) Rejected Successfully"
+                    'message'=>\App\Support\Localization::msg("Bulk Fuel Top Up(s) Rejected Successfully")
                 ]);
                 return $this->redirectOrStay('top_ups.rejected');
             }
@@ -211,7 +211,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Fuel Top Up Approved Successfully"
+                    'message'=>\App\Support\Localization::msg("Fuel Top Up Approved Successfully")
                 ]);
                 return $this->redirectOrStay('top_ups.approved');
 
@@ -219,7 +219,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Fuel Top Rejected Successfully"
+                    'message'=>\App\Support\Localization::msg("Fuel Top Rejected Successfully")
                 ]);
                 return $this->redirectOrStay('top_ups.rejected');
             }

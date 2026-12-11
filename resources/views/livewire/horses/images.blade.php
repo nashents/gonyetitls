@@ -2,14 +2,14 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
     <h5>
         <i class="fa fa-image text-primary"></i>
-        Horse Images
+        {{ __('Horse Images') }}
         <span class="badge badge-primary">{{ $horse_images->count() }}</span>
     </h5>
 
     <button data-toggle="modal"
             data-target="#imageModal"
             class="btn btn-primary btn-sm">
-        <i class="fa fa-plus"></i> Upload Images
+        <i class="fa fa-plus"></i> {{ __('Upload Images') }}
     </button>
 </div>
 
@@ -33,7 +33,7 @@
             <div class="card-body p-2">
 
                 <small class="text-muted d-block">
-                    Uploaded:
+                    {{ __('Uploaded:') }}
                     {{ $image->created_at ? $image->created_at->format('d M Y') : '' }}
                 </small>
 
@@ -42,7 +42,7 @@
                     <a href="{{ asset('images/uploads/'.$image->filename) }}"
                        target="_blank"
                        class="btn btn-info btn-xs">
-                        <i class="fa fa-eye"></i> View
+                        <i class="fa fa-eye"></i> {{ __('View') }}
                     </a>
 
                     <button
@@ -50,7 +50,7 @@
                         onclick="confirm('Delete this image?') || event.stopImmediatePropagation()"
                         class="btn btn-danger btn-xs">
 
-                        <i class="fa fa-trash"></i> Delete
+                        <i class="fa fa-trash"></i> {{ __('Delete') }}
                     </button>
 
                 </div>
@@ -69,13 +69,13 @@
          class="img-fluid">
 
     <h5 class="mt-3 text-muted">
-        No horse images uploaded
+        {{ __('No horse images uploaded') }}
     </h5>
 
     <button data-toggle="modal"
             data-target="#imageModal"
             class="btn btn-primary">
-        <i class="fa fa-upload"></i> Upload First Image
+        <i class="fa fa-upload"></i> {{ __('Upload First Image') }}
     </button>
 </div>
 
@@ -93,7 +93,7 @@
             <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title">
                     <i class="fa fa-image"></i>
-                    Upload Horse Images
+                    {{ __('Upload Horse Images') }}
                 </h5>
 
                 <button type="button"
@@ -110,7 +110,7 @@
                     <div class="form-group">
 
                         <label>
-                            Select Images
+                            {{ __('Select Images') }}
                         </label>
 
                         <input type="file"
@@ -120,7 +120,7 @@
                                multiple>
 
                         <small class="text-muted">
-                            Allowed formats: JPG, PNG, WEBP
+                            {{ __('Allowed formats: JPG, PNG, WEBP') }}
                         </small>
 
                         @error('images')
@@ -133,7 +133,7 @@
                     <div wire:loading wire:target="images">
                         <div class="alert alert-info">
                             <i class="fa fa-spinner fa-spin"></i>
-                            Uploading images...
+                            {{ __('Uploading images...') }}
                         </div>
                     </div>
 
@@ -156,7 +156,7 @@
                     <button type="button"
                             class="btn btn-secondary"
                             data-dismiss="modal">
-                        Close
+                        {{ __('Close') }}
                     </button>
 
                     <button type="submit"
@@ -164,7 +164,7 @@
                             wire:loading.attr="disabled">
 
                         <i class="fa fa-save"></i>
-                        Save Images
+                        {{ __('Save Images') }}
 
                     </button>
 

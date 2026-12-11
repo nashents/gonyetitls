@@ -33,7 +33,7 @@ class Archived extends Component
         $vehicle->status = 1 ;
         $vehicle->service = 0;
         $vehicle->update();
-        Session::flash('success','Vehicle Restored Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Vehicle Restored Successfully!!'));
         $this->dispatchBrowserEvent('hide-restoreModal');
         return redirect()->route('vehicles.index');
     }

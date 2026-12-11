@@ -85,7 +85,7 @@ class BreakdownController extends Controller
     public function destroy(Breakdown $breakdown)
     {
         $breakdown->delete();
-        Session::flash('success','Breakdown deleted successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Breakdown deleted successfully!!'));
         return redirect()->back();
     }
 }

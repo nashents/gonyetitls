@@ -98,7 +98,7 @@ class InventoryController extends Controller
     public function destroy(Inventory $inventory)
     {
         $inventory->delete();
-        Session::flash('success','Inventory Product Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Inventory Product Deleted Successfully!!'));
         return redirect()->back();
     }
 }

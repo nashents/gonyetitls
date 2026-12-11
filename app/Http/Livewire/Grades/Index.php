@@ -102,7 +102,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Grade Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Grade Added Successfully!!")
         ]);
     }
 
@@ -169,7 +169,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Grade Update Successfully!!"
+            'message'=>\App\Support\Localization::msg("Grade Update Successfully!!")
         ]);
     }
 

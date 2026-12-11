@@ -79,7 +79,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Contractor Onboarding Record Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Contractor Onboarding Record Created Successfully!!")
         ]);
     }
 
@@ -125,7 +125,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Contractor Onboarding Record Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Contractor Onboarding Record Updated Successfully!!")
         ]);
     }
 
@@ -142,7 +142,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_contractor_onboardingDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Contractor Onboarding Record Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Contractor Onboarding Record Deleted Successfully!!")
         ]);
     }
 

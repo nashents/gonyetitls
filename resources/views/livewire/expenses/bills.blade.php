@@ -8,19 +8,19 @@
           <thead>
             <tr>
 
-              <th class="th-sm">Bill#
+              <th class="th-sm">{{ __('Bill#') }}
               </th>
-              <th class="th-sm">Category
+              <th class="th-sm">{{ __('Category') }}
               </th>
-              <th class="th-sm">Date
+              <th class="th-sm">{{ __('Date') }}
               </th>
-              <th class="th-sm">Currency
+              <th class="th-sm">{{ __('Currency') }}
               </th>
-              <th class="th-sm">Total
+              <th class="th-sm">{{ __('Total') }}
               </th>
-              <th class="th-sm">Amount Due
+              <th class="th-sm">{{ __('Amount Due') }}
               </th>
-              <th class="th-sm">Payment Status
+              <th class="th-sm">{{ __('Payment Status') }}
               </th>
              
             </tr>

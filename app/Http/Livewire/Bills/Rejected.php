@@ -75,14 +75,14 @@ class Rejected extends Component
                 $this->dispatchBrowserEvent('hide-bulkyAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Bulk Bill(s) Approved Successfully"
+                    'message'=>\App\Support\Localization::msg("Bulk Bill(s) Approved Successfully")
                 ]);
                 return redirect()->route('bills.approved');
          }else {
             $this->dispatchBrowserEvent('hide-bulkyAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bulk Bills Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Bulk Bills Rejected Successfully")
             ]);
             return redirect()->route('bills.rejected');
          }
@@ -221,14 +221,14 @@ class Rejected extends Component
             $this->dispatchBrowserEvent('hide-billAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bill Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Bill Approved Successfully")
             ]);
             return redirect()->route('bills.approved');
         }else {
             $this->dispatchBrowserEvent('hide-billAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bill Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Bill Rejected Successfully")
             ]);
             return redirect()->route('bills.rejected');
         }
@@ -238,7 +238,7 @@ class Rejected extends Component
         $this->dispatchBrowserEvent('hide-billEditModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something went wrong while trying to authorize an bill!!"
+            'message'=>\App\Support\Localization::msg("Something went wrong while trying to authorize an bill!!")
         ]);
 
     }

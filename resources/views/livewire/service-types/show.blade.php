@@ -4,16 +4,16 @@
         <div class="col-md-10 col-md-offset-1" >
 
             <ul class="nav nav-tabs nav-justified" role="tablist">
-                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab"> <strong><span style="color: green">Checklist:</span> {{ $service_type->name }}</strong>  </a></li>
+                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab"> <strong><span style="color: green">{{ __('Checklist:') }}</span> {{ $service_type->name }}</strong>  </a></li>
             </ul>
             <div class="tab-content bg-white p-15">
                 <div role="tabpanel" class="tab-pane active" id="basic">
-                    <a href="" data-toggle="modal" data-target="#inspection_serviceModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i> Add item(s) to checklist</a>
+                    <a href="" data-toggle="modal" data-target="#inspection_serviceModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i> {{ __('Add item(s) to checklist') }}</a>
                     <br>
                     <br>
                       <div class="col-md-3" style="float: right; padding-right:0px">
                         <div class="form-group">
-                            <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search items in checklist...">
+                            <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search items in checklist...') }}">
                         </div>
                     </div>
                     <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
@@ -22,11 +22,11 @@
                           <tr>
                             {{-- <th class="th-sm">Category
                             </th> --}}
-                            <th class="th-sm">Group
+                            <th class="th-sm">{{ __('Group') }}
                             </th>
-                            <th class="th-sm">Item
+                            <th class="th-sm">{{ __('Item') }}
                             </th>
-                            <th class="th-sm">Action
+                            <th class="th-sm">{{ __('Action') }}
                             </th>
                           </tr>
                         </thead>
@@ -44,8 +44,8 @@
                                         <span class="caret"></span>
                                     </button>
                                     <ul class="dropdown-menu">
-                                        <li><a href="#"  wire:click="edit({{$inspection_service->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                        <li><a href="#" data-toggle="modal"  wire:click="removeShow({{$inspection_service->id}})" ><i class="fa fa-remove color-danger"></i>Remove</a></li>
+                                        <li><a href="#"  wire:click="edit({{$inspection_service->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                        <li><a href="#" data-toggle="modal"  wire:click="removeShow({{$inspection_service->id}})" ><i class="fa fa-remove color-danger"></i>{{ __('Remove') }}</a></li>
                                     </ul>
                                 </div>
                               
@@ -55,7 +55,7 @@
                                   <tr>
                                     <td colspan="4">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Inspection Items Found ....
+                                            {{ __('No Inspection Items Found ....') }}
                                         </div>
                                     </td>
                                   </tr>  
@@ -77,7 +77,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="btn-group pull-right mt-10" >
-                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                         </div>
                     </div>
                     </div>
@@ -92,14 +92,14 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-danger">
             <div class="modal-body">
-               <center> <strong>Are you sure you want to remove this Inspection Item from {{ $inspection_service?->service_type ? $inspection_service?->service_type->name : ""}} Checklist ?</strong> </center>
+               <center> <strong>{{ __('Are you sure you want to remove this Inspection Item from') }} {{ $inspection_service?->service_type ? $inspection_service?->service_type->name : ""}} Checklist ?</strong> </center>
             </div>
             <form  wire:submit.prevent="removeItem()">
               
             <div class="modal-footer no-border">
                 <div class="btn-group" role="group">
-                    <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                    <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>Delete</button>
+                    <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                    <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>{{ __('Delete') }}</button>
                 </div>
                 <!-- /.btn-group -->
             </div>
@@ -113,30 +113,30 @@
         <div class="modal-dialog mw-100 w-50" role="transporter">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Add inspection item(s) to checklist <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Add inspection item(s) to checklist') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="title">Inspection Item Groups</label>
+                                <label for="title">{{ __('Inspection Item Groups') }}</label>
                                 <select class="form-control" wire:model.debounce.300ms="inspection_group_id.0">
-                                    <option value="">Select Inspection Item Group</option>
+                                    <option value="">{{ __('Select Inspection Item Group') }}</option>
                                     @foreach ($inspection_groups as $inspection_group)
                                         <option value="{{ $inspection_group->id }}">{{ $inspection_group->name }}</option>
                                     @endforeach
                                 </select>
-                                <small>  <a href="{{ route('inspection_groups.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Inspection Item Group</a></small><a href="#" wire:click.prevent="refresh('inspection_groups')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a> <br> 
+                                <small>  <a href="{{ route('inspection_groups.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Inspection Item Group') }}</a></small><a href="#" wire:click.prevent="refresh('inspection_groups')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a> <br> 
                                 @error('inspection_group_id.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
 
                         <div class="col-md-6">
                              <div class="form-group">
-                                <label for="title">Inspection Item(s)<span class="required" style="color: red">*</span></label>
+                                <label for="title">{{ __('Inspection Item(s)') }}<span class="required" style="color: red">*</span></label>
                                 <select class="form-control" wire:model.debounce.300ms="inspection_type_id.0" required>
-                                    <option value="">Select Inspection Item</option>
+                                    <option value="">{{ __('Select Inspection Item') }}</option>
                                     @foreach ($inspection_types as $inspection_type)
                                         <option value="{{ $inspection_type->id }}"
                                             @if(is_array($inspection_type_id))
@@ -147,7 +147,7 @@
                                             >{{ $inspection_type->name }}</option>
                                     @endforeach
                                 </select>
-                                <small>  <a href="{{ route('inspection_types.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Inspection Item</a></small><a href="#" wire:click.prevent="refresh('inspection_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a> <br> 
+                                <small>  <a href="{{ route('inspection_types.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Inspection Item') }}</a></small><a href="#" wire:click.prevent="refresh('inspection_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a> <br> 
                                 @error('inspection_type_id.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -156,9 +156,9 @@
                         <div class="row">
                              <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="title">Inspection Item Groups</label>
+                                    <label for="title">{{ __('Inspection Item Groups') }}</label>
                                     <select class="form-control" wire:model.debounce.300ms="inspection_group_id.{{ $value }}">
-                                        <option value="">Select Inspection Item Group</option>
+                                        <option value="">{{ __('Select Inspection Item Group') }}</option>
                                         @foreach ($inspection_groups as $inspection_group)
                                             <option value="{{ $inspection_group->id }}">{{ $inspection_group->name }}</option>
                                         @endforeach
@@ -168,9 +168,9 @@
                             </div>
                            <div class="col-md-5">
                                  <div class="form-group">
-                                    <label for="title">Inspection Items<span class="required" style="color: red">*</span></label>
+                                    <label for="title">{{ __('Inspection Items') }}<span class="required" style="color: red">*</span></label>
                                     <select class="form-control" wire:model.debounce.300ms="inspection_type_id.{{ $value }}" required>
-                                        <option value="">Select Inspection Item</option>
+                                        <option value="">{{ __('Select Inspection Item') }}</option>
                                         @foreach ($inspection_types as $inspection_type)
                                             <option value="{{ $inspection_type->id }}"
                                                 @if(is_array($inspection_type_id))
@@ -197,15 +197,15 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <button class="btn btn-success btn-rounded btn-xs" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> Checklist Item</button>
+                                    <button class="btn btn-success btn-rounded btn-xs" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> {{ __('Checklist Item') }}</button>
                                 </div>
                             </div>
                         </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -218,7 +218,7 @@
         <div class="modal-dialog mw-100 w-50" role="transporter">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Edit inspection item in checklist<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> {{ __('Edit inspection item in checklist') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
@@ -226,28 +226,28 @@
                         <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="title">Inspection Item Groups</label>
+                                <label for="title">{{ __('Inspection Item Groups') }}</label>
                                 <select class="form-control" wire:model.debounce.300ms="inspection_group_id">
-                                    <option value="">Select Inspection Item Group</option>
+                                    <option value="">{{ __('Select Inspection Item Group') }}</option>
                                     @foreach ($inspection_groups as $inspection_group)
                                         <option value="{{ $inspection_group->id }}">{{ $inspection_group->name }}</option>
                                     @endforeach
                                 </select>
-                                <small>  <a href="{{ route('inspection_groups.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Inspection Item Group</a></small><a href="#" wire:click.prevent="refresh('inspection_groups')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a> <br> 
+                                <small>  <a href="{{ route('inspection_groups.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Inspection Item Group') }}</a></small><a href="#" wire:click.prevent="refresh('inspection_groups')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a> <br> 
                                 @error('inspection_group_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
 
                         <div class="col-md-6">
                              <div class="form-group">
-                                <label for="title">Inspection Item(s)<span class="required" style="color: red">*</span></label>
+                                <label for="title">{{ __('Inspection Item(s)') }}<span class="required" style="color: red">*</span></label>
                                 <select class="form-control" wire:model.debounce.300ms="inspection_type_id" required>
-                                    <option value="">Select Inspection Item</option>
+                                    <option value="">{{ __('Select Inspection Item') }}</option>
                                     @foreach ($inspection_types as $inspection_type)
                                         <option value="{{ $inspection_type->id }}">{{ $inspection_type->name }}</option>
                                     @endforeach
                                 </select>
-                                <small>  <a href="{{ route('inspection_types.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Inspection Item</a></small><a href="#" wire:click.prevent="refresh('inspection_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a> <br> 
+                                <small>  <a href="{{ route('inspection_types.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Inspection Item') }}</a></small><a href="#" wire:click.prevent="refresh('inspection_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a> <br> 
                                 @error('inspection_type_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -256,8 +256,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

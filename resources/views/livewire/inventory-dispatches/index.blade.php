@@ -15,21 +15,21 @@
                             <table id="inventory_dispatchesTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Inventory#
+                                    <th class="th-sm">{{ __('Inventory#') }}
                                     </th>
-                                    <th class="th-sm">Product
+                                    <th class="th-sm">{{ __('Product') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Part#
+                                    <th class="th-sm">{{ __('Part#') }}
                                     </th>
-                                    <th class="th-sm">Serial#
+                                    <th class="th-sm">{{ __('Serial#') }}
                                     </th>
-                                    <th class="th-sm">Ticket#
+                                    <th class="th-sm">{{ __('Ticket#') }}
                                     </th>
-                                    <th class="th-sm">Dispatched To
+                                    <th class="th-sm">{{ __('Dispatched To') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -59,7 +59,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('inventory_dispatches.show',$inventory_dispatch->id )}}"  ><i class="fa fa-eye color-default"></i> View</a></li>
+                                                <li><a href="{{route('inventory_dispatches.show',$inventory_dispatch->id )}}"  ><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
                                             </ul>
                                         </div>
     

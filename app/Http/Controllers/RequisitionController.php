@@ -165,7 +165,7 @@ class RequisitionController extends Controller
             }
         }
         $requisition->delete();
-        Session::flash('success','Requisition Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Requisition Deleted Successfully'));
         return redirect()->back();
     }
 }

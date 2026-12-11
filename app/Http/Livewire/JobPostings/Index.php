@@ -115,14 +115,14 @@ class Index extends Component
             $this->job_titles = JobTitle::orderBy('title','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Job Titles Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Job Titles Refreshed Successfully!!.")
             ]);
         }
         if($category == "grades"){
             $this->grades  = Grade::orderBy('grade_code','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Grades Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Grades Refreshed Successfully!!.")
             ]);
         }
        
@@ -177,7 +177,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Job Posting Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Job Posting Created Successfully!!")
         ]);
        
         
@@ -229,7 +229,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Job Posting Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Job Posting Updated Successfully!!")
         ]);
        
 
@@ -262,7 +262,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Job Posting Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Job Posting Deleted Successfully!!")
         ]);
     }
     

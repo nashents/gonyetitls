@@ -81,9 +81,9 @@ class Index extends Component
 
         if ($service->send($reminder)) {
             $reminder->update(['last_sent_at' => now()]);
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Reminder emailed.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Reminder emailed.')]);
         } else {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Nothing was sent - check the recipients have valid email addresses and the company has a no-reply address.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Nothing was sent - check the recipients have valid email addresses and the company has a no-reply address.')]);
         }
     }
 

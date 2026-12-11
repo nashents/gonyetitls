@@ -51,7 +51,7 @@ class Profile extends Component
        
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Pin reset was successful!!"
+            'message'=>\App\Support\Localization::msg("Pin reset was successful!!")
         ]);
         return redirect(request()->header('Referer'));
 

@@ -88,7 +88,7 @@ class AssetAssignmentController extends Controller
         }
       
         $assetAssignment->delete();
-        Session::flash('success','Asset Assignment Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Asset Assignment Deleted Successfully'));
         return redirect()->back();
     }
 }

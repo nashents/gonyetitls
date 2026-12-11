@@ -11,7 +11,7 @@
                 <div class="modal-header">
                     <h4 class="modal-title">
                         <i class="fas fa-edit"></i>
-                        Update Trip {{ $trip_number }} Status
+                        {{ __('Update Trip') }} {{ $trip_number }} Status
                     </h4>
                     <button type="button" class="close" data-dismiss="modal">
                         <span aria-hidden="true">&times;</span>
@@ -25,11 +25,11 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Trip Status <span class="text-danger">*</span></label>
+                                    <label>{{ __('Trip Status') }} <span class="text-danger">*</span></label>
                                     <select class="form-control"
                                             wire:model="selectedStatus"
                                             required>
-                                        <option value="">Select Status</option>
+                                        <option value="">{{ __('Select Status') }}</option>
                                         @foreach ([
                                             'Scheduled', 'Started',
                                             'Loading Point', 'Loaded',
@@ -47,7 +47,7 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Status Date <span class="text-danger">*</span></label>
+                                    <label>{{ __('Status Date') }} <span class="text-danger">*</span></label>
                                     <input type="datetime-local" class="form-control"
                                            wire:model.debounce.300ms="trip_status_date"
                                            required>
@@ -58,7 +58,7 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Status Notes</label>
+                                    <label>{{ __('Status Notes') }}</label>
                                     <textarea class="form-control"
                                               wire:model.debounce.300ms="trip_status_description"
                                               rows="2"
@@ -74,18 +74,18 @@
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Starting Mileage</label>
+                                    <label>{{ __('Starting Mileage') }}</label>
                                     <input type="number" step="any" class="form-control"
                                            wire:model.debounce.300ms="starting_mileage"
-                                           placeholder="Starting mileage">
+                                           placeholder="{{ __('Starting mileage') }}">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Ending Mileage</label>
+                                    <label>{{ __('Ending Mileage') }}</label>
                                     <input type="number" step="any" class="form-control"
                                            wire:model.debounce.300ms="ending_mileage"
-                                           placeholder="Ending mileage">
+                                           placeholder="{{ __('Ending mileage') }}">
                                     @error('ending_mileage')
                                         <span class="text-danger small">{{ $message }}</span>
                                     @enderror
@@ -93,18 +93,18 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Starting Hours</label>
+                                    <label>{{ __('Starting Hours') }}</label>
                                     <input type="number" step="any" class="form-control"
                                            wire:model.debounce.300ms="starting_hours"
-                                           placeholder="Starting hours">
+                                           placeholder="{{ __('Starting hours') }}">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Ending Hours</label>
+                                    <label>{{ __('Ending Hours') }}</label>
                                     <input type="number" step="any" class="form-control"
                                            wire:model.debounce.300ms="ending_hours"
-                                           placeholder="Ending hours">
+                                           placeholder="{{ __('Ending hours') }}">
                                     @error('ending_hours')
                                         <span class="text-danger small">{{ $message }}</span>
                                     @enderror
@@ -156,7 +156,7 @@
                                         <div class="card-header bg-light py-2">
                                             <strong>
                                                 <i class="fas fa-truck mr-1"></i>
-                                                Transport Order: {{ $transport_order?->reference ?? "Order# $ttoId" }}
+                                                {{ __('Transport Order:') }} {{ $transport_order?->reference ?? "Order# $ttoId" }}
                                             </strong>
                                             @if ($cargo_type)
                                                 <span class="badge badge-secondary ml-2">{{ $cargo_type }}</span>
@@ -195,7 +195,7 @@
                                     <div class="card-header bg-light py-2">
                                         <strong>
                                             <i class="fas fa-truck mr-1"></i>
-                                            Loading / Offloading Details
+                                            {{ __('Loading / Offloading Details') }}
                                         </strong>
                                         @if ($trip_cargo_type)
                                             <span class="badge badge-secondary ml-2">{{ $trip_cargo_type }}</span>
@@ -206,12 +206,12 @@
                                         @include('livewire.trips.partials.freight-calc-radios')
 
                                         {{-- Loading Details --}}
-                                        <h6 class="font-weight-bold mt-3 mb-2 border-bottom pb-1">Loading Details</h6>
+                                        <h6 class="font-weight-bold mt-3 mb-2 border-bottom pb-1">{{ __('Loading Details') }}</h6>
 
                                         <div class="row">
                                             <div class="col-md-4">
                                                 <div class="form-group">
-                                                    <label>Date <span class="text-danger">*</span></label>
+                                                    <label>{{ __('Date') }} <span class="text-danger">*</span></label>
                                                     <input type="datetime-local" class="form-control"
                                                            wire:model.debounce.300ms="loaded_date"
                                                            {{ $selectedStatus === 'Offloaded' ? 'disabled' : '' }}
@@ -223,19 +223,19 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
-                                                    <label>Distance</label>
+                                                    <label>{{ __('Distance') }}</label>
                                                     <input type="number" step="any" class="form-control"
                                                            wire:model.debounce.300ms="distance"
-                                                           placeholder="Trip distance"
+                                                           placeholder="{{ __('Trip distance') }}"
                                                            {{ $selectedStatus === 'Offloaded' ? 'disabled' : '' }}>
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
-                                                    <label>Weight</label>
+                                                    <label>{{ __('Weight') }}</label>
                                                     <input type="number" step="any" class="form-control"
                                                            wire:model.debounce.300ms="loaded_weight"
-                                                           placeholder="Loading weight"
+                                                           placeholder="{{ __('Loading weight') }}"
                                                            {{ $selectedStatus === 'Offloaded' ? 'disabled' : '' }}>
                                                 </div>
                                             </div>
@@ -245,19 +245,19 @@
                                             <div class="row">
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label>Quantity</label>
+                                                        <label>{{ __('Quantity') }}</label>
                                                         <input type="number" step="any" class="form-control"
                                                                wire:model.debounce.300ms="loaded_quantity"
-                                                               placeholder="Loaded quantity"
+                                                               placeholder="{{ __('Loaded quantity') }}"
                                                                {{ $selectedStatus === 'Offloaded' ? 'disabled' : '' }}>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label>Unit of Measure</label>
+                                                        <label>{{ __('Unit of Measure') }}</label>
                                                         <select class="form-control"
                                                                 wire:model.debounce.300ms="units_of_measure_id">
-                                                            <option value="">Select UOM</option>
+                                                            <option value="">{{ __('Select UOM') }}</option>
                                                             @foreach ($units_of_measures as $uom)
                                                                 <option value="{{ $uom->id }}">{{ $uom->name }}</option>
                                                             @endforeach
@@ -287,10 +287,10 @@
                                                 </div>
                                                 <div class="col-md-4">
                                                     <div class="form-group">
-                                                        <label>Unit of Measure</label>
+                                                        <label>{{ __('Unit of Measure') }}</label>
                                                         <select class="form-control"
                                                                 wire:model.debounce.300ms="units_of_measure_id">
-                                                            <option value="">Select UOM</option>
+                                                            <option value="">{{ __('Select UOM') }}</option>
                                                             @foreach ($units_of_measures as $uom)
                                                                 <option value="{{ $uom->id }}">{{ $uom->name }}</option>
                                                             @endforeach
@@ -323,11 +323,11 @@
                                         <div class="row">
                                             <div class="col-md-4">
                                                 <div class="form-group">
-                                                    <label>Currency</label>
+                                                    <label>{{ __('Currency') }}</label>
                                                     <select class="form-control"
                                                             wire:model.debounce.300ms="currency_id"
                                                             disabled>
-                                                        <option value="">Select Currency</option>
+                                                        <option value="">{{ __('Select Currency') }}</option>
                                                         @foreach ($currencies as $currency)
                                                             <option value="{{ $currency->id }}">
                                                                 {{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}
@@ -338,10 +338,10 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
-                                                    <label>Customer Rate</label>
+                                                    <label>{{ __('Customer Rate') }}</label>
                                                     <input type="number" step="any" class="form-control"
                                                            wire:model.debounce.300ms="loaded_rate"
-                                                           placeholder="Customer rate"
+                                                           placeholder="{{ __('Customer rate') }}"
                                                            {{ ($selectedStatus === 'Offloaded' || ! $canEditRates) ? 'disabled' : '' }}>
                                                     @error('loaded_rate')
                                                         <span class="text-danger small">{{ $message }}</span>
@@ -350,10 +350,10 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
-                                                    <label>Customer Freight</label>
+                                                    <label>{{ __('Customer Freight') }}</label>
                                                     <input type="number" step="any" class="form-control"
                                                            wire:model.debounce.300ms="loaded_freight"
-                                                           placeholder="Customer freight"
+                                                           placeholder="{{ __('Customer freight') }}"
                                                            {{ ($selectedStatus === 'Offloaded' || ! $canEditRates) ? 'disabled' : '' }}>
                                                     @error('loaded_freight')
                                                         <span class="text-danger small">{{ $message }}</span>
@@ -366,19 +366,19 @@
                                             <div class="row">
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label>Transporter Rate</label>
+                                                        <label>{{ __('Transporter Rate') }}</label>
                                                         <input type="number" step="any" class="form-control"
                                                                wire:model.debounce.300ms="transporter_loaded_rate"
-                                                               placeholder="Transporter rate"
+                                                               placeholder="{{ __('Transporter rate') }}"
                                                                {{ ($selectedStatus === 'Offloaded' || ! $canEditRates) ? 'disabled' : '' }}>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label>Transporter Freight</label>
+                                                        <label>{{ __('Transporter Freight') }}</label>
                                                         <input type="number" step="any" class="form-control"
                                                                wire:model.debounce.300ms="transporter_loaded_freight"
-                                                               placeholder="Transporter freight"
+                                                               placeholder="{{ __('Transporter freight') }}"
                                                                {{ ($selectedStatus === 'Offloaded' || ! $canEditRates) ? 'disabled' : '' }}>
                                                     </div>
                                                 </div>
@@ -389,12 +389,12 @@
                                         {{-- Offloading Details --}}
                                         @if ($selectedStatus === 'Offloaded')
 
-                                            <h6 class="font-weight-bold mt-4 mb-2 border-bottom pb-1">Offloading Details</h6>
+                                            <h6 class="font-weight-bold mt-4 mb-2 border-bottom pb-1">{{ __('Offloading Details') }}</h6>
 
                                             <div class="row">
                                                 <div class="col-md-4">
                                                     <div class="form-group">
-                                                        <label>Date <span class="text-danger">*</span></label>
+                                                        <label>{{ __('Date') }} <span class="text-danger">*</span></label>
                                                         <input type="datetime-local" class="form-control"
                                                                wire:model.debounce.300ms="offloaded_date"
                                                                required>
@@ -405,18 +405,18 @@
                                                 </div>
                                                 <div class="col-md-4">
                                                     <div class="form-group">
-                                                        <label>Distance</label>
+                                                        <label>{{ __('Distance') }}</label>
                                                         <input type="number" step="any" class="form-control"
                                                                wire:model.debounce.300ms="offloaded_distance"
-                                                               placeholder="Trip distance">
+                                                               placeholder="{{ __('Trip distance') }}">
                                                     </div>
                                                 </div>
                                                 <div class="col-md-4">
                                                     <div class="form-group">
-                                                        <label>Weight</label>
+                                                        <label>{{ __('Weight') }}</label>
                                                         <input type="number" step="any" class="form-control"
                                                                wire:model.debounce.300ms="offloaded_weight"
-                                                               placeholder="Offloaded weight">
+                                                               placeholder="{{ __('Offloaded weight') }}">
                                                     </div>
                                                 </div>
                                             </div>
@@ -425,19 +425,19 @@
                                                 <div class="row">
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label>Quantity</label>
+                                                            <label>{{ __('Quantity') }}</label>
                                                             <input type="number" step="any" class="form-control"
                                                                    wire:model.debounce.300ms="offloaded_quantity"
-                                                                   placeholder="Offloaded quantity">
+                                                                   placeholder="{{ __('Offloaded quantity') }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label>Unit of Measure</label>
+                                                            <label>{{ __('Unit of Measure') }}</label>
                                                             <select class="form-control"
                                                                     wire:model.debounce.300ms="units_of_measure_id"
                                                                     disabled>
-                                                                <option value="">Select UOM</option>
+                                                                <option value="">{{ __('Select UOM') }}</option>
                                                                 @foreach ($units_of_measures as $uom)
                                                                     <option value="{{ $uom->id }}">{{ $uom->name }}</option>
                                                                 @endforeach
@@ -465,11 +465,11 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group">
-                                                            <label>Unit of Measure</label>
+                                                            <label>{{ __('Unit of Measure') }}</label>
                                                             <select class="form-control"
                                                                     wire:model.debounce.300ms="units_of_measure_id"
                                                                     disabled>
-                                                                <option value="">Select UOM</option>
+                                                                <option value="">{{ __('Select UOM') }}</option>
                                                                 @foreach ($units_of_measures as $uom)
                                                                     <option value="{{ $uom->id }}">{{ $uom->name }}</option>
                                                                 @endforeach
@@ -517,11 +517,11 @@
                                             <div class="row">
                                                 <div class="col-md-4">
                                                     <div class="form-group">
-                                                        <label>Currency</label>
+                                                        <label>{{ __('Currency') }}</label>
                                                         <select class="form-control"
                                                                 wire:model.debounce.300ms="currency_id"
                                                                 disabled>
-                                                            <option value="">Select Currency</option>
+                                                            <option value="">{{ __('Select Currency') }}</option>
                                                             @foreach ($currencies as $currency)
                                                                 <option value="{{ $currency->id }}">
                                                                     {{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}
@@ -532,10 +532,10 @@
                                                 </div>
                                                 <div class="col-md-4">
                                                     <div class="form-group">
-                                                        <label>Customer Rate</label>
+                                                        <label>{{ __('Customer Rate') }}</label>
                                                         <input type="number" step="any" class="form-control"
                                                                wire:model.debounce.300ms="offloaded_rate"
-                                                               placeholder="Offloading rate"
+                                                               placeholder="{{ __('Offloading rate') }}"
                                                                {{ ! $canEditRates ? 'disabled' : '' }}>
                                                         @error('offloaded_rate')
                                                             <span class="text-danger small">{{ $message }}</span>
@@ -544,10 +544,10 @@
                                                 </div>
                                                 <div class="col-md-4">
                                                     <div class="form-group">
-                                                        <label>Customer Freight</label>
+                                                        <label>{{ __('Customer Freight') }}</label>
                                                         <input type="number" step="any" class="form-control"
                                                                wire:model.debounce.300ms="offloaded_freight"
-                                                               placeholder="Offloading freight"
+                                                               placeholder="{{ __('Offloading freight') }}"
                                                                {{ ! $canEditRates ? 'disabled' : '' }}>
                                                         @error('offloaded_freight')
                                                             <span class="text-danger small">{{ $message }}</span>
@@ -560,19 +560,19 @@
                                                 <div class="row">
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label>Transporter Rate</label>
+                                                            <label>{{ __('Transporter Rate') }}</label>
                                                             <input type="number" step="any" class="form-control"
                                                                    wire:model.debounce.300ms="transporter_offloaded_rate"
-                                                                   placeholder="Transporter offloading rate"
+                                                                   placeholder="{{ __('Transporter offloading rate') }}"
                                                                    {{ ! $canEditRates ? 'disabled' : '' }}>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label>Transporter Freight</label>
+                                                            <label>{{ __('Transporter Freight') }}</label>
                                                             <input type="number" step="any" class="form-control"
                                                                    wire:model.debounce.300ms="transporter_offloaded_freight"
-                                                                   placeholder="Transporter offloading freight"
+                                                                   placeholder="{{ __('Transporter offloading freight') }}"
                                                                    {{ ! $canEditRates ? 'disabled' : '' }}>
                                                         </div>
                                                     </div>
@@ -581,7 +581,7 @@
                                             @endif
 
                                             <div class="form-group mt-2">
-                                                <label>Comments</label>
+                                                <label>{{ __('Comments') }}</label>
                                                 <textarea class="form-control"
                                                           wire:model.debounce.300ms="comments"
                                                           placeholder="Additional offloading notes..."
@@ -604,11 +604,11 @@
                             <button type="button"
                                     class="btn btn-gray btn-wide btn-rounded"
                                     data-dismiss="modal">
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
                             <button type="submit"
                                     class="btn bg-success btn-wide btn-rounded">
-                                <i class="fa fa-refresh"></i> Update
+                                <i class="fa fa-refresh"></i> {{ __('Update') }}
                             </button>
                         </div>
                     </div>

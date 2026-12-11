@@ -59,7 +59,7 @@ class Cargos extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Cargo(s) Removed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Cargo(s) Removed Successfully!!")
         ]);
     }
 
@@ -73,14 +73,14 @@ class Cargos extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Cargo(s) Added Successfully!!"
+                'message'=>\App\Support\Localization::msg("Cargo(s) Added Successfully!!")
             ]);
 
         }catch(\Exception $e){
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while uploading cargo(s)!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while uploading cargo(s)!!")
             ]);
         }
     }

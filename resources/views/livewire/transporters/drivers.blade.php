@@ -7,7 +7,7 @@
            
         </div>
         <div class="panel-title">
-            <a href="{{route('drivers.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Driver</a>
+            <a href="{{route('drivers.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Driver') }}</a>
          
         </div>
 
@@ -16,30 +16,30 @@
 
         <table id="driversTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead >
-                <th class="th-sm">Driver#
+                <th class="th-sm">{{ __('Driver#') }}
                 </th>
-                <th class="th-sm">Transporter
+                <th class="th-sm">{{ __('Transporter') }}
                 </th>
-                <th class="th-sm">Name
+                <th class="th-sm">{{ __('Name') }}
                 </th>
-                <th class="th-sm">Surname
+                <th class="th-sm">{{ __('Surname') }}
                 </th>
-                <th class="th-sm">License#
+                <th class="th-sm">{{ __('License#') }}
                 </th>
-                <th class="th-sm">Class
+                <th class="th-sm">{{ __('Class') }}
                 </th>
-                <th class="th-sm">Experience
+                <th class="th-sm">{{ __('Experience') }}
                 </th>
-                <th class="th-sm">Availability
+                <th class="th-sm">{{ __('Availability') }}
                 </th>
-                <th class="th-sm">Account
+                <th class="th-sm">{{ __('Account') }}
                 </th>
                 @if (Auth::user()->is_admin())
-                <th class="th-sm">Username
+                <th class="th-sm">{{ __('Username') }}
                 </th> 
                 @endif
                
-                <th class="th-sm">Actions
+                <th class="th-sm">{{ __('Actions') }}
                 </th>
 
               </tr>
@@ -61,16 +61,16 @@
                     @if ($driver->user)
                     <span class="badge bg-{{$driver->user->active == 1 ? "success" : "danger"}}">{{$driver->user->active == 1 ? "Active" : "Inactive"}}</span>
                     @else
-                    <span class="badge bg-danger">Deleted</span>
+                    <span class="badge bg-danger">{{ __('Deleted') }}</span>
                     @endif
                 </td>
                 @if (Auth::user()->is_admin())
                 <td>
                     @if ($driver->user)
                         @if (!is_null($driver->user->username))
-                        <span class="badge bg-success">Username set</span>
+                        <span class="badge bg-success">{{ __('Username set') }}</span>
                         @else
-                        <span class="badge bg-warning">Username not set</span>
+                        <span class="badge bg-warning">{{ __('Username not set') }}</span>
                         @endif
                     @endif
                    
@@ -83,7 +83,7 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="{{route('employees.show', $driver->employee->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
+                            <li><a href="{{route('employees.show', $driver->employee->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                         </ul>
                     </div>
                     @include('drivers.delete')

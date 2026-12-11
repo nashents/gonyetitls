@@ -64,7 +64,7 @@ class Deleted extends Component
         $this->dispatchBrowserEvent('hide-freightJobRestoreModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Freight job {$job->job_number} restored.",
+            'message' => \App\Support\Localization::msg('Freight job :p1 restored.', ['p1' => $job->job_number]),
         ]);
 
         return redirect()->route('freight.jobs.show', $job->id);

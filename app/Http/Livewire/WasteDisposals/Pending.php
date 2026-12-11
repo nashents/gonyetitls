@@ -72,7 +72,7 @@ class Pending extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Waste disposal Approved Successfully!!"
+                'message'=>\App\Support\Localization::msg("Waste disposal Approved Successfully!!")
             ]);
              return $this->redirectOrStay('waste_disposals.approved');
 
@@ -82,7 +82,7 @@ class Pending extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Waste disposal Rejected Successfully!!"
+                'message'=>\App\Support\Localization::msg("Waste disposal Rejected Successfully!!")
             ]);
              return $this->redirectOrStay('waste_disposals.rejected');
 

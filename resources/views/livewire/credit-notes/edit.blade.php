@@ -7,7 +7,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Edit Credit Note</h5>
+                                <h5>{{ __('Edit Credit Note') }}</h5>
                             </div>
                         </div>
                         <div class="panel-body">
@@ -17,22 +17,22 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="name">CreditNote#<span class="required" style="color: red">*</span></label>
-                                        <input type="text" class="form-control" wire:model.debounce.300ms="credit_note_number" placeholder="Enter Credit Note Number" required >
+                                        <label for="name">{{ __('CreditNote#') }}<span class="required" style="color: red">*</span></label>
+                                        <input type="text" class="form-control" wire:model.debounce.300ms="credit_note_number" placeholder="{{ __('Enter Credit Note Number') }}" required >
                                         @error('credit_note_number') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="name">Date<span class="required" style="color: red">*</span></label>
-                                        <input type="date" class="form-control" wire:model.debounce.300ms="date" placeholder="Enter Credit Note Date" required >
+                                        <label for="name">{{ __('Date') }}<span class="required" style="color: red">*</span></label>
+                                        <input type="date" class="form-control" wire:model.debounce.300ms="date" placeholder="{{ __('Enter Credit Note Date') }}" required >
                                         @error('date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="subheading">Subheading</label>
-                                        <input type="text" class="form-control" wire:model.debounce.300ms="subheading" placeholder="Enter Subheading">
+                                        <label for="subheading">{{ __('Subheading') }}</label>
+                                        <input type="text" class="form-control" wire:model.debounce.300ms="subheading" placeholder="{{ __('Enter Subheading') }}">
                                         @error('subheading') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
                                     </div>
@@ -44,12 +44,12 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="form-group">
-                                        <label for="name">Attach to Invoice?</label>
+                                        <label for="name">{{ __('Attach to Invoice?') }}</label>
                                         <div class="mb-10">
                                             <input type="radio" wire:model="invoice_attached" value="Yes" class="line-style" id="edit_invoice_attached_yes" />
-                                            <label for="edit_invoice_attached_yes" class="radio-label">Yes</label>
+                                            <label for="edit_invoice_attached_yes" class="radio-label">{{ __('Yes') }}</label>
                                             <input type="radio" wire:model="invoice_attached" value="No" class="line-style" id="edit_invoice_attached_no" />
-                                            <label for="edit_invoice_attached_no" class="radio-label">No</label>
+                                            <label for="edit_invoice_attached_no" class="radio-label">{{ __('No') }}</label>
                                         </div>
                                     </div>
                                 </div>
@@ -59,10 +59,10 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="form-group">
-                                        <label for="country">Invoice(s)<span class="required" style="color: red">*</span></label>
-                                        <input type="text" wire:model.debounce.300ms="search" placeholder="Search with invoice number, customer, date..." class="form-control">
+                                        <label for="country">{{ __('Invoice(s)') }}<span class="required" style="color: red">*</span></label>
+                                        <input type="text" wire:model.debounce.300ms="search" placeholder="{{ __('Search with invoice number, customer, date...') }}" class="form-control">
                                         <select wire:model="selectedInvoice" class="form-control" size="4" required >
-                                           <option value="" disabled>Select Invoice</option>
+                                           <option value="" disabled>{{ __('Select Invoice') }}</option>
                                             @foreach ($invoices as $invoiceOption)
                                                 <option value="{{$invoiceOption->id}}">{{$invoiceOption->invoice_number}} | {{$invoiceOption->customer ? $invoiceOption->customer->name : ""}} | {{ $invoiceOption->date }} | {{ $invoiceOption->currency ? $invoiceOption->currency->name : "" }} {{ $invoiceOption->currency ? $invoiceOption->currency->symbol : "" }}{{number_format($invoiceOption->total,2)}} </option>
                                             @endforeach
@@ -75,9 +75,9 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="form-group">
-                                        <label for="vat">Customer<span class="required" style="color: red">*</span></label>
+                                        <label for="vat">{{ __('Customer') }}<span class="required" style="color: red">*</span></label>
                                        <select class="form-control" wire:model="selectedCustomer" required>
-                                        <option value="">Select Customer</option>
+                                        <option value="">{{ __('Select Customer') }}</option>
                                         @foreach ($customers as $customerOption)
                                                 <option value="{{ $customerOption->id }}">{{ $customerOption->name }} </option>
                                         @endforeach
@@ -91,12 +91,12 @@
                             @if ($invoice_attached === 'Yes' && $invoice)
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label>Invoice Line Items <small>(click "Add" to credit a specific item, or add a custom line below)</small></label>
+                                    <label>{{ __('Invoice Line Items') }} <small>(click "Add" to credit a specific item, or add a custom line below)</small></label>
                                     <table class="table table-sm table-bordered">
                                         <thead>
                                             <tr>
-                                                <th>Description</th>
-                                                <th class="text-right">Invoice Amount</th>
+                                                <th>{{ __('Description') }}</th>
+                                                <th class="text-right">{{ __('Invoice Amount') }}</th>
                                                 <th></th>
                                             </tr>
                                         </thead>
@@ -106,11 +106,11 @@
                                                     <td>{{ $invoiceItem->description ?: $invoiceItem->trip_details }}</td>
                                                     <td class="text-right">{{ $invoice->currency ? $invoice->currency->symbol : "" }}{{ number_format($invoiceItem->subtotal, 2) }}</td>
                                                     <td class="text-right">
-                                                        <button type="button" class="btn btn-xs bg-primary" wire:click="addFromInvoiceItem({{ $invoiceItem->id }})"><i class="fa fa-plus"></i> Add</button>
+                                                        <button type="button" class="btn btn-xs bg-primary" wire:click="addFromInvoiceItem({{ $invoiceItem->id }})"><i class="fa fa-plus"></i> {{ __('Add') }}</button>
                                                     </td>
                                                 </tr>
                                             @empty
-                                                <tr><td colspan="3">No line items found on this invoice.</td></tr>
+                                                <tr><td colspan="3">{{ __('No line items found on this invoice.') }}</td></tr>
                                             @endforelse
                                         </tbody>
                                     </table>
@@ -121,15 +121,15 @@
                             @if (($invoice_attached === 'Yes' && $invoice) || ($invoice_attached === 'No' && $selectedCustomer))
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label>Credit Note Item(s)<span class="required" style="color: red">*</span></label>
+                                    <label>{{ __('Credit Note Item(s)') }}<span class="required" style="color: red">*</span></label>
                                     <table class="table table-sm table-bordered">
                                         <thead>
                                             <tr>
-                                                <th>Description</th>
-                                                <th style="width:170px">Tax Category</th>
-                                                <th style="width:130px" class="text-right">Amount</th>
-                                                <th style="width:110px" class="text-right">VAT</th>
-                                                <th style="width:130px" class="text-right">Total (Incl)</th>
+                                                <th>{{ __('Description') }}</th>
+                                                <th style="width:170px">{{ __('Tax Category') }}</th>
+                                                <th style="width:130px" class="text-right">{{ __('Amount') }}</th>
+                                                <th style="width:110px" class="text-right">{{ __('VAT') }}</th>
+                                                <th style="width:130px" class="text-right">{{ __('Total (Incl)') }}</th>
                                                 <th style="width:60px"></th>
                                             </tr>
                                         </thead>
@@ -137,12 +137,12 @@
                                             @foreach ($rows as $index => $row)
                                                 <tr wire:key="credit-note-row-{{ $index }}">
                                                     <td>
-                                                        <input type="text" class="form-control" wire:model.lazy="rows.{{ $index }}.description" placeholder="Enter description" required>
+                                                        <input type="text" class="form-control" wire:model.lazy="rows.{{ $index }}.description" placeholder="{{ __('Enter description') }}" required>
                                                         @error('rows.'.$index.'.description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                                     </td>
                                                     <td>
                                                         <select class="form-control" wire:model="rows.{{ $index }}.tax_id" required>
-                                                            <option value="">Select Tax</option>
+                                                            <option value="">{{ __('Select Tax') }}</option>
                                                             @foreach ($tax_accounts as $tax)
                                                                 <option value="{{ $tax->id }}">{{ $tax->abbreviation }}</option>
                                                             @endforeach
@@ -167,7 +167,7 @@
                                         </tbody>
                                     </table>
                                     @error('rows') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                    <button type="button" class="btn btn-sm bg-gray" wire:click="addRow"><i class="fa fa-plus"></i> Add Custom Line</button>
+                                    <button type="button" class="btn btn-sm bg-gray" wire:click="addRow"><i class="fa fa-plus"></i> {{ __('Add Custom Line') }}</button>
                                 </div>
                             </div>
                             @endif
@@ -175,9 +175,9 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="vat">Currency<span class="required" style="color: red">*</span></label>
+                                        <label for="vat">{{ __('Currency') }}<span class="required" style="color: red">*</span></label>
                                        <select class="form-control" wire:model.debounce.300ms="currency_id" required @if ($invoice_attached === 'Yes') disabled @endif>
-                                        <option value="">Select Currency</option>
+                                        <option value="">{{ __('Select Currency') }}</option>
                                         @foreach ($currencies as $currency)
                                                 <option value="{{ $currency->id }}">{{ $currency->name }} </option>
                                         @endforeach
@@ -188,7 +188,7 @@
                                     @if (Auth::user()->employee->company)
                                         @if ($currency_id != Auth::user()->employee->company->currency_id)
                                             <div class="form-group">
-                                                <label for="customer">Exchange Rate</label>
+                                                <label for="customer">{{ __('Exchange Rate') }}</label>
                                                 <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="exchange_rate" placeholder="The exchange rate @ trip date">
                                                 @error('exchange_rate') <span class="text-danger error">{{ $message }}</span>@enderror
                                             </div>
@@ -198,7 +198,7 @@
                                     </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="vat">Tax Amount</label>
+                                        <label for="vat">{{ __('Tax Amount') }}</label>
                                         <input type="text" class="form-control" value="{{ number_format($tax_amount ?? 0, 2) }}" disabled>
                                     </div>
 
@@ -209,13 +209,13 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Subtotal</label>
+                                        <label>{{ __('Subtotal') }}</label>
                                         <input type="text" class="form-control" value="{{ number_format($subtotal ?? 0, 2) }}" disabled>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Total</label>
+                                        <label>{{ __('Total') }}</label>
                                         <input type="text" class="form-control" value="{{ number_format($total ?? 0, 2) }}" disabled>
                                     </div>
                                 </div>
@@ -224,14 +224,14 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="name">Reason</label>
+                                        <label for="name">{{ __('Reason') }}</label>
                                        <textarea wire:model.debounce.300ms="credit_note_reason" class="form-control" cols="30" rows="4" placeholder="Enter reason for credit note"></textarea>
                                         @error('credit_note_reason') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="footer">Footer</label>
+                                        <label for="footer">{{ __('Footer') }}</label>
                                        <textarea class="form-control" wire:model.debounce.300ms="footer" cols="30" rows="3"></textarea>
                                         @error('footer') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
@@ -240,8 +240,8 @@
                         </div>
                         <div class="modal-footer">
                             <div class="btn-group" role="group">
-                                <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
-                                <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                                <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
+                                <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                             </div>
                             <!-- /.btn-group -->
                         </div>

@@ -21,7 +21,7 @@ class Deleted extends Component
     }
     public function update(){
         Booking::withTrashed()->find($this->booking_id)->restore();
-        Session::flash('success','Booking Restored Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Booking Restored Successfully'));
         $this->dispatchBrowserEvent('hide-bookingRestoreModal');
         return redirect()->route('bookings.deleted');
     }

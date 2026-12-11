@@ -6,17 +6,17 @@
         <br>
         <table id="othersTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead >
-                <th class="th-sm">Type
+                <th class="th-sm">{{ __('Type') }}
                 </th>
-                <th class="th-sm">Currency
+                <th class="th-sm">{{ __('Currency') }}
                 </th>
-                <th class="th-sm">Cost
+                <th class="th-sm">{{ __('Cost') }}
                 </th>
-                <th class="th-sm">Nature of loss
+                <th class="th-sm">{{ __('Nature of loss') }}
                 </th>
-                <th class="th-sm">Object Inflicting Harm
+                <th class="th-sm">{{ __('Object Inflicting Harm') }}
                 </th>
-                <th class="th-sm">Actions
+                <th class="th-sm">{{ __('Actions') }}
                 </th>
               </tr>
             </thead>

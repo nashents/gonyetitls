@@ -225,7 +225,7 @@ class Create extends Component
         return redirect()->route('payments.index');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Payment Recorded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Payment Recorded Successfully!!")
         ]);
     }
 

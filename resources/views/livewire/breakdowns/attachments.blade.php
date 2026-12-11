@@ -3,7 +3,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><i class="fa fa-camera"></i> Photos / Attachments
+                    <h4 class="modal-title"><i class="fa fa-camera"></i> {{ __('Photos / Attachments') }}
                         @if ($report)
                             <small>{{ $report->breakdown_number }} ({{ $report->category }}, {{ $report->equipment_label }})</small>
                         @endif
@@ -13,7 +13,7 @@
                 <div class="modal-body">
                     @if ($report)
                         @if ($files->isEmpty())
-                            <p class="text-muted">No photos or files attached yet.</p>
+                            <p class="text-muted">{{ __('No photos or files attached yet.') }}</p>
                         @else
                             <div class="row">
                                 @foreach ($files as $file)
@@ -37,15 +37,15 @@
                                             </a>
                                             <small class="d-block" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ $label }}">{{ $label }}</small>
                                             <small class="d-block text-muted">{{ $file->user ? $file->user->name . ' ' . $file->user->surname : '' }}, {{ $file->created_at?->format('d M Y H:i') }}</small>
-                                            <a href="{{ $url }}" target="_blank" style="color: blue; text-decoration: underline;"><small>Open</small></a>
+                                            <a href="{{ $url }}" target="_blank" style="color: blue; text-decoration: underline;"><small>{{ __('Open') }}</small></a>
                                             @if ($this->canDelete($file))
                                                 @if ($delete_id == $file->id)
-                                                    <small class="d-block">Delete?
-                                                        <a href="#" wire:click.prevent="delete" class="text-danger"><strong>Yes</strong></a> /
-                                                        <a href="#" wire:click.prevent="$set('delete_id', null)">No</a>
+                                                    <small class="d-block">{{ __('Delete?') }}
+                                                        <a href="#" wire:click.prevent="delete" class="text-danger"><strong>{{ __('Yes') }}</strong></a> /
+                                                        <a href="#" wire:click.prevent="$set('delete_id', null)">{{ __('No') }}</a>
                                                     </small>
                                                 @else
-                                                    | <a href="#" wire:click.prevent="confirmDelete({{ $file->id }})" class="text-danger"><small><i class="fa fa-trash"></i> Delete</small></a>
+                                                    | <a href="#" wire:click.prevent="confirmDelete({{ $file->id }})" class="text-danger"><small><i class="fa fa-trash"></i> {{ __('Delete') }}</small></a>
                                                 @endif
                                             @endif
                                         </div>
@@ -58,13 +58,13 @@
                         <form wire:submit.prevent="upload">
                             @include('livewire.breakdowns.partials.attachment-input', ['inputId' => 'report-attachments-popup-' . $report->id, 'label' => 'Add Photos / Files'])
                             <button type="submit" class="btn btn-primary btn-rounded" wire:loading.attr="disabled" wire:target="attachments,upload" @if (empty($attachments)) disabled @endif>
-                                <i class="fa fa-upload"></i> Attach
+                                <i class="fa fa-upload"></i> {{ __('Attach') }}
                             </button>
                         </form>
                     @endif
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                    <button type="button" class="btn btn-default btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Close') }}</button>
                 </div>
             </div>
         </div>

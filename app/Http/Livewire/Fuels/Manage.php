@@ -241,7 +241,7 @@ class Manage extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Fuel Topup Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Fuel Topup Created Successfully!!")
             ]);
 
             return redirect(request()->header('Referer'));
@@ -250,7 +250,7 @@ class Manage extends Component
         $this->dispatchBrowserEvent('hide-fuelTopupModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something went wrong while creating a fuel topup!!"
+            'message'=>\App\Support\Localization::msg("Something went wrong while creating a fuel topup!!")
         ]);
     }
     }
@@ -418,7 +418,7 @@ class Manage extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Fuel Order Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Fuel Order Updated Successfully!!")
                 ]);
                 return redirect(request()->header('Referer'));
     
@@ -429,7 +429,7 @@ class Manage extends Component
             $this->dispatchBrowserEvent('hide-fuelEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while updating fuel order!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while updating fuel order!!")
             ]);
         }
     }
@@ -443,7 +443,7 @@ class Manage extends Component
                 return;
             }
             $fuel->delete();
-            session()->flash('message', 'Fuel Deleted Successfully.');
+            session()->flash('message', \App\Support\Localization::msg('Fuel Deleted Successfully.'));
         }
     }
 

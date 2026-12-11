@@ -458,7 +458,7 @@ class Index extends Component
 
          $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Filters Cleared Successfully!!"
+            'message'=>\App\Support\Localization::msg("Filters Cleared Successfully!!")
         ]);
     }
 
@@ -480,7 +480,7 @@ class Index extends Component
         if ((int) $this->mark_completed === 1 && $trip->trip_status !== 'Offloaded') {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Only Offloaded trips can be marked Completed."
+                'message'=>\App\Support\Localization::msg("Only Offloaded trips can be marked Completed.")
             ]);
             return;
         }
@@ -496,7 +496,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-completedModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip Completed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trip Completed Successfully!!")
         ]);
     }
 
@@ -573,7 +573,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-paidModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip Payment Recorded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trip Payment Recorded Successfully!!")
         ]);
     }
 
@@ -590,7 +590,7 @@ class Index extends Component
         $this->showPaid($this->trip_id);
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip Payment Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trip Payment Deleted Successfully!!")
         ]);
     }
 
@@ -598,7 +598,7 @@ class Index extends Component
         if (empty(array_filter($this->bulkCompleteSelected))) {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'warning',
-                'message'=>"Select at least one trip to mark completed."
+                'message'=>\App\Support\Localization::msg("Select at least one trip to mark completed.")
             ]);
             return;
         }
@@ -683,7 +683,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-bulkUnlockModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"{$count} completed trip(s) unlocked for editing for {$this->bulkUnlockHours} hour(s)."
+            'message'=>\App\Support\Localization::msg(':p1 completed trip(s) unlocked for editing for :p2 hour(s).', ['p1' => $count, 'p2' => $this->bulkUnlockHours])
         ]);
     }
 
@@ -700,7 +700,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-bulkUnlockModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"{$count} completed trip(s) re-locked."
+            'message'=>\App\Support\Localization::msg(':p1 completed trip(s) re-locked.', ['p1' => $count])
         ]);
     }
 
@@ -1112,7 +1112,7 @@ class Index extends Component
                 $this->dispatchBrowserEvent('hide-locationsEditModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Trip Statuses Updated Successfully!! "
+                    'message'=>\App\Support\Localization::msg("Trip Statuses Updated Successfully!! ")
                 ]);
             }
         }
@@ -1181,7 +1181,7 @@ class Index extends Component
           if (!$canFix) {
               $this->dispatchBrowserEvent('alert', [
                   'type'    => 'danger',
-                  'message' => 'You are not authorized to run this fix.',
+                  'message' => \App\Support\Localization::msg('You are not authorized to run this fix.'),
               ]);
               return;
           }
@@ -1616,7 +1616,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-statusModal');
         $this->dispatchBrowserEvent('alert', [
             'type'    => 'success',
-            'message' => 'Trip Status Updated Successfully!!',
+            'message' => \App\Support\Localization::msg('Trip Status Updated Successfully!!'),
         ]);
     }
 

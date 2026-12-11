@@ -122,7 +122,7 @@ class Edit extends Component
         $recovery->description = $this->description;
         $recovery->update();
 
-        Session::flash('success','Recovery Updated Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Recovery Updated Successfully!!'));
         return redirect()->route('recoveries.index');
 
     }

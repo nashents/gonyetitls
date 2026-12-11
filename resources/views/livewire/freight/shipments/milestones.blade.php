@@ -1,20 +1,20 @@
 <div>
     <div class="mb-10">
         <a href="#" class="btn btn-xs btn-info" data-toggle="modal" data-target="#addMilestoneModal{{ $job->id }}">
-            <i class="fa fa-plus"></i> Record Milestone
+            <i class="fa fa-plus"></i> {{ __('Record Milestone') }}
         </a>
     </div>
 
     <table class="table table-striped table-bordered">
         <thead>
             <tr>
-                <th>Shipment</th>
-                <th>Container</th>
-                <th>Milestone</th>
-                <th>Status</th>
-                <th>Planned</th>
-                <th>Actual</th>
-                <th>Customer Visible</th>
+                <th>{{ __('Shipment') }}</th>
+                <th>{{ __('Container') }}</th>
+                <th>{{ __('Milestone') }}</th>
+                <th>{{ __('Status') }}</th>
+                <th>{{ __('Planned') }}</th>
+                <th>{{ __('Actual') }}</th>
+                <th>{{ __('Customer Visible') }}</th>
                 <th></th>
             </tr>
         </thead>
@@ -26,7 +26,7 @@
                     <td>{{ $milestone->milestone_name }}</td>
                     <td>
                         @if ($milestone->status == 'completed')
-                            <span class="label label-success label-wide">Completed</span>
+                            <span class="label label-success label-wide">{{ __('Completed') }}</span>
                         @else
                             <span class="label label-warning label-wide">{{ ucfirst($milestone->status) }}</span>
                         @endif
@@ -40,13 +40,13 @@
                     </td>
                     <td>
                         @if ($milestone->status != 'completed')
-                            <a href="#" wire:click.prevent="complete({{ $milestone->id }})" class="btn btn-xs btn-success"><i class="fa fa-check"></i> Complete</a>
+                            <a href="#" wire:click.prevent="complete({{ $milestone->id }})" class="btn btn-xs btn-success"><i class="fa fa-check"></i> {{ __('Complete') }}</a>
                         @endif
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="8" class="text-center">No milestones recorded for this job yet.</td>
+                    <td colspan="8" class="text-center">{{ __('No milestones recorded for this job yet.') }}</td>
                 </tr>
             @endforelse
         </tbody>
@@ -60,13 +60,13 @@
                 <form wire:submit.prevent="store">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
-                        <h4 class="modal-title">Record Milestone</h4>
+                        <h4 class="modal-title">{{ __('Record Milestone') }}</h4>
                     </div>
                     <div class="modal-body">
                         <div class="form-group">
-                            <label>Shipment <span class="required text-danger">*</span></label>
+                            <label>{{ __('Shipment') }} <span class="required text-danger">*</span></label>
                             <select class="form-control" wire:model="shipment_id">
-                                <option value="">Select Shipment</option>
+                                <option value="">{{ __('Select Shipment') }}</option>
                                 @foreach ($job->shipments as $shipment)
                                     <option value="{{ $shipment->id }}">{{ $shipment->shipment_number }}</option>
                                 @endforeach
@@ -74,26 +74,26 @@
                             @error('shipment_id') <span class="text-danger error">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label>Milestone Code <span class="required text-danger">*</span></label>
-                            <input type="text" class="form-control" wire:model="milestone_code" placeholder="e.g. customs_entry_submitted">
+                            <label>{{ __('Milestone Code') }} <span class="required text-danger">*</span></label>
+                            <input type="text" class="form-control" wire:model="milestone_code" placeholder="{{ __('e.g. customs_entry_submitted') }}">
                             @error('milestone_code') <span class="text-danger error">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label>Milestone Name <span class="required text-danger">*</span></label>
-                            <input type="text" class="form-control" wire:model="milestone_name" placeholder="e.g. Customs Entry Submitted">
+                            <label>{{ __('Milestone Name') }} <span class="required text-danger">*</span></label>
+                            <input type="text" class="form-control" wire:model="milestone_name" placeholder="{{ __('e.g. Customs Entry Submitted') }}">
                             @error('milestone_name') <span class="text-danger error">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label>Planned Date</label>
+                            <label>{{ __('Planned Date') }}</label>
                             <input type="datetime-local" class="form-control" wire:model="planned_at">
                         </div>
                         <div class="checkbox">
-                            <label><input type="checkbox" wire:model="is_customer_visible"> Visible to customer in the freight portal</label>
+                            <label><input type="checkbox" wire:model="is_customer_visible"> {{ __('Visible to customer in the customer portal') }}</label>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn bg-gray" data-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save</button>
+                        <button type="button" class="btn bg-gray" data-dismiss="modal">{{ __('Cancel') }}</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ __('Save') }}</button>
                     </div>
                 </form>
             </div>

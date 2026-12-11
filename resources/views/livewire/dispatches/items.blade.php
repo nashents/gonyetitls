@@ -5,9 +5,9 @@
         <table id="itemsTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead>
               <tr>
-                <th class="th-sm">Item
+                <th class="th-sm">{{ __('Item') }}
                 </th>
-                <th class="th-sm">Qty
+                <th class="th-sm">{{ __('Qty') }}
                 </th>
               </tr>
             </thead>

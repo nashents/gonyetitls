@@ -350,7 +350,7 @@ class Create extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item Created Successfully!!")
         ]);
 
         // }
@@ -703,7 +703,7 @@ class Create extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Sale Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Sale Created Successfully!!")
         ]);
 
         return redirect()->route('sales.index');

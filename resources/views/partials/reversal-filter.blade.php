@@ -2,10 +2,10 @@
 <div class="{{ $class ?? 'col-lg-2' }}" @isset($style) style="{{ $style }}" @endisset>
     <div class="input-group">
         <span class="input-group-addon">
-            Reversal
+            {{ __('Reversal') }}
         </span>
         <select wire:model="reversal_status" class="form-control" aria-label="Reversal">
-            <option value="">All</option>
+            <option value="">{{ __('All') }}</option>
             @foreach ($this->reversalStatusOptions() as $value => $label)
                 <option value="{{ $value }}">{{ $label }}</option>
             @endforeach

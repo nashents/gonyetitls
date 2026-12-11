@@ -70,7 +70,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Asset Disposed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Asset Disposed Successfully!!")
         ]);
         return redirect()->route('disposes.index');
     }

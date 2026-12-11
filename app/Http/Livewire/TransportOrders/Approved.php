@@ -110,14 +110,14 @@ class Approved extends Component
                 $this->dispatchBrowserEvent('hide-bulkyAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Bulk Transport Order(s) Approved Successfully"
+                    'message'=>\App\Support\Localization::msg("Bulk Transport Order(s) Approved Successfully")
                 ]);
                 return redirect()->route('transport_orders.approved');
          }else {
             $this->dispatchBrowserEvent('hide-bulkyAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bulk Transport Order(s) Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Bulk Transport Order(s) Rejected Successfully")
             ]);
             return redirect()->route('transport_orders.rejected');
          }
@@ -229,7 +229,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transport Order Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Transport Order Approved Successfully")
             ]);
             return redirect()->route('transport_orders.approved');
             
@@ -237,7 +237,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transport Order Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Transport Order Rejected Successfully")
             ]);
             return redirect()->route('transport_orders.rejected');
         }

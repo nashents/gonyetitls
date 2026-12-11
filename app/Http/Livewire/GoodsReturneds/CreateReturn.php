@@ -256,7 +256,7 @@ class CreateReturn extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Draft return saved. You can keep editing it or submit it for approval.',
+            'message' => \App\Support\Localization::msg('Draft return saved. You can keep editing it or submit it for approval.'),
         ]);
     }
 
@@ -288,7 +288,7 @@ class CreateReturn extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Return submitted for approval.',
+            'message' => \App\Support\Localization::msg('Return submitted for approval.'),
         ]);
 
         $route = match ($this->department) {

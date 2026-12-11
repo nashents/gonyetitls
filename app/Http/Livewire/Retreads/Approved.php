@@ -115,14 +115,14 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Retread Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Retread Approved Successfully")
             ]);
             return redirect()->route('retreads.approved');
         }else {
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Retread Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Retread Rejected Successfully")
             ]);
             return redirect()->route('retreads.rejected');
         }

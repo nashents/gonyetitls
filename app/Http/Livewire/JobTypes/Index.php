@@ -41,7 +41,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Job Type Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Job Type Created Successfully!!")
         ]);
 
         // return redirect()->route('job_types.index');
@@ -51,7 +51,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating job_type!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating job_type!!")
         ]);
     }
     }
@@ -80,7 +80,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Job Type Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Job Type Updated Successfully!!")
             ]);
 
 
@@ -90,7 +90,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-job_typeEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating Job Type!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating Job Type!!")
             ]);
           }
         }

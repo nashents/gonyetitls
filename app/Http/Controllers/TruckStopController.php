@@ -83,7 +83,7 @@ class TruckStopController extends Controller
     public function destroy(TruckStop $truckStop)
     {
         $truckStop->delete();
-        Session::flash('success','Truck Stop Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Truck Stop Deleted Successfully'));
         return redirect()->back();
     }
 }

@@ -8,6 +8,7 @@ class Requisition extends Component
 {
     public function render()
     {
-        return view('livewire.inventories.requisition');
+        // The view lists $inventories; this unfinished screen never passed it.
+        return view('livewire.inventories.requisition', ['inventories' => collect()]);
     }
 }

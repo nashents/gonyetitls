@@ -269,7 +269,7 @@ class Create extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Item Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Item Created Successfully!!")
             ]);
     
             // }
@@ -496,7 +496,7 @@ class Create extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Bill Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Bill Created Successfully!!")
         ]);
 
         return redirect()->route('bills.index');

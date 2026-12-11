@@ -23,8 +23,8 @@ Payslip | @if (Auth::user()->employee->company)
             <div id="invoice">
                 <div class="toolbar hidden-print">
                     <div class="text-end">
-                        <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left"></i> Back</button>
-                         <a href="javascript:void(0)" onclick="printSection()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color: black"></i> Print</a>
+                        <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left"></i> {{ __('Back') }}</button>
+                         <a href="javascript:void(0)" onclick="printSection()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color: black"></i> {{ __('Print') }}</a>
                         {{-- <a href="{{route('payslip.pdf', $payroll_salary->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o"></i> Export as PDF</a> --}}
                     </div>
                     <hr>
@@ -55,35 +55,35 @@ Payslip | @if (Auth::user()->employee->company)
                         <main>
                             <div class="row contacts">
                                 <div class="col invoice-to">
-                                    <h6 class="to">Emp: {{$employee->employee_number }} {{$employee->name}} {{$employee->surname}} </h6>
-                                    <div class="text-gray-light">Dpt: {{ $payroll_salary->department?->name ?? $employee->defaultDepartment()?->name }}</div>
-                                    <div class="text-gray-light">Title: {{$employee->post}}</div>
-                                    <div class="address">Add.: {{$employee->street_address}} {{$employee->suburb}}, {{$employee->city}}, {{$employee->country}}</div>
-                                    <div class="email">Email.: {{$employee->email}}</div>
-                                    <div class="text-gray-light">ID.: {{$employee->idnumber}}</div>
-                                    <div class="text-gray-light">Pay Date.: {{$company->pay_date}}</div>
+                                    <h6 class="to">{{ __('Emp:') }} {{$employee->employee_number }} {{$employee->name}} {{$employee->surname}} </h6>
+                                    <div class="text-gray-light">{{ __('Dpt:') }} {{ $payroll_salary->department?->name ?? $employee->defaultDepartment()?->name }}</div>
+                                    <div class="text-gray-light">{{ __('Title:') }} {{$employee->post}}</div>
+                                    <div class="address">{{ __('Add.:') }} {{$employee->street_address}} {{$employee->suburb}}, {{$employee->city}}, {{$employee->country}}</div>
+                                    <div class="email">{{ __('Email.:') }} {{$employee->email}}</div>
+                                    <div class="text-gray-light">{{ __('ID.:') }} {{$employee->idnumber}}</div>
+                                    <div class="text-gray-light">{{ __('Pay Date.:') }} {{$company->pay_date}}</div>
                                 </div>
                                 <div class="col invoice-details">
-                                    <div class="date">Payslip for.: {{$payroll_salary->payroll->month}} {{$payroll_salary->payroll->year}}</div>
-                                    <div class="date"><span>Leave Due.: {{$employee->leave_days}}</span> <span class="ml-2">Leave Taken.: {{$employee->leaves->count()}}</span> <span class="ml-2">GRD.: {{$employee->grade}}</span></div>
-                                    <div class="date"><span>Date Joined.: {{$employee->start_date}}</span> <span class="ml-2">D.O.B.: {{$employee->dob}}</span> </div>
-                                    <div class="date"><span>Exchange Rate.: {{$payroll_salary->payroll ? $payroll_salary->payroll->exchange_rate : ""}}</span></div>
-                                    <div class="date"><span>Bank.: {{$employee->bank ? $employee->bank->name : ""}}</span></div>
+                                    <div class="date">{{ __('Payslip for.:') }} {{$payroll_salary->payroll->month}} {{$payroll_salary->payroll->year}}</div>
+                                    <div class="date"><span>{{ __('Leave Due.:') }} {{$employee->leave_days}}</span> <span class="ml-2">{{ __('Leave Taken.:') }} {{$employee->leaves->count()}}</span> <span class="ml-2">{{ __('GRD.:') }} {{$employee->grade}}</span></div>
+                                    <div class="date"><span>{{ __('Date Joined.:') }} {{$employee->start_date}}</span> <span class="ml-2">D.O.B.: {{$employee->dob}}</span> </div>
+                                    <div class="date"><span>{{ __('Exchange Rate.:') }} {{$payroll_salary->payroll ? $payroll_salary->payroll->exchange_rate : ""}}</span></div>
+                                    <div class="date"><span>{{ __('Bank.:') }} {{$employee->bank ? $employee->bank->name : ""}}</span></div>
                                 </div>
                             </div>
                             <table>
                                 <thead>
                                     <tr>
-                                        <th class="text-center"><strong>Earnings</strong></th>
-                                        <th class="text-center"> <strong>Deductions</strong></th>
-                                        <th class="text-center"> <strong>Currency</strong></th>
-                                        <th class="text-right"> <strong>Amount</strong></th>
+                                        <th class="text-center"><strong>{{ __('Earnings') }}</strong></th>
+                                        <th class="text-center"> <strong>{{ __('Deductions') }}</strong></th>
+                                        <th class="text-center"> <strong>{{ __('Currency') }}</strong></th>
+                                        <th class="text-right"> <strong>{{ __('Amount') }}</strong></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
                                         <td class="text-center">
-                                            Basic Pay
+                                            {{ __('Basic Pay') }}
                                         </td>
                                         <td class="text-center"></td>
                                         <td class="text-center">{{$currency?->name}}</td>
@@ -109,7 +109,7 @@ Payslip | @if (Auth::user()->employee->company)
                                             @elseif ($item->deduction)
                                             {{$item->deduction->name}}
                                             @if ((float) $item->employer_amount > 0)
-                                                <br><small>Company contribution: {{ $currency?->symbol }}{{ number_format((float) $item->employer_amount, 2) }} (not deducted)</small>
+                                                <br><small>{{ __('Company contribution:') }} {{ $currency?->symbol }}{{ number_format((float) $item->employer_amount, 2) }} (not deducted)</small>
                                             @endif
                                             @endif 
                                         </td>
@@ -130,27 +130,27 @@ Payslip | @if (Auth::user()->employee->company)
                                 <tfoot>
                                     <tr>
                                         <td colspan="1"></td>
-                                        <td colspan="2">Basic Pay</td>
+                                        <td colspan="2">{{ __('Basic Pay') }}</td>
                                         <td class="text-right">  {{$currency?->symbol}}{{number_format($payroll_salary->basic,2)}}</td>
                                     </tr>
                                     <tr>
                                         <td colspan="1"></td>
-                                        <td colspan="2">Total Earnings</td>
+                                        <td colspan="2">{{ __('Total Earnings') }}</td>
                                         <td class="text-right">  {{$currency?->symbol}}{{number_format($payroll_salary->total_allowances,2)}}</td>
                                     </tr>
                                     <tr>
                                         <td colspan="1"></td>
-                                        <td colspan="2">Total Deductions</td>
+                                        <td colspan="2">{{ __('Total Deductions') }}</td>
                                         <td class="text-right">  {{$currency?->symbol}}{{number_format($payroll_salary->total_deductions,2)}}</td>
                                     </tr>
                                     <tr>
                                         <td colspan="1"></td>
-                                        <td colspan="2">Gross Pay</td>
+                                        <td colspan="2">{{ __('Gross Pay') }}</td>
                                         <td class="text-right">  {{$currency?->symbol}}{{number_format($payroll_salary->gross,2)}}</td>
                                     </tr>
                                     <tr>
                                         <td colspan="1"></td>
-                                        <td colspan="2">Net Pay</td>
+                                        <td colspan="2">{{ __('Net Pay') }}</td>
                                         <td class="text-right">  {{$currency?->symbol}}{{number_format($payroll_salary->net,2)}}</td>
                                     </tr>
                                 </tfoot>

@@ -50,7 +50,7 @@ class Deleted extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Invoice Restored Successfully!! Its account balances and journal entries have been reapplied."
+            'message'=>\App\Support\Localization::msg("Invoice Restored Successfully!! Its account balances and journal entries have been reapplied.")
         ]);
         $this->dispatchBrowserEvent('hide-invoiceRestoreModal');
         return redirect()->route('invoices.index');

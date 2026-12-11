@@ -56,7 +56,7 @@ class Index extends Component
             $this->training_items = TrainingItem::orderBy('name','asc')->where('status',1)->latest()->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Training Items Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Training Items Refreshed Successfully!!.")
             ]);
         }
        
@@ -79,7 +79,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Training Plan Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Training Plan Created Successfully!!")
         ]);
 
         }
@@ -87,7 +87,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating training plan!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating training plan!!")
         ]);
     }
     }
@@ -120,7 +120,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Training Plan Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Training Plan Updated Successfully!!")
             ]);
 
 
@@ -130,7 +130,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-training_planEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating training plan!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating training plan!!")
             ]);
           }
         }

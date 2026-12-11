@@ -184,7 +184,7 @@ class TopUps extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Fuel Top Up Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Fuel Top Up Created Successfully!!")
         ]);
         }
         catch(\Exception $e){
@@ -193,7 +193,7 @@ class TopUps extends Component
         $this->dispatchBrowserEvent('alert',[
 
             'type'=>'error',
-            'message'=>"Something went wrong while creating fuel station!!"
+            'message'=>\App\Support\Localization::msg("Something went wrong while creating fuel station!!")
         ]);
     }
 

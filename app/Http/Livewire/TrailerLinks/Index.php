@@ -61,7 +61,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trailer Link Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trailer Link Created Successfully!!")
         ]);
 
 
@@ -70,7 +70,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something went wrong while creating trailer link!!"
+            'message'=>\App\Support\Localization::msg("Something went wrong while creating trailer link!!")
         ]);
     }
     }
@@ -103,7 +103,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"trailer_link Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("trailer_link Updated Successfully!!")
             ]);
 
 
@@ -113,7 +113,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-trailer_linkEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while creating trailer_link!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while creating trailer_link!!")
             ]);
           }
         }

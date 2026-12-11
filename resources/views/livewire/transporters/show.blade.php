@@ -7,7 +7,7 @@
                     <div class="panel-title">
                         <h5>{{ucfirst($transporter->name)}}
                             @if ($transporter->default)
-                            <span class="badge bg-primary">Default</span>
+                            <span class="badge bg-primary">{{ __('Default') }}</span>
                             @endif
                         </h5>
                     </div>
@@ -24,7 +24,7 @@
             <div class="panel border-primary no-border border-3-top">
                 <div class="panel-heading">
                     <div class="panel-title">
-                        <h5>Account Credentials</h5>
+                        <h5>{{ __('Account Credentials') }}</h5>
                     </div>
                 </div>
                 <div class="panel-body">
@@ -38,25 +38,25 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th>Passcode</th>
+                                    <th>{{ __('Passcode') }}</th>
                                     <td>
                                         <small class="color-success"><i class="fa fa-arrow-right"></i> {{$transporter->pin}}</small>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th>No Of Drivers</th>
+                                    <th>{{ __('No Of Drivers') }}</th>
                                     <td>
                                         <small class="color-success"><i class="fa fa-arrow-right"></i> {{$transporter->drivers ? $transporter->drivers->count() : ""}}</small>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th>No Of Horses</th>
+                                    <th>{{ __('No Of Horses') }}</th>
                                     <td>
                                         <small class="color-success"><i class="fa fa-arrow-right"></i> {{$transporter->horses ? $transporter->horses->count() : ""}}</small>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th>No Of Trailers</th>
+                                    <th>{{ __('No Of Trailers') }}</th>
                                     <td>
                                         <small class="color-success"><i class="fa fa-arrow-right"></i> {{$transporter->trailers ? $transporter->trailers->count() : ""}}</small>
                                     </td>
@@ -72,12 +72,12 @@
             <div class="panel border-primary no-border border-3-top">
                 <div class="panel-heading">
                     <div class="panel-title">
-                        <h5>Transporter Tags</h5>
+                        <h5>{{ __('Transporter Tags') }}</h5>
                     </div>
                 </div>
                 <div class="panel-body p-20">
-                    <span class="label label-success label-rounded label-bordered">transporter</span>
-                    <span class="label label-danger label-rounded label-bordered">tags</span>
+                    <span class="label label-success label-rounded label-bordered">{{ __('transporter') }}</span>
+                    <span class="label label-danger label-rounded label-bordered">{{ __('tags') }}</span>
                 </div>
             </div>
             <!-- /.panel -->
@@ -87,16 +87,16 @@
         <div class="col-md-9">
 
             <ul class="nav nav-tabs nav-justified" role="tablist">
-                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Transporter Info</a></li>
-                <li role="presentation"><a href="#contacts" aria-controls="contacts" role="tab" data-toggle="tab">Contacts</a></li>
-                <li role="presentation"><a href="#cargos" aria-controls="cargos" role="tab" data-toggle="tab">Cargos</a></li>
-                <li role="presentation"><a href="#drivers" aria-controls="drivers" role="tab" data-toggle="tab">Drivers</a></li>
-                <li role="presentation"><a href="#horses" aria-controls="horses" role="tab" data-toggle="tab">Horses</a></li>
-                <li role="presentation"><a href="#trailers" aria-controls="trailers" role="tab" data-toggle="tab">Trailers</a></li>
-                <li role="presentation"><a href="#corridors" aria-controls="corridors" role="tab" data-toggle="tab">Corridors</a></li>
-                <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">Documents</a></li>
-                <li role="presentation"><a href="#trips" aria-controls="trips" role="tab" data-toggle="tab">Trips</a></li>
-                <li role="presentation"><a href="#bills" aria-controls="bills" role="tab" data-toggle="tab">Bills</a></li>
+                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">{{ __('Transporter Info') }}</a></li>
+                <li role="presentation"><a href="#contacts" aria-controls="contacts" role="tab" data-toggle="tab">{{ __('Contacts') }}</a></li>
+                <li role="presentation"><a href="#cargos" aria-controls="cargos" role="tab" data-toggle="tab">{{ __('Cargos') }}</a></li>
+                <li role="presentation"><a href="#drivers" aria-controls="drivers" role="tab" data-toggle="tab">{{ __('Drivers') }}</a></li>
+                <li role="presentation"><a href="#horses" aria-controls="horses" role="tab" data-toggle="tab">{{ __('Horses') }}</a></li>
+                <li role="presentation"><a href="#trailers" aria-controls="trailers" role="tab" data-toggle="tab">{{ __('Trailers') }}</a></li>
+                <li role="presentation"><a href="#corridors" aria-controls="corridors" role="tab" data-toggle="tab">{{ __('Corridors') }}</a></li>
+                <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">{{ __('Documents') }}</a></li>
+                <li role="presentation"><a href="#trips" aria-controls="trips" role="tab" data-toggle="tab">{{ __('Trips') }}</a></li>
+                <li role="presentation"><a href="#bills" aria-controls="bills" role="tab" data-toggle="tab">{{ __('Bills') }}</a></li>
 
             </ul>
             <div class="tab-content bg-white p-15">
@@ -106,14 +106,14 @@
                         <tbody class="text-center line-height-35 ">
 
                             <tr>
-                                <th class="w-10 text-center line-height-35">Transporter#</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Transporter#') }}</th>
                                 <td class="w-20 line-height-35">{{$transporter->transporter_number}} </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Name</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Name') }}</th>
                                 <td class="w-20 line-height-35">{{$transporter->name}}
                                     @if ($transporter->default)
-                                    <span class="badge bg-primary">Default</span>
+                                    <span class="badge bg-primary">{{ __('Default') }}</span>
                                     @endif
                                 </td>
                             </tr>
@@ -122,28 +122,32 @@
                                     <td class="w-20 line-height-35">{{$transporter->email}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Phonenumber</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Mobile Number') }}</th>
                                     <td class="w-20 line-height-35">{{$transporter->phonenumber}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Country</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Landline') }}</th>
+                                    <td class="w-20 line-height-35">{{$transporter->worknumber}}</td>
+                                </tr>
+                                <tr>
+                                    <th class="w-10 text-center line-height-35">{{ __('Country') }}</th>
                                     <td class="w-20 line-height-35">{{$transporter->country}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">City</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('City') }}</th>
                                     <td class="w-20 line-height-35">{{$transporter->city}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Suburb</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Suburb') }}</th>
                                     <td class="w-20 line-height-35">{{$transporter->suburb}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Address</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Address') }}</th>
                                     <td class="w-20 line-height-35">{{$transporter->street_address}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Status</th>
-                                    <td class="w-20 line-height-35">{{$transporter->phonenumber}}</td>
+                                    <th class="w-10 text-center line-height-35">{{ __('Status') }}</th>
+                                    <td class="w-20 line-height-35"><span class="badge bg-{{$transporter->status == 1 ? 'success' : 'danger'}}">{{$transporter->status == 1 ? 'Active' : 'Inactive'}}</span></td>
                                 </tr>
                         
                         </tbody>
@@ -174,21 +178,21 @@
                 <div role="tabpanel" class="tab-pane" id="trips">
                     <table id="tripsTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead >
-                            <th class="th-sm">Trip#
+                            <th class="th-sm">{{ __('Trip#') }}
                             </th>
-                            <th class="th-sm">Driver
+                            <th class="th-sm">{{ __('Driver') }}
                             </th>
-                            <th class="th-sm">Customer
+                            <th class="th-sm">{{ __('Customer') }}
                             </th>
-                            <th class="th-sm">From
+                            <th class="th-sm">{{ __('From') }}
                             </th>
-                            <th class="th-sm">To
+                            <th class="th-sm">{{ __('To') }}
                             </th>
-                            <th class="th-sm">Currency
+                            <th class="th-sm">{{ __('Currency') }}
                             </th>
-                            <th class="th-sm">Turnover
+                            <th class="th-sm">{{ __('Turnover') }}
                             </th>
-                            <th class="th-sm">Status
+                            <th class="th-sm">{{ __('Status') }}
                             </th>
                           </tr>
                         </thead>
@@ -252,19 +256,19 @@
                         <thead>
                           <tr>
 
-                            <th class="th-sm">Bill#
+                            <th class="th-sm">{{ __('Bill#') }}
                             </th>
-                            <th class="th-sm">Category
+                            <th class="th-sm">{{ __('Category') }}
                             </th>
-                            <th class="th-sm">Date
+                            <th class="th-sm">{{ __('Date') }}
                             </th>
-                            <th class="th-sm">Currency
+                            <th class="th-sm">{{ __('Currency') }}
                             </th>
-                            <th class="th-sm">Total
+                            <th class="th-sm">{{ __('Total') }}
                             </th>
-                            <th class="th-sm">Amount Due
+                            <th class="th-sm">{{ __('Amount Due') }}
                             </th>
-                            <th class="th-sm">Payment Status
+                            <th class="th-sm">{{ __('Payment Status') }}
                             </th>
                           </tr>
                         </thead>
@@ -309,7 +313,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="btn-group pull-right mt-10" >
-                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                         </div>
                     </div>
                     </div>
@@ -322,21 +326,21 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-calendar"></i> Update Available Leave Days Cargo <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-calendar"></i> {{ __('Update Available Leave Days Cargo') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
 
                     <div class="form-group">
-                        <label for="name">Available Leave Days</label>
-                        <input type="number" step="any" class="form-control" wire:model.debounce.300ms="leave_days" placeholder="Enter Leave Days" required >
+                        <label for="name">{{ __('Available Leave Days') }}</label>
+                        <input type="number" step="any" class="form-control" wire:model.debounce.300ms="leave_days" placeholder="{{ __('Enter Leave Days') }}" required >
                         @error('leave_days') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

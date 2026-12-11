@@ -10,7 +10,7 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                <a href="" data-toggle="modal" data-target="#asset_assignmentModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Assignment</a>
+                                <a href="" data-toggle="modal" data-target="#asset_assignmentModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Assignment') }}</a>
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
@@ -19,19 +19,19 @@
                                 <thead>
                                   <tr>
 
-                                    <th class="th-sm">Asset#
+                                    <th class="th-sm">{{ __('Asset#') }}
                                     </th>
-                                    <th class="th-sm">Asset
+                                    <th class="th-sm">{{ __('Asset') }}
                                     </th>
-                                    <th class="th-sm">Assigned To
+                                    <th class="th-sm">{{ __('Assigned To') }}
                                     </th>
-                                    <th class="th-sm">Assignment Date
+                                    <th class="th-sm">{{ __('Assignment Date') }}
                                     </th>
-                                    <th class="th-sm">UnAssignment Date
+                                    <th class="th-sm">{{ __('UnAssignment Date') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -56,12 +56,12 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{ route('asset_assignments.show',$assignment->id) }}"  ><i class="fa fa-eye color-default"></i> View</a></li>
-                                                <li><a href="#"  wire:click="edit({{$assignment->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                                <li><a href="{{ route('asset_assignments.show',$assignment->id) }}"  ><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
+                                                <li><a href="#"  wire:click="edit({{$assignment->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
                                                 @if ($assignment->status == 1)
-                                                <li><a href="#"  wire:click="unAssignment({{$assignment->id}})" ><i class="fa fa-undo color-success"></i> Unassign</a></li>
+                                                <li><a href="#"  wire:click="unAssignment({{$assignment->id}})" ><i class="fa fa-undo color-success"></i> {{ __('Unassign') }}</a></li>
                                                 @endif
-                                                <li><a href="#" data-toggle="modal" data-target="#asset_assignmentDeleteModal{{ $assignment->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#asset_assignmentDeleteModal{{ $assignment->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('asset_assignments.delete')
@@ -89,16 +89,16 @@
         <div class="modal-dialog  mw-100 w-50" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Asset Assignment <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Asset Assignment') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()">
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-8">
                             <div class="form-group">
-                                <label for="horse">Assets<span class="required" style="color: red">*</span></label>
+                                <label for="horse">{{ __('Assets') }}<span class="required" style="color: red">*</span></label>
                                <select wire:model.debounce.300ms="selectedAsset" class="form-control" required>
-                                   <option value="" selected>Select Asset</option>
+                                   <option value="" selected>{{ __('Select Asset') }}</option>
                                     @foreach ($assets as $asset)
                                     <option value="{{$asset->id}}">{{$asset->product->brand ? $asset->product->brand->name : ""}} {{$asset->product ? $asset->product->name: ""}} {{$asset->product ? $asset->product->model: ""}} SN#: {{$asset->serial_number}}</option>
                                     @endforeach
@@ -108,20 +108,20 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="purchase_date">Asset Contents<span class="required" style="color: red">*</span></label>
-                            <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="weight" placeholder="Enter Required Quantities" required>
+                                <label for="purchase_date">{{ __('Asset Contents') }}<span class="required" style="color: red">*</span></label>
+                            <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="weight" placeholder="{{ __('Enter Required Quantities') }}" required>
                                 @error('weight') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                             </div>
                     </div>
                    
-                    <h5 class="underline mt-30">Dispatch and assign it to:</h5>
+                    <h5 class="underline mt-30">{{ __('Dispatch and assign it to:') }}</h5>
                     <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="">Employees</label>
+                                <label for="">{{ __('Employees') }}</label>
                                 <select wire:model.debounce.300ms="employee_id" class="form-control">
-                                    <option value="" selected>Select Employee</option>
+                                    <option value="" selected>{{ __('Select Employee') }}</option>
                                      @foreach ($employees as $employee)
                                          <option value="{{$employee->id}}">{{ucfirst($employee->name)}} {{ucfirst($employee->surname)}}</option>
                                      @endforeach
@@ -131,9 +131,9 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="horse">Departments</label>
+                                <label for="horse">{{ __('Departments') }}</label>
                                <select wire:model.debounce.300ms="department_id" class="form-control">
-                                   <option value="" selected>Select Department</option>
+                                   <option value="" selected>{{ __('Select Department') }}</option>
                                     @foreach ($departments as $department)
                                         <option value="{{$department->id}}">{{$department->name}}</option>
                                     @endforeach
@@ -142,9 +142,9 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="horse">Branches</label>
+                                <label for="horse">{{ __('Branches') }}</label>
                                <select wire:model.debounce.300ms="branch_id" class="form-control" >
-                                   <option value="" selected>Select Branch</option>
+                                   <option value="" selected>{{ __('Select Branch') }}</option>
                                     @foreach ($branches as $branch)
                                         <option value="{{$branch->id}}">{{$branch->name}}</option>
                                     @endforeach
@@ -156,14 +156,14 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="date">Date<span class="required" style="color: red">*</span></label>
-                                <input type="date" class="form-control" wire:model.debounce.300ms="start_date"  placeholder="Assignment Date" required>
+                                <label for="date">{{ __('Date') }}<span class="required" style="color: red">*</span></label>
+                                <input type="date" class="form-control" wire:model.debounce.300ms="start_date"  placeholder="{{ __('Assignment Date') }}" required>
                                 @error('start_date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="specifications">Description</label>
+                                <label for="specifications">{{ __('Description') }}</label>
                                 <textarea wire:model.debounce.300ms="specifications" class="form-control" cols="30" rows="5" placeholder="Write comments..."></textarea>
                                 @error('specifications') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -172,8 +172,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -185,20 +185,20 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Asset UnAssignment <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Asset UnAssignment') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="unAssign()">
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="date">Date<span class="required" style="color: red">*</span></label>
-                        <input type="date" class="form-control" wire:model.debounce.300ms="end_date"  placeholder="UnAssignment Date" required>
+                        <label for="date">{{ __('Date') }}<span class="required" style="color: red">*</span></label>
+                        <input type="date" class="form-control" wire:model.debounce.300ms="end_date"  placeholder="{{ __('UnAssignment Date') }}" required>
                         @error('end_date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -210,16 +210,16 @@
         <div class="modal-dialog mw-100 w-50" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Edit Asset Assignment <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Edit Asset Assignment') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()">
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-8">
                                 <div class="form-group">
-                                    <label for="horse">Assets<span class="required" style="color: red">*</span></label>
+                                    <label for="horse">{{ __('Assets') }}<span class="required" style="color: red">*</span></label>
                                    <select wire:model.debounce.300ms="selectedAsset" class="form-control" required>
-                                       <option value="" selected>Select Asset</option>
+                                       <option value="" selected>{{ __('Select Asset') }}</option>
                                         @foreach ($assets as $asset)
                                         <option value="{{$asset->id}}">{{$asset->product->brand ? $asset->product->brand->name : ""}} {{$asset->product ? $asset->product->name: ""}} {{$asset->product ? $asset->product->model: ""}} SN#: {{$asset->serial_number}}</option>
                                         @endforeach
@@ -229,20 +229,20 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="purchase_date">Asset Contents<span class="required" style="color: red">*</span></label>
-                                <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="weight" placeholder="Enter Required Quantities" required>
+                                    <label for="purchase_date">{{ __('Asset Contents') }}<span class="required" style="color: red">*</span></label>
+                                <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="weight" placeholder="{{ __('Enter Required Quantities') }}" required>
                                     @error('weight') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                                 </div>
                         </div>
                        
-                        <h5 class="underline mt-30">Dispatch and assign it to:</h5>
+                        <h5 class="underline mt-30">{{ __('Dispatch and assign it to:') }}</h5>
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="">Employees</label>
+                                    <label for="">{{ __('Employees') }}</label>
                                     <select wire:model.debounce.300ms="employee_id" class="form-control">
-                                        <option value="" selected>Select Employee</option>
+                                        <option value="" selected>{{ __('Select Employee') }}</option>
                                          @foreach ($employees as $employee)
                                              <option value="{{$employee->id}}">{{ucfirst($employee->name)}} {{ucfirst($employee->surname)}}</option>
                                          @endforeach
@@ -252,9 +252,9 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="horse">Departments</label>
+                                    <label for="horse">{{ __('Departments') }}</label>
                                    <select wire:model.debounce.300ms="department_id" class="form-control">
-                                       <option value="" selected>Select Department</option>
+                                       <option value="" selected>{{ __('Select Department') }}</option>
                                         @foreach ($departments as $department)
                                             <option value="{{$department->id}}">{{$department->name}}</option>
                                         @endforeach
@@ -263,9 +263,9 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="horse">Branches</label>
+                                    <label for="horse">{{ __('Branches') }}</label>
                                    <select wire:model.debounce.300ms="branch_id" class="form-control" >
-                                       <option value="" selected>Select Branch</option>
+                                       <option value="" selected>{{ __('Select Branch') }}</option>
                                         @foreach ($branches as $branch)
                                             <option value="{{$branch->id}}">{{$branch->name}}</option>
                                         @endforeach
@@ -277,14 +277,14 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="date">Date<span class="required" style="color: red">*</span></label>
-                                    <input type="date" class="form-control" wire:model.debounce.300ms="start_date"  placeholder="Assignment Date" required>
+                                    <label for="date">{{ __('Date') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="date" class="form-control" wire:model.debounce.300ms="start_date"  placeholder="{{ __('Assignment Date') }}" required>
                                     @error('start_date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="specifications">Description</label>
+                                    <label for="specifications">{{ __('Description') }}</label>
                                     <textarea wire:model.debounce.300ms="specifications" class="form-control" cols="30" rows="5" placeholder="Write comments..."></textarea>
                                     @error('specifications') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
@@ -293,8 +293,8 @@
                     </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

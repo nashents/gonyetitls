@@ -14,25 +14,25 @@
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                             <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search fueling stations...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search fueling stations...') }}">
                                 </div>
                             </div>
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">InitiatedBy
+                                    <th class="th-sm">{{ __('InitiatedBy') }}
                                     </th>
-                                    <th class="th-sm">From
+                                    <th class="th-sm">{{ __('From') }}
                                     </th>
-                                    <th class="th-sm">To
+                                    <th class="th-sm">{{ __('To') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Quantity(l)
+                                    <th class="th-sm">{{ __('Quantity(l)') }}
                                     </th>
-                                    <th class="th-sm">Reason
+                                    <th class="th-sm">{{ __('Reason') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -66,7 +66,7 @@
                                   <tr>
                                     <td colspan="7">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                           No Fuel Transfers Found ....
+                                           {{ __('No Fuel Transfers Found ....') }}
                                         </div>
                                        
                                     </td>

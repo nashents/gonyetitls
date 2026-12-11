@@ -4,17 +4,17 @@
 
         <div class="col-md-10 col-md-offset-1">
             <ul class="nav nav-tabs nav-justified" role="tablist">
-                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Route Details</a></li>
-                <li role="presentation"><a href="#expenses" aria-controls="expenses" role="tab" data-toggle="tab">Expenses</a></li>
-                <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">Documents</a></li>
-                <li role="presentation"><a href="#trips" aria-controls="trips" role="tab" data-toggle="tab">Trips</a></li>
+                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">{{ __('Route Details') }}</a></li>
+                <li role="presentation"><a href="#expenses" aria-controls="expenses" role="tab" data-toggle="tab">{{ __('Expenses') }}</a></li>
+                <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">{{ __('Documents') }}</a></li>
+                <li role="presentation"><a href="#trips" aria-controls="trips" role="tab" data-toggle="tab">{{ __('Trips') }}</a></li>
             </ul>
             <div class="tab-content bg-white p-15">
                 <div role="tabpanel" class="tab-pane active" id="basic">
                 <table class="table table-striped">
                     <tbody class="text-center line-height-35 ">
                         <tr>
-                            <th class="w-10 text-center line-height-35">Name</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Name') }}</th>
                             <td class="w-20 line-height-35">{{$route->name}}</td>
                         </tr>
                         @php
@@ -22,7 +22,7 @@
                             $to = App\Models\Destination::find($route->to);
                         @endphp
                         <tr>
-                            <th class="w-10 text-center line-height-35">From</th>
+                            <th class="w-10 text-center line-height-35">{{ __('From') }}</th>
                             <td class="w-20 line-height-35">
                                 @if (isset($from))
                                 {{$from->country ? $from->country->name : ""}} {{ucfirst($from ? $from->city : "")}}        
@@ -30,7 +30,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">To</th>
+                            <th class="w-10 text-center line-height-35">{{ __('To') }}</th>
                             <td class="w-20 line-height-35">
                                 @if (isset($to))
                                      {{$to->country ? $to->country->name : ""}} {{ucfirst($to ? $to->city : "")}}        
@@ -38,11 +38,11 @@
                             </td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Distance</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Distance') }}</th>
                             <td class="w-20 line-height-35">{{$route->distance ? $route->distance."Kms" : ""}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Borders</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Borders') }}</th>
                             <td class="w-20 line-height-35">
                                             [
                                                 @foreach ($route->borders as $border)
@@ -52,19 +52,19 @@
                             </td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Tollgates</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Tollgates') }}</th>
                             <td class="w-20 line-height-35">{{$route->tollgates}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Rank</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Rank') }}</th>
                             <td class="w-20 line-height-35">{{$route->rank}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Description</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Description') }}</th>
                             <td class="w-20 line-height-35">{{$route->description}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Assessment Expires</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Assessment Expires') }}</th>
                             <td class="w-20 line-height-35">
                                  @if ($route->expiry_date >= now()->toDateTimeString())
                                 <span class="badge bg-success">{{$route->expiry_date}}</span>
@@ -74,7 +74,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Status</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Status') }}</th>
                             <td class="w-20 line-height-35"><span class="badge bg-{{$route->status == 1 ? "success" : "danger"}}">{{$route->status == 1 ? "Active" : "Inactive"}}</span></td>
                         </tr>
                         <hr>
@@ -93,7 +93,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="btn-group pull-right mt-10" >
-                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                         </div>
                     </div>
                     </div>

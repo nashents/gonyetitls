@@ -201,7 +201,7 @@ class Create extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Tyre(s) added for retreading successfully!!"
+            'message'=>\App\Support\Localization::msg("Tyre(s) added for retreading successfully!!")
         ]);
         return redirect()->route('retreads.index');
       }

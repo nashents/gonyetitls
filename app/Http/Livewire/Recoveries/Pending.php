@@ -40,14 +40,14 @@ class Pending extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Recovery Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Recovery Approved Successfully")
             ]);
             return $this->redirectOrStay('recoveries.approved');
         }else {
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Recovery Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Recovery Rejected Successfully")
             ]);
             return $this->redirectOrStay('recoveries.rejected');
         }
@@ -56,7 +56,7 @@ catch(\Exception $e){
     $this->dispatchBrowserEvent('hide-authorizationModal');
     $this->dispatchBrowserEvent('alert',[
         'type'=>'error',
-        'message'=>"Something went wrong while trying to authorize recovery!!"
+        'message'=>\App\Support\Localization::msg("Something went wrong while trying to authorize recovery!!")
     ]);
     }
 

@@ -33,7 +33,7 @@ class BankReconciliationController extends Controller
 
         try {
             $statement = $importer->import($bankAccount, $file->getRealPath(), $file->getClientOriginalName());
-            Session::flash('success', "Imported {$statement->imported_count} line(s), skipped {$statement->duplicate_count} duplicate(s).");
+            Session::flash('success', \App\Support\Localization::msg('Imported :p1 line(s), skipped :p2 duplicate(s).', ['p1' => $statement->imported_count, 'p2' => $statement->duplicate_count]));
         } catch (\Throwable $e) {
             Session::flash('error', 'Statement import failed: ' . $e->getMessage());
         }

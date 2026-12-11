@@ -15,12 +15,12 @@
                                     @include('includes.messages')
                                 </div>
                                  <div class="panel-title">
-                                    <h5>Date Range</h5>
+                                    <h5>{{ __('Date Range') }}</h5>
                                     <div class="row">
                                         <div class="col-lg-2" style="margin-right: 7px">
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    From
+                                                    {{ __('From') }}
                                                 </span>
                                                 <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                             </div>
@@ -29,7 +29,7 @@
                                         <div class="col-lg-2" style="margin-left: 7px">
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    To
+                                                    {{ __('To') }}
                                                 </span>
                                                 <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                             </div>
@@ -43,26 +43,26 @@
                             <div class="panel-body p-20" style="overflow-x:auto; width:100%; height:100%;">
                                 <div class="col-md-5" style="float: right; padding-right:2px">
                                     <div class="form-group">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search Inspections...">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search Inspections...') }}">
                                     </div>
                                 </div>
                                 <table  class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
-                                        <th class="th-sm">Inspection#
+                                        <th class="th-sm">{{ __('Inspection#') }}
                                         </th>
-                                        <th class="th-sm">Booking#
+                                        <th class="th-sm">{{ __('Booking#') }}
                                         </th>
-                                        <th class="th-sm">Ticket#
+                                        <th class="th-sm">{{ __('Ticket#') }}
                                         </th>
-                                        <th class="th-sm">ServiceType
+                                        <th class="th-sm">{{ __('ServiceType') }}
                                         </th>
-                                        <th class="th-sm">AssignedTo
+                                        <th class="th-sm">{{ __('AssignedTo') }}
                                         </th>
-                                        <th class="th-sm">Inspection For
+                                        <th class="th-sm">{{ __('Inspection For') }}
                                         </th>
-                                        <th class="th-sm">Status
+                                        <th class="th-sm">{{ __('Status') }}
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
 
                                       </tr>
@@ -74,7 +74,7 @@
                                         <td>
                                             {{$inspection->inspection_number}}
                                             <br>
-                                            <small><strong>CreatedOn:</strong> {{Carbon\Carbon::parse($inspection->created_at)->format('d M Y')}}</small>
+                                            <small><strong>{{ __('CreatedOn:') }}</strong> {{Carbon\Carbon::parse($inspection->created_at)->format('d M Y')}}</small>
                                         </td>
                                         <td>
                                             @if ($inspection->booking)
@@ -116,12 +116,12 @@
                                                 </button>
                                                 <ul class="dropdown-menu">
                                                     @if ($inspection->inspection_results->count()>0)
-                                                    <li><a href="{{route('tickets.show', $inspection->ticket->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
+                                                    <li><a href="{{route('tickets.show', $inspection->ticket->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                     @endif
                                                     @if ($inspection->status == 1)
-                                                     <li><a href="{{route('inspections.show', $inspection->id)}}"><i class="fa fa-search color-default"></i>Inspect</a></li>
+                                                     <li><a href="{{route('inspections.show', $inspection->id)}}"><i class="fa fa-search color-default"></i>{{ __('Inspect') }}</a></li>
                                                     @endif
-                                                    <li><a href="{{route('inspections.preview', $inspection->id)}}"><i class="fa fa-file color-success"></i> Preview</a></li>
+                                                    <li><a href="{{route('inspections.preview', $inspection->id)}}"><i class="fa fa-file color-success"></i> {{ __('Preview') }}</a></li>
                                                     {{-- <li><a href="#" data-toggle="modal" data-target="#inspectionDeleteModal{{$inspection->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li> --}}
                                                 </ul>
                                             </div>
@@ -133,7 +133,7 @@
                                       <tr>
                                         <td colspan="8">
                                             <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                No Inspections Found ....
+                                                {{ __('No Inspections Found ....') }}
                                             </div>
                                            
                                         </td>

@@ -29,8 +29,8 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li class="active"> <i class="fas fa-plus"></i>Location Pin</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li class="active"> <i class="fas fa-plus"></i>{{ __('Location Pin') }}</li>
             						</ul>
                                 </div>
                             </div>
@@ -45,14 +45,14 @@
                                         <div class="panel">
                                             <div class="panel-heading">
                                                 <div class="panel-title">
-                                                    <h5>Add Address</h5>
+                                                    <h5>{{ __('Add Address') }}</h5>
                                                 </div>
                                             </div>
                                             <div class="panel-body">
                                                 <form action="{{route('addresses.store')}}" method="POST">
                                                     {{ csrf_field() }}
                                                     <div class="form-group">
-                                                        <label for="address_address">Address</label>
+                                                        <label for="address_address">{{ __('Address') }}</label>
                                                         <input type="text" id="address-input" name="address_address" class="form-control map-input">
                                                         <input type="hidden" name="address_latitude" id="address-latitude" value="0" />
                                                         <input type="hidden" name="address_longitude" id="address-longitude" value="0" />
@@ -62,7 +62,7 @@
                                                     </div>
                                                     <br>
                                                     <div class="form-group">
-                                                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                                                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                                                     </div>
 
                                                 </form>

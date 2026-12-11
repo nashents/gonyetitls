@@ -64,7 +64,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Training Requirement Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Training Requirement Created Successfully!!")
         ]);
 
         }
@@ -72,7 +72,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating training requirement!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating training requirement!!")
         ]);
     }
     }
@@ -102,7 +102,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Training Requirement Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Training Requirement Updated Successfully!!")
             ]);
 
 
@@ -112,7 +112,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-training_requirementEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating training requirement!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating training requirement!!")
             ]);
           }
         }

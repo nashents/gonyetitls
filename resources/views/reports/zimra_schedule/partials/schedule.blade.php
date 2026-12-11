@@ -21,9 +21,9 @@
             <th colspan="4" class="zs-group-title">{{ $cur }} VAT SUMMARY &mdash; {{ $periodLabel }}</th>
         </tr>
         <tr>
-            <td>Output VAT (Sales)<br><strong>{{ $sym }}{{ $money($group['summary']['output_vat']) }}</strong></td>
-            <td>Less: Credit Note VAT<br><strong>{{ $sym }}{{ $money($group['summary']['credit_vat']) }}</strong></td>
-            <td>Less: Input VAT (Purchases)<br><strong>{{ $sym }}{{ $money($group['summary']['input_vat']) }}</strong></td>
+            <td>{{ __('Output VAT (Sales)') }}<br><strong>{{ $sym }}{{ $money($group['summary']['output_vat']) }}</strong></td>
+            <td>{{ __('Less: Credit Note VAT') }}<br><strong>{{ $sym }}{{ $money($group['summary']['credit_vat']) }}</strong></td>
+            <td>{{ __('Less: Input VAT (Purchases)') }}<br><strong>{{ $sym }}{{ $money($group['summary']['input_vat']) }}</strong></td>
             <td>
                 {{ $group['summary']['net_vat'] < 0 ? 'Net VAT Refundable' : 'Net VAT Payable' }}<br>
                 <strong class="{{ $group['summary']['net_vat'] < 0 ? 'zs-neg' : '' }}">{{ $sym }}{{ $money($group['summary']['net_vat']) }}</strong>
@@ -43,17 +43,17 @@
                     <th colspan="{{ $cols }}" class="zs-section-title">{{ $periodLabel }} {{ $cur }} {{ $section['title'] }}</th>
                 </tr>
                 <tr class="zs-head">
-                    <th style="width:90px">DATE</th>
-                    <th>DETAILS</th>
+                    <th style="width:90px">{{ __('DATE') }}</th>
+                    <th>{{ __('DETAILS') }}</th>
                     <th>{{ $isPurchase ? 'VAT NUMBER' : 'VAT / TIN' }}</th>
                     <th>{{ $isCredit ? 'CREDIT NOTE No' : 'INVOICE NUMBER' }}</th>
                     @if ($isPurchase)
-                        <th>BILL #</th>
-                        <th>DESCRIPTIONS</th>
+                        <th>{{ __('BILL #') }}</th>
+                        <th>{{ __('DESCRIPTIONS') }}</th>
                     @endif
                     <th class="zs-num">{{ $isPurchase ? 'SUB AMOUNT' : 'AMOUNT BF VAT' }}</th>
                     <th class="zs-num">{{ $isPurchase ? 'VAT AMOUNT' : 'VAT' }}</th>
-                    <th class="zs-num">TOTAL AMOUNT</th>
+                    <th class="zs-num">{{ __('TOTAL AMOUNT') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -85,14 +85,14 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="{{ $cols }}" class="zs-empty">No approved records in this period.</td>
+                        <td colspan="{{ $cols }}" class="zs-empty">{{ __('No approved records in this period.') }}</td>
                     </tr>
                 @endforelse
             </tbody>
             <tfoot>
                 <tr class="zs-total">
                     <td></td>
-                    <td colspan="{{ $cols - 4 }}">TOTAL {{ $cur }} AMOUNT ({{ count($section['rows']) }})</td>
+                    <td colspan="{{ $cols - 4 }}">{{ __('TOTAL') }} {{ $cur }} AMOUNT ({{ count($section['rows']) }})</td>
                     <td class="zs-num">{{ $money($section['totals']['sub']) }}</td>
                     <td class="zs-num">{{ $money($section['totals']['vat']) }}</td>
                     <td class="zs-num">{{ $money($section['totals']['total']) }}</td>
@@ -101,5 +101,5 @@
         </table>
     @endforeach
 @empty
-    <p class="zs-empty">No approved invoices, credit notes or bills found for {{ $periodLabel }}.</p>
+    <p class="zs-empty">{{ __('No approved invoices, credit notes or bills found for') }} {{ $periodLabel }}.</p>
 @endforelse

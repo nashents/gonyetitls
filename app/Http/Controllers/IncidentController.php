@@ -147,7 +147,7 @@ class IncidentController extends Controller
         }
 
         $incident->delete();
-        Session::flash('success','Incident Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Incident Deleted Successfully!!'));
         return redirect()->back();
     }
 }

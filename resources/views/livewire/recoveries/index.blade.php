@@ -13,7 +13,7 @@
 
                             <div class="panel-title">
                                 @if (!$driver)
-                                    <a href="{{route('recoveries.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Recovery</a>
+                                    <a href="{{route('recoveries.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Recovery') }}</a>
                                 @endif
                                 
                             </div>
@@ -25,31 +25,31 @@
                                 <thead>
                                   <tr>
 
-                                    <th class="th-sm">Recovery#
+                                    <th class="th-sm">{{ __('Recovery#') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Driver
+                                    <th class="th-sm">{{ __('Driver') }}
                                     </th>
-                                    <th class="th-sm">Deduction
+                                    <th class="th-sm">{{ __('Deduction') }}
                                     </th>
-                                    <th class="th-sm">Currency
+                                    <th class="th-sm">{{ __('Currency') }}
                                     </th>
-                                    <th class="th-sm">Amount
+                                    <th class="th-sm">{{ __('Amount') }}
                                     </th>
-                                    <th class="th-sm">Period(Months)
+                                    <th class="th-sm">{{ __('Period(Months)') }}
                                     </th>
-                                    <th class="th-sm">Installment
+                                    <th class="th-sm">{{ __('Installment') }}
                                     </th>
-                                     <th class="th-sm">Balance
+                                     <th class="th-sm">{{ __('Balance') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Progress
+                                    <th class="th-sm">{{ __('Progress') }}
                                     </th>
-                                    <th class="th-sm">Authorization
+                                    <th class="th-sm">{{ __('Authorization') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -91,16 +91,16 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('recoveries.show',$recovery->id)}}"  ><i class="fa fa-eye color-default"></i>View</a></li>
+                                                <li><a href="{{route('recoveries.show',$recovery->id)}}"  ><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 @if (!$driver)
                                                     @if ($recovery->authorization == "approved")
-                                                    <li><a href="#" wire:click="showPayment({{$recovery->id}})"  ><i class="fas fa-credit-card color-primary"></i> Record Payment</a></li>
+                                                    <li><a href="#" wire:click="showPayment({{$recovery->id}})"  ><i class="fas fa-credit-card color-primary"></i> {{ __('Record Payment') }}</a></li>
                                                     @endif
                                                     @if ($recovery->payments->count()>0)
                                                     @else 
-                                                    <li><a href="{{route('recoveries.edit',$recovery->id)}}" ><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                                    <li><a href="{{route('recoveries.edit',$recovery->id)}}" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
                                                     @endif
-                                                    <li><a href="#" data-toggle="modal" data-target="#recoveryDeleteModal{{ $recovery->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#recoveryDeleteModal{{ $recovery->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                 @endif
                                             </ul>
                                         </div>
@@ -111,7 +111,7 @@
                                   <tr>
                                     <td colspan="13">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Recoveries Found ....
+                                            {{ __('No Recoveries Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -145,41 +145,41 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Payment <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Add Payment') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="recordPayment()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Name Of Payer<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Name" disabled required />
+                                <label for="name">{{ __('Name Of Payer') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Name') }}" disabled required />
                                 @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Surname Of Payer<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="surname" placeholder="Enter Surname" disabled required />
+                                <label for="name">{{ __('Surname Of Payer') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="surname" placeholder="{{ __('Enter Surname') }}" disabled required />
                                 @error('surname') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="name">Date Of Payment<span class="required" style="color: red">*</span></label>
-                        <input type="date" class="form-control" wire:model.debounce.300ms="date" placeholder="Enter Date" required >
+                        <label for="name">{{ __('Date Of Payment') }}<span class="required" style="color: red">*</span></label>
+                        <input type="date" class="form-control" wire:model.debounce.300ms="date" placeholder="{{ __('Enter Date') }}" required >
                         @error('date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="country">Method Of Payment<span class="required" style="color: red">*</span></label>
+                        <label for="country">{{ __('Method Of Payment') }}<span class="required" style="color: red">*</span></label>
                        <select wire:model.debounce.300ms="mode_of_payment" class="form-control" required >
-                           <option value="">Select Method Of Payment</option>
-                           <option value="CASH">CASH</option>
-                           <option value="ECOCASH">ECOCASH</option>
-                           <option value="NOSTRO">FCA NOSTRO</option>
-                           <option value="RTGS">RTGS/ZIPIT TRANSFER</option>
-                           <option value="VISA">VISA/MASTER CARD</option>
-                           <option value="OTHER">OTHER</option>   
+                           <option value="">{{ __('Select Method Of Payment') }}</option>
+                           <option value="CASH">{{ __('CASH') }}</option>
+                           <option value="ECOCASH">{{ __('ECOCASH') }}</option>
+                           <option value="NOSTRO">{{ __('FCA NOSTRO') }}</option>
+                           <option value="RTGS">{{ __('RTGS/ZIPIT TRANSFER') }}</option>
+                           <option value="VISA">{{ __('VISA/MASTER CARD') }}</option>
+                           <option value="OTHER">{{ __('OTHER') }}</option>   
                        </select>
                         @error('mode_of_payment') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
@@ -187,15 +187,15 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Reference Code</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="reference_code" placeholder="Enter Reference / Approval code"  >
+                                <label for="name">{{ __('Reference Code') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="reference_code" placeholder="{{ __('Enter Reference / Approval code') }}"  >
                                 @error('reference_code') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Proof Of Payment</label>
-                                <input type="file" class="form-control" wire:model.debounce.300ms="pop" placeholder="Upload Pop" >
+                                <label for="name">{{ __('Proof Of Payment') }}</label>
+                                <input type="file" class="form-control" wire:model.debounce.300ms="pop" placeholder="{{ __('Upload Pop') }}" >
                                 @error('pop') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -205,9 +205,9 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Denomination</label>
+                                <label for="country">{{ __('Denomination') }}</label>
                                <select wire:model.debounce.300ms="denomination.0" class="form-control" required >
-                                   <option value="">Select Denomination</option>
+                                   <option value="">{{ __('Select Denomination') }}</option>
                                    <option value="1">1</option>
                                    <option value="2">2</option>
                                    <option value="5">5</option>
@@ -221,8 +221,8 @@
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <label for="name">Quantity</label>
-                            <input type="number" step="any" class="form-control" wire:model.debounce.300ms="denomination_qty.0" placeholder="Enter Quantity" required >
+                            <label for="name">{{ __('Quantity') }}</label>
+                            <input type="number" step="any" class="form-control" wire:model.debounce.300ms="denomination_qty.0" placeholder="{{ __('Enter Quantity') }}" required >
                             @error('denomination_qty.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         </div>
@@ -232,7 +232,7 @@
                             <div class="col-md-5">
                                 <div class="form-group">
                                    <select wire:model.debounce.300ms="denomination.{{ $value }}" class="form-control" required >
-                                       <option value="">Select Denomination</option>
+                                       <option value="">{{ __('Select Denomination') }}</option>
                                        <option value="1">1</option>
                                        <option value="2">2</option>
                                        <option value="5">5</option>
@@ -246,7 +246,7 @@
                                 </div>
                             </div>
                             <div class="col-md-5">
-                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="denomination_qty.{{ $value }}" placeholder="Enter Quantity" required >
+                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="denomination_qty.{{ $value }}" placeholder="{{ __('Enter Quantity') }}" required >
                                 @error('denomination_qty.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                             <div class="col-md-1">
@@ -261,7 +261,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i>Denomination</button>
+                                    <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i>{{ __('Denomination') }}</button>
                                 </div>
                             </div>
                         </div>
@@ -269,9 +269,9 @@
                 
                     @endif
                     <div class="form-group">
-                        <label for="country">Payment Accounts</label>
+                        <label for="country">{{ __('Payment Accounts') }}</label>
                        <select wire:model.debounce.300ms="account_id" class="form-control" required >
-                           <option value="">Select Payment Account</option>
+                           <option value="">{{ __('Select Payment Account') }}</option>
                            @foreach ($accounts as $account)
                            @if ($recovery_currency)
                            @if ($account->currency->id == $recovery_currency->id)
@@ -288,16 +288,16 @@
                         @if ($mode_of_payment == "OTHER")
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Value<span class="required" style="color: red">*</span></label>
-                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="amount" placeholder="Enter Value" required />
+                                <label for="name">{{ __('Value') }}<span class="required" style="color: red">*</span></label>
+                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="amount" placeholder="{{ __('Enter Value') }}" required />
                                 @error('amount') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         @else   
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Amount<span class="required" style="color: red">*</span></label>
-                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="amount" placeholder="Enter Amount" required />
+                                <label for="name">{{ __('Amount') }}<span class="required" style="color: red">*</span></label>
+                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="amount" placeholder="{{ __('Enter Amount') }}" required />
                                 @error('amount') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -305,14 +305,14 @@
                        
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Balance<span class="required" style="color: red">*</span></label>
-                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="current_balance" placeholder="Current Balance" disabled required />
+                                <label for="name">{{ __('Balance') }}<span class="required" style="color: red">*</span></label>
+                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="current_balance" placeholder="{{ __('Current Balance') }}" disabled required />
                                 @error('current_balance') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="">Memo / Notes (Optional)</label>
+                        <label for="">{{ __('Memo / Notes (Optional)') }}</label>
                         <textarea class="form-control" wire:model.debounce.300ms="notes" cols="30" rows="5"></textarea>
                         @error('notes') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
@@ -320,8 +320,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

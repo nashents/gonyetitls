@@ -85,7 +85,7 @@ class HorseMakeController extends Controller
             $model->delete();
         }
         $horseMake->delete();
-        Session::flash('success','Horse Make & Models Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Horse Make & Models Deleted Successfully!!'));
         return redirect()->back();
     }
 }

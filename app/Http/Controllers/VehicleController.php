@@ -32,7 +32,7 @@ class VehicleController extends Controller
         $vehicle->service = 1;
         $vehicle->status = 0;
         $vehicle->update();
-        Session::flash('success','Vehicle Archived Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Vehicle Archived Successfully!!'));
         return redirect(route('vehicles.archived'));
     }
     public function service(Vehicle $vehicle){
@@ -58,7 +58,7 @@ class VehicleController extends Controller
         $vehicle->update();
 
 
-        Session::flash('success','Vehicle Ticket Closed Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Vehicle Ticket Closed Successfully'));
         return redirect(route('vehicles.index'));
     }
 
@@ -80,7 +80,7 @@ class VehicleController extends Controller
         $vehicle->status = 0 ;
         $vehicle->deactivated_at = now();
         $vehicle->update();
-        Session::flash('success','Vehicle Successfully Deactivated');
+        Session::flash('success',\App\Support\Localization::msg('Vehicle Successfully Deactivated'));
         return redirect(route('vehicles.index'));
     }
 
@@ -89,7 +89,7 @@ class VehicleController extends Controller
         $vehicle->status = 1 ;
         $vehicle->deactivated_at = null;
         $vehicle->update();
-        Session::flash('success','Vehicle Successfully Activated');
+        Session::flash('success',\App\Support\Localization::msg('Vehicle Successfully Activated'));
         return redirect(route('vehicles.index'));
     }
 
@@ -174,7 +174,7 @@ class VehicleController extends Controller
     public function destroy(Vehicle $vehicle)
     {
         $vehicle->delete();
-        Session::flash('success','Vehicle Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Vehicle Deleted Successfully!!'));
         return redirect()->back();
     }
 }

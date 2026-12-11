@@ -123,7 +123,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Stock Take Session Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Stock Take Session Created Successfully!!")
         ]);
 
 
@@ -157,7 +157,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Stock Take Session Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Stock Take Session Updated Successfully!!")
         ]);
     }
 

@@ -67,7 +67,7 @@
           <div class="brand__name">{{$company->name}}</div>
           <div class="brand__meta">
             <span>{{$company->street_address}} {{$company->suburb}} {{$company->city}} {{$company->country}}</span><br />
-            Tel: <span>{{$company->phonenumber}}</span>
+            {{ __('Tel:') }} <span>{{$company->phonenumber}}</span>
             @if($company->second_phonenumber) · {{$company->second_phonenumber}} @endif
             @if($company->third_phonenumber)  · {{$company->third_phonenumber}}  @endif
             · Email: <span>{{$company->email}}</span>
@@ -77,19 +77,19 @@
       </div>
 
       <aside class="meta">
-        <h1>Trip Sheet</h1>
+        <h1>{{ __('Trip Sheet') }}</h1>
         <dl class="meta-grid">
-          <dt>Trip #</dt>
+          <dt>{{ __('Trip #') }}</dt>
           <dd class="mono">{{$trip->trip_number}}{{$trip->trip_ref ? '/'.$trip->trip_ref : ''}}</dd>
 
-          <dt>Start Date</dt>
+          <dt>{{ __('Start Date') }}</dt>
           <dd>{{preg_match($pattern, $trip->start_date) ? \Carbon\Carbon::parse($trip->start_date)->format('d M Y H:i') : $trip->start_date}}</dd>
 
-          <dt>Trip Status</dt>
+          <dt>{{ __('Trip Status') }}</dt>
           <dd><span class="tag {{$statusClass}}">{{ucfirst($trip->trip_status ?? 'Planned')}}</span></dd>
 
           @if($trip->payment_status)
-          <dt>Payment Status</dt>
+          <dt>{{ __('Payment Status') }}</dt>
           <dd><span class="tag {{$payClass}}">{{ucfirst($trip->payment_status)}}</span></dd>
           @endif
         </dl>
@@ -100,35 +100,35 @@
 
     <!-- ===== Trip Details ===== -->
     <section class="card">
-      <h3>Trip Details</h3>
+      <h3>{{ __('Trip Details') }}</h3>
       <div class="kv" style="grid-template-columns: 180px 1fr 180px 1fr;">
-        <div class="k">Trip #</div>
+        <div class="k">{{ __('Trip #') }}</div>
         <div class="v mono">{{$trip->trip_number}}{{$trip->trip_ref ? '/'.$trip->trip_ref : ''}}</div>
 
-        <div class="k">Trip Type</div>
+        <div class="k">{{ __('Trip Type') }}</div>
         <div class="v">{{$trip->trip_type?->name ?? '-'}}</div>
 
         @if($trip->manifest_number)
-        <div class="k">Manifest #</div><div class="v mono">{{$trip->manifest_number}}</div>
+        <div class="k">{{ __('Manifest #') }}</div><div class="v mono">{{$trip->manifest_number}}</div>
         @endif
 
         @if($trip->cd3_number)
-        <div class="k">CD3 #</div><div class="v mono">{{$trip->cd3_number}}</div>
+        <div class="k">{{ __('CD3 #') }}</div><div class="v mono">{{$trip->cd3_number}}</div>
         @endif
 
         @if($trip->cd1_number)
-        <div class="k">CD1 #</div><div class="v mono">{{$trip->cd1_number}}</div>
+        <div class="k">{{ __('CD1 #') }}</div><div class="v mono">{{$trip->cd1_number}}</div>
         @endif
 
         @if($trip->trip_group)
-        <div class="k">Trip Tracking</div><div class="v">{{$trip->trip_group->name}}</div>
+        <div class="k">{{ __('Trip Tracking') }}</div><div class="v">{{$trip->trip_group->name}}</div>
         @endif
 
-        <div class="k">Transporter</div>
+        <div class="k">{{ __('Transporter') }}</div>
         <div class="v">{{$trip->transporter?->name ?? '-'}}</div>
 
         @if(isset($trip->broker))
-        <div class="k">Broker</div><div class="v">{{$trip->broker->name}}</div>
+        <div class="k">{{ __('Broker') }}</div><div class="v">{{$trip->broker->name}}</div>
         @endif
       </div>
     </section>
@@ -138,21 +138,21 @@
     <section class="grid-2" style="margin-top:12px;">
       @if($trip->customer)
       <div class="card">
-        <h3>Consignor</h3>
+        <h3>{{ __('Consignor') }}</h3>
         <div class="kv">
-          <div class="k">Name</div><div class="v">{{$trip->customer->name}}</div>
+          <div class="k">{{ __('Name') }}</div><div class="v">{{$trip->customer->name}}</div>
           @if($trip->customer->street_address || $trip->customer->city)
-          <div class="k">Address</div>
+          <div class="k">{{ __('Address') }}</div>
           <div class="v">{{$trip->customer->street_address}} {{$trip->customer->suburb}} {{$trip->customer->city}} {{$trip->customer->country}}</div>
           @endif
           @if($trip->customer->phonenumber)
-          <div class="k">Phone</div><div class="v">{{$trip->customer->phonenumber}}</div>
+          <div class="k">{{ __('Phone') }}</div><div class="v">{{$trip->customer->phonenumber}}</div>
           @endif
           @if($trip->customer->email)
           <div class="k">Email</div><div class="v">{{$trip->customer->email}}</div>
           @endif
           @if($consignorContact)
-          <div class="k">Contact Person</div>
+          <div class="k">{{ __('Contact Person') }}</div>
           <div class="v">{{$consignorContact->name}} {{$consignorContact->surname}} @if($consignorContact->phonenumber) · {{$consignorContact->phonenumber}} @endif</div>
           @endif
         </div>
@@ -160,21 +160,21 @@
       @endif
       @if($trip->consignee)
       <div class="card">
-        <h3>Consignee</h3>
+        <h3>{{ __('Consignee') }}</h3>
         <div class="kv">
-          <div class="k">Name</div><div class="v">{{$trip->consignee->name}}</div>
+          <div class="k">{{ __('Name') }}</div><div class="v">{{$trip->consignee->name}}</div>
           @if($trip->consignee->street_address || $trip->consignee->city)
-          <div class="k">Address</div>
+          <div class="k">{{ __('Address') }}</div>
           <div class="v">{{$trip->consignee->street_address}} {{$trip->consignee->suburb}} {{$trip->consignee->city}} {{$trip->consignee->country}}</div>
           @endif
           @if($trip->consignee->phonenumber)
-          <div class="k">Phone</div><div class="v">{{$trip->consignee->phonenumber}}</div>
+          <div class="k">{{ __('Phone') }}</div><div class="v">{{$trip->consignee->phonenumber}}</div>
           @endif
           @if($trip->consignee->email)
           <div class="k">Email</div><div class="v">{{$trip->consignee->email}}</div>
           @endif
           @if($consigneeContact)
-          <div class="k">Contact Person</div>
+          <div class="k">{{ __('Contact Person') }}</div>
           <div class="v">{{$consigneeContact->name}} {{$consigneeContact->surname}} @if($consigneeContact->phonenumber) · {{$consigneeContact->phonenumber}} @endif</div>
           @endif
         </div>
@@ -186,18 +186,18 @@
     <!-- ===== Transport Orders ===== -->
     @if($tripTransportOrders->count() > 0)
     <section class="card" style="margin-top:12px;">
-      <h3>Transport Orders</h3>
+      <h3>{{ __('Transport Orders') }}</h3>
       <table class="tbl" role="table" aria-label="Transport Orders">
         <thead>
           <tr>
             <th class="center" style="width:4%">#</th>
-            <th style="width:14%">Order #</th>
-            <th style="width:18%">Customer</th>
-            <th style="width:12%">Cargo</th>
-            <th class="right" style="width:9%">Weight</th>
-            <th class="right" style="width:9%">Quantity</th>
-            <th style="width:10%">From</th>
-            <th style="width:10%">To</th>
+            <th style="width:14%">{{ __('Order #') }}</th>
+            <th style="width:18%">{{ __('Customer') }}</th>
+            <th style="width:12%">{{ __('Cargo') }}</th>
+            <th class="right" style="width:9%">{{ __('Weight') }}</th>
+            <th class="right" style="width:9%">{{ __('Quantity') }}</th>
+            <th style="width:10%">{{ __('From') }}</th>
+            <th style="width:10%">{{ __('To') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -229,18 +229,18 @@
     <section class="grid-2" style="margin-top:12px;">
 
       <div class="card">
-        <h3>Equipment</h3>
+        <h3>{{ __('Equipment') }}</h3>
         <div class="kv">
           @if($trip->horse)
-            <div class="k">Horse</div>
+            <div class="k">{{ __('Horse') }}</div>
             <div class="v">
               {{optional($trip->horse->horse_make)->name}} {{optional($trip->horse->horse_model)->name}}
               {{$trip->horse->registration_number}}
             </div>
-            <div class="k">Fleet #</div>
+            <div class="k">{{ __('Fleet #') }}</div>
             <div class="v">{{$trip->horse->fleet_number ?? '-'}}</div>
           @elseif($trip->vehicle)
-            <div class="k">Vehicle</div>
+            <div class="k">{{ __('Vehicle') }}</div>
             <div class="v">
               {{optional($trip->vehicle->vehicle_make)->name}} {{optional($trip->vehicle->vehicle_model)->name}}
               {{$trip->vehicle->registration_number}}
@@ -248,7 +248,7 @@
           @endif
 
           @if($trip->trailers->count() > 0)
-          <div class="k">Trailer(s)</div>
+          <div class="k">{{ __('Trailer(s)') }}</div>
           <div class="v">
             @foreach($trip->trailers as $trailer)
               {{$trailer->make}} {{$trailer->model}} {{$trailer->identifier_label}}<br>
@@ -259,33 +259,33 @@
       </div>
 
       <div class="card">
-        <h3>Driver</h3>
+        <h3>{{ __('Driver') }}</h3>
         <div class="kv">
-          <div class="k">Driver Name</div>
+          <div class="k">{{ __('Driver Name') }}</div>
           <div class="v">
             {{$trip->driver?->employee?->name ?? '-'}} {{$trip->driver?->employee?->surname ?? ''}}
           </div>
 
-          <div class="k">ID Number</div>
+          <div class="k">{{ __('ID Number') }}</div>
           <div class="v">{{$trip->driver?->employee?->idnumber ?? '-'}}</div>
 
           @if($trip->driver?->license_number)
-          <div class="k">License #</div>
+          <div class="k">{{ __('License #') }}</div>
           <div class="v">{{$trip->driver->license_number}} @if($trip->driver->class) (Class {{$trip->driver->class}}) @endif</div>
           @endif
 
           @if($trip->driver?->license_expiry_date)
-          <div class="k">License Expiry</div>
+          <div class="k">{{ __('License Expiry') }}</div>
           <div class="v">{{\Carbon\Carbon::parse($trip->driver->license_expiry_date)->format('d M Y')}}</div>
           @endif
 
           @if($trip->driver?->passport_number)
-          <div class="k">Passport #</div>
+          <div class="k">{{ __('Passport #') }}</div>
           <div class="v">{{$trip->driver->passport_number}}</div>
           @endif
 
           @if($trip->notes)
-          <div class="k">Instructions</div>
+          <div class="k">{{ __('Instructions') }}</div>
           <div class="v">{{$trip->notes}}</div>
           @endif
         </div>
@@ -303,75 +303,75 @@
           $toDest   = App\Models\Destination::find($trip->to);
         @endphp
 
-        <div class="k">Origin</div>
+        <div class="k">{{ __('Origin') }}</div>
         <div class="v">{{$fromDest ? optional($fromDest->country)->name.' '.$fromDest->city : '-'}}</div>
 
-        <div class="k">Destination</div>
+        <div class="k">{{ __('Destination') }}</div>
         <div class="v">{{$toDest ? optional($toDest->country)->name.' '.$toDest->city : '-'}}</div>
 
         @if($trip->loading_point)
-        <div class="k">Loading Point</div><div class="v">{{$trip->loading_point->name}}</div>
+        <div class="k">{{ __('Loading Point') }}</div><div class="v">{{$trip->loading_point->name}}</div>
         @endif
 
         @if($trip->offloading_point)
-        <div class="k">Offloading Point</div><div class="v">{{$trip->offloading_point->name}}</div>
+        <div class="k">{{ __('Offloading Point') }}</div><div class="v">{{$trip->offloading_point->name}}</div>
         @endif
 
         @if($trip->arrive_loading_point)
-        <div class="k">Arrive Loading Point</div>
+        <div class="k">{{ __('Arrive Loading Point') }}</div>
         <div class="v">{{preg_match($pattern, $trip->arrive_loading_point) ? \Carbon\Carbon::parse($trip->arrive_loading_point)->format('d M Y H:i') : $trip->arrive_loading_point}}</div>
         @endif
 
         @if($trip->depart_loading_point)
-        <div class="k">Depart Loading Point</div>
+        <div class="k">{{ __('Depart Loading Point') }}</div>
         <div class="v">{{preg_match($pattern, $trip->depart_loading_point) ? \Carbon\Carbon::parse($trip->depart_loading_point)->format('d M Y H:i') : $trip->depart_loading_point}}</div>
         @endif
 
         @if($trip->arrive_offloading_point)
-        <div class="k">Arrive Offloading Point</div>
+        <div class="k">{{ __('Arrive Offloading Point') }}</div>
         <div class="v">{{preg_match($pattern, $trip->arrive_offloading_point) ? \Carbon\Carbon::parse($trip->arrive_offloading_point)->format('d M Y H:i') : $trip->arrive_offloading_point}}</div>
         @endif
 
         @if($trip->depart_offloading_point)
-        <div class="k">Depart Offloading Point</div>
+        <div class="k">{{ __('Depart Offloading Point') }}</div>
         <div class="v">{{preg_match($pattern, $trip->depart_offloading_point) ? \Carbon\Carbon::parse($trip->depart_offloading_point)->format('d M Y H:i') : $trip->depart_offloading_point}}</div>
         @endif
 
 
 
         @if($trip->route)
-        <div class="k">Route</div><div class="v">{{$trip->route->name}}</div>
+        <div class="k">{{ __('Route') }}</div><div class="v">{{$trip->route->name}}</div>
         @endif
 
         @if($trip->distance)
-        <div class="k">Distance</div><div class="v">{{$trip->distance}} km</div>
+        <div class="k">{{ __('Distance') }}</div><div class="v">{{$trip->distance}} km</div>
         @endif
 
-        <div class="k">Start Date</div>
+        <div class="k">{{ __('Start Date') }}</div>
         <div class="v">{{preg_match($pattern, $trip->start_date) ? \Carbon\Carbon::parse($trip->start_date)->format('d M Y H:i') : $trip->start_date}}</div>
 
         @if($trip->end_date)
-        <div class="k">Est. End Date</div>
+        <div class="k">{{ __('Est. End Date') }}</div>
         <div class="v">{{preg_match($pattern, $trip->end_date) ? \Carbon\Carbon::parse($trip->end_date)->format('d M Y H:i') : $trip->end_date}}</div>
         @endif
 
         @if(preg_match($pattern, $trip->start_date) && $trip->end_date && preg_match($pattern, $trip->end_date))
-        <div class="k">Standard Duration</div>
+        <div class="k">{{ __('Standard Duration') }}</div>
         <div class="v">{{\Carbon\Carbon::parse($trip->start_date)->diffInDays($trip->end_date)}} Day(s)</div>
         @endif
 
         @if($trip->borders->count() > 0)
-        <div class="k">Borders</div>
+        <div class="k">{{ __('Borders') }}</div>
         <div class="v">@foreach($trip->borders as $b) {{$b->name}}<br> @endforeach</div>
         @endif
 
         @if($trip->truck_stops->count() > 0)
-        <div class="k">Truck Stops</div>
+        <div class="k">{{ __('Truck Stops') }}</div>
         <div class="v">@foreach($trip->truck_stops as $s) {{$s->name}} {{$s->rating}}<br> @endforeach</div>
         @endif
 
         @if($trip->clearing_agents->count() > 0)
-        <div class="k">Clearing Agents</div>
+        <div class="k">{{ __('Clearing Agents') }}</div>
         <div class="v">
           @foreach($trip->clearing_agents as $a)
             {{$a->name}} · {{$a->email}} · {{$a->phonenumber}}<br>
@@ -385,16 +385,16 @@
     <!-- ===== Fuel Orders ===== -->
     @if($trip->fuels->where('authorization','approved')->count() > 0)
     <section class="card" style="margin-top:12px;">
-      <h3>Fuel Orders</h3>
+      <h3>{{ __('Fuel Orders') }}</h3>
       <table class="tbl" role="table" aria-label="Fuel Orders">
         <thead>
           <tr>
             <th class="center" style="width:4%">#</th>
-            <th>Order #</th>
-            <th>Type</th>
-            <th>Container</th>
-            <th>Fuel Type</th>
-            <th class="right">Quantity</th>
+            <th>{{ __('Order #') }}</th>
+            <th>{{ __('Type') }}</th>
+            <th>{{ __('Container') }}</th>
+            <th>{{ __('Fuel Type') }}</th>
+            <th class="right">{{ __('Quantity') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -420,11 +420,11 @@
       <table class="tbl" role="table" aria-label="Loading Offloading">
         <thead>
           <tr>
-            <th style="width:28%">Measure</th>
-            <th class="right">Scheduled</th>
-            <th class="right">Loaded</th>
-            <th class="right">Offloaded</th>
-            <th class="right">Loss</th>
+            <th style="width:28%">{{ __('Measure') }}</th>
+            <th class="right">{{ __('Scheduled') }}</th>
+            <th class="right">{{ __('Loaded') }}</th>
+            <th class="right">{{ __('Offloaded') }}</th>
+            <th class="right">{{ __('Loss') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -432,7 +432,7 @@
           @if($trip->weight || $dn->loaded_weight || $dn->offloaded_weight)
           @php $wLoss = ($dn->loaded_weight > 0 && $dn->offloaded_weight > 0) ? $dn->loaded_weight - $dn->offloaded_weight : null; @endphp
           <tr>
-            <td>Weight (Tons)</td>
+            <td>{{ __('Weight (Tons)') }}</td>
             <td class="right">{{$trip->weight ?? '-'}}</td>
             <td class="right">{{$dn->loaded_weight ?? '-'}}</td>
             <td class="right">{{$dn->offloaded_weight ?? '-'}}</td>
@@ -443,7 +443,7 @@
           @if($trip->quantity || $dn->loaded_quantity || $dn->offloaded_quantity)
           @php $qLoss = ($dn->loaded_quantity > 0 && $dn->offloaded_quantity > 0) ? $dn->loaded_quantity - $dn->offloaded_quantity : null; @endphp
           <tr>
-            <td>Quantity ({{$trip->measurement}})</td>
+            <td>{{ __('Quantity (') }}{{$trip->measurement}})</td>
             <td class="right">{{$trip->quantity ?? '-'}}</td>
             <td class="right">{{$dn->loaded_quantity ?? '-'}}</td>
             <td class="right">{{$dn->offloaded_quantity ?? '-'}}</td>
@@ -454,7 +454,7 @@
           @if($trip->litreage || $dn->loaded_litreage || $dn->offloaded_litreage)
           @php $lLoss = ($dn->loaded_litreage > 0 && $dn->offloaded_litreage > 0) ? $dn->loaded_litreage - $dn->offloaded_litreage : null; @endphp
           <tr>
-            <td>Litreage Ambient ({{$trip->measurement}})</td>
+            <td>{{ __('Litreage Ambient (') }}{{$trip->measurement}})</td>
             <td class="right">{{$trip->litreage ?? '-'}}</td>
             <td class="right">{{$dn->loaded_litreage ?? '-'}}</td>
             <td class="right">{{$dn->offloaded_litreage ?? '-'}}</td>
@@ -479,7 +479,7 @@
             $sym   = $trip->currency?->symbol;
           @endphp
           <tr>
-            <td>Freight ({{$trip->currency?->name}})</td>
+            <td>{{ __('Freight (') }}{{$trip->currency?->name}})</td>
             <td class="right">-</td>
             <td class="right">{{$sym}}{{number_format($dn->loaded_freight, 2)}}</td>
             <td class="right">{{$sym}}{{number_format($dn->offloaded_freight, 2)}}</td>
@@ -500,11 +500,11 @@
         <thead>
           <tr>
             <th class="center" style="width:4%">#</th>
-            <th style="width:10%">Type</th>
-            <th>Description</th>
-            <th style="width:16%">Currency</th>
-            <th style="width:16%">Payment Method</th>
-            <th class="right" style="width:14%">Amount</th>
+            <th style="width:10%">{{ __('Type') }}</th>
+            <th>{{ __('Description') }}</th>
+            <th style="width:16%">{{ __('Currency') }}</th>
+            <th style="width:16%">{{ __('Payment Method') }}</th>
+            <th class="right" style="width:14%">{{ __('Amount') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -527,7 +527,7 @@
         </tbody>
         <tfoot>
           <tr>
-            <td colspan="5" class="right"><strong>Total</strong></td>
+            <td colspan="5" class="right"><strong>{{ __('Total') }}</strong></td>
             <td class="right"><strong>{{number_format($visibleExpenses->sum('amount'), 2)}}</strong></td>
           </tr>
         </tfoot>
@@ -538,16 +538,16 @@
     <!-- ===== Insurance ===== -->
     @if($cmrDetail && ($cmrDetail->insurer_name || $cmrDetail->insurance_policy_number || $cmrDetail->insurance_cover_amount))
     <section class="card" style="margin-top:12px;">
-      <h3>Insurance</h3>
+      <h3>{{ __('Insurance') }}</h3>
       <div class="kv">
         @if($cmrDetail->insurer_name)
-        <div class="k">Insurer</div><div class="v">{{$cmrDetail->insurer_name}}</div>
+        <div class="k">{{ __('Insurer') }}</div><div class="v">{{$cmrDetail->insurer_name}}</div>
         @endif
         @if($cmrDetail->insurance_policy_number)
-        <div class="k">Policy #</div><div class="v">{{$cmrDetail->insurance_policy_number}}</div>
+        <div class="k">{{ __('Policy #') }}</div><div class="v">{{$cmrDetail->insurance_policy_number}}</div>
         @endif
         @if($cmrDetail->insurance_cover_amount)
-        <div class="k">Cover Amount</div><div class="v">{{$trip->currency?->symbol}}{{number_format($cmrDetail->insurance_cover_amount, 2)}}</div>
+        <div class="k">{{ __('Cover Amount') }}</div><div class="v">{{$trip->currency?->symbol}}{{number_format($cmrDetail->insurance_cover_amount, 2)}}</div>
         @endif
       </div>
     </section>
@@ -557,25 +557,25 @@
     <!-- ===== Comments ===== -->
     @if($trip->comments)
     <section class="card" style="margin-top:12px;">
-      <h3>Comments / Instructions</h3>
+      <h3>{{ __('Comments / Instructions') }}</h3>
       <div class="notes">{{$trip->comments}}</div>
     </section>
     @endif
 
     <!-- ===== Authorization ===== -->
     <section class="card" style="margin-top:12px;">
-      <h3>Authorization</h3>
+      <h3>{{ __('Authorization') }}</h3>
       <div class="kv" style="grid-template-columns: 140px 1fr 140px 1fr 140px 1fr;">
-        <div class="k">Checked By</div>
+        <div class="k">{{ __('Checked By') }}</div>
         <div class="v">{{$trip->user?->employee?->name ?? '-'}} {{$trip->user?->employee?->surname ?? ''}}</div>
 
-        <div class="k">Authorized By</div>
+        <div class="k">{{ __('Authorized By') }}</div>
         <div class="v">
           {{$authorizer?->employee?->name ?? ($authorizer?->name ?? '-')}}
           {{$authorizer?->employee?->surname ?? ''}}
         </div>
 
-        <div class="k">Trip Status</div>
+        <div class="k">{{ __('Trip Status') }}</div>
         <div class="v">
           <span class="tag {{$statusClass}}">{{ucfirst($trip->trip_status ?? 'Planned')}}</span>
           @if($trip->payment_status)
@@ -590,13 +590,13 @@
       <div class="sig"><div class="label">Driver (Name &amp; Sign)</div><div class="line"></div></div>
       <div class="sig"><div class="label">Dispatcher (Name &amp; Sign)</div><div class="line"></div></div>
       <div class="sig"><div class="label">Authorizing Officer (Name &amp; Sign)</div><div class="line"></div></div>
-      <div class="sig label-only"><div class="label">Customer / Consignee (Stamp)</div></div>
+      <div class="sig label-only"><div class="label">{{ __('Customer / Consignee (Stamp)') }}</div></div>
     </section>
 
     <!-- ===== Footer ===== -->
     <footer class="footer" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:12px; color:var(--muted);">
       <div>{{ucfirst($company->name)}} - Trip Sheet for {{$trip->trip_number}}</div>
-      <div>Generated: <span id="printTimestamp" data-field="generated.at"></span></div>
+      <div>{{ __('Generated:') }} <span id="printTimestamp" data-field="generated.at"></span></div>
     </footer>
 
   </section>

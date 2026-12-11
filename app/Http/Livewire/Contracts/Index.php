@@ -78,7 +78,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Contract(s) Uploaded Successfully!!"
+                'message'=>\App\Support\Localization::msg("Contract(s) Uploaded Successfully!!")
             ]);
 
         // }catch(\Exception $e){
@@ -133,13 +133,13 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Contract Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Contract Updated Successfully!!")
                 ]);
             }catch(\Exception $e){
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while updating contract(s)!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while updating contract(s)!!")
                 ]);
             }
 

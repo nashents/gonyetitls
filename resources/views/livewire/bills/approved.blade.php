@@ -18,10 +18,10 @@
                                 <div class="col-lg-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  Filter By
+                                  {{ __('Filter By') }}
                                   </span>
                                   <select wire:model.debounce.300ms="bill_filter" class="form-control" aria-label="..." >
-                                    <option value="created_at">Bill Created At</option>
+                                    <option value="created_at">{{ __('Bill Created At') }}</option>
                               </select>
                                     </div>
                                     <!-- /input-group -->
@@ -30,7 +30,7 @@
                                 <div class="col-lg-2" >
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  From
+                                  {{ __('From') }}
                                   </span>
                                   <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                     </div>
@@ -39,7 +39,7 @@
                                 <div class="col-lg-2" >
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  To
+                                  {{ __('To') }}
                                   </span>
                                   <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                     </div>
@@ -59,23 +59,23 @@
                                 <div class="col-lg-2" >
                                     <div class="dropdown">
                                         <button class="btn btn-default border-primary btn-rounded btn-wide dropdown-toggle" type="button" id="menuBulkApproved" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-                                            <i class="fa fa-bars"></i> Bulk Actions
+                                            <i class="fa fa-bars"></i> {{ __('Bulk Actions') }}
                                             <span class="caret"></span>
                                         </button>
                                         <ul class="dropdown-menu bg-gray" aria-labelledby="menuBulkApproved">
-                                            <li><a href="#" wire:click="showBulkRequestEdit()"><i class="fa fa-unlock-alt"></i> Request Edit Authorization</a></li>
+                                            <li><a href="#" wire:click="showBulkRequestEdit()"><i class="fa fa-unlock-alt"></i> {{ __('Request Edit Authorization') }}</a></li>
                                         </ul>
                                     </div>
                                 </div>
                                 <div class="col-lg-3" style="margin-top: 5px; margin-left: -30px;">
-                                <span>selected {{ count($selectedRows) }} bill(s) to request edit on.</span>
+                                <span>{{ __('selected') }} {{ count($selectedRows) }} bill(s) to request edit on.</span>
                                 </div>
                             </div>
                             <br>
                             @endif
                             <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search bills...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search bills...') }}">
                                 </div>
                             </div>
 
@@ -85,31 +85,31 @@
                                     <th class="th-sm">
                                         <input type="checkbox" wire:model.debounce.300ms="selectPageRows">
                                     </th>
-                                    <th class="th-sm">Bill#
+                                    <th class="th-sm">{{ __('Bill#') }}
                                     </th>
-                                    <th class="th-sm">Narration
+                                    <th class="th-sm">{{ __('Narration') }}
                                     </th>
-                                    <th class="th-sm">Items
+                                    <th class="th-sm">{{ __('Items') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Ccy
+                                    <th class="th-sm">{{ __('Ccy') }}
                                     </th>
-                                    <th class="th-sm">Subtotal
+                                    <th class="th-sm">{{ __('Subtotal') }}
                                     </th>
-                                    <th class="th-sm">Tax
+                                    <th class="th-sm">{{ __('Tax') }}
                                     </th>
-                                    <th class="th-sm">Total
+                                    <th class="th-sm">{{ __('Total') }}
                                     </th>
-                                    <th class="th-sm">Paid
+                                    <th class="th-sm">{{ __('Paid') }}
                                     </th>
-                                    <th class="th-sm">Due
+                                    <th class="th-sm">{{ __('Due') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
                                     <th class="th-sm">Auth
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -237,7 +237,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('bills.show',$bill->id)}}"  ><i class="fas fa-eye color-default"></i>View</a></li>
+                                                <li><a href="{{route('bills.show',$bill->id)}}"  ><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                             </ul>
                                         </div>
                                        
@@ -247,7 +247,7 @@
                                   <tr>
                                     <td colspan="14">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Approved Bills Found ....
+                                            {{ __('No Approved Bills Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -279,21 +279,21 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> Authorize Bill <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> {{ __('Authorize Bill') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Authorize</label>
+                        <label for="name">{{ __('Authorize') }}</label>
                     <select class="form-control" wire:model.debounce.300ms="authorize">
-                        <option value="">Select Decision</option>
-                        <option value="approved">Approve</option>
-                        <option value="rejected">Reject</option>
+                        <option value="">{{ __('Select Decision') }}</option>
+                        <option value="approved">{{ __('Approve') }}</option>
+                        <option value="rejected">{{ __('Reject') }}</option>
                     </select>
                         @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="comment">Comment</label>
+                        <label for="comment">{{ __('Comment') }}</label>
                         <textarea class="form-control" wire:model.debounce.300ms="comments" cols="30" rows="3"></textarea>
                         @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
@@ -301,8 +301,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -315,21 +315,21 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="bulkEditAuthorizationRequestModalLabel"><i class="fa fa-unlock-alt"></i> Request Edit Authorization <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></h4>
+                    <h4 class="modal-title" id="bulkEditAuthorizationRequestModalLabel"><i class="fa fa-unlock-alt"></i> {{ __('Request Edit Authorization') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></h4>
                 </div>
                 <form wire:submit.prevent="submitBulkEditAuthorizationRequest()">
                     <div class="modal-body">
-                        <p>Requesting edit authorization on <strong>{{ count($selectedRows) }}</strong> bill(s).</p>
+                        <p>{{ __('Requesting edit authorization on') }} <strong>{{ count($selectedRows) }}</strong> {{ __('bill(s).') }}</p>
                         <div class="form-group">
-                            <label for="editAuthorizationReason">Reason<span class="required" style="color: red">*</span></label>
+                            <label for="editAuthorizationReason">{{ __('Reason') }}<span class="required" style="color: red">*</span></label>
                             <textarea class="form-control" wire:model.defer="editAuthorizationReason" placeholder="Why do you need to edit these approved bills?"></textarea>
                             @error('editAuthorizationReason') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Submit Request</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Submit Request') }}</button>
                         </div>
                     </div>
                 </form>

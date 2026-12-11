@@ -83,7 +83,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Waste Type Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Waste Type Created Successfully!!")
         ]);
 
   
@@ -122,7 +122,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Waste Type Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Waste Type Updated Successfully!!")
         ]);
 
   
@@ -142,7 +142,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Waste Type Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Waste Type Deleted Successfully!!")
         ]);
     }
 

@@ -4,7 +4,7 @@
             @include('includes.messages')
         </div>
         <div class="panel-title">
-            <a href="#" data-toggle="modal" data-target="#addTrailerModal"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Trailer</a>
+            <a href="#" data-toggle="modal" data-target="#addTrailerModal"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Trailer') }}</a>
         </div>
     </div>
     <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
@@ -12,25 +12,25 @@
         <table id="broker_trailersTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead >
                 <tr>
-                <th class="th-sm">Trailer#
+                <th class="th-sm">{{ __('Trailer#') }}
                 </th>
-                <th class="th-sm">Fleet#
+                <th class="th-sm">{{ __('Fleet#') }}
                 </th>
-                <th class="th-sm">Transporter
+                <th class="th-sm">{{ __('Transporter') }}
                 </th>
-                <th class="th-sm">Make
+                <th class="th-sm">{{ __('Make') }}
                 </th>
-                <th class="th-sm">Model
+                <th class="th-sm">{{ __('Model') }}
                 </th>
-                <th class="th-sm">TRN
+                <th class="th-sm">{{ __('TRN') }}
                 </th>
-                <th class="th-sm">Year
+                <th class="th-sm">{{ __('Year') }}
                 </th>
-                <th class="th-sm">Availability
+                <th class="th-sm">{{ __('Availability') }}
                 </th>
-                <th class="th-sm">Service
+                <th class="th-sm">{{ __('Service') }}
                 </th>
-                <th class="th-sm">Actions
+                <th class="th-sm">{{ __('Actions') }}
                 </th>
               </tr>
             </thead>
@@ -55,7 +55,7 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="{{route('trailers.show', $trailer->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
+                            <li><a href="{{route('trailers.show', $trailer->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                         </ul>
                     </div>
                     @include('trailers.delete')
@@ -82,8 +82,8 @@
                 <form wire:submit.prevent="removeTrailer()" >
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>Remove</button>
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>{{ __('Remove') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -95,7 +95,7 @@
         <div class="modal-dialog" role="trailer">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Add Trailer(s) <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Add Trailer(s)') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
@@ -104,7 +104,7 @@
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%"  style="height: 400px">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Add Trailer<span class="required" style="color: red">*</span></th>
+                                    <th class="th-sm">{{ __('Add Trailer') }}<span class="required" style="color: red">*</span></th>
                                   </tr>
                                 </thead>
                                 @if ($trailers->count()>0)
@@ -129,8 +129,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

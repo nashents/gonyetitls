@@ -3,9 +3,14 @@
 namespace App\Http\Controllers\Portal;
 
 use App\Http\Controllers\Controller;
-use App\Models\FreightJob;
-use Illuminate\Support\Facades\Auth;
+use App\Support\CustomerPortal;
 
+/**
+ * Customer Portal pages (customer guard). Records are always resolved through
+ * CustomerPortal::jobs()/trips(), which are scoped to the signed-in customer,
+ * so another customer's id simply 404s. No route-model binding: the staff
+ * company scope must not decide what a customer can see.
+ */
 class PortalController extends Controller
 {
     public function dashboard()
@@ -13,15 +18,53 @@ class PortalController extends Controller
         return view('portal.dashboard');
     }
 
-    public function trips()
+    public function jobs()
     {
-        return view('portal.trips');
+        abort_unless(CustomerPortal::sections()['jobs'], 404);
+
+        return view('portal.jobs.index');
     }
 
-    public function jobShow(FreightJob $job)
+    public function jobShow($job)
     {
-        abort_unless($job->customer_id === Auth::guard('customer')->id(), 404);
+        $job = CustomerPortal::jobs()->findOrFail((int) $job);
 
-        return view('portal.jobs.show', ['jobId' => $job->id]);
+        return view('portal.jobs.show', ['jobId' => $job->id, 'jobNumber' => $job->job_number]);
+    }
+
+    public function trips()
+    {
+        abort_unless(CustomerPortal::sections()['trips'], 404);
+
+        return view('portal.trips.index');
+    }
+
+    public function quotations()
+    {
+        abort_unless(CustomerPortal::sections()['quotations'], 404);
+
+        return view('portal.account', ['component' => 'portal.quotations', 'title' => 'Quotations']);
+    }
+
+    public function invoices()
+    {
+        return view('portal.account', ['component' => 'portal.invoices', 'title' => 'Invoices']);
+    }
+
+    public function payments()
+    {
+        return view('portal.account', ['component' => 'portal.payments', 'title' => 'Payments']);
+    }
+
+    public function statement()
+    {
+        return view('portal.account', ['component' => 'portal.statement', 'title' => 'Account Statement']);
+    }
+
+    public function tripShow($trip)
+    {
+        $trip = CustomerPortal::trips()->findOrFail((int) $trip);
+
+        return view('portal.trips.show', ['tripId' => $trip->id, 'tripNumber' => $trip->trip_number]);
     }
 }

@@ -16,11 +16,11 @@
                                 <div class="row">
                                 <div class="col-lg-3">
                                 <div class="input-group">
-                                  <span class="input-group-addon">Filter By</span>
+                                  <span class="input-group-addon">{{ __('Filter By') }}</span>
                                   <select wire:model.debounce.300ms="filter" class="form-control" aria-label="..." >
-                                    <option value="">Select Filter</option>
-                                    <option value="created_at">Created At</option>
-                                    <option value="start_date">Start Date</option>
+                                    <option value="">{{ __('Select Filter') }}</option>
+                                    <option value="created_at">{{ __('Created At') }}</option>
+                                    <option value="start_date">{{ __('Start Date') }}</option>
                                   </select>
                                 </div>
                                     <!-- /input-group -->
@@ -29,7 +29,7 @@
                                 <div class="col-lg-2" style="margin-right: 7px">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  From
+                                  {{ __('From') }}
                                   </span>
                                   <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                     </div>
@@ -38,7 +38,7 @@
                                 <div class="col-lg-2" style="margin-left: 7px">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  To
+                                  {{ __('To') }}
                                   </span>
                                   <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                     </div>
@@ -69,39 +69,39 @@
                                         <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                <tr>
-                                    <th class="th-sm">Transporter
+                                    <th class="th-sm">{{ __('Transporter') }}
                                     </th>
-                                    <th class="th-sm">Horse
+                                    <th class="th-sm">{{ __('Horse') }}
                                     </th>
-                                    <th class="th-sm">Trip(s)
+                                    <th class="th-sm">{{ __('Trip(s)') }}
                                     </th>
-                                    <th class="th-sm">Revenue({{$currency->name}})
+                                    <th class="th-sm">{{ __('Revenue(') }}{{$currency->name}})
                                     </th>
                                     <th class="th-sm">
-                                        Dist(Km) 
+                                        {{ __('Dist(Km)') }} 
                                          <hr style="margin-top:2px; margin-bottom:2px">
-                                        Hours(H)
+                                        {{ __('Hours(H)') }}
                                     </th>
-                                    <th class="th-sm">Fuel(l) 
+                                    <th class="th-sm">{{ __('Fuel(l)') }} 
                                     </th>
                                     <th class="th-sm">
-                                        F/C(Km/l)
+                                        {{ __('F/C(Km/l)') }}
                                         <hr style="margin-top:2px; margin-bottom:2px">
                                         F/C(H/l)
                                     </th>
-                                    <th class="th-sm">Vol(l)
+                                    <th class="th-sm">{{ __('Vol(l)') }}
                                     </th>
                                    <th class="th-sm">
-                                        V/Loss(l)
+                                        {{ __('V/Loss(l)') }}
                                         <hr style="margin-top:2px; margin-bottom:2px">
-                                        V/Loss(%)
+                                        {{ __('V/Loss(%)') }}
                                     </th>
-                                    <th class="th-sm">Weight(t)
+                                    <th class="th-sm">{{ __('Weight(t)') }}
                                     </th>
                                      <th class="th-sm">
-                                        W/Loss(t)
+                                        {{ __('W/Loss(t)') }}
                                         <hr style="margin-top:2px; margin-bottom:2px">
-                                        W/Loss(%)
+                                        {{ __('W/Loss(%)') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -176,7 +176,7 @@
                                   <tr>
                                     <td colspan="12">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Horse Perfomance Details Found ....
+                                            {{ __('No Horse Perfomance Details Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -199,7 +199,7 @@
                             <div class="panel border-primary no-border border-3-top">
                                 <div class="panel-heading">
                                     <div class="panel-title d-flex align-items-center justify-content-between">
-                                        <h5>Horses: Total Weight ({{ $year }})</h5>
+                                        <h5>{{ __('Horses: Total Weight (') }}{{ $year }})</h5>
                                         <select class="form-control" style="width: 140px;" wire:model.debounce.300ms="year">
                                             @for($y = now()->year; $y >= now()->year - 5; $y--)
                                                 <option value="{{ $y }}">{{ $y }}</option>
@@ -228,14 +228,14 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Update Mileage <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Update Mileage') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Prev Service Mileage</label>
+                                <label for="country">{{ __('Prev Service Mileage') }}</label>
                                 <input type="number" step="any" min="0" wire:model.debounce.300ms="prev_service" class="form-control">
                                 @error('prev_service') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -243,7 +243,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Prev Service Date</label>
+                                <label for="country">{{ __('Prev Service Date') }}</label>
                                 <input type="date"  wire:model.debounce.300ms="prev_service_date" class="form-control">
                                 @error('prev_service_date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -252,7 +252,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Current Mileage<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Current Mileage') }}<span class="required" style="color: red">*</span></label>
                                 <input type="number" step="any" min="0" wire:model.debounce.300ms="mileage" class="form-control" required>
                                 @error('mileage') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -260,7 +260,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Next Service Mileage<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Next Service Mileage') }}<span class="required" style="color: red">*</span></label>
                                 <input type="number" step="any" min="0" wire:model.debounce.300ms="next_service" class="form-control" required>
                                 @error('next_service') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -270,8 +270,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

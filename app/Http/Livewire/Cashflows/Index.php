@@ -129,7 +129,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-paymentDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Transaction Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Transaction Deleted Successfully!!")
         ]);
        
     }
@@ -199,7 +199,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Income Transaction Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Income Transaction Added Successfully!!")
         ]);
 
         return redirect(request()->header('Referer'));
@@ -272,7 +272,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>" Expense Transaction Added Successfully!!"
+            'message'=>\App\Support\Localization::msg(" Expense Transaction Added Successfully!!")
         ]);
 
         return redirect(request()->header('Referer'));
@@ -282,7 +282,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Transaction failed, amount to withdraw exceeds account floating balance!!"
+            'message'=>\App\Support\Localization::msg("Transaction failed, amount to withdraw exceeds account floating balance!!")
         ]);
         return redirect(request()->header('Referer'));
     }
@@ -347,7 +347,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Invoice Uploaded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Invoice Uploaded Successfully!!")
         ]);
         }
 

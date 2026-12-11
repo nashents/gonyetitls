@@ -52,7 +52,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Loss category Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Loss category Added Successfully!!")
         ]);
         return redirect(request()->header('Referer'));
     }
@@ -75,7 +75,7 @@ class Index extends Component
             if ($loss_category->is_locked && $this->name !== $loss_category->name) {
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"This loss category is a core system category - its name cannot be changed."
+                    'message'=>\App\Support\Localization::msg("This loss category is a core system category - its name cannot be changed.")
                 ]);
                 return;
             }
@@ -87,7 +87,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Loss Cause Category Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Loss Cause Category Updated Successfully!!")
         ]);
 
         }

@@ -25,7 +25,7 @@ class Archived extends Component
         $driver =  Driver::withTrashed()->find($this->driver_id);
         $driver->archive = 0;
         $driver->update();
-        Session::flash('success','Driver Restored Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Driver Restored Successfully!!'));
         $this->dispatchBrowserEvent('hide-driverRestoreModal');
         return redirect()->route('drivers.index');
     }

@@ -64,7 +64,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"TaxBracket(s) Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("TaxBracket(s) Added Successfully!!")
         ]);
        
     }
@@ -99,7 +99,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Tax Bracket Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Tax Bracket Updated Successfully!!")
         ]);
 
         }

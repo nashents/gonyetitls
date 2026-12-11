@@ -14,11 +14,11 @@
                                     <div class="col-lg-3">
                                         <div class="input-group">
                                             <span class="input-group-addon">
-                                                Filter By
+                                                {{ __('Filter By') }}
                                             </span>
                                             <select wire:model.debounce.300ms="goods_received_filter" class="form-control" aria-label="..." >
-                                                <option value="created_at">Created At</option>
-                                                <option value="date">Received At</option>
+                                                <option value="created_at">{{ __('Created At') }}</option>
+                                                <option value="date">{{ __('Received At') }}</option>
                                             </select>
                                         </div>
                                         <!-- /input-group -->
@@ -26,7 +26,7 @@
                                     <div class="col-lg-2" >
                                         <div class="input-group">
                                             <span class="input-group-addon">
-                                                From
+                                                {{ __('From') }}
                                             </span>
                                             <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                         </div>
@@ -35,7 +35,7 @@
                                     <div class="col-lg-2" >
                                         <div class="input-group">
                                             <span class="input-group-addon">
-                                                To
+                                                {{ __('To') }}
                                             </span>
                                             <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                         </div>
@@ -48,18 +48,18 @@
                             @include('partials.reversal-filter', ['class' => 'col-md-3', 'style' => 'padding-left:0px'])
                              <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search GRVs...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search GRVs...') }}">
                                 </div>
                             </div>
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">GRV#</th>
-                                    <th class="th-sm">Department</th>
-                                    <th class="th-sm">Vendor</th>
-                                    <th class="th-sm">Item(s)</th>
+                                    <th class="th-sm">{{ __('GRV#') }}</th>
+                                    <th class="th-sm">{{ __('Department') }}</th>
+                                    <th class="th-sm">{{ __('Vendor') }}</th>
+                                    <th class="th-sm">{{ __('Item(s)') }}</th>
                                     <th class="th-sm">Auth</th>
-                                    <th class="th-sm">Action</th>
+                                    <th class="th-sm">{{ __('Action') }}</th>
                                   </tr>
                                 </thead>
                                 @if (isset($goods_receiveds))
@@ -70,8 +70,8 @@
                                         {{ucfirst($goods_received->goods_received_number)}}
                                         <br>
                                         <small class="text-muted">
-                                            <strong>CreatedBy:</strong> {{$goods_received->user ? $goods_received->user->name : ""}} {{$goods_received->user ? $goods_received->user->surname : ""}}<br>
-                                            <strong>CreatedOn:</strong> {{$goods_received->created_at ? \Carbon\Carbon::parse($goods_received->created_at)->format('Y-m-d') : ""}}
+                                            <strong>{{ __('CreatedBy:') }}</strong> {{$goods_received->user ? $goods_received->user->name : ""}} {{$goods_received->user ? $goods_received->user->surname : ""}}<br>
+                                            <strong>{{ __('CreatedOn:') }}</strong> {{$goods_received->created_at ? \Carbon\Carbon::parse($goods_received->created_at)->format('Y-m-d') : ""}}
                                         </small>
                                     </td>
                                     <td>{{ucfirst($goods_received->department)}}</td>
@@ -79,24 +79,24 @@
                                         {{$goods_received->vendor ? $goods_received->vendor->name : ""}}
                                         <br>
                                         <small class="text-muted">
-                                            <strong>Received By:</strong> {{$goods_received->employee ? $goods_received->employee->name : ""}} {{$goods_received->employee ? $goods_received->employee->surname : ""}}<br>
-                                            <strong>Received On:</strong> {{$goods_received->date}}
+                                            <strong>{{ __('Received By:') }}</strong> {{$goods_received->employee ? $goods_received->employee->name : ""}} {{$goods_received->employee ? $goods_received->employee->surname : ""}}<br>
+                                            <strong>{{ __('Received On:') }}</strong> {{$goods_received->date}}
                                         </small>
                                     </td>
                                     <td>
                                         @include('livewire.goods-receiveds.partials.items-summary', ['goods_received' => $goods_received])
                                     </td>
                                     <td>
-                                        <span class="badge bg-danger">rejected</span>
+                                        <span class="badge bg-danger">{{ __('rejected') }}</span>
                                         <small>
                                         @if ($goods_received->authorized_by)
-                                            <br><strong>RejectedBy:</strong> {{$goods_received->authorized_by->name}} {{$goods_received->authorized_by->surname}}
+                                            <br><strong>{{ __('RejectedBy:') }}</strong> {{$goods_received->authorized_by->name}} {{$goods_received->authorized_by->surname}}
                                         @endif
                                         @if ($goods_received->authorization_date)
-                                            <br><strong>On:</strong> {{ \Carbon\Carbon::parse($goods_received->authorization_date)->format('Y-m-d') }}
+                                            <br><strong>{{ __('On:') }}</strong> {{ \Carbon\Carbon::parse($goods_received->authorization_date)->format('Y-m-d') }}
                                         @endif
                                         @if ($goods_received->authorization_comments)
-                                            <br><strong>Comments:</strong> {{$goods_received->authorization_comments}}
+                                            <br><strong>{{ __('Comments:') }}</strong> {{$goods_received->authorization_comments}}
                                         @endif
                                         </small>
                                     </td>
@@ -107,7 +107,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('goods_receiveds.show',$goods_received->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                                                <li><a href="{{route('goods_receiveds.show',$goods_received->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                                             </ul>
                                         </div>
                                 </td>
@@ -116,7 +116,7 @@
                                   <tr>
                                     <td colspan="6">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Rejected GRVs Found ....
+                                            {{ __('No Rejected GRVs Found ....') }}
                                         </div>
                                     </td>
                                   </tr>

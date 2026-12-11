@@ -47,7 +47,7 @@
     </style>
 
     @if ($trip_status_updates->isEmpty())
-        <p class="text-muted mb-0">No trip updates recorded yet.</p>
+        <p class="text-muted mb-0">{{ __('No trip updates recorded yet.') }}</p>
     @else
         <div class="trip-updates-timeline">
             @foreach ($trip_status_updates as $update)
@@ -57,9 +57,9 @@
                         <div class="d-flex justify-content-between flex-wrap">
                             <div>
                                 @if ($update->is_custom_update)
-                                    <span class="badge" style="background:#f0ad4e;color:#fff;">Custom Update</span>
+                                    <span class="badge" style="background:#f0ad4e;color:#fff;">{{ __('Custom Update') }}</span>
                                 @else
-                                    <span class="badge" style="background:#28a745;color:#fff;">Status Change</span>
+                                    <span class="badge" style="background:#28a745;color:#fff;">{{ __('Status Change') }}</span>
                                 @endif
                                 <strong class="ml-1">{{ $update->status }}</strong>
                             </div>
@@ -71,7 +71,7 @@
                             <p class="mb-1 mt-2">{{ $update->description }}</p>
                         @endif
                         <small class="text-muted">
-                            Logged by {{ $update->user?->name ?? (\Illuminate\Support\Str::startsWith((string) $update->description, 'Automatic:') ? 'System (vehicle tracking)' : 'Unknown User') }}
+                            {{ __('Logged by') }} {{ $update->user?->name ?? (\Illuminate\Support\Str::startsWith((string) $update->description, 'Automatic:') ? 'System (vehicle tracking)' : 'Unknown User') }}
                         </small>
                     </div>
                 </div>

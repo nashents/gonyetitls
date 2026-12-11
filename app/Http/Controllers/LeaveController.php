@@ -116,7 +116,7 @@ class LeaveController extends Controller
     {
         $leave =  Leave::find($id);
         $leave->delete();
-        Session::flash('success','Leave Application successfully deleted');
+        Session::flash('success',\App\Support\Localization::msg('Leave Application successfully deleted'));
         return redirect()->back();
     }
 }

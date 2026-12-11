@@ -65,7 +65,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Bin Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Bin Created Successfully!!")
         ]);
 
     }
@@ -73,7 +73,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating bin!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating bin!!")
         ]);
          }
     }
@@ -104,7 +104,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bin Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Bin Updated Successfully!!")
             ]);
             // return redirect()->route('bins.index');
         }
@@ -112,7 +112,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while updating bin!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while updating bin!!")
         ]);
     }
 

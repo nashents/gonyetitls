@@ -111,12 +111,12 @@ class Index extends Component
         $job = FreightJob::findOrFail($id);
 
         if ($job->status !== 'draft') {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Only draft freight jobs can be deleted. Cancel or close this job instead.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Only draft freight jobs can be deleted. Cancel or close this job instead.')]);
             return;
         }
 
         if ($job->costs()->exists() || $job->charges()->exists()) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'This freight job has costs or charges recorded and cannot be deleted.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('This freight job has costs or charges recorded and cannot be deleted.')]);
             return;
         }
 
@@ -127,7 +127,7 @@ class Index extends Component
         }
         $job->delete();
 
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Freight job deleted.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Freight job deleted.')]);
     }
 
     /** The on-screen filters (FreightJob::scopeListFilter keys); exports use the same. */

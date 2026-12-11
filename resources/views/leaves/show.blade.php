@@ -31,8 +31,8 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li class="active"> <i class="fa fa-calendar"></i> Leave Application</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li class="active"> <i class="fa fa-calendar"></i> {{ __('Leave Application') }}</li>
             						</ul>
                                 </div>
 
@@ -48,7 +48,7 @@
                                         <div class="panel">
                                             <div class="panel-heading">
                                                 <div class="panel-title">
-                                                    <h5>Leave Application By {{$leave->user->name}} {{$leave->user->surname}}</h5>
+                                                    <h5>{{ __('Leave Application By') }} {{$leave->user->name}} {{$leave->user->surname}}</h5>
                                                 </div>
                                             </div>
                                             <div class="panel-body">
@@ -58,7 +58,7 @@
                                                 	<tbody class="text-center line-height-35">
 
                                                 		<tr>
-                                                            <th class="w-10 text-center line-height-35">Fullname</th>
+                                                            <th class="w-10 text-center line-height-35">{{ __('Fullname') }}</th>
                                                 			<td class="w-20 line-height-35">
                                                                 {{$leave->user ? $leave->user->name : ""}} {{$leave->user ? $leave->user->surname : ""}}
                                                                 </td>
@@ -68,19 +68,19 @@
                                                 			<td class="w-20 line-height-35">{{$leave->user ? $leave->user->email : ""}}</td>
                                                 		</tr>
                                                         <tr>
-                                                            <th class="w-10 text-center line-height-35">Available Leave Days</th>
+                                                            <th class="w-10 text-center line-height-35">{{ __('Available Leave Days') }}</th>
                                                 			<td class="w-20 line-height-35">{{$leave->user ? $leave->user->employee->leave_days : ""}}</td>
                                                 		</tr>
                                                 		<tr>
-                                                            <th class="w-10 text-center line-height-35">Leave Applied</th>
+                                                            <th class="w-10 text-center line-height-35">{{ __('Leave Applied') }}</th>
                                                 			<td class="w-20 line-height-35">{{$leave->leave_type ? $leave->leave_type->name : ""}}</td>
                                                 		</tr>
                                                 		<tr>
-                                                            <th class="w-10 text-center line-height-35">Period</th>
-                                                			<td class="w-20 line-height-35">From: {{$leave->from}} To: {{$leave->from}} </td>
+                                                            <th class="w-10 text-center line-height-35">{{ __('Period') }}</th>
+                                                			<td class="w-20 line-height-35">{{ __('From:') }} {{$leave->from}} To: {{$leave->from}} </td>
                                                 		</tr>
                                                 		<tr>
-                                                            <th class="w-10 text-center line-height-35">Reason for leave</th>
+                                                            <th class="w-10 text-center line-height-35">{{ __('Reason for leave') }}</th>
                                                 			<td class="w-20 line-height-35">{{$leave->reason}} </td>
                                                 		</tr>
                                                 	</tbody>
@@ -88,7 +88,7 @@
 
                                                     <div class="col-md-12">
                                                         <div class="btn-group pull-right mt-10" role="group">
-                                                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                                                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                                                            {{-- <li><a href="#"  wire:click="authorize({{$leave->id}})" ><i class="fa fa-gavel color-default"></i> Authorization</a></li> --}}
                                                         </div>
                                                         {{-- @include('leaves.decision') --}}

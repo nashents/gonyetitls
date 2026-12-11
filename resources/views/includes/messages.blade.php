@@ -1,5 +1,5 @@
 
-@if (count($errors)>0)
+@if (isset($errors) && count($errors) > 0)
 @foreach ($errors->all() as $error)
 <div class='alert alert-danger' style="padding-top:10px ">
     <button type='button' class='close' data-dismiss='alert'>×</button>

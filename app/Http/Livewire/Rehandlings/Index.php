@@ -79,13 +79,13 @@ class Index extends Component
             $this->works = Work::where('status',1)->orderBy('description','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Work Descriptions Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Work Descriptions Refreshed Successfully!!.")
             ]);
         }elseif($category == "locations"){
             $this->locations = Location::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Locations Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Locations Refreshed Successfully!!.")
             ]);
         }
     }
@@ -124,14 +124,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Rehandling Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Rehandling Created Successfully!!")
         ]);
     }
     catch(\Exception $e){
     $this->dispatchBrowserEvent('hide-shiftModal');
     $this->dispatchBrowserEvent('alert',[
         'type'=>'error',
-        'message'=>"Something goes wrong while creating shift!!"
+        'message'=>\App\Support\Localization::msg("Something goes wrong while creating shift!!")
     ]);
 }
     }
@@ -220,7 +220,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Rehandling Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Rehandling Updated Successfully!!")
             ]);
 
         }
@@ -228,7 +228,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-shiftEditModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while updating shift!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while updating shift!!")
         ]);
     }
         }

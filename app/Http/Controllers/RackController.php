@@ -85,7 +85,7 @@ class RackController extends Controller
     public function destroy(Rack $rack)
     {
         $rack->delete();
-        Session::flash('success','Rack Deleted Successffully!!');
+        Session::flash('success',\App\Support\Localization::msg('Rack Deleted Successffully!!'));
         return redirect()->back();
     }
 }

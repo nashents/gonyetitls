@@ -50,7 +50,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Problem Category Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Problem Category Created Successfully!!")
         ]);
 
     }
@@ -58,7 +58,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating problem category!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating problem category!!")
         ]);
          }
     }
@@ -90,7 +90,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Problem Category Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Problem Category Updated Successfully!!")
             ]);
             // return redirect()->route('problem_categorys.index');
         }
@@ -98,7 +98,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while updating problem category!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while updating problem category!!")
         ]);
     }
 
@@ -117,7 +117,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Problem Category Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Problem Category Deleted Successfully!!")
         ]);
     }
 

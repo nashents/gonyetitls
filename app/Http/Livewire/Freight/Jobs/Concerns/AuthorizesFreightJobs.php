@@ -43,14 +43,14 @@ trait AuthorizesFreightJobs
     public function authorizeJob($id)
     {
         if (! $this->canAuthorize) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'You are not allowed to authorize freight jobs.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('You are not allowed to authorize freight jobs.')]);
             return;
         }
 
         $job = FreightJob::findOrFail($id);
 
         if (! in_array($job->authorization, $this->authorizableStatuses(), true)) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => "Freight job {$job->job_number} is {$job->authorization}; authorize jobs from Pending (or Rejected) Freight Jobs."]);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Freight job :p1 is :p2; authorize jobs from Pending (or Rejected) Freight Jobs.', ['p1' => $job->job_number, 'p2' => $job->authorization])]);
             return;
         }
         $this->authorizing_job_id = $job->id;

@@ -46,14 +46,14 @@ class Departments extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Department Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Department Created Successfully!!")
         ]);
         }
             catch(\Exception $e){
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while creating department!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while creating department!!")
             ]);
         }
     }
@@ -77,7 +77,7 @@ class Departments extends Component
             if ($department->is_locked && $this->name !== $department->name) {
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"This department is a core system department - its name cannot be changed."
+                    'message'=>\App\Support\Localization::msg("This department is a core system department - its name cannot be changed.")
                 ]);
                 return;
             }
@@ -90,7 +90,7 @@ class Departments extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Department Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Department Updated Successfully!!")
             ]);
 
             }
@@ -98,7 +98,7 @@ class Departments extends Component
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while updating department!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while updating department!!")
                 ]);
             }
         }

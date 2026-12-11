@@ -39,7 +39,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-purchaseAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Purchase Order Approved Already"
+                'message'=>\App\Support\Localization::msg("Purchase Order Approved Already")
             ]);
         }else {
             $purchase->authorized_by_id = Auth::user()->id;
@@ -50,7 +50,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-purchaseAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Purchase Order Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Purchase Order Approved Successfully")
             ]);
             if ($this->department == "tyre") {
                 return redirect()->route('tyre_purchases.approved');
@@ -63,7 +63,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-purchaseAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Purchase Order Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Purchase Order Approved Successfully")
             ]);
             if ($this->department == "tyre") {
                 return redirect()->route('tyre_purchases.rejected');

@@ -72,7 +72,7 @@ class ContainerStages extends Component
             $stage->update(['name' => $this->name, 'description' => $this->description, 'job_status' => $this->job_status ?: null]);
             $this->resyncJobsAt($stage->code);
             $this->resetForm();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Stage saved.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Stage saved.')]);
             return;
         }
 
@@ -116,7 +116,7 @@ class ContainerStages extends Component
         ContainerStage::flush(); // sort_order was changed with query-builder updates
         $this->resyncJobsAt($code);
         $this->resetForm();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Stage saved.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Stage saved.')]);
     }
 
     public function toggleActive($id)
@@ -124,7 +124,7 @@ class ContainerStages extends Component
         $stage = ContainerStage::findOrFail($id);
 
         if ($stage->is_system) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'System stages cannot be deactivated.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('System stages cannot be deactivated.')]);
             return;
         }
 
@@ -137,17 +137,17 @@ class ContainerStages extends Component
         $stage = ContainerStage::findOrFail($id);
 
         if ($stage->is_system) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'System stages cannot be deleted.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('System stages cannot be deleted.')]);
             return;
         }
 
         if ($stage->inUse()) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Containers or Charge Types already use this stage. Deactivate it instead.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Containers or Charge Types already use this stage. Deactivate it instead.')]);
             return;
         }
 
         $stage->delete();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Stage removed.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Stage removed.')]);
     }
 
     public function resetForm()

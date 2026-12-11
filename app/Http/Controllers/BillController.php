@@ -267,7 +267,7 @@ class BillController extends Controller
             return redirect()->back();
         }
 
-        Session::flash('success','Bill Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Bill Deleted Successfully!!'));
         return redirect()->back();
     }
 }

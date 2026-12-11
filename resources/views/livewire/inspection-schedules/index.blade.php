@@ -20,9 +20,9 @@
                             <div class="panel-title">
                                 <a href="#" wire:click.prevent="create" class="btn btn-default"><i class="fa fa-plus-square-o"></i> {{ $label }}</a>
                                 @if ($isMaintenance)
-                                    <a href="#" wire:click.prevent="openBulk" class="btn btn-default"><i class="fa fa-th-list"></i> Bulk Scheduler</a>
-                                    <a href="#" wire:click.prevent="openReading" class="btn btn-default"><i class="fa fa-tachometer"></i> Update Hours / Km</a>
-                                    <a href="#" wire:click.prevent="exportPlanner" class="btn btn-default" style="float:right"><i class="fa fa-file-excel-o"></i> Download Maintenance Planner</a>
+                                    <a href="#" wire:click.prevent="openBulk" class="btn btn-default"><i class="fa fa-th-list"></i> {{ __('Bulk Scheduler') }}</a>
+                                    <a href="#" wire:click.prevent="openReading" class="btn btn-default"><i class="fa fa-tachometer"></i> {{ __('Update Hours / Km') }}</a>
+                                    <a href="#" wire:click.prevent="exportPlanner" class="btn btn-default" style="float:right"><i class="fa fa-file-excel-o"></i> {{ __('Download Maintenance Planner') }}</a>
                                 @endif
                             </div>
                         </div>
@@ -40,15 +40,15 @@
                                         </div>
                                     @endforeach
                                 </div>
-                                <small style="color: green">Remaining = next due minus the unit's current hour meter / mileage, or days to the next due date. <strong>No Reading</strong> means the unit has no current hours/km captured, or the schedule has no last-done reading.</small>
+                                <small style="color: green">Remaining = next due minus the unit's current hour meter / mileage, or days to the next due date. <strong>{{ __('No Reading') }}</strong> {{ __('means the unit has no current hours/km captured, or the schedule has no last-done reading.') }}</small>
                                 <div class="row" style="margin-top:8px">
                                     <div class="col-md-2">
                                         <select wire:model="filterEquipment" class="form-control">
-                                            <option value="">All Equipment</option>
-                                            <option value="Horse">Horses</option>
-                                            <option value="Vehicle">Vehicles</option>
-                                            <option value="Trailer">Trailers</option>
-                                            <option value="Asset">Assets</option>
+                                            <option value="">{{ __('All Equipment') }}</option>
+                                            <option value="Horse">{{ __('Horses') }}</option>
+                                            <option value="Vehicle">{{ __('Vehicles') }}</option>
+                                            <option value="Trailer">{{ __('Trailers') }}</option>
+                                            <option value="Asset">{{ __('Assets') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3">
@@ -68,21 +68,21 @@
                                     </div>
                                     <div class="col-md-2">
                                         <select wire:model="filterStatus" class="form-control">
-                                            <option value="">All Statuses</option>
+                                            <option value="">{{ __('All Statuses') }}</option>
                                             @foreach ($statusLabel as $key => $text)
                                                 <option value="{{ $key }}">{{ $text }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                     <div class="col-md-5">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search schedule#, item, fleet# or reg...">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search schedule#, item, fleet# or reg...') }}">
                                     </div>
                                 </div>
-                                <small class="text-muted">The Maintenance Planner download uses these filters.</small>
+                                <small class="text-muted">{{ __('The Maintenance Planner download uses these filters.') }}</small>
                             @else
                                 <div class="col-md-5" style="float: right; padding-right:2px">
                                     <div class="form-group">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search schedules...">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search schedules...') }}">
                                     </div>
                                 </div>
                             @endif
@@ -90,18 +90,18 @@
                             <table class="table table-striped table-bordered table-sm" cellspacing="0" width="100%" style="margin-top:10px">
                                 <thead>
                                     <tr>
-                                        <th class="th-sm">Schedule#</th>
-                                        <th class="th-sm">Equipment</th>
+                                        <th class="th-sm">{{ __('Schedule#') }}</th>
+                                        <th class="th-sm">{{ __('Equipment') }}</th>
                                         <th class="th-sm">{{ $isMaintenance ? 'Tracks' : 'Inspection' }}</th>
-                                        <th class="th-sm">Interval</th>
-                                        <th class="th-sm">Last Done</th>
-                                        <th class="th-sm">Next Due</th>
+                                        <th class="th-sm">{{ __('Interval') }}</th>
+                                        <th class="th-sm">{{ __('Last Done') }}</th>
+                                        <th class="th-sm">{{ __('Next Due') }}</th>
                                         @if ($isMaintenance)
-                                            <th class="th-sm">Current</th>
-                                            <th class="th-sm">Remaining</th>
+                                            <th class="th-sm">{{ __('Current') }}</th>
+                                            <th class="th-sm">{{ __('Remaining') }}</th>
                                         @endif
-                                        <th class="th-sm">Status</th>
-                                        <th class="th-sm">Action</th>
+                                        <th class="th-sm">{{ __('Status') }}</th>
+                                        <th class="th-sm">{{ __('Action') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -125,7 +125,7 @@
                                             </td>
                                             <td>
                                                 @if ($schedule->maintenance_item && $schedule->maintenance_item->isJob())
-                                                    <span class="label label-primary" title="From the Job Tracker">Job</span>
+                                                    <span class="label label-primary" title="{{ __('From the Job Tracker') }}">{{ __('Job') }}</span>
                                                 @endif
                                                 {{ $schedule->scheduleFor() }}
                                                 @if ($schedule->maintenance_item && $schedule->service_type)
@@ -172,9 +172,9 @@
                                                         <span class="caret"></span>
                                                     </button>
                                                     <ul class="dropdown-menu">
-                                                        <li><a href="#" wire:click.prevent="openDone({{ $schedule->id }})"><i class="fa fa-check color-success"></i> Mark Done</a></li>
-                                                        <li><a href="#" wire:click.prevent="edit({{ $schedule->id }})"><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                        <li><a href="#" wire:click.prevent="confirmDelete({{ $schedule->id }})"><i class="fa fa-trash color-danger"></i> Delete</a></li>
+                                                        <li><a href="#" wire:click.prevent="openDone({{ $schedule->id }})"><i class="fa fa-check color-success"></i> {{ __('Mark Done') }}</a></li>
+                                                        <li><a href="#" wire:click.prevent="edit({{ $schedule->id }})"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                        <li><a href="#" wire:click.prevent="confirmDelete({{ $schedule->id }})"><i class="fa fa-trash color-danger"></i> {{ __('Delete') }}</a></li>
                                                     </ul>
                                                 </div>
                                             </td>
@@ -183,7 +183,7 @@
                                         <tr>
                                             <td colspan="{{ $isMaintenance ? 10 : 8 }}">
                                                 <div style="text-align:center; color:grey; padding:5px; font-size:17px">
-                                                    No {{ $isMaintenance ? 'Maintenance' : 'Inspection' }} Schedules Found ....
+                                                    {{ __('No') }} {{ $isMaintenance ? 'Maintenance' : 'Inspection' }} Schedules Found ....
                                                 </div>
                                             </td>
                                         </tr>
@@ -228,7 +228,7 @@
                                         <label>{{ $equipment }}<span class="required" style="color: red">*</span></label>
                                         <input type="text" wire:model.debounce.300ms="{{ $searchProp }}" placeholder="Search {{ strtolower($equipment) }}..." class="form-control">
                                         <select wire:model="{{ $selectProp }}" class="form-control" size="4">
-                                            <option value="">Select {{ $equipment }}</option>
+                                            <option value="">{{ __('Select') }} {{ $equipment }}</option>
                                             @foreach ($equipmentList as $unit)
                                                 <option value="{{ $unit->id }}">
                                                     @if ($equipment === 'Asset')
@@ -247,24 +247,24 @@
                                         @if ($selectedReading)
                                             <div class="alert alert-info" style="margin:6px 0 0; padding:6px 10px">
                                                 @if ($editingCurrentReading)
-                                                    <div><i class="fas fa-tachometer-alt"></i> Update current readings <small class="text-muted">(saved to the {{ strtolower($equipment) }}'s record)</small></div>
+                                                    <div><i class="fas fa-tachometer-alt"></i> {{ __('Update current readings') }} <small class="text-muted">{{ __('(saved to the') }} {{ strtolower($equipment) }}'s record)</small></div>
                                                     <div class="row" style="margin-top:6px">
                                                         <div class="col-xs-5">
-                                                            <input type="number" step="any" min="0" class="form-control input-sm" wire:model.defer="current_hours" wire:keydown.enter.prevent="saveCurrentReading" placeholder="Hours">
+                                                            <input type="number" step="any" min="0" class="form-control input-sm" wire:model.defer="current_hours" wire:keydown.enter.prevent="saveCurrentReading" placeholder="{{ __('Hours') }}">
                                                             @error('current_hours') <span class="text-danger error">{{ $message }}</span>@enderror
                                                         </div>
                                                         <div class="col-xs-5">
-                                                            <input type="number" step="any" min="0" class="form-control input-sm" wire:model.defer="current_km" wire:keydown.enter.prevent="saveCurrentReading" placeholder="Km">
+                                                            <input type="number" step="any" min="0" class="form-control input-sm" wire:model.defer="current_km" wire:keydown.enter.prevent="saveCurrentReading" placeholder="{{ __('Km') }}">
                                                             @error('current_km') <span class="text-danger error">{{ $message }}</span>@enderror
                                                         </div>
                                                     </div>
                                                     <div style="margin-top:6px">
-                                                        <button type="button" class="btn btn-success btn-xs" wire:click="saveCurrentReading" wire:loading.attr="disabled" wire:target="saveCurrentReading"><i class="fas fa-save"></i> Save</button>
-                                                        <button type="button" class="btn btn-default btn-xs" wire:click="cancelCurrentReading">Cancel</button>
-                                                        <small class="text-muted">Leave a box blank to keep its current figure.</small>
+                                                        <button type="button" class="btn btn-success btn-xs" wire:click="saveCurrentReading" wire:loading.attr="disabled" wire:target="saveCurrentReading"><i class="fas fa-save"></i> {{ __('Save') }}</button>
+                                                        <button type="button" class="btn btn-default btn-xs" wire:click="cancelCurrentReading">{{ __('Cancel') }}</button>
+                                                        <small class="text-muted">{{ __('Leave a box blank to keep its current figure.') }}</small>
                                                     </div>
                                                 @else
-                                                    <i class="fas fa-tachometer-alt"></i> Current readings:
+                                                    <i class="fas fa-tachometer-alt"></i> {{ __('Current readings:') }}
                                                     <strong>{{ $selectedReading['hours'] !== null ? number_format($selectedReading['hours'], 1) . ' hrs' : 'no hours recorded' }}</strong>
                                                     &middot;
                                                     <strong>{{ $selectedReading['km'] !== null ? number_format($selectedReading['km']) . ' km' : 'no mileage recorded' }}</strong>
@@ -280,9 +280,9 @@
                                 <div class="col-md-6">
                                     @if ($isMaintenance)
                                         <div class="form-group">
-                                            <label>Job / Component<span class="required" style="color: red">*</span></label>
+                                            <label>{{ __('Job / Component') }}<span class="required" style="color: red">*</span></label>
                                             <select wire:model="maintenance_item_id" class="form-control">
-                                                <option value="">Select a job or component</option>
+                                                <option value="">{{ __('Select a job or component') }}</option>
                                                 @foreach (['job' => 'Jobs', 'item' => 'Components'] as $k => $groupLabel)
                                                     @php $group = $formItems->filter(fn ($i) => ($i->kind ?: 'item') === $k); @endphp
                                                     @if ($group->isNotEmpty())
@@ -304,22 +304,22 @@
                                                         @if ($pickedItem->isJob() && $pickedItem->service_type)
                                                             Job type: <strong>{{ $pickedItem->service_type->name }}</strong>.
                                                         @endif
-                                                        Closing a <strong>{{ $pickedItem->service_types->pluck('name')->implode(' / ') }}</strong> job card on this unit marks it done.
+                                                        Closing a <strong>{{ $pickedItem->service_types->pluck('name')->implode(' / ') }}</strong> {{ __('job card on this unit marks it done.') }}
                                                     </small>
                                                 </div>
                                             @endif
                                         </div>
                                     @else
                                         <div class="form-group">
-                                            <label>Categories<span class="required" style="color: red">*</span></label>
+                                            <label>{{ __('Categories') }}<span class="required" style="color: red">*</span></label>
                                             <select wire:model.defer="problem_category_id" class="form-control" required>
-                                                <option value="">Select Inspection</option>
+                                                <option value="">{{ __('Select Inspection') }}</option>
                                                 @foreach ($problem_categories as $problem_category)
                                                     <option value="{{ $problem_category->id }}">{{ $problem_category->name }}</option>
                                                 @endforeach
                                             </select>
                                             @error('problem_category_id') <span class="text-danger error">{{ $message }}</span>@enderror
-                                            <small><a href="{{ route('problem_categories.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Category</a></small>
+                                            <small><a href="{{ route('problem_categories.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Category') }}</a></small>
                                         </div>
                                     @endif
                                 </div>
@@ -328,7 +328,7 @@
                             <div class="row">
                                 <div class="col-md-3">
                                     <div class="form-group">
-                                        <label>Count By<span class="required" style="color: red">*</span></label>
+                                        <label>{{ __('Count By') }}<span class="required" style="color: red">*</span></label>
                                         @foreach (\App\Models\MaintenanceItem::UNITS as $unit => $unitLabel)
                                             @if ($unit === 'days' || $equipment !== 'Asset')
                                                 <div class="checkbox" style="margin:0 0 2px">
@@ -336,14 +336,14 @@
                                                 </div>
                                             @endif
                                         @endforeach
-                                        <small class="text-muted">More than one: due when the first runs out.</small>
+                                        <small class="text-muted">{{ __('More than one: due when the first runs out.') }}</small>
                                         @error('trigger_units') <br><span class="text-danger error">{{ $message }}</span>@enderror
                                     </div>
                                 </div>
                                 @if (in_array('hours', $dims))
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Interval Hours<span class="required" style="color: red">*</span></label>
+                                            <label>{{ __('Interval Hours') }}<span class="required" style="color: red">*</span></label>
                                             <input type="number" step="any" class="form-control" wire:model.defer="interval_hours" placeholder="e.g. 15000">
                                             @error('interval_hours') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
@@ -352,7 +352,7 @@
                                 @if (in_array('km', $dims))
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Interval Km<span class="required" style="color: red">*</span></label>
+                                            <label>{{ __('Interval Km') }}<span class="required" style="color: red">*</span></label>
                                             <input type="number" step="any" class="form-control" wire:model.defer="interval_km" {{ $equipment == 'Asset' ? 'disabled' : '' }} placeholder="e.g. 10000">
                                             @error('interval_km') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
@@ -361,7 +361,7 @@
                                 @if (in_array('days', $dims))
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Interval Days<span class="required" style="color: red">*</span></label>
+                                            <label>{{ __('Interval Days') }}<span class="required" style="color: red">*</span></label>
                                             <input type="number" step="any" class="form-control" wire:model.defer="interval_days" placeholder="e.g. 90">
                                             @error('interval_days') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
@@ -371,7 +371,7 @@
                             <div class="row">
                                 <div class="col-md-3">
                                     <div class="form-group">
-                                        <label>Last Done Date</label>
+                                        <label>{{ __('Last Done Date') }}</label>
                                         <input type="date" class="form-control" wire:model.defer="last_inspection_date">
                                         @error('last_inspection_date') <span class="text-danger error">{{ $message }}</span>@enderror
                                     </div>
@@ -379,8 +379,8 @@
                                 @if (in_array('hours', $dims))
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Last Done Hours</label>
-                                            <input type="number" step="any" class="form-control" wire:model.defer="last_inspection_hours" placeholder="Hour meter when done">
+                                            <label>{{ __('Last Done Hours') }}</label>
+                                            <input type="number" step="any" class="form-control" wire:model.defer="last_inspection_hours" placeholder="{{ __('Hour meter when done') }}">
                                             @error('last_inspection_hours') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
                                     </div>
@@ -388,8 +388,8 @@
                                 @if (in_array('km', $dims))
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Last Done Km</label>
-                                            <input type="number" step="any" class="form-control" wire:model.defer="last_inspection_km" {{ $equipment == 'Asset' ? 'disabled' : '' }} placeholder="Odometer when done">
+                                            <label>{{ __('Last Done Km') }}</label>
+                                            <input type="number" step="any" class="form-control" wire:model.defer="last_inspection_km" {{ $equipment == 'Asset' ? 'disabled' : '' }} placeholder="{{ __('Odometer when done') }}">
                                             @error('last_inspection_km') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
                                     </div>
@@ -399,7 +399,7 @@
                                 @if (in_array('days', $dims))
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Next Due Date</label>
+                                            <label>{{ __('Next Due Date') }}</label>
                                             <input type="date" class="form-control" wire:model.defer="next_due_date">
                                             @error('next_due_date') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
@@ -408,7 +408,7 @@
                                 @if (in_array('hours', $dims))
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Next Due Hours</label>
+                                            <label>{{ __('Next Due Hours') }}</label>
                                             <input type="number" step="any" class="form-control" wire:model.defer="next_due_hours">
                                             @error('next_due_hours') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
@@ -417,30 +417,30 @@
                                 @if (in_array('km', $dims))
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Next Due Km</label>
+                                            <label>{{ __('Next Due Km') }}</label>
                                             <input type="number" step="any" class="form-control" wire:model.defer="next_due_km" {{ $equipment == 'Asset' ? 'disabled' : '' }}>
                                             @error('next_due_km') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
                                     </div>
                                 @endif
                                 <div class="col-md-3">
-                                    <small class="text-muted">Leave Next Due blank to calculate it as last done + interval.</small>
+                                    <small class="text-muted">{{ __('Leave Next Due blank to calculate it as last done + interval.') }}</small>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label>Status<span class="required" style="color: red">*</span></label>
+                                        <label>{{ __('Status') }}<span class="required" style="color: red">*</span></label>
                                         <select class="form-control" wire:model.defer="status" required>
-                                            <option value="active">Active</option>
-                                            <option value="inactive">Inactive</option>
+                                            <option value="active">{{ __('Active') }}</option>
+                                            <option value="inactive">{{ __('Inactive') }}</option>
                                         </select>
                                         @error('status') <span class="text-danger error">{{ $message }}</span>@enderror
                                     </div>
                                 </div>
                                 <div class="col-md-8">
                                     <div class="form-group">
-                                        <label>Notes</label>
+                                        <label>{{ __('Notes') }}</label>
                                         <textarea class="form-control" wire:model.defer="notes" cols="30" rows="2"></textarea>
                                         @error('notes') <span class="text-danger error">{{ $message }}</span>@enderror
                                     </div>
@@ -449,8 +449,8 @@
                         </div>
                         <div class="modal-footer">
                             <div class="btn-group" role="group">
-                                <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                                <button type="submit" class="btn btn-primary btn-wide btn-rounded"><i class="fa fa-save"></i> Save</button>
+                                <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Close') }}</button>
+                                <button type="submit" class="btn btn-primary btn-wide btn-rounded"><i class="fa fa-save"></i> {{ __('Save') }}</button>
                             </div>
                         </div>
                     </form>
@@ -465,7 +465,7 @@
             <div class="modal-dialog mw-100 w-70" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title"><i class="fa fa-th-list"></i> Bulk Maintenance Scheduler <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title"><i class="fa fa-th-list"></i> {{ __('Bulk Maintenance Scheduler') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="storeBulk()">
                         <div class="modal-body">
@@ -486,7 +486,7 @@
                                                     </label>
                                                 </div>
                                             @empty
-                                                <small class="text-muted">None set up yet{{ $k === 'job' ? ' - add jobs in the Job Tracker above' : '' }}.</small>
+                                                <small class="text-muted">{{ __('None set up yet') }}{{ $k === 'job' ? ' - add jobs in the Job Tracker above' : '' }}.</small>
                                             @endforelse
                                         </div>
                                     </div>
@@ -497,25 +497,25 @@
                             <div class="row" style="margin-top:10px;">
                                 <div class="col-md-3">
                                     <div class="form-group">
-                                        <label>Last Done Date</label>
+                                        <label>{{ __('Last Done Date') }}</label>
                                         <input type="date" class="form-control" wire:model.defer="bulk_last_date">
                                         @error('bulk_last_date') <span class="text-danger error">{{ $message }}</span>@enderror
                                     </div>
                                 </div>
                             </div>
 
-                            <label>Equipment<span class="required" style="color: red">*</span></label>
+                            <label>{{ __('Equipment') }}<span class="required" style="color: red">*</span></label>
                             @error('bulk_types') <br><span class="text-danger error">{{ $message }}</span>@enderror
                             @foreach (\App\Http\Livewire\InspectionSchedules\Index::BULK_TYPES as $type => $column)
                                 <div style="border:1px solid #eee; padding:6px 10px; margin-bottom:6px;" wire:key="bulk-type-{{ $type }}">
                                     <label style="margin:0 15px 0 0;"><input type="checkbox" wire:model="bulk_types.{{ $type }}"> {{ $type }}s</label>
                                     @if (!empty($bulk_types[$type]))
-                                        <label style="font-weight:normal; margin-right:10px;"><input type="radio" wire:model="bulk_scope.{{ $type }}" value="all"> All {{ strtolower($type) }}s</label>
-                                        <label style="font-weight:normal;"><input type="radio" wire:model="bulk_scope.{{ $type }}" value="selected"> Selected {{ strtolower($type) }}s</label>
+                                        <label style="font-weight:normal; margin-right:10px;"><input type="radio" wire:model="bulk_scope.{{ $type }}" value="all"> {{ __('All') }} {{ strtolower($type) }}s</label>
+                                        <label style="font-weight:normal;"><input type="radio" wire:model="bulk_scope.{{ $type }}" value="selected"> {{ __('Selected') }} {{ strtolower($type) }}s</label>
                                         @if (($bulk_scope[$type] ?? 'all') === 'selected')
                                             <span style="margin-left:10px;">
-                                                <a href="#" wire:click.prevent="selectAllBulk('{{ $type }}')">Select all</a>
-                                                <a href="#" wire:click.prevent="clearBulk('{{ $type }}')" style="margin-left:8px">Clear</a>
+                                                <a href="#" wire:click.prevent="selectAllBulk('{{ $type }}')">{{ __('Select all') }}</a>
+                                                <a href="#" wire:click.prevent="clearBulk('{{ $type }}')" style="margin-left:8px">{{ __('Clear') }}</a>
                                                 <span class="text-muted" style="margin-left:8px">{{ count($bulk_unit_ids[$type] ?? []) }} selected</span>
                                             </span>
                                             <div style="max-height:180px; overflow-y:auto; border-top:1px solid #eee; margin-top:6px; padding-top:6px">
@@ -528,7 +528,7 @@
                                                             </label>
                                                         </div>
                                                     @empty
-                                                        <div class="col-md-12 text-muted">No {{ strtolower($type) }}s found.</div>
+                                                        <div class="col-md-12 text-muted">{{ __('No') }} {{ strtolower($type) }}s found.</div>
                                                     @endforelse
                                                 </div>
                                             </div>
@@ -540,7 +540,7 @@
                             @if ($bulkPreview)
                                 <div class="alert alert-info" style="margin:10px 0 0;">
                                     <i class="fa fa-info-circle"></i>
-                                    This will create <strong>{{ $bulkPreview['create'] }}</strong> schedule(s).
+                                    {{ __('This will create') }} <strong>{{ $bulkPreview['create'] }}</strong> {{ __('schedule(s).') }}
                                     @if ($bulkPreview['tracked']) {{ $bulkPreview['tracked'] }} already tracked will be skipped. @endif
                                     @if ($bulkPreview['not_applicable']) {{ $bulkPreview['not_applicable'] }} skipped because the job/component does not apply to that equipment type. @endif
                                 </div>
@@ -548,8 +548,8 @@
                         </div>
                         <div class="modal-footer">
                             <div class="btn-group" role="group">
-                                <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                                <button type="submit" class="btn btn-primary btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="storeBulk"><i class="fa fa-save"></i> Create Schedules</button>
+                                <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Close') }}</button>
+                                <button type="submit" class="btn btn-primary btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="storeBulk"><i class="fa fa-save"></i> {{ __('Create Schedules') }}</button>
                             </div>
                         </div>
                     </form>
@@ -562,30 +562,30 @@
             <div class="modal-dialog {{ $reading_mode === 'fleet' ? 'modal-lg' : '' }}" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title"><i class="fa fa-tachometer"></i> Update Hours / Km <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title"><i class="fa fa-tachometer"></i> {{ __('Update Hours / Km') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="{{ $reading_mode === 'fleet' ? 'saveFleetReadings' : 'saveReading' }}">
                         <div class="modal-body">
                             <div class="btn-group mb-10" role="group" style="margin-bottom:12px">
-                                <button type="button" wire:click="$set('reading_mode', 'single')" class="btn btn-sm {{ $reading_mode === 'single' ? 'btn-primary' : 'btn-default' }}"><i class="fa fa-truck"></i> Single Unit</button>
-                                <button type="button" wire:click="$set('reading_mode', 'fleet')" class="btn btn-sm {{ $reading_mode === 'fleet' ? 'btn-primary' : 'btn-default' }}"><i class="fa fa-list"></i> Entire Fleet</button>
+                                <button type="button" wire:click="$set('reading_mode', 'single')" class="btn btn-sm {{ $reading_mode === 'single' ? 'btn-primary' : 'btn-default' }}"><i class="fa fa-truck"></i> {{ __('Single Unit') }}</button>
+                                <button type="button" wire:click="$set('reading_mode', 'fleet')" class="btn btn-sm {{ $reading_mode === 'fleet' ? 'btn-primary' : 'btn-default' }}"><i class="fa fa-list"></i> {{ __('Entire Fleet') }}</button>
                             </div>
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label>Equipment</label>
+                                        <label>{{ __('Equipment') }}</label>
                                         <select wire:model="reading_equipment" class="form-control">
-                                            <option value="Horse">Horse</option>
-                                            <option value="Vehicle">Vehicle</option>
-                                            <option value="Trailer">Trailer</option>
+                                            <option value="Horse">{{ __('Horse') }}</option>
+                                            <option value="Vehicle">{{ __('Vehicle') }}</option>
+                                            <option value="Trailer">{{ __('Trailer') }}</option>
                                         </select>
                                     </div>
                                 </div>
                                 @if ($reading_mode === 'fleet')
                                 <div class="col-md-8">
                                     <div class="form-group">
-                                        <label>Search</label>
-                                        <input type="text" wire:model.debounce.400ms="reading_search" class="form-control" placeholder="Reg or fleet number...">
+                                        <label>{{ __('Search') }}</label>
+                                        <input type="text" wire:model.debounce.400ms="reading_search" class="form-control" placeholder="{{ __('Reg or fleet number...') }}">
                                     </div>
                                 </div>
                             </div>
@@ -594,11 +594,11 @@
                                 <table class="table table-sm table-bordered table-striped" style="margin-bottom:0">
                                     <thead style="position:sticky; top:0; background:#fff; z-index:1">
                                         <tr>
-                                            <th>Unit</th>
-                                            <th class="text-right">Current Hrs</th>
-                                            <th style="width:150px">New Hrs</th>
-                                            <th class="text-right">Current Km</th>
-                                            <th style="width:150px">New Km</th>
+                                            <th>{{ __('Unit') }}</th>
+                                            <th class="text-right">{{ __('Current Hrs') }}</th>
+                                            <th style="width:150px">{{ __('New Hrs') }}</th>
+                                            <th class="text-right">{{ __('Current Km') }}</th>
+                                            <th style="width:150px">{{ __('New Km') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -611,17 +611,17 @@
                                                 <td>{{ \App\Models\InspectionSchedule::labelFor($unit) }}</td>
                                                 <td class="text-right">{{ $curHrs !== null ? \App\Models\MaintenanceItem::formatNumber($curHrs) : '-' }}</td>
                                                 <td>
-                                                    <input type="number" step="any" min="0" class="form-control input-sm" wire:model.defer="fleet_readings.{{ $unit->id }}.hours" placeholder="unchanged">
+                                                    <input type="number" step="any" min="0" class="form-control input-sm" wire:model.defer="fleet_readings.{{ $unit->id }}.hours" placeholder="{{ __('unchanged') }}">
                                                     @error("fleet_readings.{$unit->id}.hours") <small class="text-danger">{{ $message }}</small> @enderror
                                                 </td>
                                                 <td class="text-right">{{ $curKm !== null ? \App\Models\MaintenanceItem::formatNumber($curKm) : '-' }}</td>
                                                 <td>
-                                                    <input type="number" step="any" min="0" class="form-control input-sm" wire:model.defer="fleet_readings.{{ $unit->id }}.km" placeholder="unchanged">
+                                                    <input type="number" step="any" min="0" class="form-control input-sm" wire:model.defer="fleet_readings.{{ $unit->id }}.km" placeholder="{{ __('unchanged') }}">
                                                     @error("fleet_readings.{$unit->id}.km") <small class="text-danger">{{ $message }}</small> @enderror
                                                 </td>
                                             </tr>
                                         @empty
-                                            <tr><td colspan="5" class="text-center text-muted">No units found.</td></tr>
+                                            <tr><td colspan="5" class="text-center text-muted">{{ __('No units found.') }}</td></tr>
                                         @endforelse
                                     </tbody>
                                 </table>
@@ -630,9 +630,9 @@
                                 @else
                                 <div class="col-md-8">
                                     <div class="form-group">
-                                        <label>Unit<span class="required" style="color: red">*</span></label>
+                                        <label>{{ __('Unit') }}<span class="required" style="color: red">*</span></label>
                                         <select wire:model="reading_unit_id" class="form-control">
-                                            <option value="">Select Unit</option>
+                                            <option value="">{{ __('Select Unit') }}</option>
                                             @foreach ($readingUnits as $unit)
                                                 <option value="{{ $unit->id }}">{{ \App\Models\InspectionSchedule::labelFor($unit) }}</option>
                                             @endforeach
@@ -644,14 +644,14 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Current Hour Meter</label>
+                                        <label>{{ __('Current Hour Meter') }}</label>
                                         <input type="number" step="any" class="form-control" wire:model.defer="reading_hours">
                                         @error('reading_hours') <span class="text-danger error">{{ $message }}</span>@enderror
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Current Mileage (Km)</label>
+                                        <label>{{ __('Current Mileage (Km)') }}</label>
                                         <input type="number" step="any" class="form-control" wire:model.defer="reading_km">
                                         @error('reading_km') <span class="text-danger error">{{ $message }}</span>@enderror
                                     </div>
@@ -662,8 +662,8 @@
                         </div>
                         <div class="modal-footer">
                             <div class="btn-group" role="group">
-                                <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                                <button type="submit" class="btn btn-primary btn-wide btn-rounded"><i class="fa fa-save"></i> Save</button>
+                                <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Close') }}</button>
+                                <button type="submit" class="btn btn-primary btn-wide btn-rounded"><i class="fa fa-save"></i> {{ __('Save') }}</button>
                             </div>
                         </div>
                     </form>
@@ -677,43 +677,43 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><i class="fa fa-check"></i> Mark Done <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title"><i class="fa fa-check"></i> {{ __('Mark Done') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="markDone()">
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Done On<span class="required" style="color: red">*</span></label>
+                                    <label>{{ __('Done On') }}<span class="required" style="color: red">*</span></label>
                                     <input type="date" class="form-control" wire:model.defer="done_date" required>
                                     @error('done_date') <span class="text-danger error">{{ $message }}</span>@enderror
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Hour Meter</label>
+                                    <label>{{ __('Hour Meter') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model.defer="done_reading_hours">
                                     @error('done_reading_hours') <span class="text-danger error">{{ $message }}</span>@enderror
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Mileage (Km)</label>
+                                    <label>{{ __('Mileage (Km)') }}</label>
                                     <input type="number" step="any" class="form-control" wire:model.defer="done_reading_km">
                                     @error('done_reading_km') <span class="text-danger error">{{ $message }}</span>@enderror
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Notes</label>
+                            <label>{{ __('Notes') }}</label>
                             <textarea class="form-control" wire:model.defer="done_notes" rows="2" placeholder="e.g. Job card number, parts fitted"></textarea>
                         </div>
                         <small class="text-muted">Restarts the countdown: next due = these readings / date + the interval. A reading above the unit's current meter also updates the unit.</small>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                            <button type="submit" class="btn btn-primary btn-wide btn-rounded"><i class="fa fa-check"></i> Mark Done</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Close') }}</button>
+                            <button type="submit" class="btn btn-primary btn-wide btn-rounded"><i class="fa fa-check"></i> {{ __('Mark Done') }}</button>
                         </div>
                     </div>
                 </form>
@@ -725,13 +725,13 @@
         <div class="modal-dialog modal-sm" role="document">
             <div class="modal-content">
                 <div class="modal-body">
-                    <center><strong>Are you sure you want to delete this Schedule?</strong></center>
+                    <center><strong>{{ __('Are you sure you want to delete this Schedule?') }}</strong></center>
                 </div>
                 <form wire:submit.prevent="destroy()">
                     <div class="modal-footer no-border">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                            <button type="submit" class="btn btn-danger btn-wide btn-rounded"><i class="fa fa-trash"></i> Delete</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Close') }}</button>
+                            <button type="submit" class="btn btn-danger btn-wide btn-rounded"><i class="fa fa-trash"></i> {{ __('Delete') }}</button>
                         </div>
                     </div>
                 </form>

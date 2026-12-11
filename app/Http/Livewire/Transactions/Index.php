@@ -248,7 +248,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Journal entry saved successfully."
+            'message'=>\App\Support\Localization::msg("Journal entry saved successfully.")
         ]);
        
     }
@@ -448,7 +448,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-paymentDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Transaction Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Transaction Deleted Successfully!!")
         ]);
 
     }
@@ -532,7 +532,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Deposit Transaction Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Deposit Transaction Added Successfully!!")
         ]);
 
         return redirect(request()->header('Referer'));
@@ -563,7 +563,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-transferModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Transfer failed, amount exceeds the source account's floating balance!!"
+                'message'=>\App\Support\Localization::msg("Transfer failed, amount exceeds the source account's floating balance!!")
             ]);
             return redirect(request()->header('Referer'));
         }
@@ -601,7 +601,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Transfer Transaction Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Transfer Transaction Added Successfully!!")
         ]);
 
         return redirect(request()->header('Referer'));
@@ -682,7 +682,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>" Withdrawal Transaction Added Successfully!!"
+            'message'=>\App\Support\Localization::msg(" Withdrawal Transaction Added Successfully!!")
         ]);
 
         return redirect(request()->header('Referer'));
@@ -692,7 +692,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Transaction failed, amount to withdraw exceeds account floating balance!!"
+            'message'=>\App\Support\Localization::msg("Transaction failed, amount to withdraw exceeds account floating balance!!")
         ]);
         return redirect(request()->header('Referer'));
     }
@@ -704,7 +704,7 @@ class Index extends Component
         if ($report['fixed'] === 0) {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"No data issues found. Checked {$report['checked']} record(s) - everything looks correct."
+                'message'=>\App\Support\Localization::msg('No data issues found. Checked :p1 record(s) - everything looks correct.', ['p1' => $report['checked']])
             ]);
         } else {
             $summary = collect($report['checks'])
@@ -713,7 +713,7 @@ class Index extends Component
 
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Fixed {$report['fixed']} issue(s). {$summary}"
+                'message'=>\App\Support\Localization::msg('Fixed :p1 issue(s). :p2', ['p1' => $report['fixed'], 'p2' => $summary])
             ]);
         }
 
@@ -727,7 +727,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Transaction posted to the ledger successfully!!"
+            'message'=>\App\Support\Localization::msg("Transaction posted to the ledger successfully!!")
         ]);
 
         return redirect(request()->header('Referer'));
@@ -792,7 +792,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Invoice Uploaded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Invoice Uploaded Successfully!!")
         ]);
         }
 

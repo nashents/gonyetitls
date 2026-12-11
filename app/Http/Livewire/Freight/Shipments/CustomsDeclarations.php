@@ -233,7 +233,7 @@ class CustomsDeclarations extends Component
 
         $this->refreshShipment();
         $this->dispatchBrowserEvent('hide-addDeclarationModal-' . $this->shipment->id);
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Customs declaration added successfully!']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Customs declaration added successfully!')]);
     }
 
     public function advanceStage($declarationId, CustomsDeclarationService $service)
@@ -364,14 +364,14 @@ class CustomsDeclarations extends Component
         $this->resetLineForm();
         $this->refreshShipment();
         $this->dispatchBrowserEvent('hide-lineModal-' . $this->shipment->id);
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Declaration line saved.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Declaration line saved.')]);
     }
 
     public function deleteLine($lineId, CustomsDeclarationService $service)
     {
         $service->deleteLine(CustomsDeclarationLine::findOrFail($lineId));
         $this->refreshShipment();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Declaration line removed.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Declaration line removed.')]);
     }
 
     private function resetLineForm()
@@ -388,16 +388,16 @@ class CustomsDeclarations extends Component
     {
         if ($category === 'clearing_agents') {
             $this->clearingAgents = ClearingAgent::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Clearing Agents Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Clearing Agents Refreshed Successfully!!.')]);
         } elseif ($category === 'countries') {
             $this->countries = Country::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Countries Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Countries Refreshed Successfully!!.')]);
         } elseif ($category === 'currencies') {
             $this->currencies = Currency::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Currencies Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Currencies Refreshed Successfully!!.')]);
         } elseif ($category === 'uoms') {
             $this->uoms = UnitsOfMeasure::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Units of Measure Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Units of Measure Refreshed Successfully!!.')]);
         }
     }
 

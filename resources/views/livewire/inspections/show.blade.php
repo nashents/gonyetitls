@@ -9,15 +9,15 @@
                 <table class="table table-striped">
                     <tbody class="text-center line-height-35 ">
                         <tr>
-                            <th class="w-10 text-center line-height-35">Inspection#</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Inspection#') }}</th>
                             <td class="w-20 line-height-35">{{$inspection->inspection_number}} </td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Status</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Status') }}</th>
                             <td class="w-20 line-height-35"><span class="badge bg-{{$inspection->status == 1 ? "warning" : "success"}}">{{$inspection->status == 1 ? "Open" : "Closed"}}</span></td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Comments</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Comments') }}</th>
                             <td class="w-20 line-height-35">{{$inspection->comments}} </td>
                         </tr>
                         <hr>
@@ -29,9 +29,9 @@
                     <caption><strong>{{$service_type ? $service_type->name : ""}}</strong></caption>
                     <thead >
                      <tr>
-                        <th class="th-sm">Service Type
+                        <th class="th-sm">{{ __('Service Type') }}
                         </th>
-                        <th class="th-sm">Actions
+                        <th class="th-sm">{{ __('Actions') }}
                         </th>
                       </tr>
                     </thead>
@@ -58,7 +58,7 @@
                          <div class="row">
                             <div  class="col-md-6">
                          <div class="form-group">
-                                <label for="exampleInputEmail13">Comments</label>
+                                <label for="exampleInputEmail13">{{ __('Comments') }}</label>
                                <textarea  wire:model.debounce.300ms="comments.{{$inspection_service->inspection_type->id}}" wire:key="{{ $inspection_service->inspection_type->id }}" class="form-control" cols="15" rows="3"></textarea>
                             </div>
                         </div>
@@ -66,13 +66,13 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="exampleInputEmail13">Cost</label>
+                                        <label for="exampleInputEmail13">{{ __('Cost') }}</label>
                                         <input type="text" wire:model.debounce.300ms="cost.{{$inspection_service->inspection_type->id}}" wire:key="{{ $inspection_service->inspection_type->id }}" class="form-control" >
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="exampleInputEmail13">Hours</label>
+                                        <label for="exampleInputEmail13">{{ __('Hours') }}</label>
                                         <input type="text" wire:model.debounce.300ms="hours.{{$inspection_service->inspection_type->id}}" wire:key="{{ $inspection_service->inspection_type->id }}" class="form-control" >
                                     </div>
                                 </div>
@@ -84,15 +84,15 @@
                         <td>
                             <div class="mb-10">
                                 <input type="radio" wire:model.debounce.300ms="status.{{$inspection_service->inspection_type->id}}" wire:key="{{ $inspection_service->inspection_type->id }}" value="{{$green}}"  class="line-style" required/>
-                                <label for="one" class="radio-label">Safe</label>
+                                <label for="one" class="radio-label">{{ __('Safe') }}</label>
                             </div>
                             <div class="mb-10">
                                 <input type="radio" wire:model.debounce.300ms="status.{{$inspection_service->inspection_type->id}}"wire:key="{{ $inspection_service->inspection_type->id }}" value="{{$yellow}}" class="line-style" required/>
-                                <label for="two" class="radio-label">Warning</label>
+                                <label for="two" class="radio-label">{{ __('Warning') }}</label>
                             </div>
                             <div class="mb-10">
                                 <input type="radio" wire:model.debounce.300ms="status.{{$inspection_service->inspection_type->id}}"wire:key="{{ $inspection_service->inspection_type->id }}"  value="{{$red}}" class="line-style" required/>
-                                <label for="three" class="radio-label">Danger</label>
+                                <label for="three" class="radio-label">{{ __('Danger') }}</label>
                             </div>
                         </td>
 
@@ -112,8 +112,8 @@
                   <div class="row">
                     <div class="col-md-12">
                         <div class="btn-group pull-right mt-10" >
-                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
-                            <button type="submit"  class="btn bg-success btn-wide btn-rounded" > <i class="fa fa-save"></i>Save</button>
+                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
+                            <button type="submit"  class="btn bg-success btn-wide btn-rounded" > <i class="fa fa-save"></i>{{ __('Save') }}</button>
                         </div>
                     </div>
                     </div>

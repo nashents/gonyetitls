@@ -128,7 +128,7 @@ class Show extends Component
         $horse->update();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Horse Mileage Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Horse Mileage Updated Successfully!!")
         ]);
         $this->dispatchBrowserEvent('hide-odometerModal');
         return redirect(request()->header('Referer'));
@@ -141,7 +141,7 @@ class Show extends Component
         $horse->update();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Horse Next Service Mileage Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Horse Next Service Mileage Updated Successfully!!")
         ]);
         $this->dispatchBrowserEvent('hide-nextServiceModal');
         return redirect(request()->header('Referer'));
@@ -161,7 +161,7 @@ class Show extends Component
         $horse->update();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Fuel Level Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Fuel Level Updated Successfully!!")
         ]);
         $this->dispatchBrowserEvent('hide-fuelTankModal');
         return redirect(request()->header('Referer'));
@@ -180,7 +180,7 @@ class Show extends Component
         $horse->update();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Fuel Tank Capacity Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Fuel Tank Capacity Updated Successfully!!")
         ]);
         $this->dispatchBrowserEvent('hide-fuelTankCapacityModal');
         return redirect(request()->header('Referer'));

@@ -86,7 +86,7 @@ class InspectionGroupController extends Controller
             $inspection_type->delete();
         }
         $inspectionGroup->delete();
-        Session::flash('success','Inspection Group & Types deleted successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Inspection Group & Types deleted successfully!!'));
         return redirect()->back();
 
     }

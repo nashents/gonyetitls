@@ -119,13 +119,13 @@ trait HandlesMissingTripRoute
 
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'success',
-                'message' => "Route {$route->name} created and selected. Add its expenses, borders and stops under Trips > Route Planning.",
+                'message' => \App\Support\Localization::msg('Route :p1 created and selected. Add its expenses, borders and stops under Trips > Route Planning.', ['p1' => $route->name]),
             ]);
         } catch (\Exception $e) {
             report($e);
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'Something went wrong while creating the route.',
+                'message' => \App\Support\Localization::msg('Something went wrong while creating the route.'),
             ]);
         }
     }

@@ -44,14 +44,14 @@ class Notices extends Component
         $this->dispatchBrowserEvent('hide-noticeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Notice Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Notice Created Successfully!!")
         ]);
         }
         catch(\Exception $e){
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something went wrong while creating notice!!"
+            'message'=>\App\Support\Localization::msg("Something went wrong while creating notice!!")
         ]);
     }
     }
@@ -79,7 +79,7 @@ class Notices extends Component
       
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Notice Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Notice Created Successfully!!")
         ]);
      }
         }
@@ -87,7 +87,7 @@ class Notices extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something went wrong while creating notice!!"
+            'message'=>\App\Support\Localization::msg("Something went wrong while creating notice!!")
         ]);
     }
 

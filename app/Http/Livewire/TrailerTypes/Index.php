@@ -40,14 +40,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trailer Type Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trailer Type Created Successfully!!")
         ]);
         }
         catch(\Exception $e){
         $this->dispatchBrowserEvent('hide-trailer_typeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating trailer type!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating trailer type!!")
         ]);
     }
 
@@ -78,14 +78,14 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Trailer Type Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Trailer Type Updated Successfully!!")
             ]);
             }
             catch(\Exception $e){
             $this->dispatchBrowserEvent('hide-trailer_typeEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while updating trailer type!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while updating trailer type!!")
             ]);
         }
         }

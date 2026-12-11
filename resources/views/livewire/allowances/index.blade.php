@@ -11,8 +11,8 @@
                             </div>
 
                             <div class="panel-title">
-                                <a href="#" data-toggle="modal" data-target="#allowanceModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Allowance</a>
-                                <small class="text-muted" style="margin-left:10px;">Transport / driver trip expense allowances. Payroll allowances (Accommodation, Transport ...) are set up under Earnings.</small>
+                                <a href="#" data-toggle="modal" data-target="#allowanceModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Allowance') }}</a>
+                                <small class="text-muted" style="margin-left:10px;">{{ __('Transport / driver trip expense allowances. Payroll allowances (Accommodation, Transport ...) are set up under Earnings.') }}</small>
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
@@ -20,29 +20,29 @@
                             <table id="allowancesTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Name
+                                    <th class="th-sm">{{ __('Name') }}
                                     </th>
-                                    <th class="th-sm">Account
+                                    <th class="th-sm">{{ __('Account') }}
                                     </th>
-                                    <th class="th-sm">Ccy
+                                    <th class="th-sm">{{ __('Ccy') }}
                                     </th>
-                                    <th class="th-sm">Description
+                                    <th class="th-sm">{{ __('Description') }}
                                     </th>
-                                    <th class="th-sm">CalculateBy
+                                    <th class="th-sm">{{ __('CalculateBy') }}
                                     </th>
-                                    <th class="th-sm">CalculateOn
+                                    <th class="th-sm">{{ __('CalculateOn') }}
                                     </th>
-                                    <th class="th-sm">Amount
+                                    <th class="th-sm">{{ __('Amount') }}
                                     </th>
-                                    <th class="th-sm">Percentage
+                                    <th class="th-sm">{{ __('Percentage') }}
                                     </th>
-                                    <th class="th-sm">Tax
+                                    <th class="th-sm">{{ __('Tax') }}
                                     </th>
-                                    <th class="th-sm">Type
+                                    <th class="th-sm">{{ __('Type') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -69,10 +69,10 @@
                                             </button>
                                             <ul class="dropdown-menu">
                                                 {{-- Edit is open on seeded rows too (e.g. to flip Taxable); their name is locked in the modal --}}
-                                                <li><a href="#"  wire:click="edit({{$allowance->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                                <li><a href="#"  wire:click="edit({{$allowance->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
                                                 @if ($allowance->user_id != Null || Auth::user()->is_admin())
                                                 @if (!$allowance->default)
-                                                <li><a href="#" data-toggle="modal" data-target="#allowanceDeleteModal{{ $allowance->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#allowanceDeleteModal{{ $allowance->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                 @endif
                                                 @endif
                                             </ul>
@@ -104,23 +104,23 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Allowance <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Add Allowance') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                      <div class="row">
                         <div class="col-md-6">
                              <div class="form-group">
-                                <label for="name">Name<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Name" required />
+                                <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Name') }}" required />
                                 @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                          <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Currencies</label>
+                                <label for="country">{{ __('Currencies') }}</label>
                                 <select wire:model.debounce.300ms="currency_id" class="form-control"  >
-                                    <option value="">Select Currency</option>
+                                    <option value="">{{ __('Select Currency') }}</option>
                                     @foreach ($currencies as $currency)
                                         <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>
                                     @endforeach
@@ -132,26 +132,26 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Account<span class="required" style="color: red">*</span></label>
+                                <label for="name">{{ __('Account') }}<span class="required" style="color: red">*</span></label>
                                <select wire:model.debounce.300ms="account_id" class="form-control" required>
-                                <option value="">Select Account</option>
+                                <option value="">{{ __('Select Account') }}</option>
                                 @foreach ($accounts as $account)
                                     <option value="{{ $account->id }}">{{ $account->name }}</option>
                                 @endforeach
                                </select>
-                               <small>  <a href="{{ route('accounts.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Payroll Expense Account</a></small> <br>
+                               <small>  <a href="{{ route('accounts.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Payroll Expense Account') }}</a></small> <br>
                                 @error('account_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                     </div>
 
-                    <h5 class="underline mt-10">Select item calculation.</h5>
+                    <h5 class="underline mt-10">{{ __('Select item calculation.') }}</h5>
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Calculate By<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Calculate By') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="calculate_by" class="form-control" required >
-                                    <option value="">Select Option</option>
+                                    <option value="">{{ __('Select Option') }}</option>
                                     <option value="currency">$</option>
                                     <option value="percentage">%</option>
                                 </select>
@@ -160,11 +160,11 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Calculate On</label>
+                                <label for="country">{{ __('Calculate On') }}</label>
                                 <select wire:model.debounce.300ms="calculate_on" class="form-control"  >
-                                    <option value="">Select Option</option>
-                                    <option value="gross">Gross</option>
-                                    <option value="net">Net</option>
+                                    <option value="">{{ __('Select Option') }}</option>
+                                    <option value="gross">{{ __('Gross') }}</option>
+                                    <option value="net">{{ __('Net') }}</option>
                                 </select>
                                 @error('calculate_on') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -174,21 +174,21 @@
                         <div class="col-md-6">
                             @if ($calculate_by == "percentage")
                                 <div class="form-group">
-                                    <label for="name">Percentage</label>
-                                    <input type="number"  step="any" class="form-control" wire:model.debounce.300ms="percentage" placeholder="Enter Percentage"  />
+                                    <label for="name">{{ __('Percentage') }}</label>
+                                    <input type="number"  step="any" class="form-control" wire:model.debounce.300ms="percentage" placeholder="{{ __('Enter Percentage') }}"  />
                                     @error('percentage') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             @elseif($calculate_by == "currency")
                             <div class="form-group">
-                                <label for="name">Amount</label>
-                                <input type="number"  step="any" class="form-control" wire:model.debounce.300ms="amount" placeholder="Enter Amount"  />
+                                <label for="name">{{ __('Amount') }}</label>
+                                <input type="number"  step="any" class="form-control" wire:model.debounce.300ms="amount" placeholder="{{ __('Enter Amount') }}"  />
                                 @error('amount') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                             @endif
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Description</label>
+                                <label for="name">{{ __('Description') }}</label>
                               <textarea class="form-control" wire:model.debounce.300ms="description" placeholder="Enter Description" cols="30" rows="3"></textarea>
                                 @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -197,24 +197,24 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Tax</label>
+                                <label for="name">{{ __('Tax') }}</label>
                                 <select wire:model.debounce.300ms="tax_id" class="form-control">
-                                    <option value="">Select Tax</option>
+                                    <option value="">{{ __('Select Tax') }}</option>
                                         @foreach ($taxes as $tax)
                                         <option value="{{$tax->id}}">{{$tax->abbreviation}}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('taxes.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Tax</a></small>
+                                    <small><a href="{{ route('taxes.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Tax') }}</a></small>
                                 @error('tax_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Type</label>
+                                <label for="name">{{ __('Type') }}</label>
                                 <select wire:model.debounce.300ms="type" class="form-control">
-                                    <option value="">Select Type</option>
-                                    <option value="Inventory">Inventory Item</option>
-                                    <option value="Non Inventory">Non Inventory Item</option>
+                                    <option value="">{{ __('Select Type') }}</option>
+                                    <option value="Inventory">{{ __('Inventory Item') }}</option>
+                                    <option value="Non Inventory">{{ __('Non Inventory Item') }}</option>
                                 </select>
                                 @error('type') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -224,8 +224,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -237,24 +237,24 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Allowance <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Edit Allowance') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                    <div class="row">
                         <div class="col-md-6">
                              <div class="form-group">
-                                <label for="name">Name<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Name" required @if($name_locked) disabled title="System allowance - name can't be changed" @endif />
+                                <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Name') }}" required @if($name_locked) disabled title="System allowance - name can't be changed" @endif />
                                 @if ($name_locked)<small class="text-muted">System allowance - name can't be changed</small>@endif
                                 @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                          <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Currencies</label>
+                                <label for="country">{{ __('Currencies') }}</label>
                                 <select wire:model.debounce.300ms="currency_id" class="form-control"  >
-                                    <option value="">Select Currency</option>
+                                    <option value="">{{ __('Select Currency') }}</option>
                                     @foreach ($currencies as $currency)
                                         <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>
                                     @endforeach
@@ -266,25 +266,25 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Account<span class="required" style="color: red">*</span></label>
+                                <label for="name">{{ __('Account') }}<span class="required" style="color: red">*</span></label>
                                <select wire:model.debounce.300ms="account_id" class="form-control" required>
-                                <option value="">Select Account</option>
+                                <option value="">{{ __('Select Account') }}</option>
                                 @foreach ($accounts as $account)
                                     <option value="{{ $account->id }}">{{ $account->name }}</option>
                                 @endforeach
                                </select>
-                               <small>  <a href="{{ route('accounts.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Payroll Expense Account</a></small> <br>
+                               <small>  <a href="{{ route('accounts.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Payroll Expense Account') }}</a></small> <br>
                                 @error('account_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                     </div>
-                    <h5 class="underline mt-10">Select item calculation.</h5>
+                    <h5 class="underline mt-10">{{ __('Select item calculation.') }}</h5>
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Calculate By<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Calculate By') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="calculate_by" class="form-control" required >
-                                    <option value="">Select Option</option>
+                                    <option value="">{{ __('Select Option') }}</option>
                                     <option value="currency">$</option>
                                     <option value="percentage">%</option>
                                 </select>
@@ -293,11 +293,11 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Calculate On</label>
+                                <label for="country">{{ __('Calculate On') }}</label>
                                 <select wire:model.debounce.300ms="calculate_on" class="form-control" >
-                                    <option value="">Select Option</option>
-                                    <option value="gross">Gross</option>
-                                    <option value="net">Net</option>
+                                    <option value="">{{ __('Select Option') }}</option>
+                                    <option value="gross">{{ __('Gross') }}</option>
+                                    <option value="net">{{ __('Net') }}</option>
                                 </select>
                                 @error('calculate_on') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -307,21 +307,21 @@
                         <div class="col-md-6">
                             @if ($calculate_by == "percentage")
                                 <div class="form-group">
-                                    <label for="name">Percentage</label>
-                                    <input type="number"  step="any" class="form-control" wire:model.debounce.300ms="percentage" placeholder="Enter Percentage"  />
+                                    <label for="name">{{ __('Percentage') }}</label>
+                                    <input type="number"  step="any" class="form-control" wire:model.debounce.300ms="percentage" placeholder="{{ __('Enter Percentage') }}"  />
                                     @error('percentage') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             @elseif($calculate_by == "currency")
                             <div class="form-group">
-                                <label for="name">Amount</label>
-                                <input type="number"  step="any" class="form-control" wire:model.debounce.300ms="amount" placeholder="Enter Amount"  />
+                                <label for="name">{{ __('Amount') }}</label>
+                                <input type="number"  step="any" class="form-control" wire:model.debounce.300ms="amount" placeholder="{{ __('Enter Amount') }}"  />
                                 @error('amount') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                             @endif
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Description</label>
+                                <label for="name">{{ __('Description') }}</label>
                               <textarea class="form-control" wire:model.debounce.300ms="description" placeholder="Enter Description" cols="30" rows="3"></textarea>
                                 @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -330,43 +330,43 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Tax</label>
+                                <label for="name">{{ __('Tax') }}</label>
                                 <select wire:model.debounce.300ms="tax_id" class="form-control">
-                                    <option value="">Select Tax</option>
+                                    <option value="">{{ __('Select Tax') }}</option>
                                         @foreach ($taxes as $tax)
                                         <option value="{{$tax->id}}">{{$tax->abbreviation}}</option>
                                         @endforeach
                                     </select>
-                                    <small><a href="{{ route('taxes.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Tax</a></small>
+                                    <small><a href="{{ route('taxes.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Tax') }}</a></small>
                                 @error('tax_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Type</label>
+                                <label for="name">{{ __('Type') }}</label>
                                 <select wire:model.debounce.300ms="type" class="form-control">
-                                    <option value="">Select Type</option>
-                                    <option value="Inventory">Inventory Item</option>
-                                    <option value="Non Inventory">Non Inventory Item</option>
+                                    <option value="">{{ __('Select Type') }}</option>
+                                    <option value="Inventory">{{ __('Inventory Item') }}</option>
+                                    <option value="Non Inventory">{{ __('Non Inventory Item') }}</option>
                                 </select>
                                 @error('type') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="country">Status<span class="required" style="color: red">*</span></label>
+                        <label for="country">{{ __('Status') }}<span class="required" style="color: red">*</span></label>
                         <select wire:model.debounce.300ms="status" class="form-control" required >
-                            <option value="">Select Option</option>
-                            <option value="1">Active</option>
-                            <option value="0">Inactive</option>
+                            <option value="">{{ __('Select Option') }}</option>
+                            <option value="1">{{ __('Active') }}</option>
+                            <option value="0">{{ __('Inactive') }}</option>
                         </select>
                         @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

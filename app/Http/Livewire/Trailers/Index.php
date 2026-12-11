@@ -251,7 +251,7 @@ class Index extends Component
     $trailer = Trailer::find($id);
     $trailer->status = 0 ;
     $trailer->update();
-    Session::flash('success','Trailer successfully deactivated');
+    Session::flash('success',\App\Support\Localization::msg('Trailer successfully deactivated'));
     return redirect(route('trailers.manage'));
 }
 
@@ -259,7 +259,7 @@ public function activate($id){
     $trailer = Trailer::find($id);
     $trailer->status = 1 ;
     $trailer->update();
-    Session::flash('success','Trailer successfully activated');
+    Session::flash('success',\App\Support\Localization::msg('Trailer successfully activated'));
     return redirect(route('trailers.manage'));
 }
 
@@ -404,7 +404,7 @@ public function activate($id){
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trailer Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trailer Created Successfully!!")
         ]);
     }
 
@@ -511,7 +511,7 @@ public function activate($id){
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Trailer Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Trailer Updated Successfully!!")
                 ]);
 
             }

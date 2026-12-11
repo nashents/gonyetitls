@@ -59,7 +59,7 @@ class Trailers extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"trailer(s) Removed Successfully!!"
+            'message'=>\App\Support\Localization::msg("trailer(s) Removed Successfully!!")
         ]);
     }
 
@@ -73,14 +73,14 @@ class Trailers extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Trailer(s) Added Successfully!!"
+                'message'=>\App\Support\Localization::msg("Trailer(s) Added Successfully!!")
             ]);
 
         }catch(\Exception $e){
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while uploading trailer(s)!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while uploading trailer(s)!!")
             ]);
         }
     }

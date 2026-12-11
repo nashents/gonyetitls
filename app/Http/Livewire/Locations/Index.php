@@ -104,7 +104,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Location Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Location Created Successfully!!")
         ]);
 //     }
 //     catch(\Exception $e){
@@ -161,7 +161,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Location Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Location Updated Successfully!!")
             ]);
 
         }
@@ -169,7 +169,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-locationEditModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while updating location!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while updating location!!")
         ]);
     }
         }

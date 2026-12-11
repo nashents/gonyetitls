@@ -84,7 +84,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Store Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Store Created Successfully!!")
         ]);
     }
 
@@ -117,7 +117,7 @@ class Index extends Component
             ]);
         } catch (\Throwable $e) {
             Log::warning('Sage store manual push failed: ' . $e->getMessage());
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Sage sync failed for this store.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Sage sync failed for this store.')]);
         }
     }
 
@@ -152,7 +152,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Store Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Store Updated Successfully!!")
             ]);
 
         }
@@ -171,7 +171,7 @@ class Index extends Component
             $store->archive = 1;
             $store->status  = 0;
             $store->save();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Store archived.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Store archived.')]);
         }
     }
 

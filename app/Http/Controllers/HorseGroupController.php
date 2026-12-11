@@ -82,7 +82,7 @@ class HorseGroupController extends Controller
     public function destroy(HorseGroup $horseGroup)
     {
         $horseGroup->delete();
-        Session::flash('success','Horse Group Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Horse Group Deleted Successfully!!'));
         return redirect()->back();
     }
 }

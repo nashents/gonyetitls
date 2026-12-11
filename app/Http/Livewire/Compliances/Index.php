@@ -85,7 +85,7 @@ class Index extends Component
             $this->routes = Route::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Routes Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Routes Refreshed Successfully!!.")
             ]);
         }
        
@@ -93,7 +93,7 @@ class Index extends Component
             $this->employees = Employee::orderBy('name','asc')->orderBy('surname','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Employees Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Employees Refreshed Successfully!!.")
             ]);
         }
        
@@ -101,7 +101,7 @@ class Index extends Component
             $this->customers = Customer::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Customers Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Customers Refreshed Successfully!!.")
             ]);
         }
        
@@ -118,7 +118,7 @@ class Index extends Component
 
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'success',
-                'message' => "Drivers Refreshed Successfully!!."
+                'message' => \App\Support\Localization::msg("Drivers Refreshed Successfully!!.")
             ]);
         }
        
@@ -144,7 +144,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Compliance Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Compliance Created Successfully!!")
         ]);
 
       
@@ -154,7 +154,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating compliance!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating compliance!!")
         ]);
     }
     }
@@ -192,7 +192,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Compliance Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Compliance Updated Successfully!!")
             ]);
 
             }
@@ -200,7 +200,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-complianceEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating compliance!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating compliance!!")
             ]);
           }
         }

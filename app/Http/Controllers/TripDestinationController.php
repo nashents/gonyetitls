@@ -115,7 +115,7 @@ class TripDestinationController extends Controller
 
         $tripDestination->delete();
 
-        Session::flash('success','Trip Destination Successfully Deleted');
+        Session::flash('success',\App\Support\Localization::msg('Trip Destination Successfully Deleted'));
         return redirect()->back();
     }
 }

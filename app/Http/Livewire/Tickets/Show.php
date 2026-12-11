@@ -170,14 +170,14 @@ class Show extends Component
         $result->save();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Inpection Results Saved Successfully!!"
+            'message'=>\App\Support\Localization::msg("Inpection Results Saved Successfully!!")
         ]);
 
           }
         }else {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Complete the form before you save!!"
+                'message'=>\App\Support\Localization::msg("Complete the form before you save!!")
             ]);
         }
     }
@@ -230,7 +230,7 @@ class Show extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Ticket Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Ticket Updated Successfully!!")
         ]);
     }
 
@@ -255,7 +255,7 @@ class Show extends Component
         $this->dispatchBrowserEvent('hide-initialDiagnosisModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Initial Diagnosis Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Initial Diagnosis Updated Successfully!!")
         ]);
 
     }
@@ -295,7 +295,7 @@ class Show extends Component
         $this->dispatchBrowserEvent('hide-workDoneModal');    
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Work Done Record Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Work Done Record Created Successfully!!")
         ]);
     }
 
@@ -324,7 +324,7 @@ class Show extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Image Attachment(s) Uploaded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Image Attachment(s) Uploaded Successfully!!")
         ]);
         // return redirect(request()->header('Referer'));
     }

@@ -25,9 +25,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-                                        <li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
+                                        <li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
                                         @if ($managing)
-                                            <li><a href="{{ route('billing.index') }}"><i class="fa fa-list"></i> Client Billing</a></li>
+                                            <li><a href="{{ route('billing.index') }}"><i class="fa fa-list"></i> {{ __('Client Billing') }}</a></li>
                                             <li class="active">{{ $company->name }}</li>
                                         @else
                                             <li class="active"> <i class="fa fa-file-text-o"></i> Billing &amp; Subscription</li>

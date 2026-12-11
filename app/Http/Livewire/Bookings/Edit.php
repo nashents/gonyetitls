@@ -113,19 +113,19 @@ class Edit extends Component
             $this->stations = Station::where('status',1)->orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Work Stations Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Work Stations Refreshed Successfully!!.")
                 ]);
         }elseif($category == "service_types"){
                 $this->service_types = ServiceType::where('status',1)->orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Service Types Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Service Types Refreshed Successfully!!.")
                 ]);
         }elseif($category == "customers"){
                 $this->customers = Customer::orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Customers Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Customers Refreshed Successfully!!.")
                 ]);
         }
     }
@@ -362,7 +362,7 @@ class Edit extends Component
         $cascade->sync($booking, $before);
 
 
-        Session::flash('success','Booking Updated Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Booking Updated Successfully'));
         return redirect()->route('bookings.index');
 
     });

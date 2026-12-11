@@ -11,6 +11,7 @@ class CredentialShare extends Model
 {
     protected $fillable = [
         'employee_id',
+        'customer_id',
         'user_id',
         'shared_by_id',
         'channel',
@@ -26,6 +27,11 @@ class CredentialShare extends Model
     public function employee()
     {
         return $this->belongsTo(Employee::class);
+    }
+
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class);
     }
 
     public function user()

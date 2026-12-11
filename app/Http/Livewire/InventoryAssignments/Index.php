@@ -153,7 +153,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Inventory Assigned Successfully!!"
+            'message'=>\App\Support\Localization::msg("Inventory Assigned Successfully!!")
         ]);
 
         // return redirect()->route('cargos.index');
@@ -198,7 +198,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"inventory Assignment Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("inventory Assignment Updated Successfully!!")
         ]);
 
         // return redirect()->route('cargos.index');
@@ -208,7 +208,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating Inventory Assignments!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating Inventory Assignments!!")
         ]);
     }
     }

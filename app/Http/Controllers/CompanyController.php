@@ -99,7 +99,7 @@ class CompanyController extends Controller
             }
         }
         $company->delete();
-        Session::flash('success','Company Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Company Deleted Successfully!!'));
         return redirect()->back();
     }
 }

@@ -284,7 +284,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Clearing Agent Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Clearing Agent Created Successfully!!")
         ]);
         return redirect(request()->header('Referer'));
         }
@@ -292,7 +292,7 @@ class Index extends Component
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while creating Clearing Agent!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while creating Clearing Agent!!")
             ]);
         }
     }
@@ -334,7 +334,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Clearing Age Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Clearing Age Updated Successfully!!")
             ]);
             return redirect(request()->header('Referer'));
             }
@@ -342,7 +342,7 @@ class Index extends Component
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while updating clearing agent!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while updating clearing agent!!")
                 ]);
             }
 

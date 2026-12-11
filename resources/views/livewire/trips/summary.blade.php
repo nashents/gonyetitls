@@ -2,15 +2,15 @@
     <div id="invoice">
         <div class="toolbar hidden-print">
             <div class="text-end">
-                <button type="button" onclick="goBack()" class="btn btn-default" ><i class="fa fa-arrow-left"></i> Back</button>
+                <button type="button" onclick="goBack()" class="btn btn-default" ><i class="fa fa-arrow-left"></i> {{ __('Back') }}</button>
                 @if (isset($from) && isset($to))
-               <a href="{{ route('trips.summary.range.print',['from' => $from, 'to' => $to,'trip_filter'=>$trip_filter]) }}" class="btn btn-secondary" ><i class="fa fa-print"></i> Print</a>
+               <a href="{{ route('trips.summary.range.print',['from' => $from, 'to' => $to,'trip_filter'=>$trip_filter]) }}" class="btn btn-secondary" ><i class="fa fa-print"></i> {{ __('Print') }}</a>
                 @elseif (isset($from) && isset($to) && isset($search))
-                    <a href="{{ route('trips.summary.all.print',['from' => $from, 'to' => $to, 'search' => $search,'trip_filter'=>$trip_filter]) }}" class="btn btn-secondary" ><i class="fa fa-print"></i> Print</a>
+                    <a href="{{ route('trips.summary.all.print',['from' => $from, 'to' => $to, 'search' => $search,'trip_filter'=>$trip_filter]) }}" class="btn btn-secondary" ><i class="fa fa-print"></i> {{ __('Print') }}</a>
                 @elseif (isset($search))
-                <a href="{{ route('trips.summary.search.print',['search' => $search,'trip_filter'=>$trip_filter]) }}" class="btn btn-secondary" ><i class="fa fa-print"></i> Print</a>
+                <a href="{{ route('trips.summary.search.print',['search' => $search,'trip_filter'=>$trip_filter]) }}" class="btn btn-secondary" ><i class="fa fa-print"></i> {{ __('Print') }}</a>
                 @else
-                <a href="{{ route('trips.summary.print',['trip_filter'=>$trip_filter]) }}" class="btn btn-secondary" ><i class="fa fa-print"></i> Print</a>
+                <a href="{{ route('trips.summary.print',['trip_filter'=>$trip_filter]) }}" class="btn btn-secondary" ><i class="fa fa-print"></i> {{ __('Print') }}</a>
                 @endif
             </div>
             <hr>
@@ -40,20 +40,20 @@
                 <main>
                     <div class="row contacts">
                         <div class="col invoice-to">
-                            <div class="text-gray-light">Data Summary Report</div>
+                            <div class="text-gray-light">{{ __('Data Summary Report') }}</div>
                             <div class="text-gray-light">Company`s default trading currency <strong>{{ Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->name : "" }}</strong></div>
                         </div>
                         <div class="col invoice-details">
                             @if (isset($from) && isset($to) )
                             <div class="date">
-                                <strong>From: </strong> {{$from ? $from : ""}}
+                                <strong>{{ __('From:') }} </strong> {{$from ? $from : ""}}
                             </div>
                             <div class="date">
-                                <strong>To: </strong> {{$to ? $to : ""}}    
+                                <strong>{{ __('To:') }} </strong> {{$to ? $to : ""}}    
                             </div>
                             @else
                             <div class="date">
-                                <strong>Current Month: </strong>  {{ date('F') }}   
+                                <strong>{{ __('Current Month:') }} </strong>  {{ date('F') }}   
                             </div>
                            
                             @endif
@@ -63,7 +63,7 @@
                     <table>
                         <tbody>
                             <tr>
-                                <th class="text-center"><strong>Total Trips</strong></th>
+                                <th class="text-center"><strong>{{ __('Total Trips') }}</strong></th>
                                 <td class="unit text-center">
                                     {{$trips ? $trips->count() : ""}}</td>
                             </tr>

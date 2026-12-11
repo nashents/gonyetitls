@@ -1,23 +1,23 @@
 <div>
     {{-- <blockquote class="blockquote-reverse mt-20"> --}}
         <x-loading/>
-        <a href="{{ route('checklists.add',$gate_pass_id) }}" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Inspection</a>
+        <a href="{{ route('checklists.add',$gate_pass_id) }}" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Inspection') }}</a>
         <br>
         <br>
         <table id="checklistsTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead>
               <tr>
-                <th class="th-sm">Inspection#
+                <th class="th-sm">{{ __('Inspection#') }}
                 </th>
-                <th class="th-sm">Date
+                <th class="th-sm">{{ __('Date') }}
                 </th>
-                <th class="th-sm">CheckedBy
+                <th class="th-sm">{{ __('CheckedBy') }}
                 </th>
-                <th class="th-sm">DrivenBy
+                <th class="th-sm">{{ __('DrivenBy') }}
                 </th>
-                <th class="th-sm">Inpection For
+                <th class="th-sm">{{ __('Inpection For') }}
                 </th>
-                <th class="th-sm">Action
+                <th class="th-sm">{{ __('Action') }}
                 </th>
               </tr>
             </thead>
@@ -52,9 +52,9 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="{{ route('checklists.show', $checklist->id) }}" ><i class="fa fa-eye color-default"></i> View</a></li>
-                            <li><a href="#"  wire:click="edit({{$checklist->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                            <li><a href="#" data-toggle="modal" data-target="#checklistDeleteModal{{ $checklist->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                            <li><a href="{{ route('checklists.show', $checklist->id) }}" ><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
+                            <li><a href="#"  wire:click="edit({{$checklist->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                            <li><a href="#" data-toggle="modal" data-target="#checklistDeleteModal{{ $checklist->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                         </ul>
                     </div>
                     @include('checklists.delete')

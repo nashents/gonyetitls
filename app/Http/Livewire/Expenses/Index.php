@@ -112,7 +112,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-expenseImportModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Expense(s) Imported Successfully!!"
+            'message'=>\App\Support\Localization::msg("Expense(s) Imported Successfully!!")
         ]);
 
         return redirect(request()->header('Referer'));
@@ -227,14 +227,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Expense Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Expense Created Successfully!!")
         ]);
         }
         catch(\Exception $e){
         $this->dispatchBrowserEvent('hide-expenseModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating expenses!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating expenses!!")
         ]);
     }
 
@@ -360,14 +360,14 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Expense Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Expense Updated Successfully!!")
             ]);
             }
             catch(\Exception $e){
             $this->dispatchBrowserEvent('hide-expenseEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while updating expenses!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while updating expenses!!")
             ]);
         }
         }
@@ -382,7 +382,7 @@ class Index extends Component
             $expense->archive = 1;
             $expense->status  = 0;
             $expense->save();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Expense archived.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Expense archived.')]);
         }
     }
 

@@ -36,14 +36,14 @@ class Rejected extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"recovery Approved Successfully"
+                'message'=>\App\Support\Localization::msg("recovery Approved Successfully")
             ]);
             return redirect()->route('recoveries.approved');
         }else {
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"recovery Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("recovery Rejected Successfully")
             ]);
             return redirect()->route('recoveries.rejected');
         }
@@ -52,7 +52,7 @@ class Rejected extends Component
         $this->dispatchBrowserEvent('hide-authorizationModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something went wrong while trying to authorize recovery!!"
+            'message'=>\App\Support\Localization::msg("Something went wrong while trying to authorize recovery!!")
         ]);
         }
 

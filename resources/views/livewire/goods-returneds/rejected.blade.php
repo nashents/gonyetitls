@@ -10,26 +10,26 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                Rejected Goods Returns
+                                {{ __('Rejected Goods Returns') }}
                             </div>
                         </div>
                         <div class="panel-body p-20" style="overflow-x:auto; width:100%; height:100%;">
                             <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search Returns...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search Returns...') }}">
                                 </div>
                             </div>
                             <table class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Return#</th>
-                                    <th class="th-sm">Department</th>
-                                    <th class="th-sm">GRN</th>
-                                    <th class="th-sm">Vendor</th>
-                                    <th class="th-sm">Item(s)</th>
-                                    <th class="th-sm">Rejected By</th>
-                                    <th class="th-sm">Comments</th>
-                                    <th class="th-sm">Action</th>
+                                    <th class="th-sm">{{ __('Return#') }}</th>
+                                    <th class="th-sm">{{ __('Department') }}</th>
+                                    <th class="th-sm">{{ __('GRN') }}</th>
+                                    <th class="th-sm">{{ __('Vendor') }}</th>
+                                    <th class="th-sm">{{ __('Item(s)') }}</th>
+                                    <th class="th-sm">{{ __('Rejected By') }}</th>
+                                    <th class="th-sm">{{ __('Comments') }}</th>
+                                    <th class="th-sm">{{ __('Action') }}</th>
                                   </tr>
                                 </thead>
                                 @if (isset($goods_returneds))
@@ -57,7 +57,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('goods_returneds.show',$goods_returned->id)}}"><i class="fas fa-eye color-default"></i> View</a></li>
+                                                <li><a href="{{route('goods_returneds.show',$goods_returned->id)}}"><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
                                             </ul>
                                         </div>
                                 </td>
@@ -66,7 +66,7 @@
                                   <tr>
                                     <td colspan="8">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Rejected Returns Found ....
+                                            {{ __('No Rejected Returns Found ....') }}
                                         </div>
                                     </td>
                                   </tr>

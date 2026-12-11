@@ -590,7 +590,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-importModal');
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'success',
-                'message' => 'Dispatches imported successfully!',
+                'message' => \App\Support\Localization::msg('Dispatches imported successfully!'),
             ]);
 
         } catch (ValidationException $e) {
@@ -1750,7 +1750,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Items Dispatched Successfully!!"
+            'message'=>\App\Support\Localization::msg("Items Dispatched Successfully!!")
         ]);
 
     });
@@ -1807,7 +1807,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-reverseModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Dispatch reversed successfully - moved to Rejected.',
+            'message' => \App\Support\Localization::msg('Dispatch reversed successfully - moved to Rejected.'),
         ]);
     }
 
@@ -1854,7 +1854,7 @@ class Index extends Component
 
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Products Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Products Refreshed Successfully!!.")
             ]);
 
         }
@@ -1862,7 +1862,7 @@ class Index extends Component
            
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bank Accounts Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Bank Accounts Refreshed Successfully!!.")
             ]);
         }
     }
@@ -1918,7 +1918,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Dipatch Record Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Dipatch Record Deleted Successfully!!")
         ]);
 
     }
@@ -1995,7 +1995,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Dispatch Record Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Dispatch Record Updated Successfully!!")
         ]);
 
     });

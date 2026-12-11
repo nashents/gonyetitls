@@ -31,20 +31,20 @@
           <div class="brand__name" data-field="company.name">{{$company->name}}</div>
           <div class="brand__meta">
             <span data-field="company.address">{{$company->street_address}} {{$company->suburb}} {{$company->city}} {{$company->country}}</span><br />
-            Tel: <span data-field="company.phone">{{$company->phonenumber}}</span>
-            · Email: <span data-field="company.email">{{$company->email}}</span>
+            {{ __('Tel:') }} <span data-field="company.phone">{{$company->phonenumber}}</span>
+            {{ __('· Email:') }} <span data-field="company.email">{{$company->email}}</span>
           </div>
         </div>
       </div>
 
       <aside class="meta">
-        <h1>Job Inspection</h1>
+        <h1>{{ __('Job Inspection') }}</h1>
         <dl class="meta-grid">
-          <dt>Booking#</dt><dd class="mono" data-field="jobcard.number">{{$booking->booking_number}}</dd>
-          <dt>Ticket#</dt><dd class="mono" data-field="jobcard.number">{{$ticket->ticket_number}}</dd>
-          <dt>Inspection#</dt><dd class="mono" data-field="jobcard.number">{{$inspection->inspection_number}}</dd>
-          <dt>Date Opened</dt><dd data-field="jobcard.opened_at">{{$booking->in_date}}</dd>
-          <dt>Job Type</dt><dd data-field="jobcard.opened_at">{{$service_type->name}}</dd>
+          <dt>{{ __('Booking#') }}</dt><dd class="mono" data-field="jobcard.number">{{$booking->booking_number}}</dd>
+          <dt>{{ __('Ticket#') }}</dt><dd class="mono" data-field="jobcard.number">{{$ticket->ticket_number}}</dd>
+          <dt>{{ __('Inspection#') }}</dt><dd class="mono" data-field="jobcard.number">{{$inspection->inspection_number}}</dd>
+          <dt>{{ __('Date Opened') }}</dt><dd data-field="jobcard.opened_at">{{$booking->in_date}}</dd>
+          <dt>{{ __('Job Type') }}</dt><dd data-field="jobcard.opened_at">{{$service_type->name}}</dd>
         </dl>
       </aside>
     </header>
@@ -52,7 +52,7 @@
     <div class="hr"></div>
 
     <section class="card card--inspection" style="margin-top:12px;">
-        <h3>Inspection Checklist</h3>
+        <h3>{{ __('Inspection Checklist') }}</h3>
 
         {{-- First preference: show saved results if there are any --}}
         @if(isset($inspection_results) && $inspection_results->isNotEmpty())
@@ -60,11 +60,11 @@
             <thead>
               <tr>
                 <th style="width:38px" class="center">#</th>
-                <th>Item</th>
-                <th style="width:150px">Status</th>
-                <th style="width:120px">Comments</th>
-                <th style="width:120px" class="right">Cost</th>
-                <th style="width:80px" class="right">Hours</th>
+                <th>{{ __('Item') }}</th>
+                <th style="width:150px">{{ __('Status') }}</th>
+                <th style="width:120px">{{ __('Comments') }}</th>
+                <th style="width:120px" class="right">{{ __('Cost') }}</th>
+                <th style="width:80px" class="right">{{ __('Hours') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -86,7 +86,7 @@
                 </tr>
               @empty
                 {{-- Shouldn't hit here because of isNotEmpty(), but kept for safety --}}
-                <tr><td colspan="6" class="center muted">No inspection results recorded.</td></tr>
+                <tr><td colspan="6" class="center muted">{{ __('No inspection results recorded.') }}</td></tr>
               @endforelse
             </tbody>
           </table>
@@ -97,13 +97,13 @@
 
     <!-- ===== Sign-off ===== -->
     <section class="signatures">
-      <div class="sig"><div class="label">Technician (Name & Sign)</div><div class="line"></div></div>
-      <div class="sig"><div class="label">Workshop Supervisor (Name & Sign)</div><div class="line"></div></div>
+      <div class="sig"><div class="label">{{ __('Technician (Name & Sign)') }}</div><div class="line"></div></div>
+      <div class="sig"><div class="label">{{ __('Workshop Supervisor (Name & Sign)') }}</div><div class="line"></div></div>
     </section>
 
     <!-- ===== Footer ===== -->
     <footer class="footer" style="display:flex; justify-content: space-between; align-items:center; margin-top: 14px; font-size: 12px; color: var(--muted);">
-      <div>Generated: <span id="printTimestamp" data-field="generated.at"></span></div>
+      <div>{{ __('Generated:') }} <span id="printTimestamp" data-field="generated.at"></span></div>
     </footer>
   </section>
 </div>

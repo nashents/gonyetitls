@@ -40,19 +40,19 @@
                     <table class="table table-striped">
                         <tbody>
                             <tr>
-                                <th>Trips</th>
+                                <th>{{ __('Trips') }}</th>
                                 <td>
                                     <small class="color-success"><i class="fa fa-arrow-right"></i> {{$trailer->trips->count()}}</small>
                                 </td>
                             </tr>
                             <tr>
-                                <th>Status</th>
+                                <th>{{ __('Status') }}</th>
                                 <td>
                                     <small class="color-success"><i class="fa fa-arrow-right"></i> <span class="badge bg-{{$trailer->status == 1 ? "success" : "danger"}}">{{$trailer->status == 1 ? "Active" : "Inactive"}}</span></small>
                                 </td>
                             </tr>
                             <tr>
-                                <th>No Of Wheels</th>
+                                <th>{{ __('No Of Wheels') }}</th>
                                 <td>
                                     <small class="color-success"><i class="fa fa-arrow-right"></i> {{ $trailer->no_of_wheels }}</small>
                                 </td>
@@ -67,7 +67,7 @@
         <div class="panel border-primary no-border border-3-top">
             <div class="panel-heading">
                 <div class="panel-title">
-                    <h5>Trailer Tags</h5>
+                    <h5>{{ __('Trailer Tags') }}</h5>
                 </div>
             </div>
             <div class="panel-body p-20">
@@ -82,15 +82,15 @@
 
 
         <ul class="nav nav-tabs nav-justified" role="tablist">
-            <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Trailer Details</a></li>
-             <li role="presentation" ><a href="#stock_on_board" aria-controls="stock_on_board" role="tab" data-toggle="tab">Stock On Board</a></li>
-            <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">Document(s)</a></li>
-            <li role="presentation"><a href="#images" aria-controls="images" role="tab" data-toggle="tab">Image(s)</a></li>
-            <li role="presentation"><a href="#fitness" aria-controls="fitness" role="tab" data-toggle="tab">Reminder(s)</a></li>
-            <li role="presentation"><a href="#tyres" aria-controls="tyres" role="tab" data-toggle="tab">Tyre(s)</a></li>
-            <li role="presentation"><a href="#trips" aria-controls="trips" role="tab" data-toggle="tab">Trip(s)</a></li>
-            <li role="presentation"><a href="#service" aria-controls="service" role="tab" data-toggle="tab">Service History</a></li>
-            <li role="presentation"><a href="#bills" aria-controls="bills" role="tab" data-toggle="tab">Bills</a></li>
+            <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">{{ __('Trailer Details') }}</a></li>
+             <li role="presentation" ><a href="#stock_on_board" aria-controls="stock_on_board" role="tab" data-toggle="tab">{{ __('Stock On Board') }}</a></li>
+            <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">{{ __('Document(s)') }}</a></li>
+            <li role="presentation"><a href="#images" aria-controls="images" role="tab" data-toggle="tab">{{ __('Image(s)') }}</a></li>
+            <li role="presentation"><a href="#fitness" aria-controls="fitness" role="tab" data-toggle="tab">{{ __('Reminder(s)') }}</a></li>
+            <li role="presentation"><a href="#tyres" aria-controls="tyres" role="tab" data-toggle="tab">{{ __('Tyre(s)') }}</a></li>
+            <li role="presentation"><a href="#trips" aria-controls="trips" role="tab" data-toggle="tab">{{ __('Trip(s)') }}</a></li>
+            <li role="presentation"><a href="#service" aria-controls="service" role="tab" data-toggle="tab">{{ __('Service History') }}</a></li>
+            <li role="presentation"><a href="#bills" aria-controls="bills" role="tab" data-toggle="tab">{{ __('Bills') }}</a></li>
         </ul>
         <div class="tab-content bg-white p-15">
             <div role="tabpanel" class="tab-pane active" id="basic">
@@ -98,19 +98,19 @@
 
                     <tbody class="text-center line-height-35 ">
                         <tr>
-                            <th class="w-10 text-center line-height-35">Trailer#</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Trailer#') }}</th>
                             <td class="w-20 line-height-35"> {{$trailer->trailer_number}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Transporter</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Transporter') }}</th>
                             <td class="w-20 line-height-35"> {{$trailer->transporter ? $trailer->transporter->name : ""}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Fleet#</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Fleet#') }}</th>
                             <td class="w-20 line-height-35"> {{$trailer->fleet_number}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Registration#</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Registration#') }}</th>
                             <td class="w-20 line-height-35"> {{$trailer->registration_number}}</td>
                         </tr>
                         @php
@@ -120,42 +120,42 @@
                         @endphp
                           @if (isset($trailer_link))  
                             <tr>
-                                <th class="w-10 text-center line-height-35">Trailer Link</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Trailer Link') }}</th>
                                 <td class="w-20 line-height-35"> {{App\Models\Trailer::find($trailer_link->trailer_a)->registration_number}} <i class="fas fa-link"></i> {{App\Models\Trailer::find($trailer_link->trailer_b)->registration_number}} </td>
                             </tr>
                          @endif
                       
                         <tr>
-                            <th class="w-10 text-center line-height-35">Make</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Make') }}</th>
                             <td class="w-20 line-height-35">{{ucfirst($trailer->make)}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Model</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Model') }}</th>
                             <td class="w-20 line-height-35">{{ucfirst($trailer->model)}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Chasis Number</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Chasis Number') }}</th>
                             <td class="w-20 line-height-35">{{$trailer->chasis_number}}</td>
                         </tr>
 
                             <tr>
-                                <th class="w-10 text-center line-height-35">Year</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Year') }}</th>
                                 <td class="w-20 line-height-35">{{$trailer->year}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">GVM</th>
+                                <th class="w-10 text-center line-height-35">{{ __('GVM') }}</th>
                                 <td class="w-20 line-height-35">{{$trailer->gvm ? number_format($trailer->gvm,2)."Kgs" : ""}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">NVM</th>
+                                <th class="w-10 text-center line-height-35">{{ __('NVM') }}</th>
                                 <td class="w-20 line-height-35">{{$trailer->nvm ? number_format($trailer->nvm,2)."Kgs" : ""}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Cargo Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Cargo Type') }}</th>
                                 <td class="w-20 line-height-35">{{$trailer->cargo_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Capacity Details</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Capacity Details') }}</th>
                                 <td class="w-20 line-height-35">
                                     @foreach ($trailer->capacities as $capacity)
                                         {{$capacity->cargo ? $capacity->cargo->name : ""}} {{$capacity->capacity}} {{$capacity->measurement ? $capacity->measurement->name : ""}}
@@ -163,37 +163,37 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Compartment Details</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Compartment Details') }}</th>
                                 <td class="w-20 line-height-35">{{$trailer->compartments}}</td>
                             </tr>
                           
                             <tr>
-                                <th class="w-10 text-center line-height-35">Acquisition Date</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Acquisition Date') }}</th>
                                 <td class="w-20 line-height-35">{{$trailer->start_date}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Dispose Date</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Dispose Date') }}</th>
                                 <td class="w-20 line-height-35">{{$trailer->end_date}}</td>
                             </tr>
 
                             <tr>
-                                <th class="w-10 text-center line-height-35">Color</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Color') }}</th>
                                 <td class="w-20 line-height-35">{{$trailer->color}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Manufatured By</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Manufatured By') }}</th>
                                 <td class="w-20 line-height-35">{{$trailer->manufacturer}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Condition</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Condition') }}</th>
                                 <td class="w-20 line-height-35">{{$trailer->condition}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Suspension</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Suspension') }}</th>
                                 <td class="w-20 line-height-35">{{$trailer->suspension_type}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Trailer Type</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Trailer Type') }}</th>
                                 <td class="w-20 line-height-35"> {{$trailer->trailer_type ? $trailer->trailer_type->name : ""}}</td>
                             </tr>
 
@@ -232,21 +232,21 @@
                 <br>
                 <table class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                     <thead >
-                        <th class="th-sm">Booking#
+                        <th class="th-sm">{{ __('Booking#') }}
                         </th>
-                        <th class="th-sm">RequestedBy
+                        <th class="th-sm">{{ __('RequestedBy') }}
                         </th>
-                        <th class="th-sm">AssignedTo
+                        <th class="th-sm">{{ __('AssignedTo') }}
                         </th>
-                        <th class="th-sm">Type
+                        <th class="th-sm">{{ __('Type') }}
                         </th>
-                        <th class="th-sm">Date
+                        <th class="th-sm">{{ __('Date') }}
                         </th>
-                        <th class="th-sm">Station
+                        <th class="th-sm">{{ __('Station') }}
                         </th>
-                        <th class="th-sm">Mileage
+                        <th class="th-sm">{{ __('Mileage') }}
                         </th>
-                        <th class="th-sm">Status
+                        <th class="th-sm">{{ __('Status') }}
                         </th>
                       </tr>
                     </thead>
@@ -276,7 +276,7 @@
                           <tr>
                             <td colspan="8">
                                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                    No Bookings Found ....
+                                    {{ __('No Bookings Found ....') }}
                                 </div>
                                
                             </td>
@@ -304,19 +304,19 @@
                 <br>
                 <table class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                     <thead >
-                        <th class="th-sm">Bill#
+                        <th class="th-sm">{{ __('Bill#') }}
                         </th>
-                        <th class="th-sm">Bill Summary
+                        <th class="th-sm">{{ __('Bill Summary') }}
                         </th>
-                        <th class="th-sm">Item(s)
+                        <th class="th-sm">{{ __('Item(s)') }}
                         </th>
-                        <th class="th-sm">Date
+                        <th class="th-sm">{{ __('Date') }}
                         </th>
-                        <th class="th-sm">Currency
+                        <th class="th-sm">{{ __('Currency') }}
                         </th>
-                        <th class="th-sm">Total
+                        <th class="th-sm">{{ __('Total') }}
                         </th>
-                        <th class="th-sm">Actions
+                        <th class="th-sm">{{ __('Actions') }}
                         </th>
                       </tr>
                     </thead>
@@ -429,7 +429,7 @@
                                     <span class="caret"></span>
                                 </button>
                                 <ul class="dropdown-menu">
-                                    <li><a href="{{route('bills.show',$bill->id)}}"  ><i class="fas fa-eye color-default"></i>View</a></li>
+                                    <li><a href="{{route('bills.show',$bill->id)}}"  ><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                 </ul>
                             </div>
                     </td>
@@ -438,7 +438,7 @@
                       <tr>
                         <td colspan="10">
                             <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                No Bills Found ....
+                                {{ __('No Bills Found ....') }}
                             </div>
                            
                         </td>
@@ -461,7 +461,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="btn-group pull-right mt-10" >
-                       <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                       <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                     </div>
                 </div>
                 </div>
@@ -471,7 +471,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="btn-group pull-right mt-10" >
-                       <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                       <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                     </div>
                 </div>
                 </div>

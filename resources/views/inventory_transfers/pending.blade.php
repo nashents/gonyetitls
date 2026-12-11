@@ -32,9 +32,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-                                        <li><a href="{{route('inventory_transfers.index')}}"><i class="fa fa-list"></i> All Inventory Transfers</a></li>
-            							<li class="active"> <i class="fa fa-clock-o"></i> Pending Inventory Transfers</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+                                        <li><a href="{{route('inventory_transfers.index')}}"><i class="fa fa-list"></i> {{ __('All Inventory Transfers') }}</a></li>
+            							<li class="active"> <i class="fa fa-clock-o"></i> {{ __('Pending Inventory Transfers') }}</li>
             						</ul>
                                 </div>
                                 <!-- /.col-md-6 -->

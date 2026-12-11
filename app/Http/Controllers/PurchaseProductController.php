@@ -85,10 +85,10 @@ class PurchaseProductController extends Controller
         $purchase = Purchase::find($purchaseProduct->purchase_id);
         if ($purchase->authorization == "pending") {
             $purchaseProduct->delete();
-            Session::flash('success','Product Deleted Successfully!!');
+            Session::flash('success',\App\Support\Localization::msg('Product Deleted Successfully!!'));
             return redirect()->back();
         }else {
-            Session::flash('error','Cannot delete product. Purchase Order already authorized!!');
+            Session::flash('error',\App\Support\Localization::msg('Cannot delete product. Purchase Order already authorized!!'));
             return redirect()->back();
         }
 

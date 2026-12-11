@@ -130,7 +130,7 @@ class Destinations extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Destination(s) Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Destination(s) Added Successfully!!")
         ]);
 
         });
@@ -245,7 +245,7 @@ class Destinations extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type'    => 'success',
-            'message' => 'Destination updated successfully.',
+            'message' => \App\Support\Localization::msg('Destination updated successfully.'),
         ]);
     }
 
@@ -264,14 +264,14 @@ class Destinations extends Component
             $this->destinations = Destination::with('country')->where('status',1)->orderBy('city')->get()->sortBy('country.name');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Destinations Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Destinations Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "offloading_points"){
             $this->offloading_points =OffloadingPoint::where('status',1)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Offloading Points Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Offloading Points Refreshed Successfully!!.")
             ]);
         }
     }
@@ -289,7 +289,7 @@ class Destinations extends Component
         $this->dispatchBrowserEvent('hide-deleteModal');
         $this->dispatchBrowserEvent('alert', [
             'type'    => 'success',
-            'message' => 'Offloading Point Deleted Successfully!!',
+            'message' => \App\Support\Localization::msg('Offloading Point Deleted Successfully!!'),
         ]);
 
     }

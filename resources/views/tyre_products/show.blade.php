@@ -29,9 +29,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('inventory_products.index')}}"><i class="fas fa-list"></i> Products</a></li>
-                                        <li class="active"> <i class="fas fa-eye"></i> Product</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('inventory_products.index')}}"><i class="fas fa-list"></i> {{ __('Products') }}</a></li>
+                                        <li class="active"> <i class="fas fa-eye"></i> {{ __('Product') }}</li>
             						</ul>
                                 </div>
                             </div>
@@ -46,7 +46,7 @@
                             <div class="col-md-10 col-md-offset-1">
 
                                 <ul class="nav nav-tabs nav-justified" role="tablist">
-                                    <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">product Order</a></li>
+                                    <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">{{ __('product Order') }}</a></li>
 
                                     {{-- <li role="presentation"><a href="#products" aria-controls="products" role="tab" data-toggle="tab">Products</a></li> --}}
 
@@ -56,39 +56,39 @@
                                         <table class="table table-striped">
                                             <tbody class="text-center line-height-35 ">
                                                 <tr>
-                                                    <th class="w-10 text-center line-height-35">Product Number</th>
+                                                    <th class="w-10 text-center line-height-35">{{ __('Product Number') }}</th>
                                                     <td class="w-20 line-height-35">{{$product->product_number}} </td>
                                                 </tr>
                                                 <tr>
-                                                    <th class="w-10 text-center line-height-35">Image</th>
+                                                    <th class="w-10 text-center line-height-35">{{ __('Image') }}</th>
                                                     <td class="w-20 line-height-35"> <img src="{{asset('images/uploads/'.$product->filename)}}" alt=""></td>
                                                 </tr>
                                                 <tr>
-                                                    <th class="w-10 text-center line-height-35">Category</th>
+                                                    <th class="w-10 text-center line-height-35">{{ __('Category') }}</th>
                                                     <td class="w-20 line-height-35">{{$product->category ? $product->category->name : "undefined"}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <th class="w-10 text-center line-height-35">Attributes</th>
+                                                    <th class="w-10 text-center line-height-35">{{ __('Attributes') }}</th>
                                                     <td class="w-20 line-height-35"></td>
                                                 </tr>
                                                 <tr>
-                                                    <th class="w-10 text-center line-height-35">Brand</th>
+                                                    <th class="w-10 text-center line-height-35">{{ __('Brand') }}</th>
                                                     <td class="w-20 line-height-35">{{$product->value}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <th class="w-10 text-center line-height-35">Name</th>
+                                                    <th class="w-10 text-center line-height-35">{{ __('Name') }}</th>
                                                     <td class="w-20 line-height-35">{{$product->name}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <th class="w-10 text-center line-height-35">Manufacturer</th>
+                                                    <th class="w-10 text-center line-height-35">{{ __('Manufacturer') }}</th>
                                                     <td class="w-20 line-height-35">{{$product->value}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <th class="w-10 text-center line-height-35">Description</th>
+                                                    <th class="w-10 text-center line-height-35">{{ __('Description') }}</th>
                                                     <td class="w-20 line-height-35">{{$product->description}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <th class="w-10 text-center line-height-35">Status</th>
+                                                    <th class="w-10 text-center line-height-35">{{ __('Status') }}</th>
                                                     <td class="w-20 line-height-35">{{$product->status}}</td>
                                                 </tr>
 

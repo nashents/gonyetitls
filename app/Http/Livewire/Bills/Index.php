@@ -263,7 +263,7 @@ class Index extends Component
             ExcelFacade::import($import, $this->importFile);
 
             $this->importFile = null;
-            session()->flash('success', 'Bills imported successfully!');
+            session()->flash('success', \App\Support\Localization::msg('Bills imported successfully!'));
 
         } catch (ExcelValidationException $e) {
             $lines = [];
@@ -496,7 +496,7 @@ class Index extends Component
         if (blank($this->selectedVendor) || blank($this->selectedCurrency) || empty($lines)) {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Add at least one line saying which payment pays which bill."
+                'message'=>\App\Support\Localization::msg("Add at least one line saying which payment pays which bill.")
             ]);
             return;
         }
@@ -658,7 +658,7 @@ class Index extends Component
         
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Payment Recorded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Payment Recorded Successfully!!")
         ]);
         return redirect()->route('payments.index');
               # code...
@@ -667,7 +667,7 @@ class Index extends Component
          $this->dispatchBrowserEvent('hide-paymentModal');
          $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Transaction failed, amount to pay exceeds account floating balance!!"
+            'message'=>\App\Support\Localization::msg("Transaction failed, amount to pay exceeds account floating balance!!")
         ]);
                 # code...
             }
@@ -771,7 +771,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-deleteModal');
         $this->dispatchBrowserEvent('alert',[
         'type'=>'success',
-        'message'=>"Bill Deleted and related transactions reversed Successfully!!"
+        'message'=>\App\Support\Localization::msg("Bill Deleted and related transactions reversed Successfully!!")
         ]);
     }
 
@@ -809,7 +809,7 @@ class Index extends Component
         if (!Auth::user()->is_admin()) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'danger',
-                'message' => 'You are not authorized to run this fix.',
+                'message' => \App\Support\Localization::msg('You are not authorized to run this fix.'),
             ]);
             return;
         }
@@ -889,7 +889,7 @@ class Index extends Component
             if ($bill->trip->trip_status !== 'Offloaded') {
                 $this->dispatchBrowserEvent('alert', [
                     'type'    => 'error',
-                    'message' => "Not posted - trip {$bill->trip->trip_number} is {$bill->trip->trip_status}. The transporter payment posts when the trip is Offloaded.",
+                    'message' => \App\Support\Localization::msg('Not posted - trip :p1 is :p2. The transporter payment posts when the trip is Offloaded.', ['p1' => $bill->trip->trip_number, 'p2' => $bill->trip->trip_status]),
                 ]);
                 return;
             }
@@ -905,7 +905,7 @@ class Index extends Component
         if (strcasecmp((string) $bill->authorization, 'approved') !== 0) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'warning',
-                'message' => 'Only authorized (approved) bills can be posted to the ledger.',
+                'message' => \App\Support\Localization::msg('Only authorized (approved) bills can be posted to the ledger.'),
             ]);
             return;
         }
@@ -914,7 +914,7 @@ class Index extends Component
             app(\App\Services\Accounting\BillJournalService::class)->post($bill);
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'success',
-                'message' => 'Bill posted to the general ledger.',
+                'message' => \App\Support\Localization::msg('Bill posted to the general ledger.'),
             ]);
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::warning('Manual bill ledger post failed: ' . $e->getMessage());
@@ -947,7 +947,7 @@ class Index extends Component
             app(\App\Services\Accounting\LedgerResyncService::class)->resyncBill($bill, null, force: true);
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'success',
-                'message' => 'Bill resynced to the general ledger.',
+                'message' => \App\Support\Localization::msg('Bill resynced to the general ledger.'),
             ]);
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::warning('Bill ledger resync failed: ' . $e->getMessage());

@@ -3,8 +3,8 @@
         <!-- /.col-md-3 -->
         <div class="col-md-12">
             <ul class="nav nav-tabs nav-justified" role="tablist">
-                <li role="presentation" class="active"><a href="#checklist" aria-controls="checklist" role="tab" data-toggle="tab">Inspection Details</a></li>
-                <li role="presentation" ><a href="#results" aria-controls="results" role="tab" data-toggle="tab">Inspection Results</a></li>
+                <li role="presentation" class="active"><a href="#checklist" aria-controls="checklist" role="tab" data-toggle="tab">{{ __('Inspection Details') }}</a></li>
+                <li role="presentation" ><a href="#results" aria-controls="results" role="tab" data-toggle="tab">{{ __('Inspection Results') }}</a></li>
                
 
             </ul>
@@ -13,31 +13,31 @@
                     <table class="table table-striped">
                         <tbody class="text-center line-height-35 ">
                             <tr>
-                                <th class="w-10 text-center line-height-35">Inspection#</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Inspection#') }}</th>
                                 <td class="w-20 line-height-35">{{$checklist->checklist_number}} </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Inspected By</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Inspected By') }}</th>
                                 <td class="w-20 line-height-35">
                                     {{$checklist->user ? $checklist->user->name : ""}} {{$checklist->user ? $checklist->user->surname : ""}}
                                 </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Checklist</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Checklist') }}</th>
                                 <td class="w-20 line-height-35">
                                     {{$checklist->checklist_category ? $checklist->checklist_category->name : ""}}
                                 </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Inspected On</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Inspected On') }}</th>
                                 <td class="w-20 line-height-35">{{Carbon\Carbon::parse($checklist->date)->format('F j, Y g:i A')}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Next Inspection Date</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Next Inspection Date') }}</th>
                                 <td class="w-20 line-height-35">{{Carbon\Carbon::parse($checklist->next_inspection_at)->format('F j, Y g:i A')}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Driver</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Driver') }}</th>
                                 <td class="w-20 line-height-35">
                                     @if ($checklist->employee)
                                         {{$checklist->employee ? $checklist->employee->name : ""}} {{$checklist->employee ? $checklist->employee->surname : ""}}        
@@ -47,7 +47,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Inspection For</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Inspection For') }}</th>
                                 <td class="w-20 line-height-35">
                                         @if ($checklist->horse)
                                             Horse | {{ $checklist->horse->identifier_label }}
@@ -60,7 +60,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Comments</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Comments') }}</th>
                                 <td class="w-20 line-height-35">{{$checklist->comments}}</td>
                             </tr>
               
@@ -77,13 +77,13 @@
                         <table id="checklist_resultsTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead >
                          <tr>
-                            <th class="th-sm">Inspection Group
+                            <th class="th-sm">{{ __('Inspection Group') }}
                             </th>
-                            <th class="th-sm">Inspection Item
+                            <th class="th-sm">{{ __('Inspection Item') }}
                             </th>
-                            <th class="th-sm">Status
+                            <th class="th-sm">{{ __('Status') }}
                             </th>
-                            <th class="th-sm">Comments
+                            <th class="th-sm">{{ __('Comments') }}
                             </th>
                           </tr>
                         </thead>
@@ -104,27 +104,27 @@
                     <table id="checklist_resultsTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead >
                          <tr>
-                            <th class="th-sm" style="width: 15%">Tyre
+                            <th class="th-sm" style="width: 15%">{{ __('Tyre') }}
                             </th>
-                            <th class="th-sm">Tread Depth(<i>mm</i>)
+                            <th class="th-sm">{{ __('Tread Depth(') }}<i>{{ __('mm') }}</i>)
                             </th>
-                            <th class="th-sm">Pressure(<i>PSI</i>)
+                            <th class="th-sm">{{ __('Pressure(') }}<i>{{ __('PSI') }}</i>)
                             </th>
-                            <th class="th-sm">Wear Pattern
+                            <th class="th-sm">{{ __('Wear Pattern') }}
                             </th>
-                            <th class="th-sm">Sidewall Damage
+                            <th class="th-sm">{{ __('Sidewall Damage') }}
                             </th>
-                            <th class="th-sm">Valve
+                            <th class="th-sm">{{ __('Valve') }}
                             </th>
-                            <th class="th-sm">Nuts Torqued
+                            <th class="th-sm">{{ __('Nuts Torqued') }}
                             </th>
-                            <th class="th-sm">Axle Match
+                            <th class="th-sm">{{ __('Axle Match') }}
                             </th>
-                            <th class="th-sm">Rim Condition
+                            <th class="th-sm">{{ __('Rim Condition') }}
                             </th>
-                            <th class="th-sm">Rating
+                            <th class="th-sm">{{ __('Rating') }}
                             </th>
-                            <th class="th-sm">Actions
+                            <th class="th-sm">{{ __('Actions') }}
                             </th>
                            
                           </tr>
@@ -143,7 +143,7 @@
                                     @endif
                                     @if ($result->notes)
                                         <br>
-                                        <small><strong>Notes:</strong> {{$result->notes}}</small> 
+                                        <small><strong>{{ __('Notes:') }}</strong> {{$result->notes}}</small> 
                                     @endif
                                 </td>
                                 <td>{{$result->tread_depth_mm}}</td>
@@ -181,7 +181,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="btn-group pull-right mt-10" >
-                               <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                               <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                             </div>
                         </div>
                         </div>

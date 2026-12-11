@@ -13,7 +13,7 @@
             <div class="table-responsive">
                 <table class="table table-striped" style="margin:0">
                     <thead>
-                        <tr><th>Document</th><th>From</th><th>To</th><th>Handed over</th><th>Location</th><th>Status</th><th></th></tr>
+                        <tr><th>{{ __('Document') }}</th><th>{{ __('From') }}</th><th>{{ __('To') }}</th><th>{{ __('Handed over') }}</th><th>{{ __('Location') }}</th><th>{{ __('Status') }}</th><th></th></tr>
                     </thead>
                     <tbody>
                         @forelse($section['rows'] as $m)
@@ -24,9 +24,9 @@
                                 <td>{{ optional($m->handed_over_at)->format('d M Y H:i') }}</td>
                                 <td>{{ $m->location }}</td>
                                 <td>
-                                    @if($m->status === 'received')<span class="badge bg-success">Received</span>
-                                    @elseif($m->status === 'rejected')<span class="badge bg-danger">Rejected</span>
-                                    @else<span class="badge bg-warning">In transit</span>@endif
+                                    @if($m->status === 'received')<span class="badge bg-success">{{ __('Received') }}</span>
+                                    @elseif($m->status === 'rejected')<span class="badge bg-danger">{{ __('Rejected') }}</span>
+                                    @else<span class="badge bg-warning">{{ __('In transit') }}</span>@endif
                                 </td>
                                 <td><a class="btn btn-default btn-xs" href="{{ route('documents.custody', $m->document_id) }}">{{ $m->status === 'pending' && $m->to_user_id == auth()->id() ? 'Receive' : 'Open' }}</a></td>
                             </tr>

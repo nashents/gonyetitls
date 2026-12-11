@@ -7,36 +7,36 @@
     <br>
         <table class="table  table-striped table-bordered table-sm table-responsive sortable" cellspacing="0" width="100%" style=" width:100%; height:100%;">
             <thead >
-                <th class="th-sm">Trip#
+                <th class="th-sm">{{ __('Trip#') }}
                 </th>
-                <th class="th-sm">Date
+                <th class="th-sm">{{ __('Date') }}
                 </th>
                <th class="th-sm">
-                    Transporter
+                    {{ __('Transporter') }}
                     <hr style="margin-top:2px; margin-bottom:2px">
-                    Driver
+                    {{ __('Driver') }}
                 </th>
-                <th class="th-sm">Horse
+                <th class="th-sm">{{ __('Horse') }}
                 </th>
                 <th class="th-sm">
-                    Customer
+                    {{ __('Customer') }}
                     <hr style="margin-top:2px; margin-bottom:2px">
-                    Cargo
+                    {{ __('Cargo') }}
                 </th>
-                <th class="th-sm">From
+                <th class="th-sm">{{ __('From') }}
                 </th>
-                <th class="th-sm">To
+                <th class="th-sm">{{ __('To') }}
                 </th>
-                <th class="th-sm" style="width: 17%">Timelines
+                <th class="th-sm" style="width: 17%">{{ __('Timelines') }}
                 </th>
                 @if ($company->rates_managed_by_finance == True)
                     @if (in_array('Finance', $department_names) ||  in_array('Super Admin', $role_names))
-                        <th class="th-sm">Freight</th>
+                        <th class="th-sm">{{ __('Freight') }}</th>
                     @endif
                 @else 
-                    <th class="th-sm">Freight</th>
+                    <th class="th-sm">{{ __('Freight') }}</th>
                 @endif
-                <th class="th-sm">Actions
+                <th class="th-sm">{{ __('Actions') }}
                 </th>
     
               </tr>
@@ -56,7 +56,7 @@
                     /{{$trip->trip_ref}}
                     @endif
                     <br>
-                    <small><strong>Haulage Type: </strong>{{$trip->haulage_type == "short_haul" ? "Short Haul" : "Long Haul"}}</small>
+                    <small><strong>{{ __('Haulage Type:') }} </strong>{{$trip->haulage_type == "short_haul" ? "Short Haul" : "Long Haul"}}</small>
                 </td>
                 <td>
                     @php
@@ -111,14 +111,14 @@
                     @endif
                 </td>
                 <td>
-                    <strong>ArriveLP:</strong> {{$trip->arrive_loading_point}} <br>
-                    <strong>DepartLP: </strong> {{$trip->depart_loading_point}} <br>
-                    <strong>ArriveOP: </strong> {{$trip->arrive_offloading_point}} <br>
-                    <strong>DepartOP: </strong> {{$trip->depart_offloading_point}} <br>
-                    <strong>StartingMileage(Km): </strong> {{$trip->starting_mileage}} <br>
-                    <strong>EndingMileage(Km): </strong> {{$trip->ending_mileage}} <br>
-                    <strong>StartingHours(H): </strong> {{$trip->starting_hours}} <br>
-                    <strong>EndingHours(H): </strong> {{$trip->ending_hours}} <br>
+                    <strong>{{ __('ArriveLP:') }}</strong> {{$trip->arrive_loading_point}} <br>
+                    <strong>{{ __('DepartLP:') }} </strong> {{$trip->depart_loading_point}} <br>
+                    <strong>{{ __('ArriveOP:') }} </strong> {{$trip->arrive_offloading_point}} <br>
+                    <strong>{{ __('DepartOP:') }} </strong> {{$trip->depart_offloading_point}} <br>
+                    <strong>{{ __('StartingMileage(Km):') }} </strong> {{$trip->starting_mileage}} <br>
+                    <strong>{{ __('EndingMileage(Km):') }} </strong> {{$trip->ending_mileage}} <br>
+                    <strong>{{ __('StartingHours(H):') }} </strong> {{$trip->starting_hours}} <br>
+                    <strong>{{ __('EndingHours(H):') }} </strong> {{$trip->ending_hours}} <br>
                 </td>
                 @if ($company->rates_managed_by_finance == True)
                     @if (in_array('Finance', $department_names) ||  in_array('Super Admin', $role_names))
@@ -134,7 +134,7 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                         </ul>
                     </div>
                   
@@ -145,7 +145,7 @@
                     <tr>
                     <td colspan="10">
                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                            No Trips Found ....
+                            {{ __('No Trips Found ....') }}
                         </div>
                         
                     </td>

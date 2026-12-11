@@ -55,7 +55,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Incident Approved Successfully"
+                    'message'=>\App\Support\Localization::msg("Incident Approved Successfully")
                 ]);
                 return $this->redirectOrStay('incidents.approved');
 
@@ -63,7 +63,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Incident Rejected Successfully"
+                    'message'=>\App\Support\Localization::msg("Incident Rejected Successfully")
                 ]);
                 return $this->redirectOrStay('incidents.rejected');
             }

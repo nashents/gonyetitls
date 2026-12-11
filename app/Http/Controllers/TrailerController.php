@@ -28,7 +28,7 @@ class TrailerController extends Controller
         $trailer->service = 1;
         $trailer->status = 0;
         $trailer->update();
-        Session::flash('success','Trailer Archived Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Trailer Archived Successfully!!'));
         return redirect(route('trailers.archived'));
     }
     public function age()
@@ -49,7 +49,7 @@ class TrailerController extends Controller
         $trailer->status = 0 ;
         $trailer->deactivated_at = now();
         $trailer->update();
-        Session::flash('success','Trailer Successfully Deactivated');
+        Session::flash('success',\App\Support\Localization::msg('Trailer Successfully Deactivated'));
         return redirect(route('trailers.index'));
     }
     public function service(Trailer $trailer){
@@ -74,7 +74,7 @@ class TrailerController extends Controller
         $trailer->service = 0 ;
         $trailer->update();
 
-        Session::flash('success','Trailer Ticket Closed Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Trailer Ticket Closed Successfully'));
         return redirect(route('trailers.index'));
     }
 
@@ -83,7 +83,7 @@ class TrailerController extends Controller
         $trailer->status = 1 ;
         $trailer->deactivated_at = null;
         $trailer->update();
-        Session::flash('success','Trailer Successfully Activated');
+        Session::flash('success',\App\Support\Localization::msg('Trailer Successfully Activated'));
         return redirect(route('trailers.index'));
     }
 
@@ -154,7 +154,7 @@ class TrailerController extends Controller
     public function destroy(Trailer $trailer)
     {
         $trailer->delete();
-        Session::flash('success','Trailer deleted successfully');
+        Session::flash('success',\App\Support\Localization::msg('Trailer deleted successfully'));
         return redirect()->back();
     }
 }

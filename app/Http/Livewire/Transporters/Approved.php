@@ -40,7 +40,7 @@ class Approved extends Component
         $transporter->authorization = $this->authorize;
         $transporter->reason = $this->comments;
         $transporter->update();
-        Session::flash('success','Authorization decision effected successfully');
+        Session::flash('success',\App\Support\Localization::msg('Authorization decision effected successfully'));
         $this->dispatchBrowserEvent('hide-authorizationModal');
         if ($this->authorize == 'approved') {
             return redirect()->route('transporters.approved');

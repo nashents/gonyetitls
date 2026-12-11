@@ -31,9 +31,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('fuels.index')}}"><i class="fa fa-list"></i> All Fuel Orders</a></li>
-            							<li class="active"> <i class="fa fa-trash"></i> Deleted Fuel Orders</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('fuels.index')}}"><i class="fa fa-list"></i> {{ __('All Fuel Orders') }}</a></li>
+            							<li class="active"> <i class="fa fa-trash"></i> {{ __('Deleted Fuel Orders') }}</li>
             						</ul>
                                 </div>
                             </div>

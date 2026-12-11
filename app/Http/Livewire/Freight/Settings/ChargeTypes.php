@@ -132,7 +132,7 @@ class ChargeTypes extends Component
         ChargeType::updateOrCreate(['id' => $this->charge_type_id], $data);
 
         $this->resetForm();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Charge type saved.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Charge type saved.')]);
     }
 
     public function resetForm()
@@ -147,13 +147,13 @@ class ChargeTypes extends Component
         $chargeType = ChargeType::findOrFail($id);
 
         if ($chargeType->isBuiltInFreeTime() || $chargeType->freeTimeInUse()) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'This charge type is used for container free time (Charge Config) and cannot be deleted.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('This charge type is used for container free time (Charge Config) and cannot be deleted.')]);
             return;
         }
 
         $used = collect($chargeType->usageCounts())->filter()->map(fn ($n, $what) => "{$n} {$what}")->implode(', ');
         if ($used !== '') {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => "{$chargeType->name} is used on {$used}. Set it Inactive instead."]);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg(':p1 is used on :p2. Set it Inactive instead.', ['p1' => $chargeType->name, 'p2' => $used])]);
             return;
         }
 
@@ -163,7 +163,7 @@ class ChargeTypes extends Component
             $this->resetForm();
         }
 
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Charge type removed.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Charge type removed.')]);
     }
 
     public function toggleActive($id)
@@ -171,7 +171,7 @@ class ChargeTypes extends Component
         $chargeType = ChargeType::findOrFail($id);
 
         if ($chargeType->isBuiltInFreeTime()) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => "{$chargeType->name} is a built-in free-time charge and stays active."]);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg(':p1 is a built-in free-time charge and stays active.', ['p1' => $chargeType->name])]);
             return;
         }
 

@@ -7,28 +7,28 @@
                         <div class="panel-heading">
                             <div class="panel-title">
                                 <h5>
-                                    <i class="fas fa-lock"></i> Module Access - {{ $employee->name }} {{ $employee->surname }}
+                                    <i class="fas fa-lock"></i> {{ __('Module Access -') }} {{ $employee->name }} {{ $employee->surname }}
                                 </h5>
                             </div>
                         </div>
                         <div class="panel-body">
 
                             <p class="text-muted">
-                                Departments:
+                                {{ __('Departments:') }}
                                 <strong>{{ $employee->departments->pluck('name')->join(', ') ?: 'None' }}</strong>.
                                 Listed below are only the modules this user can currently see in their sidebar (from their
                                 departments and roles) - modules outside their departments are already hidden and blocked by URL.
-                                Tick a group or module to <strong>lock this user out of it</strong> as well.
+                                Tick a group or module to <strong>{{ __('lock this user out of it') }}</strong> as well.
                                 Locked items are hidden from the sidebar and their pages return "403 - no access".
                             </p>
 
                             @if ($groups->isEmpty())
-                                <div class="alert alert-info">This user has no lockable modules in their sidebar.</div>
+                                <div class="alert alert-info">{{ __('This user has no lockable modules in their sidebar.') }}</div>
                             @endif
 
                             @if ($isExempt)
                                 <div class="alert alert-warning">
-                                    This user is a system admin or Super Admin. Locks are saved but have no effect while they keep that access.
+                                    {{ __('This user is a system admin or Super Admin. Locks are saved but have no effect while they keep that access.') }}
                                 </div>
                             @endif
 
@@ -41,7 +41,7 @@
                                                 <div class="panel-heading" style="padding:8px 12px;">
                                                     <label style="margin:0; font-weight:bold; cursor:pointer;">
                                                         <input type="checkbox" wire:model="blockedGroups" value="{{ $group->id }}">
-                                                        Lock all of <u>{{ $group->name }}</u>
+                                                        {{ __('Lock all of') }} <u>{{ $group->name }}</u>
                                                     </label>
                                                 </div>
                                                 <div class="panel-body" style="padding:8px 12px;">
@@ -68,10 +68,10 @@
 
                                 <div class="btn-group pull-right mt-10">
                                     <button type="button" class="btn btn-default btn-rounded" wire:click="clearAll">
-                                        <i class="fa fa-unlock"></i> Clear all locks
+                                        <i class="fa fa-unlock"></i> {{ __('Clear all locks') }}
                                     </button>
                                     <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled">
-                                        <i class="fa fa-save"></i> Save
+                                        <i class="fa fa-save"></i> {{ __('Save') }}
                                     </button>
                                 </div>
                             </form>

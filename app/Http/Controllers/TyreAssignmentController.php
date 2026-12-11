@@ -96,7 +96,7 @@ class TyreAssignmentController extends Controller
         }
         
         $tyreAssignment->delete();
-        Session::flash('success','Tyre Assignment Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Tyre Assignment Deleted Successfully!!'));
         return redirect()->back();
     }
 }

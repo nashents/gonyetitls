@@ -18,13 +18,13 @@
                                     <div class="panel-body">
                                         <div class="row">
                                             <div class="panel-title">
-                                                <h5>Report date range</h5>
+                                                <h5>{{ __('Report date range') }}</h5>
                                                 <div class="row">
                                                 
                                                 <div class="col-lg-2">
                                                     <div class="input-group">
                                                         <span class="input-group-addon">
-                                                  From
+                                                  {{ __('From') }}
                                                   </span>
                                                   <input type="date" wire:model.debounce.300ms="from" class="form-control" aria-label="...">
                                                     </div>
@@ -33,31 +33,31 @@
                                                 <div class="col-lg-2">
                                                     <div class="input-group">
                                                         <span class="input-group-addon">
-                                                  To
+                                                  {{ __('To') }}
                                                   </span>
                                                   <input type="date" wire:model.debounce.300ms="to" class="form-control" aria-label="...">
                                                     </div>
                                                     <!-- /input-group -->
                                                 </div>
                                             </div>
-                                                <h5>Filter reports by</h5>    
+                                                <h5>{{ __('Filter reports by') }}</h5>    
                                                 <div class="row">
                                                     <div class="col-md-3">
                                                 		<div class="input-group ">
                                                 			<span class="input-group-addon">
-                                                       Filter By
+                                                       {{ __('Filter By') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="selectedFilter" class="form-control  " aria-label="..." >
-                                                            <option value="">Select Filter</option>
-                                                            <option value="revenue">Revenue per truck</option>
-                                                            <option value="fuel">Fuel Consumption per truck</option>
+                                                            <option value="">{{ __('Select Filter') }}</option>
+                                                            <option value="revenue">{{ __('Revenue per truck') }}</option>
+                                                            <option value="fuel">{{ __('Fuel Consumption per truck') }}</option>
                                                       </select>
                                                 			
                                                 		</div>
                                                 		<!-- /input-group -->
                                                 	</div>
                                                 </div>
-                                                <h5>Reports format</h5>
+                                                <h5>{{ __('Reports format') }}</h5>
                                                 @if (isset($horses))
                                                 @if ($horses->count()>0)
                                             <div class="row">
@@ -68,11 +68,11 @@
                                                         <div class="btn-group">
                                                             @if (isset($from) && isset($to))
                                                             <a href="{{route('horses.report.preview.range',['selectedFilter' => $selectedFilter, 'from' => $from, 'to' => $to])}}" class="btn btn-default border-primary btn-wide btn-rounded" type="button"  aria-haspopup="true" aria-expanded="true">
-                                                                <i class="fas fa-file-invoice"></i> Preview
+                                                                <i class="fas fa-file-invoice"></i> {{ __('Preview') }}
                                                             </a>
                                                             @else   
                                                             <a href="{{route('horses.report.preview',['selectedFilter' => $selectedFilter])}}" class="btn btn-default border-primary btn-wide btn-rounded" type="button"  aria-haspopup="true" aria-expanded="true">
-                                                                <i class="fas fa-file-invoice"></i> Preview
+                                                                <i class="fas fa-file-invoice"></i> {{ __('Preview') }}
                                                             </a>
                                                             @endif
                                                            
@@ -101,17 +101,17 @@
                                 <table id="horses_revenueTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
                                         <tr>
-                                            <th class="th-sm">Transporter
+                                            <th class="th-sm">{{ __('Transporter') }}
                                             </th>
-                                            <th class="th-sm">Horse#
+                                            <th class="th-sm">{{ __('Horse#') }}
                                             </th>
-                                            <th class="th-sm">Make
+                                            <th class="th-sm">{{ __('Make') }}
                                             </th>
-                                            <th class="th-sm">Model
+                                            <th class="th-sm">{{ __('Model') }}
                                             </th>
-                                            <th class="th-sm">HRN
+                                            <th class="th-sm">{{ __('HRN') }}
                                             </th>
-                                            <th class="th-sm">Revenue
+                                            <th class="th-sm">{{ __('Revenue') }}
                                             </th>
                                           </tr>
                                     </thead>
@@ -148,17 +148,17 @@
                                 <table id="horses_fuelTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
                                         <tr>
-                                            <th class="th-sm">Transporter
+                                            <th class="th-sm">{{ __('Transporter') }}
                                             </th>
-                                            <th class="th-sm">Horse#
+                                            <th class="th-sm">{{ __('Horse#') }}
                                             </th>
-                                            <th class="th-sm">Make
+                                            <th class="th-sm">{{ __('Make') }}
                                             </th>
-                                            <th class="th-sm">Model
+                                            <th class="th-sm">{{ __('Model') }}
                                             </th>
-                                            <th class="th-sm">HRN
+                                            <th class="th-sm">{{ __('HRN') }}
                                             </th>
-                                            <th class="th-sm">Fuel
+                                            <th class="th-sm">{{ __('Fuel') }}
                                             </th>
                                           </tr>
                                     </thead>

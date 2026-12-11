@@ -14,26 +14,26 @@
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                     <tr>
-                                  <th class="th-sm">Purchase#
+                                  <th class="th-sm">{{ __('Purchase#') }}
                                         </th>
-                                        <th class="th-sm">CreatedBy
+                                        <th class="th-sm">{{ __('CreatedBy') }}
                                         </th>
                                         <th class="th-sm">
-                                            Date
+                                            {{ __('Date') }}
                                            <hr style="margin-top:2px; margin-bottom:2px">
-                                            Expiry
+                                            {{ __('Expiry') }}
                                         </th>
-                                        <th class="th-sm">Vendor
+                                        <th class="th-sm">{{ __('Vendor') }}
                                         </th>
-                                        <th class="th-sm">Summary
+                                        <th class="th-sm">{{ __('Summary') }}
                                         </th>
-                                        <th class="th-sm">Ccy
+                                        <th class="th-sm">{{ __('Ccy') }}
                                         </th>
-                                        <th class="th-sm">Total
+                                        <th class="th-sm">{{ __('Total') }}
                                         </th>
                                         <th class="th-sm">Auth
                                         </th>
-                                        <th class="th-sm">Action
+                                        <th class="th-sm">{{ __('Action') }}
                                         </th>
                                       </tr>
                                 </thead>
@@ -66,7 +66,7 @@
                                             
                                             @if ($purchase->description)
                                                 <br>
-                                                <i><strong>Notes: </strong> {{$purchase->description}}</i>
+                                                <i><strong>{{ __('Notes:') }} </strong> {{$purchase->description}}</i>
                                             @endif
                                         </td>
                                         <td>{{$purchase->currency ? $purchase->currency->name : ""}}</td>
@@ -75,8 +75,8 @@
                                              @if (Auth::user()->employee->company->currency_id != $purchase->currency_id)
                                             <br>
                                             <small>
-                                                <strong>Exc Rate:</strong> {{$purchase->exchange_rate}} <br>
-                                                <strong>Exc Total:</strong> {{Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->name : ""}} {{Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->symbol : ""}}{{number_format($purchase->exchange_amount,2)}}
+                                                <strong>{{ __('Exc Rate:') }}</strong> {{$purchase->exchange_rate}} <br>
+                                                <strong>{{ __('Exc Total:') }}</strong> {{Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->name : ""}} {{Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->symbol : ""}}{{number_format($purchase->exchange_amount,2)}}
                                             </small>
                                         @endif
                                         </td>
@@ -86,11 +86,11 @@
                                             @endphp
                                             @if ($user)
                                                 <br>
-                                               <small><strong style="background-color: orange">AuthBy: {{$user->name}} {{$user->surname}}</strong></small>  
+                                               <small><strong style="background-color: orange">{{ __('AuthBy:') }} {{$user->name}} {{$user->surname}}</strong></small>  
                                             @endif
                                             @if ($purchase->authorization_comments)
                                             <br>
-                                            <small><strong style="background-color: orange">Auth Comments: {{$purchase->authorization_comments}}</strong></small>  
+                                            <small><strong style="background-color: orange">{{ __('Auth Comments:') }} {{$purchase->authorization_comments}}</strong></small>  
                                             @endif 
                                         </td>
                                         <td class="w-10 line-height-35 table-dropdown">
@@ -100,7 +100,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('purchases.show',$purchase->id)}}" ><i class="fa fa-eye color-default"></i> View</a></li>
+                                                    <li><a href="{{route('purchases.show',$purchase->id)}}" ><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('purchases.delete')
@@ -110,7 +110,7 @@
                                   <tr>
                                     <td colspan="12">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Purchase Orders Found ....
+                                            {{ __('No Purchase Orders Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -144,21 +144,21 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> Authorize Purchase Order <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> {{ __('Authorize Purchase Order') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Authorize</label>
+                        <label for="name">{{ __('Authorize') }}</label>
                     <select class="form-control" wire:model.debounce.300ms="authorize">
-                        <option value="">Select Decision</option>
-                        <option value="approved">Approve</option>
-                        <option value="rejected">Reject</option>
+                        <option value="">{{ __('Select Decision') }}</option>
+                        <option value="approved">{{ __('Approve') }}</option>
+                        <option value="rejected">{{ __('Reject') }}</option>
                     </select>
                         @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="comment">Comment</label>
+                        <label for="comment">{{ __('Comment') }}</label>
                   <textarea class="form-control" wire:model.debounce.300ms="comments" cols="30" rows="3"></textarea>
                         @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
@@ -166,8 +166,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

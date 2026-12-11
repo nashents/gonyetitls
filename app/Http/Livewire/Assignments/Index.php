@@ -132,7 +132,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Driver - Horse Assignment Successful!!"
+            'message'=>\App\Support\Localization::msg("Driver - Horse Assignment Successful!!")
         ]);
       
 
@@ -222,7 +222,7 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Driver - Horse Assignment Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Driver - Horse Assignment Updated Successfully!!")
                 ]);
 
             }else {
@@ -230,7 +230,7 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Assignment not found!!"
+                    'message'=>\App\Support\Localization::msg("Assignment not found!!")
                 ]);
             }
         }
@@ -253,7 +253,7 @@ class Index extends Component
            $this->resetInputFields();
            $this->dispatchBrowserEvent('alert',[
                'type'=>'success',
-               'message'=>"Driver - Horse UnAssignment Successful!!"
+               'message'=>\App\Support\Localization::msg("Driver - Horse UnAssignment Successful!!")
            ]);
         }
 

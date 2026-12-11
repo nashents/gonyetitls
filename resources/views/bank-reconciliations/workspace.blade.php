@@ -19,8 +19,8 @@
         <div class="row breadcrumb-div">
             <div class="col-md-6">
                 <ul class="breadcrumb">
-                    <li><a href="{{ route('dashboard.index') }}"><i class="fa fa-home"></i> Home</a></li>
-                    <li><a href="{{ route('bank-reconciliations.index') }}">Bank Reconciliation</a></li>
+                    <li><a href="{{ route('dashboard.index') }}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+                    <li><a href="{{ route('bank-reconciliations.index') }}">{{ __('Bank Reconciliation') }}</a></li>
                     <li class="active">{{ $reconciliation->bank_account->name ?? '' }}</li>
                 </ul>
             </div>

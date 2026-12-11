@@ -49,7 +49,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Account Type Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Account Type Created Successfully!!")
         ]);
 
         // return redirect()->route('account_types.index');
@@ -59,7 +59,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating account type!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating account type!!")
         ]);
     }
     }
@@ -83,7 +83,7 @@ class Index extends Component
             if ($account_type->is_locked && $this->name !== $account_type->name) {
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"This account type is a core system account type - its name cannot be changed."
+                    'message'=>\App\Support\Localization::msg("This account type is a core system account type - its name cannot be changed.")
                 ]);
                 return;
             }
@@ -97,7 +97,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Account Type Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Account Type Updated Successfully!!")
             ]);
 
 
@@ -107,7 +107,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-account_typeEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating account type!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating account type!!")
             ]);
           }
         }

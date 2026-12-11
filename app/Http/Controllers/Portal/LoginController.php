@@ -11,6 +11,10 @@ class LoginController extends Controller
 {
     public function login()
     {
+        if (Auth::guard('customer')->check()) {
+            return redirect()->route('customer.dashboard');
+        }
+
         return view('portal.login');
     }
 
@@ -25,7 +29,7 @@ class LoginController extends Controller
         $credentials['portal_enabled'] = true;
 
         if (! Auth::guard('customer')->attempt($credentials)) {
-            Session::flash('error', 'Failed to authenticate. Check your email and PIN, or contact us if your access has been disabled.');
+            Session::flash('error', \App\Support\Localization::msg('Failed to authenticate. Check your email and PIN, or contact us if your access has been disabled.'));
             return back()->withInput($request->only('email'));
         }
 

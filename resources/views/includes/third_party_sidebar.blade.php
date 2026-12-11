@@ -35,57 +35,57 @@
         <div class="sidebar-nav">
             <ul class="side-nav color-gray">
                 <li class="nav-header">
-                    <span class="">Main Category</span>
+                    <span class="">{{ __('Main Category') }}</span>
                 </li>
                 <li>
-                    <a href="{{route('dashboard.third_parties')}}"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span> </a>
+                    <a href="{{route('dashboard.third_parties')}}"><i class="fas fa-tachometer-alt"></i> <span>{{ __('Dashboard') }}</span> </a>
                 </li>
                     @if (Auth::user()->transporter)
                     <li class="nav-header">
-                        <span class="">Transport & Logistics</span>
+                        <span class="">{{ __('Transport & Logistics') }}</span>
                     </li>
                         <li class="has-children">
-                            <a href="#"><i class="fas fa-truck"></i> <span>Fleet Management</span> <i class="fas fa-angle-right arrow"></i></a>
+                            <a href="#"><i class="fas fa-truck"></i> <span>{{ __('Fleet Management') }}</span> <i class="fas fa-angle-right arrow"></i></a>
                             <ul class="child-nav">
                               
                                 <li class="has-children">
-                                    <a href="#"><i class="fas fa-cog"></i> <span>Master</span> <i class="fas fa-angle-right arrow"></i></a>
+                                    <a href="#"><i class="fas fa-cog"></i> <span>{{ __('Master') }}</span> <i class="fas fa-angle-right arrow"></i></a>
                                     <ul class="child-nav">
-                                        <li><a href="{{route('horse_groups.index')}}"><i class="fas fa-truck"></i> <span>Horse Groups</span></a></li>
-                                        <li><a href="{{route('horse_makes.index')}}"><i class="fas fa-truck"></i> <span>Horse Makes</span></a></li>
-                                        <li><a href="{{route('horse_types.index')}}"><i class="fas fa-truck"></i> <span>Horse Types</span></a></li>
-                                        <li><a href="{{route('trailer_groups.index')}}"><i class="fas fa-trailer"></i> <span>Trailer Groups</span></a></li>
-                                        <li><a href="{{route('trailer_types.index')}}"><i class="fas fa-trailer"></i> <span>Trailer Types</span></a></li>
+                                        <li><a href="{{route('horse_groups.index')}}"><i class="fas fa-truck"></i> <span>{{ __('Horse Groups') }}</span></a></li>
+                                        <li><a href="{{route('horse_makes.index')}}"><i class="fas fa-truck"></i> <span>{{ __('Horse Makes') }}</span></a></li>
+                                        <li><a href="{{route('horse_types.index')}}"><i class="fas fa-truck"></i> <span>{{ __('Horse Types') }}</span></a></li>
+                                        <li><a href="{{route('trailer_groups.index')}}"><i class="fas fa-trailer"></i> <span>{{ __('Trailer Groups') }}</span></a></li>
+                                        <li><a href="{{route('trailer_types.index')}}"><i class="fas fa-trailer"></i> <span>{{ __('Trailer Types') }}</span></a></li>
                                     </ul>
                                 </li>
                                 <li class="has-children">
-                                    <a href="#"><i class="fas fa-truck"></i> <span>Horses</span> <i class="fas fa-angle-right arrow"></i></a>
+                                    <a href="#"><i class="fas fa-truck"></i> <span>{{ __('Horses') }}</span> <i class="fas fa-angle-right arrow"></i></a>
                                     <ul class="child-nav">
                                         {{-- Horse is pull-only master data when Sage is active. --}}
                                         @unless (\App\Services\Sage\SageIntegration::enabledForUser())
-                                        <li><a href="{{route('horses.create')}}" ><i class="fas fa-plus "></i> <span>Add Horse</span></a></li>
+                                        <li><a href="{{route('horses.create')}}" ><i class="fas fa-plus "></i> <span>{{ __('Add Horse') }}</span></a></li>
                                         @endunless
-                                        <li><a href="{{route('horses.index')}}"><i class="fas fa-list "></i> <span>Manage Horses</span></a></li>
+                                        <li><a href="{{route('horses.index')}}"><i class="fas fa-list "></i> <span>{{ __('Manage Horses') }}</span></a></li>
                                     </ul>
                                 </li>
                                 <li class="has-children">
-                                    <a href="#"><i class="fas fa-trailer"></i> <span>Trailers</span> <i class="fas fa-angle-right arrow"></i></a>
+                                    <a href="#"><i class="fas fa-trailer"></i> <span>{{ __('Trailers') }}</span> <i class="fas fa-angle-right arrow"></i></a>
                                     <ul class="child-nav">
-                                        <li><a href="{{route('trailers.index')}}" ><i class="fas fa-plus "></i> <span> Add Trailer </span></a></li>
-                                        <li><a href="{{route('trailers.manage')}}"><i class="fas fa-list "></i> <span>Manage Trailers</span></a></li>
+                                        <li><a href="{{route('trailers.index')}}" ><i class="fas fa-plus "></i> <span> {{ __('Add Trailer') }} </span></a></li>
+                                        <li><a href="{{route('trailers.manage')}}"><i class="fas fa-list "></i> <span>{{ __('Manage Trailers') }}</span></a></li>
                                     </ul>
                                 </li>
                                 <li class="has-children">
-                                    <a href="#"><i class="fas fa-user-plus"></i> <span>Assignments</span> <i class="fas fa-angle-right arrow"></i></a>
+                                    <a href="#"><i class="fas fa-user-plus"></i> <span>{{ __('Assignments') }}</span> <i class="fas fa-angle-right arrow"></i></a>
                                     <ul class="child-nav">
-                                        <li><a href="{{route('assignments.index')}}" ><i class="fas fa-plus "></i> <span>Driver - Horse </span></a></li>
+                                        <li><a href="{{route('assignments.index')}}" ><i class="fas fa-plus "></i> <span>{{ __('Driver - Horse') }} </span></a></li>
                                     </ul>
                                 </li>
                                 <li class="has-children">
-                                    <a href="#"><i class="fas fa-line-chart"></i> <span>Reports</span> <i class="fas fa-angle-right arrow"></i></a>
+                                    <a href="#"><i class="fas fa-line-chart"></i> <span>{{ __('Reports') }}</span> <i class="fas fa-angle-right arrow"></i></a>
                                     <ul class="child-nav">
-                                        <li><a href="{{route('horses.reports')}}" ><i class="fas fa-info-circle "></i> <span>Horses</span></a></li>
-                                        <li><a href="{{route('assignments.reports')}}" ><i class="fas fa-info-circle "></i> <span>Assignments</span></a></li>
+                                        <li><a href="{{route('horses.reports')}}" ><i class="fas fa-info-circle "></i> <span>{{ __('Horses') }}</span></a></li>
+                                        <li><a href="{{route('assignments.reports')}}" ><i class="fas fa-info-circle "></i> <span>{{ __('Assignments') }}</span></a></li>
                                     </ul>
                                 </li>
                             </ul>
@@ -93,21 +93,21 @@
                         @endif
                   
                 <li class="nav-header">
-                    <span class="">Trip Management</span>
+                    <span class="">{{ __('Trip Management') }}</span>
                 </li>
                 <li class="has-children">
-                    <a href="#"><i class="fas fa-road"></i> <span>Trips</span> <i class="fas fa-angle-right arrow"></i></a>
+                    <a href="#"><i class="fas fa-road"></i> <span>{{ __('Trips') }}</span> <i class="fas fa-angle-right arrow"></i></a>
                     <ul class="child-nav">
-                        <li><a href="{{route('trips.third_parties')}}" ><i class="fas fa-list "></i> <span>Manage Trips</span></a></li>
+                        <li><a href="{{route('trips.third_parties')}}" ><i class="fas fa-list "></i> <span>{{ __('Manage Trips') }}</span></a></li>
                        
                     </ul>
                 </li>
           
                         <li class="nav-header">
-                            <span class="">Account</span>
+                            <span class="">{{ __('Account') }}</span>
                         </li>
                         <li>
-                            <a href="{{route('logout')}}"><i class="fas fa-sign-out-alt" ></i> <span>Logout</span> </a>
+                            <a href="{{route('logout')}}"><i class="fas fa-sign-out-alt" ></i> <span>{{ __('Logout') }}</span> </a>
                         </li>
         </div>
         <!-- /.sidebar-nav -->

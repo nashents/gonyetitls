@@ -1,23 +1,23 @@
 <div>
     {{-- <blockquote class="blockquote-reverse mt-20"> --}}
         <x-loading/>
-        <a href="" data-toggle="modal" data-target="#addCargoModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Cargo</a>
+        <a href="" data-toggle="modal" data-target="#addCargoModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Cargo') }}</a>
         <br>
         <br>
         <table id="broker_cargosTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead>
               <tr>
-                <th class="th-sm">Type
+                <th class="th-sm">{{ __('Type') }}
                 </th>
-                <th class="th-sm">Group
+                <th class="th-sm">{{ __('Group') }}
                 </th>
-                <th class="th-sm">Name
+                <th class="th-sm">{{ __('Name') }}
                 </th>
-                <th class="th-sm">Measurement
+                <th class="th-sm">{{ __('Measurement') }}
                 </th>
-                <th class="th-sm">Risk Level
+                <th class="th-sm">{{ __('Risk Level') }}
                 </th>
-                <th class="th-sm">Action
+                <th class="th-sm">{{ __('Action') }}
                 </th>
               </tr>
             </thead>
@@ -37,7 +37,7 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="#" wire:click="removeShow({{$broker->id}},{{ $broker_cargo->id }})"><i class="fa fa-trash color-danger"></i>Remove</a></li>
+                            <li><a href="#" wire:click="removeShow({{$broker->id}},{{ $broker_cargo->id }})"><i class="fa fa-trash color-danger"></i>{{ __('Remove') }}</a></li>
                         </ul>
                     </div>
                  
@@ -59,8 +59,8 @@
                     <form wire:submit.prevent="removeCargo()" >
                     <div class="modal-footer no-border">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>Remove</button>
+                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>{{ __('Remove') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>
@@ -74,7 +74,7 @@
             <div class="modal-dialog" role="cargo">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Add Cargo(s) <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Add Cargo(s)') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="store()" >
                     <div class="modal-body">
@@ -83,7 +83,7 @@
                                 <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%"  style="height: 400px">
                                     <thead>
                                       <tr>
-                                        <th class="th-sm">Add Broker Cargos<span class="required" style="color: red">*</span></th>
+                                        <th class="th-sm">{{ __('Add Broker Cargos') }}<span class="required" style="color: red">*</span></th>
                                       </tr>
                                     </thead>
                                     @if ($cargos->count()>0)
@@ -108,8 +108,8 @@
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

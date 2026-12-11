@@ -63,7 +63,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Station Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Station Created Successfully!!")
         ]);
     }
 
@@ -98,7 +98,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Station Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Station Updated Successfully!!")
             ]);
 
         }

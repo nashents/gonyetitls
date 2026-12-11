@@ -82,7 +82,7 @@ class CategoryValueController extends Controller
     public function destroy(CategoryValue $categoryValue)
     {
         $categoryValue->delete();
-        Session::flash('success','Sub Category Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Sub Category Deleted Successfully'));
         return redirect()->back();
         
     }

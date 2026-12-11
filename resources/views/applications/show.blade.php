@@ -25,7 +25,7 @@
                         <div class="container-fluid">
                             <div class="row page-title-div">
                                 <div class="col-md-6">
-                                    <h4 class="title">Application Details </h4>
+                                    <h4 class="title">{{ __('Application Details') }} </h4>
 
                                 </div>
                                 <!-- /.col-md-6 -->
@@ -36,9 +36,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('applications.index')}}"><i class="fa fa-list"></i>All Applications</a></li>
-            							<li class="active"> <i class="fa fa-eye"></i> Application Record</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('applications.index')}}"><i class="fa fa-list"></i>{{ __('All Applications') }}</a></li>
+            							<li class="active"> <i class="fa fa-eye"></i> {{ __('Application Record') }}</li>
             						</ul>
                                 </div>
                                 <!-- /.col-md-6 -->

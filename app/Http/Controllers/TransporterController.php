@@ -123,7 +123,7 @@ class TransporterController extends Controller
     {
         
         $transporter->delete();
-        Session::flash('success','Transporter Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Transporter Deleted Successfully!!'));
         return redirect()->route('transporters.index');
     }
 }

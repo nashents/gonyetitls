@@ -4,7 +4,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="candidateRemindersLabel"><i class="fa fa-bell"></i> Reminders: {{ $candidate_name }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="candidateRemindersLabel"><i class="fa fa-bell"></i> {{ __('Reminders:') }} {{ $candidate_name }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <div class="modal-body">
                     @if ($showReminderForm)
@@ -13,7 +13,7 @@
                             <div class="row">
                                 <div class="col-md-3">
                                     <div class="form-group">
-                                        <label>Type<span class="required" style="color: red">*</span></label>
+                                        <label>{{ __('Type') }}<span class="required" style="color: red">*</span></label>
                                         <select class="form-control" wire:model="reminder_type" required>
                                             @foreach ($types as $type)
                                                 <option value="{{ $type }}">{{ $type }}</option>
@@ -24,14 +24,14 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Reminder<span class="required" style="color: red">*</span></label>
-                                        <input type="text" class="form-control" wire:model.defer="reminder_title" placeholder="e.g. Send contract for signing" required>
+                                        <label>{{ __('Reminder') }}<span class="required" style="color: red">*</span></label>
+                                        <input type="text" class="form-control" wire:model.defer="reminder_title" placeholder="{{ __('e.g. Send contract for signing') }}" required>
                                         @error('reminder_title') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="form-group">
-                                        <label>Due Date<span class="required" style="color: red">*</span></label>
+                                        <label>{{ __('Due Date') }}<span class="required" style="color: red">*</span></label>
                                         <input type="date" class="form-control" wire:model.defer="reminder_due_at" required>
                                         @error('reminder_due_at') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
@@ -40,7 +40,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Email me</label>
+                                        <label>{{ __('Email me') }}</label>
                                         <div>
                                             @foreach ($remindOptions as $days => $label)
                                                 <label style="font-weight:normal; margin-right:12px; white-space:nowrap;">
@@ -49,14 +49,14 @@
                                             @endforeach
                                         </div>
                                         <label style="font-weight:normal; margin-top:4px;">
-                                            <input type="checkbox" wire:model.defer="reminder_daily_when_overdue"> Keep emailing daily once overdue
+                                            <input type="checkbox" wire:model.defer="reminder_daily_when_overdue"> {{ __('Keep emailing daily once overdue') }}
                                         </label>
                                         @error('reminder_days') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Also notify <small class="text-muted">(you are always included)</small></label>
+                                        <label>{{ __('Also notify') }} <small class="text-muted">{{ __('(you are always included)') }}</small></label>
                                         <div style="max-height:130px; overflow-y:auto; border:1px solid #ddd; border-radius:3px; padding:6px 8px; background:#fff;">
                                             @forelse ($staffOptions as $staff)
                                                 @continue((int) $staff->id === (int) auth()->id())
@@ -64,40 +64,40 @@
                                                     <input type="checkbox" value="{{ $staff->id }}" wire:model.defer="reminder_staff_ids">
                                                     {{ trim($staff->name . ' ' . $staff->surname) }}
                                                     @unless (filter_var($staff->email, FILTER_VALIDATE_EMAIL))
-                                                        <small class="text-muted">(bell only)</small>
+                                                        <small class="text-muted">{{ __('(bell only)') }}</small>
                                                     @endunless
                                                 </label>
                                             @empty
-                                                <small class="text-muted">No other staff found.</small>
+                                                <small class="text-muted">{{ __('No other staff found.') }}</small>
                                             @endforelse
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label>Notes</label>
+                                <label>{{ __('Notes') }}</label>
                                 <textarea class="form-control" rows="2" wire:model.defer="reminder_notes" placeholder="Optional, e.g. call the candidate about the police clearance"></textarea>
                             </div>
                             <div class="text-right">
-                                <button type="button" class="btn btn-gray btn-rounded" wire:click="cancelReminder"><i class="fa fa-times"></i> Cancel</button>
+                                <button type="button" class="btn btn-gray btn-rounded" wire:click="cancelReminder"><i class="fa fa-times"></i> {{ __('Cancel') }}</button>
                                 <button type="submit" class="btn bg-success btn-rounded"><i class="fa fa-save"></i> {{ $reminder_id ? 'Update' : 'Save' }}</button>
                             </div>
                         </form>
                     @else
                         <div class="text-right" style="margin-bottom:10px;">
-                            <button type="button" class="btn btn-success btn-rounded btn-sm" wire:click="newReminder"><i class="fa fa-plus"></i> New Reminder</button>
+                            <button type="button" class="btn btn-success btn-rounded btn-sm" wire:click="newReminder"><i class="fa fa-plus"></i> {{ __('New Reminder') }}</button>
                         </div>
                     @endif
 
                     <table class="table table-striped table-bordered table-sm" style="margin-bottom:0;">
                         <thead>
                             <tr>
-                                <th>Type</th>
-                                <th>Reminder</th>
-                                <th>Due</th>
-                                <th>Emails</th>
-                                <th>Notify</th>
-                                <th style="width:110px;" class="text-center">Actions</th>
+                                <th>{{ __('Type') }}</th>
+                                <th>{{ __('Reminder') }}</th>
+                                <th>{{ __('Due') }}</th>
+                                <th>{{ __('Emails') }}</th>
+                                <th>{{ __('Notify') }}</th>
+                                <th style="width:110px;" class="text-center">{{ __('Actions') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -112,13 +112,13 @@
                                     <td style="white-space:nowrap;">
                                         {{ $reminder->due_at->format('d M Y') }}<br>
                                         @if ($reminder->isDone())
-                                            <span class="badge bg-success">Done</span>
+                                            <span class="badge bg-success">{{ __('Done') }}</span>
                                         @elseif ($daysLeft < 0)
-                                            <span class="badge bg-danger">Overdue {{ abs($daysLeft) }}d</span>
+                                            <span class="badge bg-danger">{{ __('Overdue') }} {{ abs($daysLeft) }}d</span>
                                         @elseif ($daysLeft === 0)
-                                            <span class="badge bg-warning">Due today</span>
+                                            <span class="badge bg-warning">{{ __('Due today') }}</span>
                                         @else
-                                            <small class="text-muted">in {{ $daysLeft }}d</small>
+                                            <small class="text-muted">{{ __('in') }} {{ $daysLeft }}d</small>
                                         @endif
                                     </td>
                                     <td><small>{{ $reminder->remindLabel() }}</small></td>
@@ -131,19 +131,19 @@
                                     <td class="text-center" style="white-space:nowrap;">
                                         <a href="#" wire:click.prevent="toggleReminderDone({{ $reminder->id }})" title="{{ $reminder->isDone() ? 'Reopen' : 'Mark done' }}"><i class="fa {{ $reminder->isDone() ? 'fa-undo' : 'fa-check color-success' }}"></i></a>
                                         &nbsp;
-                                        <a href="#" wire:click.prevent="editReminder({{ $reminder->id }})" title="Edit"><i class="fa fa-edit"></i></a>
+                                        <a href="#" wire:click.prevent="editReminder({{ $reminder->id }})" title="{{ __('Edit') }}"><i class="fa fa-edit"></i></a>
                                         &nbsp;
-                                        <a href="#" wire:click.prevent="deleteReminder({{ $reminder->id }})" wire:confirm="Delete this reminder?" title="Delete"><i class="fa fa-trash color-danger"></i></a>
+                                        <a href="#" wire:click.prevent="deleteReminder({{ $reminder->id }})" wire:confirm="Delete this reminder?" title="{{ __('Delete') }}"><i class="fa fa-trash color-danger"></i></a>
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="6" class="text-center text-muted" style="padding:12px;">No reminders yet. Use New Reminder to set a contract, follow-up or checks reminder.</td></tr>
+                                <tr><td colspan="6" class="text-center text-muted" style="padding:12px;">{{ __('No reminders yet. Use New Reminder to set a contract, follow-up or checks reminder.') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                    <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Close') }}</button>
                 </div>
             </div>
         </div>

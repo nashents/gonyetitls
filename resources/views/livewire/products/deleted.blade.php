@@ -13,25 +13,25 @@
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                             <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search deleted products...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search deleted products...') }}">
                                 </div>
                             </div>
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Name
+                                    <th class="th-sm">{{ __('Name') }}
                                     </th>
-                                    <th class="th-sm">Product#
+                                    <th class="th-sm">{{ __('Product#') }}
                                     </th>
-                                    <th class="th-sm">ID/Part#
+                                    <th class="th-sm">{{ __('ID/Part#') }}
                                     </th>
-                                    <th class="th-sm">Category / Brand
+                                    <th class="th-sm">{{ __('Category / Brand') }}
                                     </th>
-                                    <th class="th-sm">Deleted On
+                                    <th class="th-sm">{{ __('Deleted On') }}
                                     </th>
-                                    <th class="th-sm">Duplicate Check
+                                    <th class="th-sm">{{ __('Duplicate Check') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -54,10 +54,10 @@
                                     <td>{{$product->deleted_at ? \Carbon\Carbon::parse($product->deleted_at)->format('Y-m-d H:i') : ""}}</td>
                                     <td>
                                         @if ($matches->isNotEmpty())
-                                            <span class="badge bg-warning">Active duplicate exists</span>
+                                            <span class="badge bg-warning">{{ __('Active duplicate exists') }}</span>
                                             <br>
                                             <small>
-                                                This name is also on:
+                                                {{ __('This name is also on:') }}
                                                 @foreach ($matches as $match)
                                                     <a href="{{route('products.show',$match->id)}}">{{$match->product_number}}</a>@if(!$loop->last), @endif
                                                 @endforeach
@@ -73,7 +73,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#" wire:click.prevent="showRestore({{$product->id}})"><i class="fa fa-refresh color-default"></i> Restore</a></li>
+                                                <li><a href="#" wire:click.prevent="showRestore({{$product->id}})"><i class="fa fa-refresh color-default"></i> {{ __('Restore') }}</a></li>
                                             </ul>
                                         </div>
                                 </td>
@@ -82,7 +82,7 @@
                                   <tr>
                                     <td colspan="7">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Deleted Products Found ....
+                                            {{ __('No Deleted Products Found ....') }}
                                         </div>
                                     </td>
                                   </tr>
@@ -116,13 +116,13 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                    <center><strong>Are you sure you want to restore this product?</strong></center>
+                    <center><strong>{{ __('Are you sure you want to restore this product?') }}</strong></center>
                 </div>
                 <form wire:submit.prevent="restore()">
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-black btn-wide btn-rounded"><i class="fas fa-undo"></i> Restore</button>
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-black btn-wide btn-rounded"><i class="fas fa-undo"></i> {{ __('Restore') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

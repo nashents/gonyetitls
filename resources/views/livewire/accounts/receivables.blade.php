@@ -13,7 +13,7 @@
                                         <div class="panel">
                                             <div class="panel-heading">
                                                 <div class="panel-title">
-                                                    <h5>Customer Statements</h5>
+                                                    <h5>{{ __('Customer Statements') }}</h5>
                                                 </div>
                                             </div>
                                             <div class="panel-body">
@@ -22,10 +22,10 @@
                                                 	<div class="col-lg-3">
                                                 	  <div class="input-group">
                                                 		<span class="input-group-addon">
-                                                            Customers
+                                                            {{ __('Customers') }}
                                                         </span>
                                                         <select wire:model.debounce.300ms="selectedCustomer" class="form-control" aria-label="..." >
-                                                                <option value="">Select Customer</option>
+                                                                <option value="">{{ __('Select Customer') }}</option>
                                                                 @foreach ($customers as $customer)
                                                                     <option value="{{ $customer->id }}">{{ $customer->name }}</option>
                                                                 @endforeach
@@ -37,12 +37,12 @@
                                                 	<div class="col-lg-3">
                                                 		<div class="input-group">
                                                 			<span class="input-group-addon">
-                                                      Type
+                                                      {{ __('Type') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="selectedType" class="form-control" aria-label="..." >
-                                                        <option value="">Select Type</option>
-                                                        <option value="Outstanding Invoices">Outstanding Invoices</option>
-                                                        <option value="Account Activity">Account Activity</option>
+                                                        <option value="">{{ __('Select Type') }}</option>
+                                                        <option value="Outstanding Invoices">{{ __('Outstanding Invoices') }}</option>
+                                                        <option value="Account Activity">{{ __('Account Activity') }}</option>
                                                       </select>
                                                 		</div>
                                                 		<!-- /input-group -->
@@ -51,7 +51,7 @@
                                                     <div class="col-lg-2">
                                                 		<div class="input-group">
                                                 			<span class="input-group-addon">
-                                                      From
+                                                      {{ __('From') }}
                                                       </span>
                                                       <input type="date" wire:model.debounce.300ms="from" class="form-control" aria-label="...">
                                                 		</div>
@@ -60,7 +60,7 @@
                                                 	<div class="col-lg-2">
                                                 		<div class="input-group" style="margin-left:15px;">
                                                 			<span class="input-group-addon">
-                                                      To
+                                                      {{ __('To') }}
                                                       </span>
                                                       <input type="date" wire:model.debounce.300ms="to" class="form-control" aria-label="...">
                                                 		</div>
@@ -82,11 +82,11 @@
                                                             <div class="btn-group">
                                                                 @if (isset($selectedCustomer) && (isset($selectedType) && $selectedType == "Outstanding Invoices"))
                                                                 <a href="{{route('customer_statements.preview.outstanding',['selectedCustomer' => $selectedCustomer, 'selectedType' => $selectedType])}}" class="btn btn-default border-primary btn-wide btn-rounded" type="button"  aria-haspopup="true" aria-expanded="true">
-                                                                    <i class="fas fa-file-invoice"></i> Preview
+                                                                    <i class="fas fa-file-invoice"></i> {{ __('Preview') }}
                                                                 </a>
                                                                 @elseif(isset($selectedCustomer) && (isset($selectedType) && $selectedType == "Account Activity") && isset($from) && isset($to))  
                                                                 <a href="{{route('customer_statements.preview.account',['selectedCustomer' => $selectedCustomer, 'selectedType' => $selectedType, 'from' => $from, 'to' => $to])}}" class="btn btn-default border-primary btn-wide btn-rounded" type="button"  aria-haspopup="true" aria-expanded="true">
-                                                                    <i class="fas fa-file-invoice"></i> Preview
+                                                                    <i class="fas fa-file-invoice"></i> {{ __('Preview') }}
                                                                 </a>
                                                                 @endif
                                                                
@@ -119,26 +119,26 @@
                                 <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">   
                                     @if ($selectedType == "Outstanding Invoices")
                                     <table id="invoicesTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
-                                        <caption>Outstanding Invoices for {{ App\Models\Customer::find($selectedCustomer)->name }}</caption>
+                                        <caption>{{ __('Outstanding Invoices for') }} {{ App\Models\Customer::find($selectedCustomer)->name }}</caption>
                                         <thead>
                                           <tr>
-                                            <th class="th-sm">Invoice#
+                                            <th class="th-sm">{{ __('Invoice#') }}
                                             </th>
-                                            <th class="th-sm">Customer
+                                            <th class="th-sm">{{ __('Customer') }}
                                             </th>
-                                            <th class="th-sm">Invoice Date
+                                            <th class="th-sm">{{ __('Invoice Date') }}
                                             </th>
-                                            <th class="th-sm">Due Date
+                                            <th class="th-sm">{{ __('Due Date') }}
                                             </th>
-                                            <th class="th-sm">Currency
+                                            <th class="th-sm">{{ __('Currency') }}
                                             </th>
-                                            <th class="th-sm">Invoice Total
+                                            <th class="th-sm">{{ __('Invoice Total') }}
                                             </th>
-                                            <th class="th-sm">Amount Paid
+                                            <th class="th-sm">{{ __('Amount Paid') }}
                                             </th>
-                                            <th class="th-sm">Amount Due
+                                            <th class="th-sm">{{ __('Amount Due') }}
                                             </th>
-                                            <th class="th-sm">Status
+                                            <th class="th-sm">{{ __('Status') }}
                                             </th>
                                           </tr>
                                         </thead>
@@ -179,13 +179,14 @@
                                             <div class="row">
                                                 <center>
                                                     <img style="width:25%; height:25%;" src="{{asset('images/invoice.png')}}" alt="">
-                                                    <h3>Keep customers informed</h3> 
-                                                    <p>Remind your customers about outstanding invoices or send details of their account activity.</p>
-                                                    <p>Create a statement by selecting a customer and statement type from the form above.</p>
+                                                    <h3>{{ __('Keep customers informed') }}</h3> 
+                                                    <p>{{ __('Remind your customers about outstanding invoices or send details of their account activity.') }}</p>
+                                                    <p>{{ __('Create a statement by selecting a customer and statement type from the form above.') }}</p>
                                                 </center>
                                             </div>
                                          @endif
                                       </table>
+                                    @endif
                                                                  
                                     
         

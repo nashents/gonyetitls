@@ -84,7 +84,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Interested Party Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Interested Party Created Successfully!!")
         ]);
     }
 
@@ -122,7 +122,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Interested Party Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Interested Party Updated Successfully!!")
         ]);
     }
 
@@ -150,7 +150,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Engagement Recorded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Engagement Recorded Successfully!!")
         ]);
     }
 
@@ -167,7 +167,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_stakeholderDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Interested Party Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Interested Party Deleted Successfully!!")
         ]);
     }
 

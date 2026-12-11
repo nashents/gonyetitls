@@ -1,10 +1,9 @@
 <div @if ($hasPending) wire:poll.10s @endif>
     <div class="alert alert-info">
-        <strong><i class="fa fa-download"></i> Full Data Backup</strong>
+        <strong><i class="fa fa-download"></i> {{ __('Full Data Backup') }}</strong>
         <p class="mb-0 mt-5">
             Generates every Excel report in the system - trips, invoices, payments, bills, fuel, shifts, workshop,
-            inventory, fleet, HR, contacts and master data - covering <strong>all dates</strong>, and bundles them into
-            a single zip file.
+            inventory, fleet, HR, contacts and master data - covering <strong>{{ __('all dates') }}</strong>{{ __(', and bundles them into a single zip file.') }}
         </p>
         <p class="mb-0 mt-5">
             Use this to keep a copy of your records, for example before you stop using the system. Building the
@@ -15,9 +14,9 @@
     <button type="button" class="btn btn-primary btn-rounded" wire:click="generate" wire:loading.attr="disabled"
             @if ($hasPending) disabled @endif>
         @if ($hasPending)
-            <i class="fa fa-spinner fa-spin"></i> Backup in progress…
+            <i class="fa fa-spinner fa-spin"></i> {{ __('Backup in progress…') }}
         @else
-            <i class="fa fa-download"></i> Generate Backup
+            <i class="fa fa-download"></i> {{ __('Generate Backup') }}
         @endif
     </button>
 
@@ -25,12 +24,12 @@
         <table class="table table-bordered table-striped">
             <thead>
                 <tr>
-                    <th>Requested</th>
-                    <th>By</th>
-                    <th>Status</th>
-                    <th>Files</th>
-                    <th>Size</th>
-                    <th>Actions</th>
+                    <th>{{ __('Requested') }}</th>
+                    <th>{{ __('By') }}</th>
+                    <th>{{ __('Status') }}</th>
+                    <th>{{ __('Files') }}</th>
+                    <th>{{ __('Size') }}</th>
+                    <th>{{ __('Actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -40,13 +39,13 @@
                         <td>{{ optional($backup->user)->name }} {{ optional($backup->user)->surname }}</td>
                         <td>
                             @if ($backup->status === 'completed')
-                                <span class="label label-success">Ready</span>
+                                <span class="label label-success">{{ __('Ready') }}</span>
                             @elseif ($backup->isPending())
                                 <span class="label label-warning">{{ $backup->status === 'queued' ? 'Queued' : 'Building' }}</span>
                             @elseif ($backup->status === 'running')
-                                <span class="label label-danger">Stalled</span>
+                                <span class="label label-danger">{{ __('Stalled') }}</span>
                             @else
-                                <span class="label label-danger" title="{{ $backup->error }}">Failed</span>
+                                <span class="label label-danger" title="{{ $backup->error }}">{{ __('Failed') }}</span>
                             @endif
                         </td>
                         <td>
@@ -63,7 +62,7 @@
                         <td>
                             @if ($backup->isDownloadable())
                                 <a href="{{ route('data-backups.download', $backup->id) }}" class="btn btn-success btn-xs">
-                                    <i class="fa fa-download"></i> Download
+                                    <i class="fa fa-download"></i> {{ __('Download') }}
                                 </a>
                             @endif
                             @unless ($backup->isPending())
@@ -75,7 +74,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="text-center">No backups generated yet.</td></tr>
+                    <tr><td colspan="6" class="text-center">{{ __('No backups generated yet.') }}</td></tr>
                 @endforelse
             </tbody>
         </table>

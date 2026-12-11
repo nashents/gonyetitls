@@ -83,7 +83,7 @@ class ClusterController extends Controller
     public function destroy(Cluster $cluster)
     {
         $cluster->delete();
-        Session::flash('success','Cluster Deleted Successfully!! ');
+        Session::flash('success',\App\Support\Localization::msg('Cluster Deleted Successfully!! '));
         return redirect()->back();
     }
 }

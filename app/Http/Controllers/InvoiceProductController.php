@@ -82,7 +82,7 @@ class InvoiceProductController extends Controller
     public function destroy(InvoiceProduct $invoiceProduct)
     {
         $invoiceProduct->delete();
-        Session::flash('success','Product / Service Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Product / Service Deleted Successfully'));
         return redirect()->back();
     }
 }

@@ -263,7 +263,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Consignee Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Consignee Created Successfully!!")
         ]);
 
     
@@ -312,7 +312,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Consignee Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Consignee Updated Successfully!!")
             ]);
           
         }

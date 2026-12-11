@@ -83,7 +83,7 @@ class FolderController extends Controller
     public function destroy(Folder $folder)
     {
         if ($folder->is_locked) {
-            Session::flash('error', 'This folder is a core system folder required by the application and cannot be deleted.');
+            Session::flash('error', \App\Support\Localization::msg('This folder is a core system folder required by the application and cannot be deleted.'));
             return redirect()->back();
         }
 
@@ -94,7 +94,7 @@ class FolderController extends Controller
                 }
         }
         $folder->delete();
-        Session::flash('success','Folder Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Folder Deleted Successfully'));
         return redirect()->back();
     }
 }

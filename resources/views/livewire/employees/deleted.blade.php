@@ -32,23 +32,23 @@
 
                                 <table id="employeesTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
-                                        <th class="th-sm">Emp#
+                                        <th class="th-sm">{{ __('Emp#') }}
                                         </th>
-                                        <th class="th-sm">Name
+                                        <th class="th-sm">{{ __('Name') }}
                                         </th>
-                                        <th class="th-sm">Surname
+                                        <th class="th-sm">{{ __('Surname') }}
                                         </th>
-                                        <th class="th-sm">Gender
+                                        <th class="th-sm">{{ __('Gender') }}
                                         </th>
                                         <th class="th-sm">Email
                                         </th>
-                                        <th class="th-sm">Department
+                                        <th class="th-sm">{{ __('Department') }}
                                         </th>
-                                        <th class="th-sm">Post
+                                        <th class="th-sm">{{ __('Post') }}
                                         </th>
-                                        <th class="th-sm">Account
+                                        <th class="th-sm">{{ __('Account') }}
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
 
                                       </tr>
@@ -71,7 +71,7 @@
                                                 @if ($employee->user)
                                                 <span class="badge bg-{{$employee->user->active == 1 ? "success" : "danger"}}">{{$employee->user->active == 1 ? "Active" : "Inactive"}}</span>
                                                 @else
-                                                <span class="badge bg-danger">Deleted</span>
+                                                <span class="badge bg-danger">{{ __('Deleted') }}</span>
                                                 @endif
                                             </td>
                                             <td class="w-10 line-height-35 table-dropdown">
@@ -81,7 +81,7 @@
                                                         <span class="caret"></span>
                                                     </button>
                                                     <ul class="dropdown-menu">
-                                                        <li><a href="#" wire:click="restore({{$employee->id}})"><i class="fas fa-undo color-default"></i> Restore</a></li>
+                                                        <li><a href="#" wire:click="restore({{$employee->id}})"><i class="fas fa-undo color-default"></i> {{ __('Restore') }}</a></li>
     
                                                     </ul>
                                                 </div>
@@ -118,13 +118,13 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-danger">
                     <div class="modal-body">
-                       <center> <strong>Are you sure you want to restore this Employee?</strong> </center>
+                       <center> <strong>{{ __('Are you sure you want to restore this Employee?') }}</strong> </center>
                     </div>
                     <form wire:submit.prevent="update()">
                     <div class="modal-footer no-border">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i> Restore</button>
+                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i> {{ __('Restore') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

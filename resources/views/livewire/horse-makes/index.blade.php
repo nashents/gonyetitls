@@ -10,7 +10,7 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                <a href="" data-toggle="modal" data-target="#horse_makeModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Horse Make</a>
+                                <a href="" data-toggle="modal" data-target="#horse_makeModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Horse Make') }}</a>
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
@@ -18,13 +18,13 @@
                             <table id="horse_makesTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Horse Make
+                                    <th class="th-sm">{{ __('Horse Make') }}
                                     </th>
-                                    <th class="th-sm">Horse Model(s)
+                                    <th class="th-sm">{{ __('Horse Model(s)') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -43,11 +43,11 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#" data-toggle="modal" data-target="#horse_makeEditModal" wire:click="edit({{$horse_make->id}})" ><i class="fa fa-edit color-success"></i> Edit Make</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#horse_modelEditModal" wire:click="editModel({{$horse_model->id}})" ><i class="fa fa-edit color-success"></i> Edit Model</a></li>
-                                                <li><a href="{{ route('horse_models.edit', $horse_model->id) }}"><i class="fa fa-wrench color-success"></i> Edit Mechanical Details</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#horse_makeDeleteModal{{ $horse_make->id }}" ><i class="fa fa-trash color-danger"></i>Delete Make</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#horse_modelDeleteModal{{ $horse_model->id }}" ><i class="fa fa-trash color-danger"></i>Delete Model</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#horse_makeEditModal" wire:click="edit({{$horse_make->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit Make') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#horse_modelEditModal" wire:click="editModel({{$horse_model->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit Model') }}</a></li>
+                                                <li><a href="{{ route('horse_models.edit', $horse_model->id) }}"><i class="fa fa-wrench color-success"></i> {{ __('Edit Mechanical Details') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#horse_makeDeleteModal{{ $horse_make->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete Make') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#horse_modelDeleteModal{{ $horse_model->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete Model') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('horse_makes.delete')
@@ -77,16 +77,16 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Add Horse Make(s) <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Add Horse Make(s)') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                    <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label for="name">Horse Make(s)</label>
+                            <label for="name">{{ __('Horse Make(s)') }}</label>
                             <select wire:model.debounce.300ms="horse_make_id" class="form-control" {{$make ? "disabled" : ""}}>
-                                <option value="">Select Make</option>
+                                <option value="">{{ __('Select Make') }}</option>
                                 @foreach ($horse_makes as $horse_make)
                                     <option value="{{$horse_make->id}}">{{$horse_make->name}}</option>
                                 @endforeach
@@ -96,7 +96,7 @@
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label for="name">Horse Make</label>
+                            <label for="name">{{ __('Horse Make') }}</label>
                             <input type="text" class="form-control" wire:model.debounce.300ms="make" {{$horse_make_id ? "disabled" : ""}} >
                             @error('make') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
@@ -105,8 +105,8 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="name">Models</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="model.0" placeholder="Enter Horse Model" required >
+                                <label for="name">{{ __('Models') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="model.0" placeholder="{{ __('Enter Horse Model') }}" required >
                                 @error('model.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -115,8 +115,8 @@
                     <div class="row">
                         <div class="col-md-10">
                             <div class="form-group">
-                                <label for="name">Model</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="model.{{$value}}" placeholder="Enter Horse Model" required>
+                                <label for="name">{{ __('Model') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="model.{{$value}}" placeholder="{{ __('Enter Horse Model') }}" required>
                                 @error('model.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -130,15 +130,15 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> Model</button>
+                                <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> {{ __('Model') }}</button>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -151,20 +151,20 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Edit Horse Make <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> {{ __('Edit Horse Make') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Make</label>
+                        <label for="name">{{ __('Make') }}</label>
                         <input type="text" class="form-control" wire:model.debounce.300ms="make" required>
                         @error('make') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -177,20 +177,20 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Edit Horse Model <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> {{ __('Edit Horse Model') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="updateModel()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="title">Model</label>
+                        <label for="title">{{ __('Model') }}</label>
                         <input type="text" class="form-control" wire:model.debounce.300ms="model" required>
                         @error('model') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

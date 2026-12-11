@@ -216,19 +216,19 @@ class Expenses extends Component
             $this->expenses = Expense::orderBy('name','asc')->get();
              $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Expenses Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Expenses Refreshed Successfully!!.")
             ]);
         } elseif($category == 'allowances'){
             $this->allowances = Allowance::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Allowances Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Allowances Refreshed Successfully!!.")
             ]);
         } elseif($category == 'vendors'){
             $this->vendors = Vendor::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Vendors Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Vendors Refreshed Successfully!!.")
             ]);
         }
     }
@@ -386,7 +386,7 @@ class Expenses extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Expense(s) Added Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Expense(s) Added Successfully!!")
                 ]);
 
                 if ($created) {
@@ -575,7 +575,7 @@ class Expenses extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Expense Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Expense Updated Successfully!!")
                 ]);
 
                 redirect(request()->header('Referer'));
@@ -616,7 +616,7 @@ class Expenses extends Component
            $this->resetInputFields();
            $this->dispatchBrowserEvent('alert',[
                'type'=>'success',
-               'message'=>"Expense Deleted Successfully!!"
+               'message'=>\App\Support\Localization::msg("Expense Deleted Successfully!!")
            ]);
         }
 
@@ -790,7 +790,7 @@ class Expenses extends Component
         if (strcasecmp((string) $fuel->authorization, 'approved') !== 0) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'warning',
-                'message' => 'Only authorized (approved) fuel orders can be synced to Sage.',
+                'message' => \App\Support\Localization::msg('Only authorized (approved) fuel orders can be synced to Sage.'),
             ]);
             return;
         }

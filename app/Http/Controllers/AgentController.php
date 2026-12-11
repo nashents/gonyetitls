@@ -83,7 +83,7 @@ class AgentController extends Controller
     public function destroy(Agent $agent)
     {
         $agent->delete();
-        Session::flash('success','Agent Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Agent Deleted Successfully!!'));
         return redirect()->back();
     }
 }

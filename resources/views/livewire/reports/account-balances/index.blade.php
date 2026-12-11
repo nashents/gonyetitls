@@ -17,7 +17,7 @@
                                     <div class="panel">
                                         <div class="panel-heading">
                                             <div class="panel-title">
-                                                <h5>Account Balances</h5>
+                                                <h5>{{ __('Account Balances') }}</h5>
                                             </div>
                                         </div>
                                         <div class="panel-body">
@@ -27,7 +27,7 @@
                                                 <div class="col-lg-2">
                                                     <div class="input-group">
                                                         <span class="input-group-addon">
-                                                  From
+                                                  {{ __('From') }}
                                                   </span>
                                                   <input type="date" wire:model.debounce.300ms="from" class="form-control" aria-label="...">
                                                     </div>
@@ -36,7 +36,7 @@
                                                 <div class="col-lg-2" style="margin-left: 10px">
                                                     <div class="input-group">
                                                         <span class="input-group-addon">
-                                                  To
+                                                  {{ __('To') }}
                                                   </span>
                                                   <input type="date" wire:model.debounce.300ms="to" class="form-control" aria-label="...">
                                                     </div>
@@ -52,21 +52,21 @@
                                                 <div class="col-md-12 text-center">
                                                     <div class="btn-group">
                                                         <button wire:click.prevent="set_report('summary')" class="btn btn-default {{$summary == "summary" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button" aria-haspopup="true" aria-expanded="true">
-                                                            Summary
+                                                            {{ __('Summary') }}
                                                         </button>
                                                         <button wire:click.prevent="set_report('details')" class="btn btn-default {{$details == "details" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button" aria-haspopup="true" aria-expanded="true">
-                                                            Details
+                                                            {{ __('Details') }}
                                                         </button>
                                                     </div>
                                                     <div class="btn-group" style="margin-left: 25px">
                                                         <a href="{{ route('reports.account_balances.print', ['from' => $from, 'to' => $to, 'view' => $this->viewMode()]) }}" target="_blank" class="btn btn-default btn-wide btn-rounded">
-                                                            <i class="fa fa-print"></i> Print
+                                                            <i class="fa fa-print"></i> {{ __('Print') }}
                                                         </a>
                                                         <a href="{{ route('reports.account_balances.pdf', ['from' => $from, 'to' => $to, 'view' => $this->viewMode()]) }}" target="_blank" class="btn btn-default btn-wide btn-rounded">
-                                                            <i class="fa fa-file-pdf-o"></i> Export PDF
+                                                            <i class="fa fa-file-pdf-o"></i> {{ __('Export PDF') }}
                                                         </a>
                                                         <a href="{{ route('reports.account_balances.excel', ['from' => $from, 'to' => $to, 'view' => $this->viewMode()]) }}" class="btn btn-default btn-wide btn-rounded">
-                                                            <i class="fa fa-file-excel-o"></i> Export Excel
+                                                            <i class="fa fa-file-excel-o"></i> {{ __('Export Excel') }}
                                                         </a>
                                                     </div>
                                                 </div>
@@ -86,11 +86,11 @@
                                         <div class="panel-heading">
                                             <div class="panel-title" >
                                                 <div class="col-xs-5 p-n">
-                                                   <strong>ACCOUNTS</strong>
+                                                   <strong>{{ __('ACCOUNTS') }}</strong>
                                                 </div>
                                                 <div class="col-xs-6 p-n">
-                                                    <p style="font-size: 15px;"><strong><span style="float: right" >From: {{$from}}</span></strong></p>
-                                                    <p style="font-size: 15px;"><strong><span style="float: right" >To: {{$to}}</span></strong></p>
+                                                    <p style="font-size: 15px;"><strong><span style="float: right" >{{ __('From:') }} {{$from}}</span></strong></p>
+                                                    <p style="font-size: 15px;"><strong><span style="float: right" >{{ __('To:') }} {{$to}}</span></strong></p>
                                                 </div>
 
                                             </div>
@@ -108,10 +108,10 @@
                                             <table class="table table-bordered table-striped">
                                                 <thead>
                                                     <tr>
-                                                        <th>Account</th>
-                                                        <th class="text-right">Opening Balance</th>
-                                                        <th class="text-right">Activity</th>
-                                                        <th class="text-right">Closing Balance</th>
+                                                        <th>{{ __('Account') }}</th>
+                                                        <th class="text-right">{{ __('Opening Balance') }}</th>
+                                                        <th class="text-right">{{ __('Activity') }}</th>
+                                                        <th class="text-right">{{ __('Closing Balance') }}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>

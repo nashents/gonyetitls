@@ -89,14 +89,14 @@ class Quotations extends Component
             // $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Document(s) Uploaded Successfully!!"
+                'message'=>\App\Support\Localization::msg("Document(s) Uploaded Successfully!!")
             ]);
 
         }catch(\Exception $e){
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while uploading quotation(s)!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while uploading quotation(s)!!")
             ]);
         }
     }
@@ -146,7 +146,7 @@ class Quotations extends Component
                 // $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Document Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Document Updated Successfully!!")
                 ]);
             // }catch(\Exception $e){
             //     // Set Flash Message

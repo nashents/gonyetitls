@@ -148,7 +148,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Good Received Voucher Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Good Received Voucher Created Successfully!!")
             ]);
         });
 
@@ -191,7 +191,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Goods Received Voucher Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Goods Received Voucher Updated Successfully!!")
             ]);
         });
     }
@@ -211,7 +211,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Goods Received Voucher Closed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Goods Received Voucher Closed Successfully!!")
         ]);
     }
 
@@ -222,7 +222,7 @@ class Index extends Component
     public function showReverse($id){
         $goods_received = GoodsReceived::find($id);
         if (! $goods_received || $goods_received->authorization !== 'approved') {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Only approved GRVs can be reversed.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Only approved GRVs can be reversed.')]);
             return;
         }
 
@@ -296,7 +296,7 @@ class Index extends Component
         if (strcasecmp((string) $gr->authorization, 'approved') !== 0) {
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'warning',
-                'message' => 'Only authorized (approved) goods-received notes can be synced to Sage.',
+                'message' => \App\Support\Localization::msg('Only authorized (approved) goods-received notes can be synced to Sage.'),
             ]);
             return;
         }
@@ -312,7 +312,7 @@ class Index extends Component
             ]);
         } catch (\Throwable $e) {
             Log::warning('Sage goods-receipt manual push failed: ' . $e->getMessage());
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Sage sync failed for this GRV.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Sage sync failed for this GRV.')]);
         }
     }
 

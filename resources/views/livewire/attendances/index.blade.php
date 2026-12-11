@@ -22,11 +22,11 @@
                                         <div class="col-lg-3">
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    Filter By
+                                                    {{ __('Filter By') }}
                                                 </span>
                                                 <select wire:model.debounce.300ms="attendance_filter" class="form-control" aria-label="..." >
-                                                    <option value="created_at">Attendance Created At</option>
-                                                    <option value="date">Attendance Date</option>
+                                                    <option value="created_at">{{ __('Attendance Created At') }}</option>
+                                                    <option value="date">{{ __('Attendance Date') }}</option>
                                                 </select>
                                             </div>
                                             <!-- /input-group -->
@@ -34,7 +34,7 @@
                                         <div class="col-lg-3" >
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    From
+                                                    {{ __('From') }}
                                                 </span>
                                                 <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                             </div>
@@ -43,7 +43,7 @@
                                         <div class="col-lg-3" >
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    To
+                                                    {{ __('To') }}
                                                 </span>
                                                 <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                             </div>
@@ -53,10 +53,10 @@
                                         <div class="col-lg-3">
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                    Departments
+                                                    {{ __('Departments') }}
                                                 </span>
                                                 <select wire:model.debounce.300ms="department_id" class="form-control" aria-label="..." >
-                                                    <option value="created_at">Select Department</option>
+                                                    <option value="created_at">{{ __('Select Department') }}</option>
                                                     @foreach ($departments as $department)
                                                          <option value="{{$department->id}}">{{$department->name}}</option>
                                                     @endforeach
@@ -68,28 +68,28 @@
                                 </div>
                            
                                 <div class="panel-title">
-                                    <a href="#" data-toggle="modal" data-target="#attendanceModal" wire:click="newRegister" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Attendance Register</a>
+                                    <a href="#" data-toggle="modal" data-target="#attendanceModal" wire:click="newRegister" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Attendance Register') }}</a>
                                     <a href="#" wire:click="exportAttendanceRegisterExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                     <a href="#" wire:click="exportAttendanceRegisterCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                     <a href="#" wire:click="exportAttendanceRegisterPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
                                 </div>
                                 <div class="col-md-5" style="float: right; padding-right:2px">
                                     <div class="form-group">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search attendance register...">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search attendance register...') }}">
                                     </div>
                                 </div>
                                 <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
                                         <tr>
-                                        <th class="th-sm">Attendance#
+                                        <th class="th-sm">{{ __('Attendance#') }}
                                         </th>
-                                        <th class="th-sm">CreatedBy
+                                        <th class="th-sm">{{ __('CreatedBy') }}
                                         </th>
-                                        <th class="th-sm">Date & Time
+                                        <th class="th-sm">{{ __('Date & Time') }}
                                         </th>
-                                        <th class="th-sm">Department
+                                        <th class="th-sm">{{ __('Department') }}
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
                                       </tr>
                                     </thead>
@@ -101,9 +101,9 @@
                                         <td>
                                             {{$attendance->attendance_number}}
                                             @if ($attendance->isDraft())
-                                                <span class="label label-warning" title="Draft - can still be edited">Draft</span>
+                                                <span class="label label-warning" title="{{ __('Draft - can still be edited') }}">{{ __('Draft') }}</span>
                                             @else
-                                                <span class="label label-success" title="Final - locked; only unmarked employees can be filled in">Final</span>
+                                                <span class="label label-success" title="Final - locked; only unmarked employees can be filled in">{{ __('Final') }}</span>
                                             @endif
                                         </td>
                                         <td>
@@ -120,13 +120,13 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('attendances.show', $attendance->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
-                                                    <li><a href="{{ route('audit_logs.index', ['attendance' => $attendance->id]) }}"><i class="fa fa-history color-default"></i> Audit Trail</a></li>
+                                                    <li><a href="{{route('attendances.show', $attendance->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                    <li><a href="{{ route('audit_logs.index', ['attendance' => $attendance->id]) }}"><i class="fa fa-history color-default"></i> {{ __('Audit Trail') }}</a></li>
                                                     @if ($attendance->user_id == Auth::user()->id)
                                                         @if ($attendance->isDraft())
-                                                            <li><a href="#" wire:click.prevent="edit({{$attendance->id}})"><i class="fa fa-edit color-success"></i> Edit Draft</a></li>
+                                                            <li><a href="#" wire:click.prevent="edit({{$attendance->id}})"><i class="fa fa-edit color-success"></i> {{ __('Edit Draft') }}</a></li>
                                                         @else
-                                                            <li><a href="#" wire:click.prevent="openUnmarked({{$attendance->id}})"><i class="fa fa-user-plus color-success"></i> Update Unmarked</a></li>
+                                                            <li><a href="#" wire:click.prevent="openUnmarked({{$attendance->id}})"><i class="fa fa-user-plus color-success"></i> {{ __('Update Unmarked') }}</a></li>
                                                         @endif
                                                     @endif
                                                 </ul>
@@ -137,7 +137,7 @@
                                       <tr>
                                         <td colspan="11">
                                             <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                No Attendance Register Found ....
+                                                {{ __('No Attendance Register Found ....') }}
                                             </div>
                                            
                                         </td>
@@ -176,22 +176,22 @@
         <div class="modal-dialog mw-100 w-70" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-calendar"></i> Mark Attendance <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-calendar"></i> {{ __('Mark Attendance') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="name">Date<span class="required" style="color: red">*</span></label>
-                                    <input type="date" class="form-control" wire:model.debounce.300ms="date" placeholder="Enter Date" required>
+                                    <label for="name">{{ __('Date') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="date" class="form-control" wire:model.debounce.300ms="date" placeholder="{{ __('Enter Date') }}" required>
                                     @error('date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="bin_number">Time<span class="required" style="color: red">*</span></label>
-                                    <input type="time" class="form-control" wire:model.debounce.300ms="time" placeholder="Enter Time" required>
+                                    <label for="bin_number">{{ __('Time') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="time" class="form-control" wire:model.debounce.300ms="time" placeholder="{{ __('Enter Time') }}" required>
                                     @error('time') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
@@ -199,9 +199,9 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="name">Departments<span class="required" style="color: red">*</span></label>
+                                    <label for="name">{{ __('Departments') }}<span class="required" style="color: red">*</span></label>
                                    <select class="form-control" wire:model.debounce.300ms="selectedDepartment" required>
-                                        <option value="">Select Department</option>
+                                        <option value="">{{ __('Select Department') }}</option>
                                         @foreach ($departments as $department)
                                             <option value="{{$department->id}}">{{$department->name}}</option>
                                         @endforeach
@@ -212,7 +212,7 @@
                             <div class="col-md-6">
                                 <div class="mb-10" style="margin-top: 30px;">
                                     <input type="checkbox" wire:model.debounce.300ms="is_drivers" {{ $selected_department ? "" : "disabled" }}  class="line-style" />
-                                    <label for="one" class="radio-label">Mark drivers attendance</label>
+                                    <label for="one" class="radio-label">{{ __('Mark drivers attendance') }}</label>
                                     @error('is_drivers') <span class="text-danger error">{{ $message }}</span>@enderror
                                 </div>
                             </div>
@@ -224,17 +224,17 @@
                                 <caption><strong>{{$selected_department?->name}}</strong></caption>
                                 <thead>
                                     <tr>
-                                    <th class="th-sm">Employee
+                                    <th class="th-sm">{{ __('Employee') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Shift
+                                    <th class="th-sm">{{ __('Shift') }}
                                     </th>
-                                    <th class="th-sm">Checkin Time
+                                    <th class="th-sm">{{ __('Checkin Time') }}
                                     </th>
-                                    <th class="th-sm">Checkout Time
+                                    <th class="th-sm">{{ __('Checkout Time') }}
                                     </th>
-                                    <th class="th-sm">Notes
+                                    <th class="th-sm">{{ __('Notes') }}
                                     </th>
                                     </tr>
                                 </thead>
@@ -249,10 +249,10 @@
 
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn btn-warning btn-wide btn-rounded" wire:loading.attr="disabled"><i class="fa fa-file-o"></i>Save as Draft</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn btn-warning btn-wide btn-rounded" wire:loading.attr="disabled"><i class="fa fa-file-o"></i>{{ __('Save as Draft') }}</button>
                             <button type="button" class="btn bg-success btn-wide btn-rounded" wire:click="store(true)" wire:loading.attr="disabled"
-                                onclick="if(!confirm('Save as Final? It can no longer be edited - only unmarked employees can be filled in later.')){event.stopImmediatePropagation();return false;}"><i class="fa fa-check"></i>Save as Final</button>
+                                onclick="if(!confirm('Save as Final? It can no longer be edited - only unmarked employees can be filled in later.')){event.stopImmediatePropagation();return false;}"><i class="fa fa-check"></i>{{ __('Save as Final') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>
@@ -265,22 +265,22 @@
         <div class="modal-dialog mw-100 w-70" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Attendance Register <span class="label label-warning">Draft</span><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Edit Attendance Register') }} <span class="label label-warning">{{ __('Draft') }}</span><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="name">Date<span class="required" style="color: red">*</span></label>
-                                    <input type="date" class="form-control" wire:model.debounce.300ms="date" placeholder="Enter Date" required>
+                                    <label for="name">{{ __('Date') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="date" class="form-control" wire:model.debounce.300ms="date" placeholder="{{ __('Enter Date') }}" required>
                                     @error('date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="bin_number">Time<span class="required" style="color: red">*</span></label>
-                                    <input type="time" class="form-control" wire:model.debounce.300ms="time" placeholder="Enter Time" required>
+                                    <label for="bin_number">{{ __('Time') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="time" class="form-control" wire:model.debounce.300ms="time" placeholder="{{ __('Enter Time') }}" required>
                                     @error('time') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
@@ -288,9 +288,9 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="name">Departments<span class="required" style="color: red">*</span></label>
+                                    <label for="name">{{ __('Departments') }}<span class="required" style="color: red">*</span></label>
                                    <select class="form-control" wire:model.debounce.300ms="selectedDepartment" required>
-                                        <option value="">Select Department</option>
+                                        <option value="">{{ __('Select Department') }}</option>
                                         @foreach ($departments as $department)
                                             <option value="{{$department->id}}">{{$department->name}}</option>
                                         @endforeach
@@ -301,7 +301,7 @@
                             <div class="col-md-6">
                                 <div class="mb-10" style="margin-top: 30px;">
                                     <input type="checkbox" wire:model.debounce.300ms="is_drivers" {{ $selected_department ? "" : "disabled" }}  class="line-style" />
-                                    <label for="one" class="radio-label">Mark drivers attendance</label>
+                                    <label for="one" class="radio-label">{{ __('Mark drivers attendance') }}</label>
                                     @error('is_drivers') <span class="text-danger error">{{ $message }}</span>@enderror
                                 </div>
                             </div>
@@ -313,17 +313,17 @@
                                 <caption><strong>{{$selected_department?->name}}</strong></caption>
                                 <thead>
                                     <tr>
-                                    <th class="th-sm">Employee
+                                    <th class="th-sm">{{ __('Employee') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Shift
+                                    <th class="th-sm">{{ __('Shift') }}
                                     </th>
-                                    <th class="th-sm">Checkin Time
+                                    <th class="th-sm">{{ __('Checkin Time') }}
                                     </th>
-                                    <th class="th-sm">Checkout Time
+                                    <th class="th-sm">{{ __('Checkout Time') }}
                                     </th>
-                                    <th class="th-sm">Notes
+                                    <th class="th-sm">{{ __('Notes') }}
                                     </th>
                                     </tr>
                                 </thead>
@@ -338,10 +338,10 @@
 
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn btn-warning btn-wide btn-rounded" wire:loading.attr="disabled"><i class="fa fa-file-o"></i>Save Draft</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn btn-warning btn-wide btn-rounded" wire:loading.attr="disabled"><i class="fa fa-file-o"></i>{{ __('Save Draft') }}</button>
                             <button type="button" class="btn bg-success btn-wide btn-rounded" wire:click="update(true)" wire:loading.attr="disabled"
-                                onclick="if(!confirm('Approve as Final? It can no longer be edited - only unmarked employees can be filled in later.')){event.stopImmediatePropagation();return false;}"><i class="fa fa-check"></i>Approve as Final</button>
+                                onclick="if(!confirm('Approve as Final? It can no longer be edited - only unmarked employees can be filled in later.')){event.stopImmediatePropagation();return false;}"><i class="fa fa-check"></i>{{ __('Approve as Final') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>
@@ -355,7 +355,7 @@
         <div class="modal-dialog mw-100 w-70" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="attendanceUnmarkedLabel"><i class="fas fa-user-plus"></i> Update Unmarked Employees <span class="label label-success">Final</span><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="attendanceUnmarkedLabel"><i class="fas fa-user-plus"></i> {{ __('Update Unmarked Employees') }} <span class="label label-success">{{ __('Final') }}</span><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="saveUnmarked()">
                     <div class="modal-body">
@@ -366,7 +366,7 @@
                                 &middot; {{ $unmarkedAttendance->date }} {{ $unmarkedAttendance->time ? '@ ' . $unmarkedAttendance->time : '' }}
                             </p>
                             <div class="alert alert-info" style="padding:8px 12px">
-                                <i class="fa fa-lock"></i> This register is final. Only the employees below, who were not marked, can be marked now. Everyone already marked stays as it is.
+                                <i class="fa fa-lock"></i> {{ __('This register is final. Only the employees below, who were not marked, can be marked now. Everyone already marked stays as it is.') }}
                             </div>
                         @endif
                         @error('unmarked') <div class="alert alert-danger" style="padding:8px 12px">{{ $message }}</div> @enderror
@@ -374,12 +374,12 @@
                             <table class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                     <tr>
-                                        <th class="th-sm">Employee</th>
-                                        <th class="th-sm">Status</th>
-                                        <th class="th-sm">Shift</th>
-                                        <th class="th-sm">Checkin Time</th>
-                                        <th class="th-sm">Checkout Time</th>
-                                        <th class="th-sm">Notes</th>
+                                        <th class="th-sm">{{ __('Employee') }}</th>
+                                        <th class="th-sm">{{ __('Status') }}</th>
+                                        <th class="th-sm">{{ __('Shift') }}</th>
+                                        <th class="th-sm">{{ __('Checkin Time') }}</th>
+                                        <th class="th-sm">{{ __('Checkout Time') }}</th>
+                                        <th class="th-sm">{{ __('Notes') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -390,9 +390,9 @@
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
                             @if (count($employees))
-                                <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled"><i class="fa fa-save"></i>Save</button>
+                                <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                             @endif
                         </div>
                     </div>

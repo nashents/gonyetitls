@@ -3,14 +3,14 @@
         <x-loading/>
         <div class="toolbar hidden-print">
             <div class="text-end">
-                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color:black"></i> Back</button>
+                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color:black"></i> {{ __('Back') }}</button>
                 {{-- <a href="#" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-envelope" style="color:red"></i> Send</a> --}}
                 @if (isset($selectedFilter))
-                <a href="{{route('horses.report.print',['selectedFilter' => $selectedFilter])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> Print</a>
-                <a href="{{route('horses.report.pdf',['selectedFilter' => $selectedFilter])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> Export as PDF</a>
+                <a href="{{route('horses.report.print',['selectedFilter' => $selectedFilter])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> {{ __('Print') }}</a>
+                <a href="{{route('horses.report.pdf',['selectedFilter' => $selectedFilter])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> {{ __('Export as PDF') }}</a>
                 @elseif(isset($selectedFilter) && isset($from) && isset($to))  
-                <a href="{{route('horses.report.print.range',['selectedFilter' => $selectedFilter, 'from' => $from, 'to' => $to])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> Print</a>
-                <a href="{{route('horses.report.pdf.range',['selectedFilter' => $selectedFilter, 'from' => $from, 'to' => $to])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> Export as PDF</a>
+                <a href="{{route('horses.report.print.range',['selectedFilter' => $selectedFilter, 'from' => $from, 'to' => $to])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> {{ __('Print') }}</a>
+                <a href="{{route('horses.report.pdf.range',['selectedFilter' => $selectedFilter, 'from' => $from, 'to' => $to])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> {{ __('Export as PDF') }}</a>
                 @endif
             </div>
             <hr>
@@ -45,22 +45,22 @@
                          
                         </div>
                         <div class="col invoice-details">
-                            <h4 class="to" style="margin-bottom: -1px;">Revenue Generated Report</h4> 
+                            <h4 class="to" style="margin-bottom: -1px;">{{ __('Revenue Generated Report') }}</h4> 
                             @if (isset($from) && isset($to))
-                            <div class="date" style="padding-bottom: 3px"> <strong>From: </strong>{{ date('F j, Y', strtotime($from)) }}</div>
-                            <div class="date" style="padding-bottom: 3px"> <strong>To: </strong>{{ date('F j, Y', strtotime($to)) }}</div>
+                            <div class="date" style="padding-bottom: 3px"> <strong>{{ __('From:') }} </strong>{{ date('F j, Y', strtotime($from)) }}</div>
+                            <div class="date" style="padding-bottom: 3px"> <strong>{{ __('To:') }} </strong>{{ date('F j, Y', strtotime($to)) }}</div>
                             @endif
                         </div>
                     </div> 
                     <table>
                         <thead>
                             <tr>
-                                <th class="text-center"><strong>Transporter</strong></th>
-                                <th class="text-center"><strong>Horse#</strong></th>
-                                <th class="text-center"><strong>Make</strong></th>
-                                <th class="text-center"><strong>Model</strong></th>
-                                <th class="text-center"><strong>HRN</strong></th>
-                                <th class="text-center"><strong>Revenue</strong></th>
+                                <th class="text-center"><strong>{{ __('Transporter') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Horse#') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Make') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Model') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('HRN') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Revenue') }}</strong></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -101,10 +101,10 @@
                            
                         </div>
                         <div class="col invoice-details">
-                            <h4 class="to" style="margin-bottom: -1px;">Fuel Usage Report</h4>
+                            <h4 class="to" style="margin-bottom: -1px;">{{ __('Fuel Usage Report') }}</h4>
                             @if (isset($from) && isset($to))
-                            <div class="date" style="padding-bottom: 3px"> <strong>From: </strong>{{ date('F j, Y', strtotime($from)) }}</div>
-                            <div class="date" style="padding-bottom: 3px"> <strong>To: </strong>{{ date('F j, Y', strtotime($to)) }}</div>
+                            <div class="date" style="padding-bottom: 3px"> <strong>{{ __('From:') }} </strong>{{ date('F j, Y', strtotime($from)) }}</div>
+                            <div class="date" style="padding-bottom: 3px"> <strong>{{ __('To:') }} </strong>{{ date('F j, Y', strtotime($to)) }}</div>
                             @endif
                             
                             <hr>
@@ -113,12 +113,12 @@
                     <table>
                         <thead>
                             <tr>
-                                <th class="text-center"><strong>Transporter</strong></th>
-                                <th class="text-center"> <strong>Horse#</strong></th>
-                                <th class="text-center"> <strong>Make</strong></th>
-                                <th class="text-center"> <strong>Model</strong></th>
-                                <th class="text-center"><strong>HRN</strong></th>
-                                <th class="text-center"><strong>Fuel</strong></th>
+                                <th class="text-center"><strong>{{ __('Transporter') }}</strong></th>
+                                <th class="text-center"> <strong>{{ __('Horse#') }}</strong></th>
+                                <th class="text-center"> <strong>{{ __('Make') }}</strong></th>
+                                <th class="text-center"> <strong>{{ __('Model') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('HRN') }}</strong></th>
+                                <th class="text-center"><strong>{{ __('Fuel') }}</strong></th>
                         </thead>
                         <tbody>
                             @foreach ($horses as $horse)

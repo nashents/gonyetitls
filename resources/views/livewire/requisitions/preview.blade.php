@@ -3,9 +3,9 @@
         <x-loading/>
         <div class="toolbar hidden-print">
             <div class="text-end">
-                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color:black"></i> Back</button>
-                <a href="{{route('requisitions.print',$requisition->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> Print</a>
-                <a href="{{route('requisitions.pdf', $requisition->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> Export as PDF</a>
+                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color:black"></i> {{ __('Back') }}</button>
+                <a href="{{route('requisitions.print',$requisition->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> {{ __('Print') }}</a>
+                <a href="{{route('requisitions.pdf', $requisition->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> {{ __('Export as PDF') }}</a>
             </div>
             <hr>
         </div>
@@ -48,12 +48,12 @@
                             @endif
                             <div>
                              
-                                    VAT No.: {{$company->vat_number}}
+                                    {{ __('VAT No.:') }} {{$company->vat_number}}
                                
                             </div>
                             <div>
                               
-                                    TIN.: {{$company->tin_number}}
+                                    {{ __('TIN.:') }} {{$company->tin_number}}
                                
                             </div>
                         </div>
@@ -63,14 +63,14 @@
                 <main>
                     <div class="row contacts">
                         <div class="col invoice-to" >
-                            <div class="text-gray-light">Request From</div>
-                            <h6 class="to"><strong>Employee: </strong> {{$requisition->employee ? $requisition->employee->name : ""}} {{$requisition->employee ? $requisition->employee->surname : ""}}</h4>
-                            <div class="email"><strong>Dpt:</strong> {{$requisition->department ? $requisition->department->name : ""}}</div>
+                            <div class="text-gray-light">{{ __('Request From') }}</div>
+                            <h6 class="to"><strong>{{ __('Employee:') }} </strong> {{$requisition->employee ? $requisition->employee->name : ""}} {{$requisition->employee ? $requisition->employee->surname : ""}}</h4>
+                            <div class="email"><strong>{{ __('Dpt:') }}</strong> {{$requisition->department ? $requisition->department->name : ""}}</div>
                           
                         </div>
                         <div class="col invoice-details">
-                            <div class="date" style="padding-bottom: 3px"> <strong>Requisition No.:</strong> {{$requisition->requisition_number}}</div>
-                            <div class="date" style="padding-bottom: 3px"><strong>Date:</strong> {{$requisition->date}}</div>
+                            <div class="date" style="padding-bottom: 3px"> <strong>{{ __('Requisition No.:') }}</strong> {{$requisition->requisition_number}}</div>
+                            <div class="date" style="padding-bottom: 3px"><strong>{{ __('Date:') }}</strong> {{$requisition->date}}</div>
                         </div>
                     </div>
                 
@@ -78,15 +78,15 @@
 
                         <tbody>
                             <tr>
-                                <th class="text-center"><strong>Requisition#</strong></th>
+                                <th class="text-center"><strong>{{ __('Requisition#') }}</strong></th>
                                 <td class="text-center"> {{$requisition->requisition_number}}</td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>CreatedBy</strong></th>
+                                <th class="text-center"><strong>{{ __('CreatedBy') }}</strong></th>
                                 <td class="text-center"> {{$requisition->user ? $requisition->user->name : ""}} {{$requisition->user ? $requisition->user->surname : ""}}</td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>RequestedBy</strong></th>
+                                <th class="text-center"><strong>{{ __('RequestedBy') }}</strong></th>
                                 <td class="text-center"> 
                                     {{$requisition->employee ? $requisition->employee->name : ""}} {{$requisition->employee ? $requisition->employee->surname : ""}}
                                     <br>
@@ -95,13 +95,13 @@
                             </tr>
                            
                             <tr>
-                                <th class="text-center"><strong>Requisition For</strong></th>
+                                <th class="text-center"><strong>{{ __('Requisition For') }}</strong></th>
                                 <td class="text-center"> 
                                         {{ $requisition->subject }}
 
                                             @if ($trip = $requisition->trip)
                                                 <br>
-                                                  Trip: 
+                                                  {{ __('Trip:') }} 
                                                 <a href="{{ route('trips.show', $trip->id) }}" style="color: blue" target="_blank">
                                                   
                                                     {{ $trip->trip_number }} | 
@@ -113,7 +113,7 @@
 
                                             @elseif ($booking = $requisition->booking)
                                                 <br>
-                                                  Booking:
+                                                  {{ __('Booking:') }}
                                                 <a href="{{ route('bookings.show', $booking->id) }}" style="color: blue" target="_blank">
                                                   
                                                     {{ $booking->booking_number }} | 
@@ -134,7 +134,7 @@
                                                 @endphp
                                                 @if($purchase)
                                                     <br>
-                                                    Purchase Order:
+                                                    {{ __('Purchase Order:') }}
                                                     <a href="{{ route('purchases.show', $purchase->id) }}" style="color: blue" target="_blank"> 
                                                         {{ $purchase->purchase_number }} | 
                                                         {{ $purchase->date }} |
@@ -153,7 +153,7 @@
                             </tr>
                             @if ($requisition->requisition_items)
                                 <tr>
-                                    <th class="text-center"><strong>Requisted Items</strong></th>
+                                    <th class="text-center"><strong>{{ __('Requisted Items') }}</strong></th>
                                     <td class="text-center">
                                         @if ($requisition->requisition_items)
                                                 @foreach ($requisition->requisition_items as $requisition_item)
@@ -175,31 +175,31 @@
                             @endif
                     
                             <tr>
-                                <th class="text-center"><strong>Date</strong></th>
+                                <th class="text-center"><strong>{{ __('Date') }}</strong></th>
                                 <td class="text-center"> {{$requisition->date}}</td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>Total</strong></th>
+                                <th class="text-center"><strong>{{ __('Total') }}</strong></th>
                                 <td class="text-center"> {{Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->name : ""}} {{Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->symbol : ""}}{{number_format($requisition->total,2)}}</td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>Paid</strong></th>
+                                <th class="text-center"><strong>{{ __('Paid') }}</strong></th>
                                 <td class="text-center"> {{$requisition->currency ? $requisition->currency->symbol : ""}}{{number_format($requisition->paid,2)}}</td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>Status</strong></th>
+                                <th class="text-center"><strong>{{ __('Status') }}</strong></th>
                                 <td class="text-center"> <span class="label label-{{($requisition->status == 'Paid') ? 'success' : (($requisition->status == 'Partial') ? 'warning' : 'danger') }}">{{ $requisition->status }}</span></td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>Authorization</strong></th>
+                                <th class="text-center"><strong>{{ __('Authorization') }}</strong></th>
                                 <td class="text-center"> <span class="badge bg-{{($requisition->authorization == 'approved') ? 'success' : (($requisition->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($requisition->authorization == 'approved') ? 'approved' : (($requisition->authorization == 'rejected') ? 'rejected' : 'pending') }}</span></td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>Authorization Date</strong></th>
+                                <th class="text-center"><strong>{{ __('Authorization Date') }}</strong></th>
                                 <td class="text-center"> {{$requisition->authorization_date}}</td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>Authorized By</strong></th>
+                                <th class="text-center"><strong>{{ __('Authorized By') }}</strong></th>
                                 @php
                                     $authorized_by = App\Models\User::find($requisition->authorized_by_id);
                                 @endphp
@@ -219,7 +219,7 @@
                     <footer style=" bottom: 0px; left: 0px; right: 0px; ">
                         @if ($company->show_branding ?? true)
                             <br>
-                            <strong style="font-size: 18px;">Powered By</strong> <img src="{{asset('images/logo.png')}}" alt="" style="width: 20%; height:20%">
+                            <strong style="font-size: 18px;">{{ __('Powered By') }}</strong> <img src="{{asset('images/logo.png')}}" alt="" style="width: 20%; height:20%">
                         @endif
                     </footer>
                 </center>  

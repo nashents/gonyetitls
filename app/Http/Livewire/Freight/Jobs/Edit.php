@@ -117,6 +117,7 @@ class Edit extends Component
             'packages' => $c->packages,
             'gross_weight' => $c->gross_weight,
             'cbm' => $c->cbm,
+            'chargeable_weight' => $c->chargeable_weight,
             'is_dangerous_goods' => (bool) $c->is_dangerous_goods,
         ])->values()->all() : [];
 
@@ -170,6 +171,7 @@ class Edit extends Component
             'shipments.*.cargo_rows.*.packages' => 'nullable|integer',
             'shipments.*.cargo_rows.*.gross_weight' => 'nullable|numeric',
             'shipments.*.cargo_rows.*.cbm' => 'nullable|numeric|min:0',
+            'shipments.*.cargo_rows.*.chargeable_weight' => 'nullable|numeric|min:0',
             'shipments.*.party_rows.*.party_id' => 'required_with:shipments.*.party_rows.*.party_type',
             'shipments.*.party_rows.*.role' => 'required_with:shipments.*.party_rows.*.party_id',
         ];
@@ -409,6 +411,7 @@ class Edit extends Component
             'packages' => $row['packages'] === '' ? null : $row['packages'],
             'gross_weight' => $row['gross_weight'] === '' ? null : $row['gross_weight'],
             'cbm' => ($row['cbm'] ?? '') === '' ? null : $row['cbm'],
+            'chargeable_weight' => ($row['chargeable_weight'] ?? '') === '' ? null : $row['chargeable_weight'],
             'is_dangerous_goods' => (bool) $row['is_dangerous_goods'],
         ];
     }

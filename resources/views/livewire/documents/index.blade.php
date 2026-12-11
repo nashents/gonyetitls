@@ -35,18 +35,18 @@
         </div>
 
         @if($category !== 'all')
-            <label class="mb-0" style="font-weight: normal; white-space: nowrap;" title="Older versions that were replaced by a renewal">
-                <input type="checkbox" wire:model="showReplaced"> Show replaced versions
+            <label class="mb-0" style="font-weight: normal; white-space: nowrap;" title="{{ __('Older versions that were replaced by a renewal') }}">
+                <input type="checkbox" wire:model="showReplaced"> {{ __('Show replaced versions') }}
             </label>
         @endif
 
         @if($canManageDocuments)
             <div class="documents-actions">
                 <a href="#" data-toggle="modal" data-target="#documentModal" class="btn btn-default">
-                    <i class="fa fa-plus-square-o"></i> Document
+                    <i class="fa fa-plus-square-o"></i> {{ __('Document') }}
                 </a>
                 <a href="#" data-toggle="modal" data-target="#folderModal" class="btn btn-default">
-                    <i class="fa fa-plus-square-o"></i> Folder
+                    <i class="fa fa-plus-square-o"></i> {{ __('Folder') }}
                 </a>
             </div>
         @endif
@@ -114,7 +114,7 @@
                                     'canManageDocuments' => $canManageDocuments
                                 ])
                             @empty
-                                <div class="empty-docs">No documents in this folder.</div>
+                                <div class="empty-docs">{{ __('No documents in this folder.') }}</div>
                             @endforelse
                         </div>
                     @endif
@@ -134,7 +134,7 @@
         @elseif(!$folders || $folders->count() == 0)
             <div class="empty-docs">
                 <i class="fa fa-folder-open"></i><br>
-                No documents found.
+                {{ __('No documents found.') }}
             </div>
         @endif
 
@@ -150,7 +150,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="modal4Label">
-                        <i class="fa fa-plus"></i> Add Document(s)
+                        <i class="fa fa-plus"></i> {{ __('Add Document(s)') }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
@@ -162,16 +162,16 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="title">Folders</label>
+                                    <label for="title">{{ __('Folders') }}</label>
                                     <select wire:model.debounce.300ms="folder_id" class="form-control">
-                                        <option value="">Select Folder</option>
+                                        <option value="">{{ __('Select Folder') }}</option>
                                         @foreach ($folders as $folder)
                                             <option value="{{ $folder->id }}">{{ $folder->title }}</option>
                                         @endforeach
                                     </select>
                                     <small>
                                         <a href="#" wire:click.prevent="showFolder()">
-                                            <i class="fa fa-plus-square-o"></i> New Folder
+                                            <i class="fa fa-plus-square-o"></i> {{ __('New Folder') }}
                                         </a>
                                     </small>
                                     @error('folder_id') <span class="text-danger error">{{ $message }}</span>@enderror
@@ -181,21 +181,21 @@
                             <div class="col-md-6">
                                 @if (isset($purchase))
                                     <div class="form-group">
-                                        <label for="title">Titles<span class="required" style="color: red">*</span></label>
+                                        <label for="title">{{ __('Titles') }}<span class="required" style="color: red">*</span></label>
                                         <select wire:model.debounce.300ms="title" class="form-control" required>
-                                            <option value="">Select Title</option>
-                                            <option value="Invoice">Invoice</option>
-                                            <option value="Quotation 1">Quotation 1</option>
-                                            <option value="Quotation 2">Quotation 2</option>
-                                            <option value="Quotation 3">Quotation 3</option>
-                                            <option value="Receipt">Receipt</option>
+                                            <option value="">{{ __('Select Title') }}</option>
+                                            <option value="Invoice">{{ __('Invoice') }}</option>
+                                            <option value="Quotation 1">{{ __('Quotation 1') }}</option>
+                                            <option value="Quotation 2">{{ __('Quotation 2') }}</option>
+                                            <option value="Quotation 3">{{ __('Quotation 3') }}</option>
+                                            <option value="Receipt">{{ __('Receipt') }}</option>
                                         </select>
                                         @error('title') <span class="text-danger error">{{ $message }}</span>@enderror
                                     </div>
                                 @else
                                     <div class="form-group">
-                                        <label for="title">Title<span class="required" style="color: red">*</span></label>
-                                        <input type="text" class="form-control" wire:model.debounce.300ms="title" placeholder="Enter Document Title" required>
+                                        <label for="title">{{ __('Title') }}<span class="required" style="color: red">*</span></label>
+                                        <input type="text" class="form-control" wire:model.debounce.300ms="title" placeholder="{{ __('Enter Document Title') }}" required>
                                         @error('title') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
                                 @endif
@@ -205,8 +205,8 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="file">Upload File<span class="required" style="color: red">*</span></label>
-                                    <input type="file" class="form-control" wire:model.debounce.300ms="file" id="{{ $rand }}" placeholder="Upload File" required>
+                                    <label for="file">{{ __('Upload File') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="file" class="form-control" wire:model.debounce.300ms="file" id="{{ $rand }}" placeholder="{{ __('Upload File') }}" required>
                                     @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
@@ -218,10 +218,10 @@
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
                             <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
                             <button type="submit" class="btn bg-success btn-wide btn-rounded">
-                                <i class="fa fa-save"></i> Save
+                                <i class="fa fa-save"></i> {{ __('Save') }}
                             </button>
                         </div>
                     </div>
@@ -235,7 +235,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="modal4Label">
-                        <i class="fa fa-plus"></i> Add Folder
+                        <i class="fa fa-plus"></i> {{ __('Add Folder') }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
@@ -245,8 +245,8 @@
                 <form wire:submit.prevent="storeFolder()">
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="title">Title<span class="required" style="color: red">*</span></label>
-                            <input type="text" class="form-control" wire:model.debounce.300ms="folder_title" placeholder="Enter Folder Title" required>
+                            <label for="title">{{ __('Title') }}<span class="required" style="color: red">*</span></label>
+                            <input type="text" class="form-control" wire:model.debounce.300ms="folder_title" placeholder="{{ __('Enter Folder Title') }}" required>
                             @error('folder_title') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
@@ -254,10 +254,10 @@
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
                             <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
                             <button type="submit" class="btn bg-success btn-wide btn-rounded">
-                                <i class="fa fa-save"></i> Save
+                                <i class="fa fa-save"></i> {{ __('Save') }}
                             </button>
                         </div>
                     </div>
@@ -271,7 +271,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="modal4Label">
-                        <i class="fa fa-edit"></i> Edit Folder
+                        <i class="fa fa-edit"></i> {{ __('Edit Folder') }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
@@ -281,8 +281,8 @@
                 <form wire:submit.prevent="updateFolder()">
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="title">Title<span class="required" style="color: red">*</span></label>
-                            <input type="text" class="form-control" wire:model.debounce.300ms="folder_title" placeholder="Enter Folder Title" required>
+                            <label for="title">{{ __('Title') }}<span class="required" style="color: red">*</span></label>
+                            <input type="text" class="form-control" wire:model.debounce.300ms="folder_title" placeholder="{{ __('Enter Folder Title') }}" required>
                             @error('folder_title') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
@@ -290,10 +290,10 @@
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
                             <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
                             <button type="submit" class="btn bg-success btn-wide btn-rounded">
-                                <i class="fa fa-refresh"></i> Update
+                                <i class="fa fa-refresh"></i> {{ __('Update') }}
                             </button>
                         </div>
                     </div>
@@ -307,7 +307,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="documentRenewLabel">
-                        <i class="fa fa-refresh"></i> Renew Document
+                        <i class="fa fa-refresh"></i> {{ __('Renew Document') }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
@@ -322,7 +322,7 @@
                         </p>
 
                         <div class="form-group">
-                            <label for="renew_title">Title<span class="required" style="color: red">*</span></label>
+                            <label for="renew_title">{{ __('Title') }}<span class="required" style="color: red">*</span></label>
                             <input type="text" id="renew_title" class="form-control" wire:model.defer="renew_title" required>
                             @error('renew_title') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
@@ -330,16 +330,16 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="renew_file_{{ $rand }}">Renewed Document<span class="required" style="color: red">*</span></label>
+                                    <label for="renew_file_{{ $rand }}">{{ __('Renewed Document') }}<span class="required" style="color: red">*</span></label>
                                     <input type="file" class="form-control" wire:model="renew_file" id="renew_file_{{ $rand }}" required>
-                                    <div wire:loading wire:target="renew_file"><small class="text-muted">Uploading...</small></div>
+                                    <div wire:loading wire:target="renew_file"><small class="text-muted">{{ __('Uploading...') }}</small></div>
                                     @error('renew_file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="renew_expires_at">New Expiry Date<span class="required" style="color: red">*</span></label>
+                                    <label for="renew_expires_at">{{ __('New Expiry Date') }}<span class="required" style="color: red">*</span></label>
                                     <input type="date" id="renew_expires_at" class="form-control" wire:model.defer="renew_expires_at" required>
                                     @error('renew_expires_at') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
@@ -352,10 +352,10 @@
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
                             <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
                             <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="renew_file,storeRenewal">
-                                <i class="fa fa-refresh"></i> Renew
+                                <i class="fa fa-refresh"></i> {{ __('Renew') }}
                             </button>
                         </div>
                     </div>
@@ -369,7 +369,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="documentHistoryLabel">
-                        <i class="fa fa-history"></i> Document History: {{ $historyTitle }}
+                        <i class="fa fa-history"></i> {{ __('Document History:') }} {{ $historyTitle }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
@@ -380,11 +380,11 @@
                     <table class="table table-striped table-sm">
                         <thead>
                             <tr>
-                                <th>Version</th>
-                                <th>Document</th>
-                                <th>Uploaded</th>
-                                <th>Expiry</th>
-                                <th>Status</th>
+                                <th>{{ __('Version') }}</th>
+                                <th>{{ __('Document') }}</th>
+                                <th>{{ __('Uploaded') }}</th>
+                                <th>{{ __('Expiry') }}</th>
+                                <th>{{ __('Status') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -404,7 +404,7 @@
                                     <td><span class="badge bg-{{ $version['state_class'] }}">{{ $version['state'] }}</span></td>
                                 </tr>
                             @empty
-                                <tr><td colspan="5" class="text-center text-muted">No versions found.</td></tr>
+                                <tr><td colspan="5" class="text-center text-muted">{{ __('No versions found.') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -412,7 +412,7 @@
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                        <i class="fa fa-times"></i> Close
+                        <i class="fa fa-times"></i> {{ __('Close') }}
                     </button>
                 </div>
             </div>
@@ -423,16 +423,16 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                    <center><strong>Are you sure you want to delete this Document?</strong></center>
+                    <center><strong>{{ __('Are you sure you want to delete this Document?') }}</strong></center>
                 </div>
 
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
                         <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal">
-                            <i class="fa fa-times"></i> Close
+                            <i class="fa fa-times"></i> {{ __('Close') }}
                         </button>
                         <button wire:click.prevent="deleteDocument()" class="btn bg-black btn-wide btn-rounded">
-                            <i class="fa fa-trash"></i> Delete
+                            <i class="fa fa-trash"></i> {{ __('Delete') }}
                         </button>
                     </div>
                 </div>
@@ -444,16 +444,16 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                    <center><strong>Are you sure you want to delete this Folder?</strong></center>
+                    <center><strong>{{ __('Are you sure you want to delete this Folder?') }}</strong></center>
                 </div>
 
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
                         <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal">
-                            <i class="fa fa-times"></i> Close
+                            <i class="fa fa-times"></i> {{ __('Close') }}
                         </button>
                         <button wire:click.prevent="deleteFolder()" class="btn bg-black btn-wide btn-rounded">
-                            <i class="fa fa-trash"></i> Delete
+                            <i class="fa fa-trash"></i> {{ __('Delete') }}
                         </button>
                     </div>
                 </div>
@@ -466,7 +466,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="modal4Label">
-                        <i class="fa fa-edit"></i> Edit Document
+                        <i class="fa fa-edit"></i> {{ __('Edit Document') }}
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
@@ -478,16 +478,16 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="title">Folders</label>
+                                    <label for="title">{{ __('Folders') }}</label>
                                     <select wire:model.debounce.300ms="folder_id" class="form-control">
-                                        <option value="">Select Folder</option>
+                                        <option value="">{{ __('Select Folder') }}</option>
                                         @foreach ($folders as $folder)
                                             <option value="{{ $folder->id }}">{{ $folder->title }}</option>
                                         @endforeach
                                     </select>
                                     <small>
                                         <a href="#" wire:click.prevent="showFolder()">
-                                            <i class="fa fa-plus-square-o"></i> New Folder
+                                            <i class="fa fa-plus-square-o"></i> {{ __('New Folder') }}
                                         </a>
                                     </small>
                                     @error('folder_id') <span class="text-danger error">{{ $message }}</span>@enderror
@@ -497,21 +497,21 @@
                             <div class="col-md-6">
                                 @if (isset($purchase))
                                     <div class="form-group">
-                                        <label for="title">Titles<span class="required" style="color: red">*</span></label>
+                                        <label for="title">{{ __('Titles') }}<span class="required" style="color: red">*</span></label>
                                         <select wire:model.debounce.300ms="title" class="form-control" required>
-                                            <option value="">Select Title</option>
-                                            <option value="Invoice">Invoice</option>
-                                            <option value="Quotation 1">Quotation 1</option>
-                                            <option value="Quotation 2">Quotation 2</option>
-                                            <option value="Quotation 3">Quotation 3</option>
-                                            <option value="Receipt">Receipt</option>
+                                            <option value="">{{ __('Select Title') }}</option>
+                                            <option value="Invoice">{{ __('Invoice') }}</option>
+                                            <option value="Quotation 1">{{ __('Quotation 1') }}</option>
+                                            <option value="Quotation 2">{{ __('Quotation 2') }}</option>
+                                            <option value="Quotation 3">{{ __('Quotation 3') }}</option>
+                                            <option value="Receipt">{{ __('Receipt') }}</option>
                                         </select>
                                         @error('title') <span class="text-danger error">{{ $message }}</span>@enderror
                                     </div>
                                 @else
                                     <div class="form-group">
-                                        <label for="title">Title<span class="required" style="color: red">*</span></label>
-                                        <input type="text" class="form-control" wire:model.debounce.300ms="title" placeholder="Enter Document Title" required>
+                                        <label for="title">{{ __('Title') }}<span class="required" style="color: red">*</span></label>
+                                        <input type="text" class="form-control" wire:model.debounce.300ms="title" placeholder="{{ __('Enter Document Title') }}" required>
                                         @error('title') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
                                 @endif
@@ -521,18 +521,18 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="file">Upload File</label>
+                                    <label for="file">{{ __('Upload File') }}</label>
 
                                     @if($filename)
                                         <small style="color: red">
-                                            Selected File:
+                                            {{ __('Selected File:') }}
                                             <a href="{{ asset('myfiles/documents/'.$filename) }}" target="_blank">
                                                 <i class="fa fa-file"></i> {{ $filename }}
                                             </a>
                                         </small>
                                     @endif
 
-                                    <input type="file" class="form-control" wire:model.debounce.300ms="file" id="{{ $rand }}" placeholder="Upload File">
+                                    <input type="file" class="form-control" wire:model.debounce.300ms="file" id="{{ $rand }}" placeholder="{{ __('Upload File') }}">
                                     @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
@@ -544,10 +544,10 @@
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
                             <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
                             <button type="submit" class="btn bg-success btn-wide btn-rounded">
-                                <i class="fa fa-save"></i> Update
+                                <i class="fa fa-save"></i> {{ __('Update') }}
                             </button>
                         </div>
                     </div>

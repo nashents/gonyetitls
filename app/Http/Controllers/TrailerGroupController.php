@@ -82,7 +82,7 @@ class TrailerGroupController extends Controller
     public function destroy(TrailerGroup $trailerGroup)
     {
         $trailerGroup->delete();
-        Session::flash('success','Trailer Group Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Trailer Group Deleted Successfully!!'));
         return redirect()->back();
     }
 }

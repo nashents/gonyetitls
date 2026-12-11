@@ -62,7 +62,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Inpection Group Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Inpection Group Created Successfully!!")
             ]);
     }
 
@@ -88,7 +88,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-inspection_groupEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Inspection Group Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Inspection Group Updated Successfully!!")
             ]);
         }
     }

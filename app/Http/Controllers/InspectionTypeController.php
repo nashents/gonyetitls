@@ -83,7 +83,7 @@ class InspectionTypeController extends Controller
     public function destroy(InspectionType $inspectionType)
     {
         $inspectionType->delete();
-        Session::flash('success','Inspection Item Deleted Successfully !!');
+        Session::flash('success',\App\Support\Localization::msg('Inspection Item Deleted Successfully !!'));
         return redirect()->back();
     }
 }

@@ -6,19 +6,19 @@
         <br>
         <table id="damagesTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead >
-                <th class="th-sm">Damage
+                <th class="th-sm">{{ __('Damage') }}
                 </th>
-                <th class="th-sm">Nature of damage
+                <th class="th-sm">{{ __('Nature of damage') }}
                 </th>
-                <th class="th-sm">Currency
+                <th class="th-sm">{{ __('Currency') }}
                 </th>
-                <th class="th-sm">Estimated
+                <th class="th-sm">{{ __('Estimated') }}
                 </th>
-                <th class="th-sm">Actual
+                <th class="th-sm">{{ __('Actual') }}
                 </th>
-                <th class="th-sm">Object Inflicting Harm
+                <th class="th-sm">{{ __('Object Inflicting Harm') }}
                 </th>
-                <th class="th-sm">Actions
+                <th class="th-sm">{{ __('Actions') }}
                 </th>
               </tr>
             </thead>

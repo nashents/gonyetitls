@@ -2,21 +2,21 @@
     <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
         <thead>
           <tr>
-            <th class="th-sm">Rehandling#
+            <th class="th-sm">{{ __('Rehandling#') }}
             </th>
-            <th class="th-sm">Start Time
+            <th class="th-sm">{{ __('Start Time') }}
             </th>
-            <th class="th-sm">Open Hours(H)
+            <th class="th-sm">{{ __('Open Hours(H)') }}
             </th>
-            <th class="th-sm">Open Mileage(Km)
+            <th class="th-sm">{{ __('Open Mileage(Km)') }}
             </th>
-            <th class="th-sm">Work Description & Location
+            <th class="th-sm">{{ __('Work Description & Location') }}
             </th>
-            <th class="th-sm">Stop Time
+            <th class="th-sm">{{ __('Stop Time') }}
             </th>
-            <th class="th-sm">Close Hours(H)
+            <th class="th-sm">{{ __('Close Hours(H)') }}
             </th>
-            <th class="th-sm">Close Mileage(Km)
+            <th class="th-sm">{{ __('Close Mileage(Km)') }}
             </th>
           </tr>
         </thead>
@@ -42,7 +42,7 @@
           <tr>
             <td colspan="9">
                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                    No Rehandling Work Found ....
+                    {{ __('No Rehandling Work Found ....') }}
                 </div>
                
             </td>
@@ -67,29 +67,29 @@
         <div class="modal-dialog mw-100 w-60" role="document">
         <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Edit Rehandling Work<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Edit Rehandling Work') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="Update()" >
                 <div class="modal-body">
                     <div class="row">
                          <div class="col-md-4">
                             <div class="form-group">
-                                <label for="name">Start Time</label>
-                                <input type="date" class="form-control" wire:model.debounce.300ms="start_time" placeholder="Enter Start Time"/>
+                                <label for="name">{{ __('Start Time') }}</label>
+                                <input type="date" class="form-control" wire:model.debounce.300ms="start_time" placeholder="{{ __('Enter Start Time') }}"/>
                                 @error('start_time') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                          <div class="col-md-4">
                             <div class="form-group">
-                                <label for="name">Open Hours</label>
-                                <input type="date" class="form-control" wire:model.debounce.300ms="open_hours" placeholder="Enter Open Engine Hours"/>
+                                <label for="name">{{ __('Open Hours') }}</label>
+                                <input type="date" class="form-control" wire:model.debounce.300ms="open_hours" placeholder="{{ __('Enter Open Engine Hours') }}"/>
                                 @error('open_hours') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                          <div class="col-md-4">
                             <div class="form-group">
-                                <label for="name">Open Mileage</label>
-                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="open_mileage" placeholder="Enter Open Mileage"/>
+                                <label for="name">{{ __('Open Mileage') }}</label>
+                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="open_mileage" placeholder="{{ __('Enter Open Mileage') }}"/>
                                 @error('open_mileage') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -98,28 +98,28 @@
                     <div class="row">
                         <div class="col-md-6">
                               <div class="form-group">
-                                <label for="name">Work Descriptions<span class="required" style="color: red">*</span></label>
+                                <label for="name">{{ __('Work Descriptions') }}<span class="required" style="color: red">*</span></label>
                                 <select class="form-control" wire:model.debounce.300ms="work_id" required>
-                                    <option value="">Select Work/Job</option>
+                                    <option value="">{{ __('Select Work/Job') }}</option>
                                     @foreach ($works as $work)
                                         <option value="{{$work->id}}">{{$work->description}}</option>
                                     @endforeach
                                 </select>
                                 @error('work_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                <small><a href="{{ route('works.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Work</a></small> <a href="#" wire:click.prevent="refresh('works')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                                <small><a href="{{ route('works.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Work') }}</a></small> <a href="#" wire:click.prevent="refresh('works')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                             </div>
                         </div>
                         <div class="col-md-6">
                               <div class="form-group">
-                                <label for="name">Locations / Work Sites</label>
+                                <label for="name">{{ __('Locations / Work Sites') }}</label>
                                 <select class="form-control" wire:model.debounce.300ms="location_id">
-                                    <option value="">Select Site</option>
+                                    <option value="">{{ __('Select Site') }}</option>
                                     @foreach ($locations as $location)
                                         <option value="{{$location->id}}">{{$location->name}}</option>
                                     @endforeach
                                 </select>
                                 @error('location_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                <small><a href="{{ route('locations.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Location / WorkSite</a></small> <a href="#" wire:click.prevent="refresh('locations')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                                <small><a href="{{ route('locations.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Location / WorkSite') }}</a></small> <a href="#" wire:click.prevent="refresh('locations')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </div>
@@ -127,22 +127,22 @@
                     <div class="row">
                          <div class="col-md-4">
                             <div class="form-group">
-                                <label for="name">Close Time</label>
-                                <input type="date" class="form-control" wire:model.debounce.300ms="close_time" placeholder="Enter Close Time"/>
+                                <label for="name">{{ __('Close Time') }}</label>
+                                <input type="date" class="form-control" wire:model.debounce.300ms="close_time" placeholder="{{ __('Enter Close Time') }}"/>
                                 @error('close_time') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                          <div class="col-md-4">
                             <div class="form-group">
-                                <label for="name">Close Hours</label>
-                                <input type="date" class="form-control" wire:model.debounce.300ms="close_hours" placeholder="Enter Close Engine Hours"/>
+                                <label for="name">{{ __('Close Hours') }}</label>
+                                <input type="date" class="form-control" wire:model.debounce.300ms="close_hours" placeholder="{{ __('Enter Close Engine Hours') }}"/>
                                 @error('close_hours') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                          <div class="col-md-4">
                             <div class="form-group">
-                                <label for="name">Close Mileage</label>
-                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="close_mileage" placeholder="Enter Close Mileage"/>
+                                <label for="name">{{ __('Close Mileage') }}</label>
+                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="close_mileage" placeholder="{{ __('Enter Close Mileage') }}"/>
                                 @error('close_mileage') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -151,8 +151,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

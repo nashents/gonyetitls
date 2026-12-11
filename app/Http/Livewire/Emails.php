@@ -182,7 +182,7 @@ class Emails extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Email(s) Successfully Sent!!"
+            'message'=>\App\Support\Localization::msg("Email(s) Successfully Sent!!")
         ]);
 
     }
@@ -237,7 +237,7 @@ class Emails extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Email Successfully Sent!!"
+            'message'=>\App\Support\Localization::msg("Email Successfully Sent!!")
         ]);
 
     }elseif ($this->selectedDestination == "departments") {
@@ -293,7 +293,7 @@ class Emails extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Email(s) Successfully Sent!!"
+            'message'=>\App\Support\Localization::msg("Email(s) Successfully Sent!!")
         ]);
 
     }elseif ($this->selectedDestination == "branches") {
@@ -338,7 +338,7 @@ class Emails extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Email(s) Successfully Sent!!"
+            'message'=>\App\Support\Localization::msg("Email(s) Successfully Sent!!")
         ]);
     }
      

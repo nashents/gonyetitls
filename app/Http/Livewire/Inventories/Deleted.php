@@ -35,7 +35,7 @@ class Deleted extends Component
         $this->dispatchBrowserEvent('hide-inventoryRestoreModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Inventory Item Restored Successfully!!"
+            'message'=>\App\Support\Localization::msg("Inventory Item Restored Successfully!!")
         ]);
     }
 

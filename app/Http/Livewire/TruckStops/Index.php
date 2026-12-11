@@ -100,14 +100,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Truck Stop(s) Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Truck Stop(s) Created Successfully!!")
         ]);
         }
         catch(\Exception $e){
         $this->dispatchBrowserEvent('hide-truck_stopModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating truck stops!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating truck stops!!")
         ]);
     }
 
@@ -145,14 +145,14 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Truck Stop Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Truck Stop Updated Successfully!!")
             ]);
             }
             catch(\Exception $e){
             $this->dispatchBrowserEvent('hide-truck_stopEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while updating truck stop!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while updating truck stop!!")
             ]);
         }
         }
@@ -208,7 +208,7 @@ class Index extends Component
         $contact = Contact::where('category', 'truck_stop')->find($contactId);
         if ($contact) {
             $contact->delete();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Contact Removed Successfully!!']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Contact Removed Successfully!!')]);
         }
     }
 

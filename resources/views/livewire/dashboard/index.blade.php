@@ -111,8 +111,8 @@
                             @endphp
                             <div class="gd-logo-box"><img class="gd-logo-mark" src="{{ $heroLogo }}" alt="{{ $heroCompany->name ?? 'Gonyeti ERP' }}"></div>
                             <div class="gd-title-text">
-                                <h4 class="gd-title">Gonyeti ERP Command Dashboard</h4>
-                                <p class="gd-subtitle">Grouped operational, financial and compliance KPIs for {{ now()->format('d M Y') }}.</p>
+                                <h4 class="gd-title">{{ __('Gonyeti ERP Command Dashboard') }}</h4>
+                                <p class="gd-subtitle">{{ __('Grouped operational, financial and compliance KPIs for') }} {{ now()->format('d M Y') }}.</p>
                             </div>
                         </div>
                     </div>
@@ -126,7 +126,7 @@
 
             @if (($documents_awaiting_receipt ?? 0) > 0)
                 <div class="gd-alert-strip">
-                    <a class="gd-alert warning" href="{{ route('documents.custody.mine') }}"><span class="num">{{ $documents_awaiting_receipt }}</span><span class="label"><i class="fa fa-exchange"></i> Document(s) handed to you - confirm receipt</span></a>
+                    <a class="gd-alert warning" href="{{ route('documents.custody.mine') }}"><span class="num">{{ $documents_awaiting_receipt }}</span><span class="label"><i class="fa fa-exchange"></i> {{ __('Document(s) handed to you - confirm receipt') }}</span></a>
                 </div>
             @endif
 
@@ -134,7 +134,7 @@
                 {{-- DRIVER DASHBOARD: restricted to driver-owned records only. Restores legacy driver widgets in the modern design. --}}
                 <div class="gd-panel wide" style="margin-bottom:12px;">
                     <div class="gd-panel-head">
-                        <h5 class="gd-panel-title"><i class="fa fa-id-card"></i> My Driver Dashboard</h5>
+                        <h5 class="gd-panel-title"><i class="fa fa-id-card"></i> {{ __('My Driver Dashboard') }}</h5>
                         <span class="gd-panel-note">{{ now()->year }} personal activity only</span>
                     </div>
                     <div class="gd-kpi-grid">
@@ -142,30 +142,30 @@
                         <a class="gd-kpi" href="{{ route('trips.index', ['trip_filter' => 'start_date', 'from' => now()->startOfYear()->toDateString(), 'to' => now()->endOfYear()->toDateString()]) }}">
                             <span class="icon"><i class="fa fa-road"></i></span>
                             <div class="value">{{ $fmt($driver_trips ?? 0) }}</div>
-                            <span class="name">My Trips YTD</span>
+                            <span class="name">{{ __('My Trips YTD') }}</span>
                         </a>
                         <a class="gd-kpi" href="{{ $driverRecord ? route('driver.inspections', $driverRecord->id) : '#' }}">
                             <span class="icon"><i class="fa fa-search"></i></span>
                             <div class="value">{{ $fmt($driver_inspections ?? 0) }}</div>
-                            <span class="name">My Inspections YTD</span>
+                            <span class="name">{{ __('My Inspections YTD') }}</span>
                         </a>
                         <a class="gd-kpi danger" href="{{ $driverRecord ? route('driver.breakdowns', $driverRecord->id) : '#' }}">
                             <span class="icon"><i class="fa fa-wrench"></i></span>
                             <div class="value">{{ $fmt($driver_breakdowns ?? 0) }}</div>
-                            <span class="name">My Incident/Defect Reports</span>
+                            <span class="name">{{ __('My Incident/Defect Reports') }}</span>
                         </a>
                         <a class="gd-kpi warn" href="{{ $driverRecord ? route('driver.recoveries', $driverRecord->id) : '#' }}">
                             <span class="icon"><i class="fa fa-list"></i></span>
                             <div class="value">{{ $fmt($driver_recoveries ?? 0) }}</div>
-                            <span class="name">My Recoveries YTD</span>
+                            <span class="name">{{ __('My Recoveries YTD') }}</span>
                         </a>
                     </div>
                 </div>
 
                 <div class="gd-panel wide">
                     <div class="gd-panel-head">
-                        <h5 class="gd-panel-title"><i class="fa fa-truck"></i> My Trips</h5>
-                        <span class="gd-panel-note">Latest driver trip records</span>
+                        <h5 class="gd-panel-title"><i class="fa fa-truck"></i> {{ __('My Trips') }}</h5>
+                        <span class="gd-panel-note">{{ __('Latest driver trip records') }}</span>
                     </div>
                     <div class="gd-mini-list" style="overflow-x:auto; max-height:550px;">
                         @livewire('dashboard.driver-trips')
@@ -176,31 +176,31 @@
                 {{-- WORKSHOP NON-ADMIN DASHBOARD: mechanics/technicians see only their assigned work. --}}
                 <div class="gd-panel wide" style="margin-bottom:12px;">
                     <div class="gd-panel-head">
-                        <h5 class="gd-panel-title"><i class="fa fa-wrench"></i> My Workshop Workbench</h5>
-                        <span class="gd-panel-note">Assigned tickets and inspections only</span>
+                        <h5 class="gd-panel-title"><i class="fa fa-wrench"></i> {{ __('My Workshop Workbench') }}</h5>
+                        <span class="gd-panel-note">{{ __('Assigned tickets and inspections only') }}</span>
                     </div>
                     <div class="gd-kpi-grid">
                         <a class="gd-kpi" href="{{ route('tickets.cards', $employee->id) }}">
                             <span class="icon"><i class="fa fa-ticket"></i></span>
                             <div class="value">{{ $fmt($my_tickets_count ?? 0) }}</div>
-                            <span class="name">My Tickets YTD</span>
+                            <span class="name">{{ __('My Tickets YTD') }}</span>
                         </a>
                         <a class="gd-kpi" href="{{ route('inspections.my-inspections', $employee->id) }}">
                             <span class="icon"><i class="fa fa-search"></i></span>
                             <div class="value">{{ $fmt($my_inspections_count ?? 0) }}</div>
-                            <span class="name">My Inspections YTD</span>
+                            <span class="name">{{ __('My Inspections YTD') }}</span>
                         </a>
                     </div>
                 </div>
 
                 <div class="gd-panel wide">
                     <div class="gd-panel-head">
-                        <h5 class="gd-panel-title"><i class="fa fa-lock"></i> Restricted Access</h5>
-                        <span class="gd-panel-note">Admin workshop KPIs are hidden for non-admin users</span>
+                        <h5 class="gd-panel-title"><i class="fa fa-lock"></i> {{ __('Restricted Access') }}</h5>
+                        <span class="gd-panel-note">{{ __('Admin workshop KPIs are hidden for non-admin users') }}</span>
                     </div>
                     <div class="gd-mini-list">
-                        <div class="gd-mini-row"><strong>Tickets</strong><span><a href="{{ route('tickets.cards', $employee->id) }}">Open my ticket cards</a></span></div>
-                        <div class="gd-mini-row"><strong>Inspections</strong><span><a href="{{ route('inspections.my-inspections', $employee->id) }}">Open my inspections</a></span></div>
+                        <div class="gd-mini-row"><strong>{{ __('Tickets') }}</strong><span><a href="{{ route('tickets.cards', $employee->id) }}">{{ __('Open my ticket cards') }}</a></span></div>
+                        <div class="gd-mini-row"><strong>{{ __('Inspections') }}</strong><span><a href="{{ route('inspections.my-inspections', $employee->id) }}">{{ __('Open my inspections') }}</a></span></div>
                     </div>
                 </div>
 
@@ -208,16 +208,16 @@
 
             @if ($alertTotal > 0)
                 <div class="gd-alert-strip">
-                    @if (($expired_reminders_count ?? 0) > 0)<a class="gd-alert" href="{{ $dm('reminders_expired') }}"><span class="num">{{ $expired_reminders_count }}</span><span class="label"><i class="fa fa-bell"></i> Expired reminders</span></a>@endif
-                    @if (($reminders_expiring_7d ?? 0) > 0)<a class="gd-alert warning" href="{{ $dm('reminders_expiring_7d') }}"><span class="num">{{ $reminders_expiring_7d }}</span><span class="label"><i class="fa fa-clock-o"></i> Expiring in 7 days</span></a>@endif
-                    @if (($expired_documents_count ?? 0) > 0)<a class="gd-alert" href="{{ route('documents.index',['category' => 'all', 'expired_documents' => 1]) }}"><span class="num">{{ $expired_documents_count }}</span><span class="label"><i class="fa fa-file"></i> Expired documents</span></a>@endif
-                    @if (($overdue_invoices_count ?? 0) > 0)<a class="gd-alert" href="{{ $dm('invoices_overdue') }}"><span class="num">{{ $overdue_invoices_count }}</span><span class="label"><i class="fa fa-exclamation-circle"></i> Overdue invoices</span></a>@endif
-                    @if (($fleet_in_workshop ?? 0) > 0)<a class="gd-alert" href="{{ $dm('fleet_in_workshop') }}"><span class="num">{{ $fleet_in_workshop }}</span><span class="label"><i class="fa fa-wrench"></i> Equipment(s) in workshop</span></a>@endif
-                    @if (!$freightOnly && ($trips_overdue_count ?? 0) > 0)<a class="gd-alert warning" href="{{ $dm('trips_overdue') }}"><span class="num">{{ $trips_overdue_count }}</span><span class="label"><i class="fa fa-road"></i> Overdue trips</span></a>@endif
+                    @if (($expired_reminders_count ?? 0) > 0)<a class="gd-alert" href="{{ $dm('reminders_expired') }}"><span class="num">{{ $expired_reminders_count }}</span><span class="label"><i class="fa fa-bell"></i> {{ __('Expired reminders') }}</span></a>@endif
+                    @if (($reminders_expiring_7d ?? 0) > 0)<a class="gd-alert warning" href="{{ $dm('reminders_expiring_7d') }}"><span class="num">{{ $reminders_expiring_7d }}</span><span class="label"><i class="fa fa-clock-o"></i> {{ __('Expiring in 7 days') }}</span></a>@endif
+                    @if (($expired_documents_count ?? 0) > 0)<a class="gd-alert" href="{{ route('documents.index',['category' => 'all', 'expired_documents' => 1]) }}"><span class="num">{{ $expired_documents_count }}</span><span class="label"><i class="fa fa-file"></i> {{ __('Expired documents') }}</span></a>@endif
+                    @if (($overdue_invoices_count ?? 0) > 0)<a class="gd-alert" href="{{ $dm('invoices_overdue') }}"><span class="num">{{ $overdue_invoices_count }}</span><span class="label"><i class="fa fa-exclamation-circle"></i> {{ __('Overdue invoices') }}</span></a>@endif
+                    @if (($fleet_in_workshop ?? 0) > 0)<a class="gd-alert" href="{{ $dm('fleet_in_workshop') }}"><span class="num">{{ $fleet_in_workshop }}</span><span class="label"><i class="fa fa-wrench"></i> {{ __('Equipment(s) in workshop') }}</span></a>@endif
+                    @if (!$freightOnly && ($trips_overdue_count ?? 0) > 0)<a class="gd-alert warning" href="{{ $dm('trips_overdue') }}"><span class="num">{{ $trips_overdue_count }}</span><span class="label"><i class="fa fa-road"></i> {{ __('Overdue trips') }}</span></a>@endif
                     @foreach (['invoices_missing_rate' => 'Invoices', 'bills_missing_rate' => 'Bills', 'fuel_missing_rate' => 'Fuel orders'] as $rateMetric => $rateLabel)
                         @if (($$rateMetric ?? 0) > 0)<a class="gd-alert" href="{{ $dm($rateMetric) }}" title="Foreign-currency records with no exchange rate count as 0 in the {{ $currency_name ?? 'USD' }} figures"><span class="num">{{ $$rateMetric }}</span><span class="label"><i class="fa fa-exchange"></i> {{ $rateLabel }} missing exchange rate</span></a>@endif
                     @endforeach
-                    @if (($pending_authorizations_count ?? 0) > 0)<a class="gd-alert info" href="#pending-auth"><span class="num">{{ $pending_authorizations_count }}</span><span class="label"><i class="fa fa-hourglass-half"></i> Pending approvals</span></a>@endif
+                    @if (($pending_authorizations_count ?? 0) > 0)<a class="gd-alert info" href="#pending-auth"><span class="num">{{ $pending_authorizations_count }}</span><span class="label"><i class="fa fa-hourglass-half"></i> {{ __('Pending approvals') }}</span></a>@endif
                 </div>
             @endif
 
@@ -225,104 +225,104 @@
             {{-- Compact legacy-style module counts. These use the existing loadCounts() properties, where YTD counts are already year-filtered in the Livewire component. --}}
             <div class="gd-panel wide" style="margin-bottom:12px;">
                 <div class="gd-panel-head">
-                    <h5 class="gd-panel-title"><i class="fa fa-th-large"></i> Module Quick Counts</h5>
-                    <span class="gd-panel-note">Clickable year-to-date and master record totals</span>
+                    <h5 class="gd-panel-title"><i class="fa fa-th-large"></i> {{ __('Module Quick Counts') }}</h5>
+                    <span class="gd-panel-note">{{ __('Clickable year-to-date and master record totals') }}</span>
                 </div>
                 <div class="gd-module-count-grid">
                     @if (!$freightOnly && $canSee(['Transport & Logistics']))
                         <a href="{{ $dm('transport_orders_ytd') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-file-text-o"></i></span><strong class="gd-module-value">{{ $fmt($transport_order_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">TOs <span class="gd-module-badge">YTD</span></span>
+                            <span class="gd-module-label">{{ __('TOs') }} <span class="gd-module-badge">{{ __('YTD') }}</span></span>
                         </a>
                         <a href="{{ $dm('trips_ytd') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-road"></i></span><strong class="gd-module-value">{{ $fmt($trip_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Trips <span class="gd-module-badge">YTD</span></span>
+                            <span class="gd-module-label">{{ __('Trips') }} <span class="gd-module-badge">{{ __('YTD') }}</span></span>
                         </a>
                         <a href="{{ $dm('shifts_ytd') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-clock"></i></span><strong class="gd-module-value">{{ $fmt($shift_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Shifts <span class="gd-module-badge">YTD</span></span>
+                            <span class="gd-module-label">{{ __('Shifts') }} <span class="gd-module-badge">{{ __('YTD') }}</span></span>
                         </a>
                     @endif
 
                     @if ($canSee(['Transport & Logistics']))
                         <a href="{{ $dm('horses_all') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fas fa-truck"></i></span><strong class="gd-module-value">{{ $fmt($horse_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Horses Active</span>
+                            <span class="gd-module-label">{{ __('Horses Active') }}</span>
                         </a>
                         <a href="{{ $dm('trailers_all') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fas fa-trailer"></i></span><strong class="gd-module-value">{{ $fmt($trailer_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Trailers Active</span>
+                            <span class="gd-module-label">{{ __('Trailers Active') }}</span>
                         </a>
                         <a href="{{ $dm('drivers_all') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-users"></i></span><strong class="gd-module-value">{{ $fmt($driver_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Drivers Active</span>
+                            <span class="gd-module-label">{{ __('Drivers Active') }}</span>
                         </a>
                     @endif
 
                     @if ($canSee(['Finance']))
                         <a href="{{ $dm('customers_active') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-users"></i></span><strong class="gd-module-value">{{ $fmt($customer_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Customers Active</span>
+                            <span class="gd-module-label">{{ __('Customers Active') }}</span>
                         </a>
                         <a href="{{ $dm('invoices_ytd') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-file-text"></i></span><strong class="gd-module-value">{{ $fmt($invoice_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Invoices <span class="gd-module-badge">YTD</span></span>
+                            <span class="gd-module-label">{{ __('Invoices') }} <span class="gd-module-badge">{{ __('YTD') }}</span></span>
                         </a>
                         <a href="{{ $dm('bills_ytd') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-file"></i></span><strong class="gd-module-value">{{ $fmt($bill_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Bills <span class="gd-module-badge">YTD</span></span>
+                            <span class="gd-module-label">{{ __('Bills') }} <span class="gd-module-badge">{{ __('YTD') }}</span></span>
                         </a>
                     @endif
 
                     @if ($canSee(['Transport & Logistics']))
                         <a href="{{ $dm('fuel_orders_ytd') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-tint"></i></span><strong class="gd-module-value">{{ $fmt($fuel_order_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Fuel Issues <span class="gd-module-badge">YTD</span></span>
+                            <span class="gd-module-label">{{ __('Fuel Issues') }} <span class="gd-module-badge">{{ __('YTD') }}</span></span>
                         </a>
                     @endif
 
                     @if ($canSee(['Workshop']))
                         <a href="{{ $dm('bookings_ytd') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-wrench"></i></span><strong class="gd-module-value">{{ $fmt($booking_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Job Cards <span class="gd-module-badge">YTD</span></span>
+                            <span class="gd-module-label">{{ __('Job Cards') }} <span class="gd-module-badge">{{ __('YTD') }}</span></span>
                         </a>
                         <a href="{{ $dm('tickets_ytd') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-ticket"></i></span><strong class="gd-module-value">{{ $fmt($ticket_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Tickets <span class="gd-module-badge">YTD</span></span>
+                            <span class="gd-module-label">{{ __('Tickets') }} <span class="gd-module-badge">{{ __('YTD') }}</span></span>
                         </a>
                     @endif
 
                     @if ($canSee(['Stores']))
                         <a href="{{ $dm('inventory_stock') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-cubes"></i></span><strong class="gd-module-value">{{ $fmt($inventory_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Inventory</span>
+                            <span class="gd-module-label">{{ __('Inventory') }}</span>
                         </a>
                         <a href="{{ $dm('purchases_ytd') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-shopping-cart"></i></span><strong class="gd-module-value">{{ $fmt($inventory_purchases_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">POs <span class="gd-module-badge">YTD</span></span>
+                            <span class="gd-module-label">{{ __('POs') }} <span class="gd-module-badge">{{ __('YTD') }}</span></span>
                         </a>
                         <a href="{{ $dm('dispatches_ytd') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-send"></i></span><strong class="gd-module-value">{{ $fmt($inventory_dispatches_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Dispatches <span class="gd-module-badge">YTD</span></span>
+                            <span class="gd-module-label">{{ __('Dispatches') }} <span class="gd-module-badge">{{ __('YTD') }}</span></span>
                         </a>
                         <a href="{{ $dm('tyres_in_store') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-circle-o"></i></span><strong class="gd-module-value">{{ $fmt($tyre_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Tyres In Store</span>
+                            <span class="gd-module-label">{{ __('Tyres In Store') }}</span>
                         </a>
                         <a href="{{ $dm('tyres_fitted') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-truck"></i></span><strong class="gd-module-value">{{ $fmt($tyre_fitted_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Tyres Fitted</span>
+                            <span class="gd-module-label">{{ __('Tyres Fitted') }}</span>
                         </a>
                     @endif
 
                     @if ($canSee(['Human Resources']))
                         <a href="{{ $dm('admin_employees') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-users"></i></span><strong class="gd-module-value">{{ $fmt($employee_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Employees Active</span>
+                            <span class="gd-module-label">{{ __('Employees Active') }}</span>
                         </a>
                         <a href="{{ $dm('leaves_ytd') }}" class="gd-module-count-card">
                             <div class="gd-module-top"><span class="gd-module-icon"><i class="fa fa-plane"></i></span><strong class="gd-module-value">{{ $fmt($leave_count ?? 0) }}</strong></div>
-                            <span class="gd-module-label">Leave Applied <span class="gd-module-badge">YTD</span></span>
+                            <span class="gd-module-label">{{ __('Leave Applied') }} <span class="gd-module-badge">{{ __('YTD') }}</span></span>
                         </a>
                     @endif
                 </div>
@@ -330,48 +330,48 @@
             <div class="gd-grid">
                 @if ($canSee(['Finance']))
                     <div class="gd-panel wide">
-                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-line-chart"></i> Executive Finance</h5><span class="gd-panel-note">Revenue, cash, receivables and payables</span></div>
+                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-line-chart"></i> {{ __('Executive Finance') }}</h5><span class="gd-panel-note">{{ __('Revenue, cash, receivables and payables') }}</span></div>
                         <div class="gd-kpi-grid">
-                            <a class="gd-kpi" href="{{ $dm('revenue_today') }}"><span class="icon"><i class="fa fa-dollar"></i></span><div class="value">{{ $money($revenue_today ?? 0) }}</div><span class="name">Revenue Today</span></a>
-                            <a class="gd-kpi {{ ($revenue_mtd_change_pct ?? 0) >= 0 ? 'good' : 'danger' }}" href="{{ $dm('revenue_mtd') }}"><span class="icon"><i class="fa fa-dollar"></i></span><div class="value">{{ $money($revenue_mtd ?? 0) }}</div><span class="name">Revenue MTD · {{ ($revenue_mtd_change_pct ?? 0) > 0 ? '+' : '' }}{{ $revenue_mtd_change_pct ?? 0 }}%</span></a>
-                            <a class="gd-kpi" href="{{ $dm('revenue_ytd') }}"><span class="icon"><i class="fa fa-dollar"></i></span><div class="value">{{ $money($revenue_ytd ?? 0) }}</div><span class="name">Revenue YTD</span></a>
-                            <a class="gd-kpi {{ ($gross_margin_pct ?? 0) >= 20 ? 'good' : (($gross_margin_pct ?? 0) >= 10 ? 'warn' : 'danger') }}" href="{{ $dm('revenue_mtd') }}" title="Opens the invoices behind Revenue MTD"><span class="icon"><i class="fa fa-percent"></i></span><div class="value">{{ $gross_margin_pct ?? 0 }}%</div><span class="name">Gross Margin MTD</span></a>
-                            <a class="gd-kpi {{ ($outstanding_invoices_value ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('receivables') }}"><span class="icon"><i class="fa fa-inbox"></i></span><div class="value">{{ $money($outstanding_invoices_value ?? 0) }}</div><span class="name">Receivables · {{ $outstanding_invoices_count ?? 0 }}</span></a>
-                            <a class="gd-kpi {{ ($overdue_invoices_value ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('invoices_overdue') }}"><span class="icon"><i class="fa fa-exclamation-circle"></i></span><div class="value">{{ $money($overdue_invoices_value ?? 0) }}</div><span class="name">Overdue Receivables</span></a>
-                            <a class="gd-kpi {{ ($outstanding_bills_value ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('payables') }}"><span class="icon"><i class="fa fa-send"></i></span><div class="value">{{ $money($outstanding_bills_value ?? 0) }}</div><span class="name">Payables</span></a>
-                            <a class="gd-kpi {{ ($cash_position ?? 0) >= 0 ? 'good' : 'danger' }}" href="{{ $dm('net_cash_mtd') }}" title="Opens the payments behind Net Cash"><span class="icon"><i class="fa fa-bank"></i></span><div class="value">{{ $money($cash_position ?? 0) }}</div><span class="name">Net Cash MTD</span></a>
+                            <a class="gd-kpi" href="{{ $dm('revenue_today') }}"><span class="icon"><i class="fa fa-dollar"></i></span><div class="value">{{ $money($revenue_today ?? 0) }}</div><span class="name">{{ __('Revenue Today') }}</span></a>
+                            <a class="gd-kpi {{ ($revenue_mtd_change_pct ?? 0) >= 0 ? 'good' : 'danger' }}" href="{{ $dm('revenue_mtd') }}"><span class="icon"><i class="fa fa-dollar"></i></span><div class="value">{{ $money($revenue_mtd ?? 0) }}</div><span class="name">{{ __('Revenue MTD ·') }} {{ ($revenue_mtd_change_pct ?? 0) > 0 ? '+' : '' }}{{ $revenue_mtd_change_pct ?? 0 }}%</span></a>
+                            <a class="gd-kpi" href="{{ $dm('revenue_ytd') }}"><span class="icon"><i class="fa fa-dollar"></i></span><div class="value">{{ $money($revenue_ytd ?? 0) }}</div><span class="name">{{ __('Revenue YTD') }}</span></a>
+                            <a class="gd-kpi {{ ($gross_margin_pct ?? 0) >= 20 ? 'good' : (($gross_margin_pct ?? 0) >= 10 ? 'warn' : 'danger') }}" href="{{ $dm('revenue_mtd') }}" title="{{ __('Opens the invoices behind Revenue MTD') }}"><span class="icon"><i class="fa fa-percent"></i></span><div class="value">{{ $gross_margin_pct ?? 0 }}%</div><span class="name">{{ __('Gross Margin MTD') }}</span></a>
+                            <a class="gd-kpi {{ ($outstanding_invoices_value ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('receivables') }}"><span class="icon"><i class="fa fa-inbox"></i></span><div class="value">{{ $money($outstanding_invoices_value ?? 0) }}</div><span class="name">{{ __('Receivables ·') }} {{ $outstanding_invoices_count ?? 0 }}</span></a>
+                            <a class="gd-kpi {{ ($overdue_invoices_value ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('invoices_overdue') }}"><span class="icon"><i class="fa fa-exclamation-circle"></i></span><div class="value">{{ $money($overdue_invoices_value ?? 0) }}</div><span class="name">{{ __('Overdue Receivables') }}</span></a>
+                            <a class="gd-kpi {{ ($outstanding_bills_value ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('payables') }}"><span class="icon"><i class="fa fa-send"></i></span><div class="value">{{ $money($outstanding_bills_value ?? 0) }}</div><span class="name">{{ __('Payables') }}</span></a>
+                            <a class="gd-kpi {{ ($cash_position ?? 0) >= 0 ? 'good' : 'danger' }}" href="{{ $dm('net_cash_mtd') }}" title="{{ __('Opens the payments behind Net Cash') }}"><span class="icon"><i class="fa fa-bank"></i></span><div class="value">{{ $money($cash_position ?? 0) }}</div><span class="name">{{ __('Net Cash MTD') }}</span></a>
                         </div>
                     </div>
                 @endif
 
                 @if (!$freightOnly && $canSee(['Transport & Logistics']))
                     <div class="gd-panel">
-                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-road"></i> Transport Operations</h5><span class="gd-panel-note">Today & MTD</span></div>
+                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-road"></i> {{ __('Transport Operations') }}</h5><span class="gd-panel-note">{{ __('Today & MTD') }}</span></div>
                         <div class="gd-kpi-grid">
-                            <a class="gd-kpi" href="{{ $dm('trips_planned_today') }}"><span class="icon"><i class="fa fa-calendar-check-o"></i></span><div class="value">{{ $trips_planned_today ?? 0 }}</div><span class="name">Planned Today</span></a>
-                            <a class="gd-kpi" href="{{ $dm('trips_in_progress') }}"><span class="icon"><i class="fa fa-location-arrow"></i></span><div class="value">{{ $trips_in_progress ?? 0 }}</div><span class="name">In Progress</span></a>
-                            <a class="gd-kpi good" href="{{ $dm('trips_completed_today') }}"><span class="icon"><i class="fa fa-check-circle"></i></span><div class="value">{{ $trips_completed_today ?? 0 }}</div><span class="name">Completed Today</span></a>
-                            <a class="gd-kpi {{ ($trips_overdue_count ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('trips_overdue') }}"><span class="icon"><i class="fa fa-clock-o"></i></span><div class="value">{{ $trips_overdue_count ?? 0 }}</div><span class="name">Overdue</span></a>
-                            <a class="gd-kpi" href="{{ $dm('trips_today') }}"><span class="icon"><i class="fa fa-balance-scale"></i></span><div class="value">{{ $fmt($tonnes_today ?? 0,1) }}t</div><span class="name">Tonnes Today</span></a>
-                            <a class="gd-kpi" href="{{ $dm('trips_mtd') }}"><span class="icon"><i class="fa fa-balance-scale"></i></span><div class="value">{{ $this->formatCurrency($tonnes_mtd ?? 0,0) }}t</div><span class="name">Tonnes MTD</span></a>
-                            <a class="gd-kpi" href="{{ $dm('trips_km_mtd') }}"><span class="icon"><i class="fa fa-tachometer"></i></span><div class="value">{{ $this->formatCurrency($km_mtd ?? 0,0) }}</div><span class="name">KM MTD</span></a>
-                            <a class="gd-kpi {{ ($transport_orders_pending ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('transport_orders_pending') }}"><span class="icon"><i class="fa fa-clipboard"></i></span><div class="value">{{ $transport_orders_pending ?? 0 }}</div><span class="name">Pending TOs</span></a>
+                            <a class="gd-kpi" href="{{ $dm('trips_planned_today') }}"><span class="icon"><i class="fa fa-calendar-check-o"></i></span><div class="value">{{ $trips_planned_today ?? 0 }}</div><span class="name">{{ __('Planned Today') }}</span></a>
+                            <a class="gd-kpi" href="{{ $dm('trips_in_progress') }}"><span class="icon"><i class="fa fa-location-arrow"></i></span><div class="value">{{ $trips_in_progress ?? 0 }}</div><span class="name">{{ __('In Progress') }}</span></a>
+                            <a class="gd-kpi good" href="{{ $dm('trips_completed_today') }}"><span class="icon"><i class="fa fa-check-circle"></i></span><div class="value">{{ $trips_completed_today ?? 0 }}</div><span class="name">{{ __('Completed Today') }}</span></a>
+                            <a class="gd-kpi {{ ($trips_overdue_count ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('trips_overdue') }}"><span class="icon"><i class="fa fa-clock-o"></i></span><div class="value">{{ $trips_overdue_count ?? 0 }}</div><span class="name">{{ __('Overdue') }}</span></a>
+                            <a class="gd-kpi" href="{{ $dm('trips_today') }}"><span class="icon"><i class="fa fa-balance-scale"></i></span><div class="value">{{ $fmt($tonnes_today ?? 0,1) }}t</div><span class="name">{{ __('Tonnes Today') }}</span></a>
+                            <a class="gd-kpi" href="{{ $dm('trips_mtd') }}"><span class="icon"><i class="fa fa-balance-scale"></i></span><div class="value">{{ $this->formatCurrency($tonnes_mtd ?? 0,0) }}t</div><span class="name">{{ __('Tonnes MTD') }}</span></a>
+                            <a class="gd-kpi" href="{{ $dm('trips_km_mtd') }}"><span class="icon"><i class="fa fa-tachometer"></i></span><div class="value">{{ $this->formatCurrency($km_mtd ?? 0,0) }}</div><span class="name">{{ __('KM MTD') }}</span></a>
+                            <a class="gd-kpi {{ ($transport_orders_pending ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('transport_orders_pending') }}"><span class="icon"><i class="fa fa-clipboard"></i></span><div class="value">{{ $transport_orders_pending ?? 0 }}</div><span class="name">{{ __('Pending TOs') }}</span></a>
                         </div>
                     </div>
                 @endif
 
                 @if ($canSee(['Transport & Logistics']))
                     <div class="gd-panel">
-                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-truck"></i> Fleet Status</h5><span class="gd-panel-note">Availability and compliance</span></div>
+                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-truck"></i> {{ __('Fleet Status') }}</h5><span class="gd-panel-note">{{ __('Availability and compliance') }}</span></div>
                         <div class="gd-kpi-grid">
-                            <a class="gd-kpi good" href="{{ $dm('fleet_active') }}"><span class="icon"><i class="fa fa-truck"></i></span><div class="value">{{ $fleet_active ?? 0 }}</div><span class="name">Active / On Road</span></a>
-                            <a class="gd-kpi" href="{{ $dm('fleet_idle') }}"><span class="icon"><i class="fa fa-pause-circle"></i></span><div class="value">{{ $fleet_idle ?? 0 }}</div><span class="name">Idle / Available</span></a>
-                            <a class="gd-kpi {{ ($fleet_in_workshop ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('fleet_in_workshop') }}"><span class="icon"><i class="fa fa-wrench"></i></span><div class="value">{{ $fleet_in_workshop ?? 0 }}</div><span class="name">In Workshop</span></a>
-                            <a class="gd-kpi {{ ($fleet_on_breakdown ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('fleet_on_breakdown') }}"><span class="icon"><i class="fa fa-warning"></i></span><div class="value">{{ $fleet_on_breakdown ?? 0 }}</div><span class="name">Breakdowns</span></a>
-                            <a class="gd-kpi" href="{{ $dm('fleet_active') }}" title="Opens the horses on a trip under way"><span class="icon"><i class="fa fa-pie-chart"></i></span><div class="value">{{ $fleet_utilization_pct ?? 0 }}%</div><span class="name">Horse Utilization</span></a>
-                            <a class="gd-kpi" href="{{ $dm('trailers_active') }}"><span class="icon"><i class="fa fa-columns"></i></span><div class="value">{{ $trailers_active ?? 0 }}</div><span class="name">Trailers Active</span></a>
-                            <a class="gd-kpi {{ ($docs_expiring_30d ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('fleet_documents_expiring_30d') }}"><span class="icon"><i class="fa fa-id-card"></i></span><div class="value">{{ $docs_expiring_30d ?? 0 }}</div><span class="name">Docs Expiring 30d</span></a>
-                            <a class="gd-kpi {{ ($vehicles_overdue_service ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('maintenance_overdue') }}"><span class="icon"><i class="fa fa-cogs"></i></span><div class="value">{{ $vehicles_overdue_service ?? 0 }}</div><span class="name">Service Overdue</span></a>
+                            <a class="gd-kpi good" href="{{ $dm('fleet_active') }}"><span class="icon"><i class="fa fa-truck"></i></span><div class="value">{{ $fleet_active ?? 0 }}</div><span class="name">{{ __('Active / On Road') }}</span></a>
+                            <a class="gd-kpi" href="{{ $dm('fleet_idle') }}"><span class="icon"><i class="fa fa-pause-circle"></i></span><div class="value">{{ $fleet_idle ?? 0 }}</div><span class="name">{{ __('Idle / Available') }}</span></a>
+                            <a class="gd-kpi {{ ($fleet_in_workshop ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('fleet_in_workshop') }}"><span class="icon"><i class="fa fa-wrench"></i></span><div class="value">{{ $fleet_in_workshop ?? 0 }}</div><span class="name">{{ __('In Workshop') }}</span></a>
+                            <a class="gd-kpi {{ ($fleet_on_breakdown ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('fleet_on_breakdown') }}"><span class="icon"><i class="fa fa-warning"></i></span><div class="value">{{ $fleet_on_breakdown ?? 0 }}</div><span class="name">{{ __('Breakdowns') }}</span></a>
+                            <a class="gd-kpi" href="{{ $dm('fleet_active') }}" title="{{ __('Opens the horses on a trip under way') }}"><span class="icon"><i class="fa fa-pie-chart"></i></span><div class="value">{{ $fleet_utilization_pct ?? 0 }}%</div><span class="name">{{ __('Horse Utilization') }}</span></a>
+                            <a class="gd-kpi" href="{{ $dm('trailers_active') }}"><span class="icon"><i class="fa fa-columns"></i></span><div class="value">{{ $trailers_active ?? 0 }}</div><span class="name">{{ __('Trailers Active') }}</span></a>
+                            <a class="gd-kpi {{ ($docs_expiring_30d ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('fleet_documents_expiring_30d') }}"><span class="icon"><i class="fa fa-id-card"></i></span><div class="value">{{ $docs_expiring_30d ?? 0 }}</div><span class="name">{{ __('Docs Expiring 30d') }}</span></a>
+                            <a class="gd-kpi {{ ($vehicles_overdue_service ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('maintenance_overdue') }}"><span class="icon"><i class="fa fa-cogs"></i></span><div class="value">{{ $vehicles_overdue_service ?? 0 }}</div><span class="name">{{ __('Service Overdue') }}</span></a>
                         </div>
                     </div>
                 @endif
@@ -385,77 +385,77 @@
 
                 @if ($canSee(['Transport & Logistics']))
                     <div class="gd-panel third">
-                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-tint"></i> Fuel</h5><span class="gd-panel-note">Issue, cost and stock</span></div>
+                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-tint"></i> {{ __('Fuel') }}</h5><span class="gd-panel-note">{{ __('Issue, cost and stock') }}</span></div>
                         <div class="gd-kpi-grid">
-                            <a class="gd-kpi" href="{{ $dm('fuel_today') }}"><span class="icon"><i class="fa fa-tint"></i></span><div class="value">{{ $fmt($fuel_issued_today ?? 0) }} L</div><span class="name">Issued Today</span></a>
-                            <a class="gd-kpi" href="{{ $dm('fuel_mtd') }}"><span class="icon"><i class="fa fa-bar-chart"></i></span><div class="value">{{ $this->formatCurrency($fuel_issued_mtd ?? 0,0) }} L</div><span class="name">Issued MTD</span></a>
-                            <a class="gd-kpi warn" href="{{ $dm('fuel_mtd') }}"><span class="icon"><i class="fa fa-money"></i></span><div class="value">{{ $money($fuel_cost_mtd ?? 0) }}</div><span class="name">Cost MTD</span></a>
-                            <a class="gd-kpi {{ ($fuel_exceptions_count ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('fuel_exceptions') }}"><span class="icon"><i class="fa fa-warning"></i></span><div class="value">{{ $fuel_exceptions_count ?? 0 }}</div><span class="name">Horse Fuel Not on a Trip</span></a>
-                            <a class="gd-kpi" href="{{ $dm('diesel_stock') }}"><span class="icon"><i class="fa fa-database"></i></span><div class="value">{{ $fmt($diesel_balance_litres ?? 0) }} L</div><span class="name">Diesel Stock</span></a>
-                            <a class="gd-kpi" href="{{ $dm('petrol_stock') }}"><span class="icon"><i class="fa fa-database"></i></span><div class="value">{{ $fmt($petrol_balance_litres ?? 0) }} L</div><span class="name">Petrol Stock</span></a>
+                            <a class="gd-kpi" href="{{ $dm('fuel_today') }}"><span class="icon"><i class="fa fa-tint"></i></span><div class="value">{{ $fmt($fuel_issued_today ?? 0) }} L</div><span class="name">{{ __('Issued Today') }}</span></a>
+                            <a class="gd-kpi" href="{{ $dm('fuel_mtd') }}"><span class="icon"><i class="fa fa-bar-chart"></i></span><div class="value">{{ $this->formatCurrency($fuel_issued_mtd ?? 0,0) }} L</div><span class="name">{{ __('Issued MTD') }}</span></a>
+                            <a class="gd-kpi warn" href="{{ $dm('fuel_mtd') }}"><span class="icon"><i class="fa fa-money"></i></span><div class="value">{{ $money($fuel_cost_mtd ?? 0) }}</div><span class="name">{{ __('Cost MTD') }}</span></a>
+                            <a class="gd-kpi {{ ($fuel_exceptions_count ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('fuel_exceptions') }}"><span class="icon"><i class="fa fa-warning"></i></span><div class="value">{{ $fuel_exceptions_count ?? 0 }}</div><span class="name">{{ __('Horse Fuel Not on a Trip') }}</span></a>
+                            <a class="gd-kpi" href="{{ $dm('diesel_stock') }}"><span class="icon"><i class="fa fa-database"></i></span><div class="value">{{ $fmt($diesel_balance_litres ?? 0) }} L</div><span class="name">{{ __('Diesel Stock') }}</span></a>
+                            <a class="gd-kpi" href="{{ $dm('petrol_stock') }}"><span class="icon"><i class="fa fa-database"></i></span><div class="value">{{ $fmt($petrol_balance_litres ?? 0) }} L</div><span class="name">{{ __('Petrol Stock') }}</span></a>
                         </div>
                     </div>
                 @endif
 
                 @if ($canSee(['Workshop']))
                     <div class="gd-panel third">
-                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-wrench"></i> Workshop</h5><span class="gd-panel-note">Jobs and repair risk</span></div>
+                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-wrench"></i> {{ __('Workshop') }}</h5><span class="gd-panel-note">{{ __('Jobs and repair risk') }}</span></div>
                         <div class="gd-kpi-grid">
-                            <a class="gd-kpi {{ ($open_job_cards ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('open_job_cards') }}"><span class="icon"><i class="fa fa-wrench"></i></span><div class="value">{{ $open_job_cards ?? 0 }}</div><span class="name">Open Jobs</span></a>
-                            <a class="gd-kpi {{ ($overdue_repairs_count ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('overdue_repairs') }}"><span class="icon"><i class="fa fa-warning"></i></span><div class="value">{{ $overdue_repairs_count ?? 0 }}</div><span class="name">Overdue Repairs</span></a>
-                            <a class="gd-kpi good" href="{{ $dm('completed_job_cards_mtd') }}"><span class="icon"><i class="fa fa-check"></i></span><div class="value">{{ $completed_job_cards_mtd ?? 0 }}</div><span class="name">Completed MTD</span></a>
-                            <a class="gd-kpi warn" href="{{ $dm('workshop_spend_mtd') }}"><span class="icon"><i class="fa fa-money"></i></span><div class="value">{{ $money($workshop_spend_mtd ?? 0) }}</div><span class="name">Spend MTD</span></a>
-                            <a class="gd-kpi {{ ($breakdowns_mtd ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('breakdowns_mtd') }}"><span class="icon"><i class="fa fa-exclamation-circle"></i></span><div class="value">{{ $breakdowns_mtd ?? 0 }}</div><span class="name">Breakdowns MTD</span></a>
+                            <a class="gd-kpi {{ ($open_job_cards ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('open_job_cards') }}"><span class="icon"><i class="fa fa-wrench"></i></span><div class="value">{{ $open_job_cards ?? 0 }}</div><span class="name">{{ __('Open Jobs') }}</span></a>
+                            <a class="gd-kpi {{ ($overdue_repairs_count ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('overdue_repairs') }}"><span class="icon"><i class="fa fa-warning"></i></span><div class="value">{{ $overdue_repairs_count ?? 0 }}</div><span class="name">{{ __('Overdue Repairs') }}</span></a>
+                            <a class="gd-kpi good" href="{{ $dm('completed_job_cards_mtd') }}"><span class="icon"><i class="fa fa-check"></i></span><div class="value">{{ $completed_job_cards_mtd ?? 0 }}</div><span class="name">{{ __('Completed MTD') }}</span></a>
+                            <a class="gd-kpi warn" href="{{ $dm('workshop_spend_mtd') }}"><span class="icon"><i class="fa fa-money"></i></span><div class="value">{{ $money($workshop_spend_mtd ?? 0) }}</div><span class="name">{{ __('Spend MTD') }}</span></a>
+                            <a class="gd-kpi {{ ($breakdowns_mtd ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('breakdowns_mtd') }}"><span class="icon"><i class="fa fa-exclamation-circle"></i></span><div class="value">{{ $breakdowns_mtd ?? 0 }}</div><span class="name">{{ __('Breakdowns MTD') }}</span></a>
                         </div>
                     </div>
                 @endif
 
                 @if ($canSee(['Stores']))
                     <div class="gd-panel third">
-                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-cubes"></i> Inventory & Stores</h5><span class="gd-panel-note">Stock and procurement</span></div>
+                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-cubes"></i> {{ __('Inventory & Stores') }}</h5><span class="gd-panel-note">{{ __('Stock and procurement') }}</span></div>
                         <div class="gd-kpi-grid">
-                            <a class="gd-kpi" href="{{ $dm('inventory_stock') }}"><span class="icon"><i class="fa fa-cubes"></i></span><div class="value">{{ $money($inventory_total_value ?? 0) }}</div><span class="name">Stock Value</span></a>
-                            <a class="gd-kpi {{ ($low_stock_count ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('low_stock') }}"><span class="icon"><i class="fa fa-warning"></i></span><div class="value">{{ $low_stock_count ?? 0 }}</div><span class="name">Low Stock</span></a>
-                            <a class="gd-kpi" href="{{ $dm('tyres_in_store') }}"><span class="icon"><i class="fa fa-circle-o"></i></span><div class="value">{{ $tyres_in_store ?? 0 }}</div><span class="name">Tyres In Store</span></a>
-                            <a class="gd-kpi" href="{{ $dm('tyres_fitted') }}"><span class="icon"><i class="fa fa-truck"></i></span><div class="value">{{ $tyres_fitted ?? 0 }}</div><span class="name">Tyres Fitted</span></a>
+                            <a class="gd-kpi" href="{{ $dm('inventory_stock') }}"><span class="icon"><i class="fa fa-cubes"></i></span><div class="value">{{ $money($inventory_total_value ?? 0) }}</div><span class="name">{{ __('Stock Value') }}</span></a>
+                            <a class="gd-kpi {{ ($low_stock_count ?? 0) > 0 ? 'danger' : 'good' }}" href="{{ $dm('low_stock') }}"><span class="icon"><i class="fa fa-warning"></i></span><div class="value">{{ $low_stock_count ?? 0 }}</div><span class="name">{{ __('Low Stock') }}</span></a>
+                            <a class="gd-kpi" href="{{ $dm('tyres_in_store') }}"><span class="icon"><i class="fa fa-circle-o"></i></span><div class="value">{{ $tyres_in_store ?? 0 }}</div><span class="name">{{ __('Tyres In Store') }}</span></a>
+                            <a class="gd-kpi" href="{{ $dm('tyres_fitted') }}"><span class="icon"><i class="fa fa-truck"></i></span><div class="value">{{ $tyres_fitted ?? 0 }}</div><span class="name">{{ __('Tyres Fitted') }}</span></a>
                         </div>
                     </div>
                 @endif
 
                 @if ($canSee(['Human Resources']))
                     <div class="gd-panel">
-                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-users"></i> Human Resources</h5><span class="gd-panel-note">People, drivers and payroll</span></div>
+                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-users"></i> {{ __('Human Resources') }}</h5><span class="gd-panel-note">{{ __('People, drivers and payroll') }}</span></div>
                         <div class="gd-kpi-grid">
                             @php $hrDriversOnly = auth()->user()?->hrDriversOnly(); @endphp
                             @unless ($hrDriversOnly)
-                            <a class="gd-kpi" href="{{ $dm('admin_employees') }}"><span class="icon"><i class="fa fa-users"></i></span><div class="value">{{ $active_employees ?? 0 }}</div><span class="name">Active Staff</span></a>
+                            <a class="gd-kpi" href="{{ $dm('admin_employees') }}"><span class="icon"><i class="fa fa-users"></i></span><div class="value">{{ $active_employees ?? 0 }}</div><span class="name">{{ __('Active Staff') }}</span></a>
                             @endunless
-                            <a class="gd-kpi" href="{{ $dm('active_drivers') }}"><span class="icon"><i class="fa fa-id-badge"></i></span><div class="value">{{ $active_drivers ?? 0 }}</div><span class="name">Active Drivers</span></a>
-                            <a class="gd-kpi" href="{{ $dm('on_leave_today') }}"><span class="icon"><i class="fa fa-plane"></i></span><div class="value">{{ $employees_on_leave ?? 0 }}</div><span class="name">On Leave Today</span></a>
-                            <a class="gd-kpi {{ ($pending_leave_requests ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('pending_leave') }}"><span class="icon"><i class="fa fa-hourglass-half"></i></span><div class="value">{{ $pending_leave_requests ?? 0 }}</div><span class="name">Pending Leave</span></a>
+                            <a class="gd-kpi" href="{{ $dm('active_drivers') }}"><span class="icon"><i class="fa fa-id-badge"></i></span><div class="value">{{ $active_drivers ?? 0 }}</div><span class="name">{{ __('Active Drivers') }}</span></a>
+                            <a class="gd-kpi" href="{{ $dm('on_leave_today') }}"><span class="icon"><i class="fa fa-plane"></i></span><div class="value">{{ $employees_on_leave ?? 0 }}</div><span class="name">{{ __('On Leave Today') }}</span></a>
+                            <a class="gd-kpi {{ ($pending_leave_requests ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('pending_leave') }}"><span class="icon"><i class="fa fa-hourglass-half"></i></span><div class="value">{{ $pending_leave_requests ?? 0 }}</div><span class="name">{{ __('Pending Leave') }}</span></a>
                             @unless ($hrDriversOnly)
-                            <a class="gd-kpi warn" href="{{ $dm('payroll_cost_mtd') }}"><span class="icon"><i class="fa fa-money"></i></span><div class="value">{{ $money($payroll_cost_mtd ?? 0) }}</div><span class="name">Payroll Cost MTD</span></a>
+                            <a class="gd-kpi warn" href="{{ $dm('payroll_cost_mtd') }}"><span class="icon"><i class="fa fa-money"></i></span><div class="value">{{ $money($payroll_cost_mtd ?? 0) }}</div><span class="name">{{ __('Payroll Cost MTD') }}</span></a>
                             @endunless
-                            <a class="gd-kpi {{ ($outstanding_loans ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('outstanding_loans') }}"><span class="icon"><i class="fa fa-credit-card"></i></span><div class="value">{{ $money($outstanding_loans ?? 0) }}</div><span class="name">Outstanding Loans</span></a>
+                            <a class="gd-kpi {{ ($outstanding_loans ?? 0) > 0 ? 'warn' : 'good' }}" href="{{ $dm('outstanding_loans') }}"><span class="icon"><i class="fa fa-credit-card"></i></span><div class="value">{{ $money($outstanding_loans ?? 0) }}</div><span class="name">{{ __('Outstanding Loans') }}</span></a>
                         </div>
                     </div>
                 @endif
 
                 @if ($companyIsFreightForwarder && ($isSuper || in_array('Freight Forwarding & Clearing', $department_names)))
                     <div class="gd-panel">
-                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-ship"></i> Freight Forwarding</h5><span class="gd-panel-note">Shipments in motion</span></div>
+                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-ship"></i> {{ __('Freight Forwarding') }}</h5><span class="gd-panel-note">{{ __('Shipments in motion') }}</span></div>
                         <div class="gd-kpi-grid">
-                            <a class="gd-kpi" href="{{ route('freight.jobs.index') }}"><span class="icon"><i class="fa fa-ship"></i></span><div class="value">{{ $freight_total_shipments ?? 0 }}</div><span class="name">Total Shipments</span></a>
-                            <a class="gd-kpi" href="{{ route('freight.jobs.index') }}"><span class="icon"><i class="fa fa-plane"></i></span><div class="value">{{ $freight_arriving ?? 0 }}</div><span class="name">Arriving</span></a>
-                            <a class="gd-kpi warn" href="{{ route('freight.reports.port_exposure') }}"><span class="icon"><i class="fa fa-anchor"></i></span><div class="value">{{ $freight_at_port ?? 0 }}</div><span class="name">At Port</span></a>
-                            <a class="gd-kpi good" href="{{ route('freight.jobs.index') }}"><span class="icon"><i class="fa fa-check"></i></span><div class="value">{{ $freight_out_of_port ?? 0 }}</div><span class="name">Out of Port</span></a>
+                            <a class="gd-kpi" href="{{ route('freight.jobs.index') }}"><span class="icon"><i class="fa fa-ship"></i></span><div class="value">{{ $freight_total_shipments ?? 0 }}</div><span class="name">{{ __('Total Shipments') }}</span></a>
+                            <a class="gd-kpi" href="{{ route('freight.jobs.index') }}"><span class="icon"><i class="fa fa-plane"></i></span><div class="value">{{ $freight_arriving ?? 0 }}</div><span class="name">{{ __('Arriving') }}</span></a>
+                            <a class="gd-kpi warn" href="{{ route('freight.reports.port_exposure') }}"><span class="icon"><i class="fa fa-anchor"></i></span><div class="value">{{ $freight_at_port ?? 0 }}</div><span class="name">{{ __('At Port') }}</span></a>
+                            <a class="gd-kpi good" href="{{ route('freight.jobs.index') }}"><span class="icon"><i class="fa fa-check"></i></span><div class="value">{{ $freight_out_of_port ?? 0 }}</div><span class="name">{{ __('Out of Port') }}</span></a>
                         </div>
                     </div>
                 @endif
 
                 @if (($pending_authorizations_count ?? 0) > 0)
                     <div id="pending-auth" class="gd-panel">
-                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-check-square-o"></i> Pending Authorizations</h5><span class="gd-panel-note">Grouped approvals queue</span></div>
+                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-check-square-o"></i> {{ __('Pending Authorizations') }}</h5><span class="gd-panel-note">{{ __('Grouped approvals queue') }}</span></div>
                         <div class="gd-kpi-grid">
                             @php
                                 // Each tile opens its list filtered to exactly the pending rows it counts
@@ -482,22 +482,22 @@
 
                 @if (!$freightOnly && (($top_drivers ?? collect())->count() || ($top_horses ?? collect())->count()))
                     <div class="gd-panel wide">
-                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-trophy"></i> Performance Snapshot</h5><span class="gd-panel-note">Current month leaders</span></div>
+                        <div class="gd-panel-head"><h5 class="gd-panel-title"><i class="fa fa-trophy"></i> {{ __('Performance Snapshot') }}</h5><span class="gd-panel-note">{{ __('Current month leaders') }}</span></div>
                         <div class="row" style="margin:0;">
                             <div class="col-md-6 gd-mini-list">
-                                <h6 class="gd-panel-title" style="margin-bottom:8px;">Top Drivers</h6>
+                                <h6 class="gd-panel-title" style="margin-bottom:8px;">{{ __('Top Drivers') }}</h6>
                                 @forelse (($top_drivers ?? collect()) as $driverRow)
                                     <div class="gd-mini-row"><strong>{{ trim(($driverRow->employee->name ?? '').' '.($driverRow->employee->surname ?? '')) ?: 'Driver' }}</strong><span>{{ $driverRow->trips_count ?? 0 }} trips · {{ $money($driverRow->total_revenue ?? 0) }}</span></div>
                                 @empty
-                                    <div class="gd-mini-row"><span>No driver performance data yet.</span></div>
+                                    <div class="gd-mini-row"><span>{{ __('No driver performance data yet.') }}</span></div>
                                 @endforelse
                             </div>
                             <div class="col-md-6 gd-mini-list">
-                                <h6 class="gd-panel-title" style="margin-bottom:8px;">Top Horses</h6>
+                                <h6 class="gd-panel-title" style="margin-bottom:8px;">{{ __('Top Horses') }}</h6>
                                 @forelse (($top_horses ?? collect()) as $horseRow)
                                     <div class="gd-mini-row"><strong>{{ $horseRow->registration_number ?? $horseRow->horse_number ?? 'Horse' }}</strong><span>{{ $horseRow->trips_count ?? 0 }} trips · {{ $fmt($horseRow->fuel_usage ?? 0) }} L</span></div>
                                 @empty
-                                    <div class="gd-mini-row"><span>No horse performance data yet.</span></div>
+                                    <div class="gd-mini-row"><span>{{ __('No horse performance data yet.') }}</span></div>
                                 @endforelse
                             </div>
                         </div>
@@ -507,11 +507,11 @@
                 {{-- Charts retained from the previous dashboard and restyled using Gonyeti blue/orange palette --}}
                 <div class="gd-panel wide">
                     <div class="gd-panel-head">
-                        <h5 class="gd-panel-title"><i class="fa fa-area-chart"></i> Analytics & Graphs</h5>
-                        <span class="gd-panel-note">Financial, trips, fuel, workshop and performance trends</span>
+                        <h5 class="gd-panel-title"><i class="fa fa-area-chart"></i> {{ __('Analytics & Graphs') }}</h5>
+                        <span class="gd-panel-note">{{ __('Financial, trips, fuel, workshop and performance trends') }}</span>
                     </div>
                     <div class="gd-chart-toolbar">
-                        <label style="font-size:12px;color:#637083;margin:0;">Reporting Year</label>
+                        <label style="font-size:12px;color:#637083;margin:0;">{{ __('Reporting Year') }}</label>
                         <select wire:model="year">
                             @for ($yr = now()->year; $yr >= 2021; $yr--)
                                 <option value="{{ $yr }}">{{ $yr }}</option>
@@ -521,45 +521,45 @@
                     <div class="row" style="margin:0;">
                         @if ($canSee(['Finance','Management','Operations']))
                             <div class="col-md-6 gd-chart-wrap">
-                                <h6 class="gd-panel-title" style="margin-bottom:8px;">Income vs Expenses</h6>
+                                <h6 class="gd-panel-title" style="margin-bottom:8px;">{{ __('Income vs Expenses') }}</h6>
                                 <div id="gd_finance_chart" class="gd-chart"></div>
                             </div>
                         @endif
                         @if (!$freightOnly && $canSee(['Transport & Logistics']))
                             <div class="col-md-6 gd-chart-wrap">
-                                <h6 class="gd-panel-title" style="margin-bottom:8px;">Monthly Trips</h6>
+                                <h6 class="gd-panel-title" style="margin-bottom:8px;">{{ __('Monthly Trips') }}</h6>
                                 <div id="gd_trips_chart" class="gd-chart"></div>
                             </div>
                         @endif
                         @if ($canSee(['Fuel','Transport & Logistics']))
                             <div class="col-md-6 gd-chart-wrap">
-                                <h6 class="gd-panel-title" style="margin-bottom:8px;">Fuel Stock Split</h6>
+                                <h6 class="gd-panel-title" style="margin-bottom:8px;">{{ __('Fuel Stock Split') }}</h6>
                                 <div id="gd_fuel_stock_chart" class="gd-chart short"></div>
                             </div>
                             <div class="col-md-6 gd-chart-wrap">
-                                <h6 class="gd-panel-title" style="margin-bottom:8px;">Fuel Initial vs Top-up</h6>
+                                <h6 class="gd-panel-title" style="margin-bottom:8px;">{{ __('Fuel Initial vs Top-up') }}</h6>
                                 <div id="gd_fuel_movement_chart" class="gd-chart short"></div>
                             </div>
                         @endif
                         @if ($canSee(['Workshop']))
                             <div class="col-md-6 gd-chart-wrap">
-                                <h6 class="gd-panel-title" style="margin-bottom:8px;">Workshop Bookings</h6>
+                                <h6 class="gd-panel-title" style="margin-bottom:8px;">{{ __('Workshop Bookings') }}</h6>
                                 <div id="gd_bookings_chart" class="gd-chart short"></div>
                             </div>
                         @endif
                         @if ($canSee(['Human Resources']))
                             <div class="col-md-6 gd-chart-wrap">
-                                <h6 class="gd-panel-title" style="margin-bottom:8px;">Employee Gender Mix</h6>
+                                <h6 class="gd-panel-title" style="margin-bottom:8px;">{{ __('Employee Gender Mix') }}</h6>
                                 <div id="gd_gender_chart" class="gd-chart short"></div>
                             </div>
                         @endif
                         @if (!$freightOnly && $canSee(['Transport & Logistics']))
                             <div class="col-md-12 gd-chart-wrap">
-                                <h6 class="gd-panel-title" style="margin-bottom:8px;">Driver Weight Performance</h6>
+                                <h6 class="gd-panel-title" style="margin-bottom:8px;">{{ __('Driver Weight Performance') }}</h6>
                                 <div id="gd_driver_weight_chart" class="gd-chart tall"></div>
                             </div>
                             <div class="col-md-12 gd-chart-wrap">
-                                <h6 class="gd-panel-title" style="margin-bottom:8px;">Driver Volume Performance</h6>
+                                <h6 class="gd-panel-title" style="margin-bottom:8px;">{{ __('Driver Volume Performance') }}</h6>
                                 <div id="gd_driver_volume_chart" class="gd-chart tall"></div>
                             </div>
                         @endif

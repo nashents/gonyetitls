@@ -954,7 +954,7 @@ class Edit extends Component
         $this->dispatchBrowserEvent('hide-quickFuelBalanceModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Truck Fuel Balance Updated Successfully!!',
+            'message' => \App\Support\Localization::msg('Truck Fuel Balance Updated Successfully!!'),
         ]);
     }
 
@@ -2486,7 +2486,7 @@ class Edit extends Component
         $this->dispatchBrowserEvent('hide-unlockTripModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip unlocked for editing for {$this->unlockHours} hour(s)."
+            'message'=>\App\Support\Localization::msg('Trip unlocked for editing for :p1 hour(s).', ['p1' => $this->unlockHours])
         ]);
     }
 
@@ -2506,7 +2506,7 @@ class Edit extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip re-locked."
+            'message'=>\App\Support\Localization::msg("Trip re-locked.")
         ]);
     }
 
@@ -2528,7 +2528,7 @@ class Edit extends Component
         if ($editAuthService->hasPendingRequest($this->trip, Auth::user())) {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"You already have a pending authorization request for this trip."
+                'message'=>\App\Support\Localization::msg("You already have a pending authorization request for this trip.")
             ]);
             return;
         }
@@ -2540,7 +2540,7 @@ class Edit extends Component
         $this->dispatchBrowserEvent('hide-editAuthorizationRequestModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Authorization Request Submitted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Authorization Request Submitted Successfully!!")
         ]);
     }
 
@@ -3672,7 +3672,7 @@ class Edit extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trip Updated Successfully!!")
         ]);
 
         if (!empty($transporterBillWarning)) {
@@ -4047,13 +4047,13 @@ class Edit extends Component
                 $this->trip_groups = TripGroup::where('status',1)->latest()->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Trip Tracking Groups Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Trip Tracking Groups Refreshed Successfully!!.")
                 ]);
             }elseif($category == "borders"){
                 $this->borders = Border::orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Borders Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Borders Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'deals'){
@@ -4063,35 +4063,35 @@ class Edit extends Component
                             ->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Deals Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Deals Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == "transport_orders"){
                 $this->transport_orders = TransportOrder::where('authorization','approved')->latest()->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Transport Orders Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Transport Orders Refreshed Successfully!!.")
                 ]);
             }
              elseif($category == "shifts"){
             $this->shifts = Shift::where('for','Trips')->where('status',1)->latest()->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Shifts Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Shifts Refreshed Successfully!!.")
             ]);
         }
             elseif($category == 'clearing_agents'){
                 $this->clearing_agents = ClearingAgent::orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Clearing Agents Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Clearing Agents Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'transporters'){
                 $this->transporters = Transporter::where('authorization','approved')->orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Transporters Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Transporters Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'horses'){
@@ -4108,7 +4108,7 @@ class Edit extends Component
                 }
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Horses Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Horses Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'vehicles'){
@@ -4129,7 +4129,7 @@ class Edit extends Component
                 }
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Vehicles Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Vehicles Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'trailers'){
@@ -4150,7 +4150,7 @@ class Edit extends Component
                 }
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Trailers Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Trailers Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'drivers'){
@@ -4168,56 +4168,56 @@ class Edit extends Component
                 }
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Drivers Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Drivers Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'brokers'){
                 $this->brokers = Broker::orderBy('name','asc')->latest()->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Brokers Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Brokers Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'allowances'){
                 $this->allowances = Allowance::orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Allowances Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Allowances Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'customers'){
                 $this->customers = Customer::orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Customers Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Customers Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'consignees'){
                 $this->consignees = Consignee::orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Consignees Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Consignees Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'consignors'){
                 $this->consignors = Consignor::orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Consignors Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Consignors Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'agents'){
                 $this->agents = Agent::orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Agents Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Agents Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'currencies'){
                 $this->currencies = Currency::orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Currencies Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Currencies Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'destinations'){
@@ -4225,21 +4225,21 @@ class Edit extends Component
                 $this->to_destinations = Destination::with('country')->get()->sortBy('city')->sortBy('country.name');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Destinations Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Destinations Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'loading_points'){
                 $this->loading_points = LoadingPoint::orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Loading Points Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Loading Points Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'offloading_points'){
                 $this->offloading_points = OffloadingPoint::orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Offloading Points Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Offloading Points Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'routes'){
@@ -4251,7 +4251,7 @@ class Edit extends Component
                 }
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Routes Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Routes Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'truck_stops'){
@@ -4262,14 +4262,14 @@ class Edit extends Component
                 }
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Truck Stops Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Truck Stops Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'cargos'){
                  $this->cargos = Cargo::selectable($this->selectedCargo)->orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Cargos Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Cargos Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'units_of_measures'){
@@ -4277,7 +4277,7 @@ class Edit extends Component
                  
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Units of Measures Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Units of Measures Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'rates'){
@@ -4285,21 +4285,21 @@ class Edit extends Component
                 $this->defined_transporter_rates = Rate::where('category','Transporter')->with('loading_point:id,name','offloading_point:id,name')->latest()->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Rates Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Rates Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'expenses'){
                 $this->expenses = Expense::orderBy('name','asc')->get();
                  $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Expenses Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Expenses Refreshed Successfully!!.")
                 ]);
             }
             elseif($category == 'stations'){
                 $this->containers = Container::orderBy('name','asc')->get();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Fueling Stations Refreshed Successfully!!."
+                    'message'=>\App\Support\Localization::msg("Fueling Stations Refreshed Successfully!!.")
                 ]);
             }
             

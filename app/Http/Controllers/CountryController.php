@@ -82,7 +82,7 @@ class CountryController extends Controller
     public function destroy(Country $country)
     {
         $country->delete();
-        Session::flash('success','Country successfully deleted');
+        Session::flash('success',\App\Support\Localization::msg('Country successfully deleted'));
         return redirect()->back();
     }
 }

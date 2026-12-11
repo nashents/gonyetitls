@@ -162,7 +162,7 @@ class Legs extends Component
         $this->resetLegForm();
         $this->refreshShipment();
         $this->dispatchBrowserEvent('hide-addLegModal-' . $this->shipment->id);
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Leg saved.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Leg saved.')]);
     }
 
     private function resetLegForm()
@@ -178,7 +178,7 @@ class Legs extends Component
     {
         $service->delete(ShipmentLeg::findOrFail($legId));
         $this->refreshShipment();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Leg removed.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Leg removed.')]);
     }
 
     public function advanceStage($legId, ShipmentLegService $service)
@@ -197,14 +197,14 @@ class Legs extends Component
     {
         $service->transitionStatus(ShipmentLeg::findOrFail($legId), 'cancelled');
         $this->refreshShipment();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Leg cancelled.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Leg cancelled.')]);
     }
 
     public function hold($legId, ShipmentLegService $service)
     {
         $service->transitionStatus(ShipmentLeg::findOrFail($legId), 'on_hold');
         $this->refreshShipment();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Leg put on hold.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Leg put on hold.')]);
     }
 
     public function recordAdHocMilestone($legId, ShipmentLegService $service)
@@ -217,7 +217,7 @@ class Legs extends Component
 
         $this->reset(['ad_hoc_milestone_code']);
         $this->refreshShipment();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Milestone recorded.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Milestone recorded.')]);
     }
 
     public function toggleExpand($legId)
@@ -323,7 +323,7 @@ class Legs extends Component
         $leg = ShipmentLeg::where('shipment_id', $this->shipment->id)->findOrFail($legId);
 
         if (!GonyetiLinkService::isRoadLeg($leg)) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Only road legs can be sent to the transport instance.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Only road legs can be sent to the transport instance.')]);
             return;
         }
 
@@ -358,22 +358,22 @@ class Legs extends Component
     {
         if ($category === 'vendors') {
             $this->vendors = Vendor::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Vendors Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Vendors Refreshed Successfully!!.')]);
         } elseif ($category === 'shipping_lines') {
             $this->shippingLines = ShippingLine::where('is_active', true)->orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Shipping Lines Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Shipping Lines Refreshed Successfully!!.')]);
         } elseif ($category === 'destinations') {
             $this->loadDestinations();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Destinations Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Destinations Refreshed Successfully!!.')]);
         } elseif ($category === 'transporters') {
             $this->transporters = Transporter::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Transporters Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Transporters Refreshed Successfully!!.')]);
         } elseif (in_array($category, ['dispatch_horses', 'dispatch_vehicles', 'dispatch_drivers'], true)) {
             // Re-run the same transporter-scoped query used to populate these
             // dropdowns, rather than a bare reload, so a refresh never shows
             // an asset belonging to a different transporter.
             $this->updatedDispatchTransporterId($this->dispatch_transporter_id);
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Fleet Assets Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Fleet Assets Refreshed Successfully!!.')]);
         }
     }
 

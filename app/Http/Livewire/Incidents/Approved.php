@@ -53,7 +53,7 @@ class Approved extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Incident Approved Successfully"
+                    'message'=>\App\Support\Localization::msg("Incident Approved Successfully")
                 ]);
                 return redirect()->route('incidents.approved');
             
@@ -61,7 +61,7 @@ class Approved extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Incident Rejected Successfully"
+                    'message'=>\App\Support\Localization::msg("Incident Rejected Successfully")
                 ]);
                 return redirect()->route('incidents.rejected');
             }

@@ -88,7 +88,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-deleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Top Up Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Top Up Deleted Successfully!!")
         ]);
 
     }
@@ -173,7 +173,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Fuel Top Up Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Fuel Top Up Created Successfully!!")
         ]);
         }
         catch(\Exception $e){
@@ -182,7 +182,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('alert',[
 
             'type'=>'error',
-            'message'=>"Something went wrong while creating broker!!"
+            'message'=>\App\Support\Localization::msg("Something went wrong while creating broker!!")
         ]);
     }
 
@@ -231,7 +231,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Fuel Supplier Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Fuel Supplier Updated Successfully!!")
             ]);
             }
             catch(\Exception $e){

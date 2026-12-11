@@ -123,7 +123,7 @@ class SaleController extends Controller
             }
         }
         $sale->delete();
-        Session::flash('success','Sale Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Sale Deleted Successfully!!'));
         return redirect()->back();
     }
 }

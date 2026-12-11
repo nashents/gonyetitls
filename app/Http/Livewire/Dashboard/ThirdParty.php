@@ -12,7 +12,14 @@ class ThirdParty extends Component
     public $trips;
 
     public function mount(){
-        
+        // Empty by default: a third-party user without a linked customer /
+        // transporter / agent / broker record used to crash the dashboard.
+        $this->trips = collect();
+
+        if (!Auth::user()) {
+            return;
+        }
+
         if (Auth::user()->customer) {
             $this->trips = Trip::where('customer_id',Auth::user()->customer->id)->get();
         }elseif (Auth::user()->transporter) {

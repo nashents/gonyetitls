@@ -8,8 +8,8 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Customs Turnaround Time</h5>
-                                <small style="color: green">Days elapsed from entry submission to customs clearance.</small>
+                                <h5>{{ __('Customs Turnaround Time') }}</h5>
+                                <small style="color: green">{{ __('Days elapsed from entry submission to customs clearance.') }}</small>
                             </div>
                         </div>
                         <div class="panel-body">
@@ -18,19 +18,19 @@
                                 <form wire:submit.prevent="generateStatement()">
                                     <div class="col-lg-2">
                                         <div class="input-group">
-                                            <span class="input-group-addon">From</span>
+                                            <span class="input-group-addon">{{ __('From') }}</span>
                                             <input type="date" wire:model.debounce.300ms="from" class="form-control">
                                         </div>
                                     </div>
                                     <div class="col-lg-2">
                                         <div class="input-group">
-                                            <span class="input-group-addon">To</span>
+                                            <span class="input-group-addon">{{ __('To') }}</span>
                                             <input type="date" wire:model.debounce.300ms="to" class="form-control">
                                         </div>
                                     </div>
                                     <div class="col-lg-3">
                                         <select class="form-control" wire:model="clearing_officer_id">
-                                            <option value="">All Clearing Officers</option>
+                                            <option value="">{{ __('All Clearing Officers') }}</option>
                                             @foreach ($this->clearingOfficers as $officer)
                                                 <option value="{{ $officer->id }}">{{ $officer->name }}</option>
                                             @endforeach
@@ -43,18 +43,18 @@
                             <div class="row hidden-print">
                                 <div class="col-md-12 text-center">
                                     <div class="btn-group">
-                                        <button wire:click.prevent="set_report('summary')" class="btn btn-default {{$summary == "summary" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button">Summary</button>
-                                        <button wire:click.prevent="set_report('details')" class="btn btn-default {{$details == "details" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button">Details</button>
+                                        <button wire:click.prevent="set_report('summary')" class="btn btn-default {{$summary == "summary" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button">{{ __('Summary') }}</button>
+                                        <button wire:click.prevent="set_report('details')" class="btn btn-default {{$details == "details" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button">{{ __('Details') }}</button>
                                     </div>
                                     <div class="btn-group" style="margin-left: 25px">
                                         <a href="{{ route('freight.reports.customs_turnaround.print', ['from' => $from, 'to' => $to, 'clearing_officer_id' => $clearing_officer_id, 'view' => $this->viewMode()]) }}" target="_blank" class="btn btn-default btn-wide btn-rounded">
-                                            <i class="fa fa-print"></i> Print
+                                            <i class="fa fa-print"></i> {{ __('Print') }}
                                         </a>
                                         <a href="{{ route('freight.reports.customs_turnaround.pdf', ['from' => $from, 'to' => $to, 'clearing_officer_id' => $clearing_officer_id, 'view' => $this->viewMode()]) }}" target="_blank" class="btn btn-default btn-wide btn-rounded">
-                                            <i class="fa fa-file-pdf-o"></i> Export PDF
+                                            <i class="fa fa-file-pdf-o"></i> {{ __('Export PDF') }}
                                         </a>
                                         <a href="{{ route('freight.reports.customs_turnaround.excel', ['from' => $from, 'to' => $to, 'clearing_officer_id' => $clearing_officer_id, 'view' => $this->viewMode()]) }}" class="btn btn-default btn-wide btn-rounded">
-                                            <i class="fa fa-file-excel-o"></i> Export Excel
+                                            <i class="fa fa-file-excel-o"></i> {{ __('Export Excel') }}
                                         </a>
                                     </div>
                                 </div>
@@ -65,15 +65,15 @@
                                 <div class="col-md-10 col-md-offset-1">
                                     <div class="row text-center">
                                         <div class="col-md-4">
-                                            <h5>Declarations Cleared</h5><br>
+                                            <h5>{{ __('Declarations Cleared') }}</h5><br>
                                             <h4 style="margin-top:-15px">{{ $overall['count'] ?? 0 }}</h4>
                                         </div>
                                         <div class="col-md-4">
-                                            <h5>Average Turnaround</h5><br>
+                                            <h5>{{ __('Average Turnaround') }}</h5><br>
                                             <h4 style="margin-top:-15px">{{ $overall['avgDays'] ?? 0 }} days</h4>
                                         </div>
                                         <div class="col-md-4">
-                                            <h5>Median Turnaround</h5><br>
+                                            <h5>{{ __('Median Turnaround') }}</h5><br>
                                             <h4 style="margin-top:-15px">{{ $overall['medianDays'] ?? 0 }} days</h4>
                                         </div>
                                     </div>
@@ -98,7 +98,7 @@
                             <table class="table table-bordered table-striped">
                                 @if ($details)
                                 <thead>
-                                    <tr><th>Declaration #</th><th>Clearing Officer</th><th>Submitted</th><th>Cleared</th><th class="text-right">Days</th></tr>
+                                    <tr><th>{{ __('Declaration #') }}</th><th>{{ __('Clearing Officer') }}</th><th>{{ __('Submitted') }}</th><th>{{ __('Cleared') }}</th><th class="text-right">{{ __('Days') }}</th></tr>
                                 </thead>
                                 <tbody>
                                     @forelse ($pagedRows as $row)
@@ -110,12 +110,12 @@
                                         <td class="text-right">{{ $row['days'] }}</td>
                                     </tr>
                                     @empty
-                                    <tr><td colspan="5" class="text-center">No cleared declarations found for this period/filter combination.</td></tr>
+                                    <tr><td colspan="5" class="text-center">{{ __('No cleared declarations found for this period/filter combination.') }}</td></tr>
                                     @endforelse
                                 </tbody>
                                 @else
                                 <thead>
-                                    <tr><th>Clearing Officer</th><th class="text-right">Declarations</th><th class="text-right">Avg Days</th><th class="text-right">Median Days</th></tr>
+                                    <tr><th>{{ __('Clearing Officer') }}</th><th class="text-right">{{ __('Declarations') }}</th><th class="text-right">{{ __('Avg Days') }}</th><th class="text-right">{{ __('Median Days') }}</th></tr>
                                 </thead>
                                 <tbody>
                                     @forelse ($pagedRows as $row)
@@ -126,10 +126,10 @@
                                         <td class="text-right">{{ $row['medianDays'] }}</td>
                                     </tr>
                                     @empty
-                                    <tr><td colspan="4" class="text-center">No cleared declarations found for this period/filter combination.</td></tr>
+                                    <tr><td colspan="4" class="text-center">{{ __('No cleared declarations found for this period/filter combination.') }}</td></tr>
                                     @endforelse
                                     <tr style="background-color: #D3D3D3">
-                                        <td><strong>Overall</strong></td>
+                                        <td><strong>{{ __('Overall') }}</strong></td>
                                         <td class="text-right"><strong>{{ $overall['count'] ?? 0 }}</strong></td>
                                         <td class="text-right"><strong>{{ $overall['avgDays'] ?? 0 }}</strong></td>
                                         <td class="text-right"><strong>{{ $overall['medianDays'] ?? 0 }}</strong></td>

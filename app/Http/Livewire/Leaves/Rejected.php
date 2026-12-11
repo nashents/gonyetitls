@@ -126,14 +126,14 @@ class Rejected extends Component
             $this->dispatchBrowserEvent('hide-decisionModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Leave Application Approved Successfully!!"
+                'message'=>\App\Support\Localization::msg("Leave Application Approved Successfully!!")
             ]);
             return redirect()->route('leaves.approved');
         }else {
             $this->dispatchBrowserEvent('hide-decisionModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Application Rejected Successfully!!"
+                'message'=>\App\Support\Localization::msg("Application Rejected Successfully!!")
             ]);
             return redirect()->route('leaves.rejected');
 

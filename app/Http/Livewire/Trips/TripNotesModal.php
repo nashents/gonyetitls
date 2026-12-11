@@ -162,7 +162,7 @@ class TripNotesModal extends Component
 
         $this->resetForm();
         $this->emit('tripNoteAdded');
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Note added.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Note added.')]);
     }
 
     public function getNotesProperty()

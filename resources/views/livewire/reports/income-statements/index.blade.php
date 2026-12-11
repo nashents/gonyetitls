@@ -17,7 +17,7 @@
                                     <div class="panel">
                                         <div class="panel-heading">
                                             <div class="panel-title">
-                                                <h5>Profit & Loss (Income Statement)</h5>
+                                                <h5>{{ __('Profit & Loss (Income Statement)') }}</h5>
                                             </div>
                                         </div>
                                         <div class="panel-body">
@@ -27,11 +27,11 @@
                                                 <div class="col-lg-4">
                                                     <div class="input-group">
                                                         <span class="input-group-addon">
-                                                    Report Type
+                                                    {{ __('Report Type') }}
                                                     </span>
                                                     <select wire:model.debounce.300ms="selectedType" class="form-control" aria-label="..." >
-                                                    <option value="Accrual (Paid & Unpaid)">Accrual (Paid & Unpaid)</option>
-                                                    <option value="Cash Basis">Cash Basis (Paid)</option>
+                                                    <option value="Accrual (Paid & Unpaid)">{{ __('Accrual (Paid & Unpaid)') }}</option>
+                                                    <option value="Cash Basis">{{ __('Cash Basis (Paid)') }}</option>
                                                     </select>
                                                     </div>
                                                     <!-- /input-group -->
@@ -43,7 +43,7 @@
                                                 <div class="col-lg-2">
                                                     <div class="input-group">
                                                         <span class="input-group-addon">
-                                                  From
+                                                  {{ __('From') }}
                                                   </span>
                                                   <input type="date" wire:model.debounce.300ms="from" class="form-control" aria-label="...">
                                                     </div>
@@ -52,7 +52,7 @@
                                                 <div class="col-lg-2" style="margin-left: 10px">
                                                     <div class="input-group">
                                                         <span class="input-group-addon">
-                                                  To
+                                                  {{ __('To') }}
                                                   </span>
                                                   <input type="date" wire:model.debounce.300ms="to" class="form-control" aria-label="...">
                                                     </div>
@@ -68,21 +68,21 @@
                                                 <div class="col-md-12 text-center">
                                                     <div class="btn-group">
                                                         <button wire:click.prevent="set_report('summary')" class="btn btn-default {{$summary == "summary" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button" aria-haspopup="true" aria-expanded="true">
-                                                            Summary
+                                                            {{ __('Summary') }}
                                                         </button>
                                                         <button wire:click.prevent="set_report('details')" class="btn btn-default {{$details == "details" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button" aria-haspopup="true" aria-expanded="true">
-                                                            Details
+                                                            {{ __('Details') }}
                                                         </button>
                                                     </div>
                                                     <div class="btn-group" style="margin-left: 25px">
                                                         <a href="{{ route('reports.income_statement.print', ['from' => $from, 'to' => $to, 'type' => $selectedType, 'view' => $this->viewMode()]) }}" target="_blank" class="btn btn-default btn-wide btn-rounded">
-                                                            <i class="fa fa-print"></i> Print
+                                                            <i class="fa fa-print"></i> {{ __('Print') }}
                                                         </a>
                                                         <a href="{{ route('reports.income_statement.pdf', ['from' => $from, 'to' => $to, 'type' => $selectedType, 'view' => $this->viewMode()]) }}" target="_blank" class="btn btn-default btn-wide btn-rounded">
-                                                            <i class="fa fa-file-pdf-o"></i> Export PDF
+                                                            <i class="fa fa-file-pdf-o"></i> {{ __('Export PDF') }}
                                                         </a>
                                                         <a href="{{ route('reports.income_statement.excel', ['from' => $from, 'to' => $to, 'type' => $selectedType, 'view' => $this->viewMode()]) }}" class="btn btn-default btn-wide btn-rounded">
-                                                            <i class="fa fa-file-excel-o"></i> Export Excel
+                                                            <i class="fa fa-file-excel-o"></i> {{ __('Export Excel') }}
                                                         </a>
                                                     </div>
                                                 </div>
@@ -91,27 +91,27 @@
                                                 <div class="col-md-10 col-md-offset-1">
                                                     <div class="row text-center">
                                                         <div class="col-md-2">
-                                                            <h5>Revenue</h5>
+                                                            <h5>{{ __('Revenue') }}</h5>
                                                             <br>
                                                             <h4 style="margin-top:-15px" class="{{ $total_income < 0 ? 'text-danger' : '' }}">{{$default_currency->name}} {{$default_currency->symbol}}{{$this->fmt($total_income)}} - </h4>
                                                         </div>
                                                         <div class="col-md-2">
-                                                            <h5>Cost Of Goods Sold</h5>
+                                                            <h5>{{ __('Cost Of Goods Sold') }}</h5>
                                                             <br>
                                                             <h4 style="margin-top:-15px" class="{{ $total_cost_of_goods_sold < 0 ? 'text-danger' : '' }}">{{$default_currency->name}} {{$default_currency->symbol}}{{$this->fmt($total_cost_of_goods_sold)}} =</h4>
                                                         </div>
                                                         <div class="col-md-2">
-                                                            <h5>Gross Profit</h5>
+                                                            <h5>{{ __('Gross Profit') }}</h5>
                                                             <br>
                                                             <h4 style="margin-top:-15px" class="{{ $gross_profit < 0 ? 'text-danger' : '' }}">{{$default_currency->name}} {{$default_currency->symbol}}{{$this->fmt($gross_profit)}} -</h4>
                                                         </div>
                                                         <div class="col-md-2">
-                                                            <h5>Operating Expenses</h5>
+                                                            <h5>{{ __('Operating Expenses') }}</h5>
                                                             <br>
                                                             <h4 style="margin-top:-15px" class="{{ $total_operating_expenses < 0 ? 'text-danger' : '' }}">{{$default_currency->name}} {{$default_currency->symbol}}{{$this->fmt($total_operating_expenses) }} =</h4>
                                                         </div>
                                                         <div class="col-md-2">
-                                                            <h5>Net Profit</h5>
+                                                            <h5>{{ __('Net Profit') }}</h5>
                                                             <br>
                                                             <h4 style="margin-top:-15px" class="{{ $net_profit < 0 ? 'text-danger' : '' }}">{{$default_currency->name}} {{$default_currency->symbol}}{{ $this->fmt($net_profit)}}</h4>
                                                         </div>
@@ -133,11 +133,11 @@
                                         <div class="panel-heading">
                                             <div class="panel-title" >
                                                 <div class="col-xs-5 p-n">
-                                                   <strong>ACCOUNTS</strong>
+                                                   <strong>{{ __('ACCOUNTS') }}</strong>
                                                 </div>
                                                 <div class="col-xs-6 p-n">
-                                                    <p style="font-size: 15px;"><strong><span style="float: right" >From: {{$from}}</span></strong></p>
-                                                    <p style="font-size: 15px;"><strong><span style="float: right" >To: {{$to}}</span></strong></p>
+                                                    <p style="font-size: 15px;"><strong><span style="float: right" >{{ __('From:') }} {{$from}}</span></strong></p>
+                                                    <p style="font-size: 15px;"><strong><span style="float: right" >{{ __('To:') }} {{$to}}</span></strong></p>
                                                 </div>
 
                                             </div>
@@ -154,7 +154,7 @@
 
                                             <div class="col-xs-12 p-n">
                                                 <div class="col-xs-5 p-n">
-                                                  <span style="margin-left:5px">Revenue</span>
+                                                  <span style="margin-left:5px">{{ __('Revenue') }}</span>
                                                 </div>
                                                 <!-- /.col-md-6 -->
                                                 <div class="col-xs-6 p-n">
@@ -166,7 +166,7 @@
 
                                             <div class="col-xs-12 p-n">
                                                 <div class="col-xs-5 p-n">
-                                                  <span style="margin-left:5px">Cost of Goods Sold</span>
+                                                  <span style="margin-left:5px">{{ __('Cost of Goods Sold') }}</span>
                                                 </div>
                                                 <!-- /.col-md-6 -->
                                                 <div class="col-xs-6 p-n">
@@ -178,8 +178,8 @@
 
                                             <div class="col-xs-12 p-n" style="background-color: #D3D3D3">
                                                 <div class="col-xs-5 p-n" style="margin-top: 10px; margin-bottom: -10px;" >
-                                                    <strong><span style="margin-left:5px">GROSS PROFIT</span></strong>
-                                                    <p style="margin-left:5px">As a percentage of Total Revenue</p>
+                                                    <strong><span style="margin-left:5px">{{ __('GROSS PROFIT') }}</span></strong>
+                                                    <p style="margin-left:5px">{{ __('As a percentage of Total Revenue') }}</p>
                                                 </div>
                                                 <!-- /.col-md-6 -->
 
@@ -195,7 +195,7 @@
                                             <hr style="width:100%;", size="3", color=black>
                                             <div class="col-xs-12 p-n" >
                                                 <div class="col-xs-5 p-n">
-                                                  <span style="margin-left:5px">Operating Expenses</span>
+                                                  <span style="margin-left:5px">{{ __('Operating Expenses') }}</span>
                                                 </div>
                                                 <!-- /.col-md-6 -->
                                                 <div class="col-xs-6 p-n">
@@ -206,7 +206,7 @@
                                             <hr style="width:100%;", size="3", color=black>
                                             <div class="col-xs-12 p-n">
                                                 <div class="col-xs-5 p-n">
-                                                  <span style="margin-left:5px">Other Income</span>
+                                                  <span style="margin-left:5px">{{ __('Other Income') }}</span>
                                                 </div>
                                                 <!-- /.col-md-6 -->
                                                 <div class="col-xs-6 p-n">
@@ -217,7 +217,7 @@
                                             <hr style="width:100%;", size="3", color=black>
                                             <div class="col-xs-12 p-n">
                                                 <div class="col-xs-5 p-n">
-                                                  <span style="margin-left:5px">Other Expenses</span>
+                                                  <span style="margin-left:5px">{{ __('Other Expenses') }}</span>
                                                 </div>
                                                 <!-- /.col-md-6 -->
                                                 <div class="col-xs-6 p-n">
@@ -228,8 +228,8 @@
                                             <hr style="width:100%;", size="3", color=black>
                                             <div class="col-xs-12 p-n" style="background-color: #D3D3D3; ">
                                                 <div class="col-xs-5 p-n" style="margin-top: 10px; margin-bottom: -10px;">
-                                                    <strong><span style="margin-left:5px">NET PROFIT</span></strong>
-                                                    <p style="margin-left:5px">As a percentage of Total Revenue</p>
+                                                    <strong><span style="margin-left:5px">{{ __('NET PROFIT') }}</span></strong>
+                                                    <p style="margin-left:5px">{{ __('As a percentage of Total Revenue') }}</p>
                                                 </div>
 
                                                 <div class="col-xs-6 p-n" style="margin-top: 10px; margin-bottom: -10px;" >
@@ -245,7 +245,7 @@
 
                                             <div class="col-xs-12 p-n" style="background-color: #D3D3D3">
                                                 <div class="col-xs-5 p-n">
-                                                  <strong><span style="margin-left:5px">Revenue</span> </strong>
+                                                  <strong><span style="margin-left:5px">{{ __('Revenue') }}</span> </strong>
                                                 </div>
                                                 <!-- /.col-md-6 -->
                                             </div>
@@ -271,7 +271,7 @@
 
                                             <div class="col-xs-12 p-n">
                                                 <div class="col-xs-5 p-n">
-                                                    <strong><span style="margin-left:5px">Total Revenue</span></strong>
+                                                    <strong><span style="margin-left:5px">{{ __('Total Revenue') }}</span></strong>
                                                 </div>
                                                 <!-- /.col-md-6 -->
                                                 <div class="col-xs-6 p-n">
@@ -282,7 +282,7 @@
                                             <hr style="width:100%", size="3", color=black>
                                             <div class="col-xs-12 p-n" style="background-color: #D3D3D3">
                                                 <div class="col-xs-5 p-n">
-                                                 <strong><span style="margin-left:5px">Cost of Goods Sold</span></strong>
+                                                 <strong><span style="margin-left:5px">{{ __('Cost of Goods Sold') }}</span></strong>
                                                 </div>
                                                 <!-- /.col-md-6 -->
                                             </div>
@@ -307,8 +307,8 @@
                                             @endforeach
                                             <div class="col-xs-12 p-n" style="background-color: #D3D3D3">
                                                 <div class="col-xs-5 p-n" style="margin-top: 10px; margin-bottom: -10px;" >
-                                                    <strong><span style="margin-left:5px">GROSS PROFIT</span></strong>
-                                                    <p style="margin-left:5px">As a percentage of Total Revenue</p>
+                                                    <strong><span style="margin-left:5px">{{ __('GROSS PROFIT') }}</span></strong>
+                                                    <p style="margin-left:5px">{{ __('As a percentage of Total Revenue') }}</p>
                                                 </div>
                                                 <!-- /.col-md-6 -->
 
@@ -324,7 +324,7 @@
                                             <hr style="width:100%", size="3", color=black>
                                             <div class="col-xs-12 p-n" style="background-color: #D3D3D3">
                                                 <div class="col-xs-5 p-n">
-                                                  <strong><span style="margin-left:5px">Operating Expenses</span> </strong>
+                                                  <strong><span style="margin-left:5px">{{ __('Operating Expenses') }}</span> </strong>
                                                 </div>
                                                 <!-- /.col-md-6 -->
                                             </div>
@@ -350,7 +350,7 @@
 
                                             <div class="col-xs-12 p-n" style="background-color: #D3D3D3">
                                                 <div class="col-xs-5 p-n">
-                                                  <strong><span style="margin-left:5px">Other Income</span> </strong>
+                                                  <strong><span style="margin-left:5px">{{ __('Other Income') }}</span> </strong>
                                                 </div>
                                                 <!-- /.col-md-6 -->
                                             </div>
@@ -376,7 +376,7 @@
 
                                             <div class="col-xs-12 p-n" style="background-color: #D3D3D3">
                                                 <div class="col-xs-5 p-n">
-                                                  <strong><span style="margin-left:5px">Other Expenses</span> </strong>
+                                                  <strong><span style="margin-left:5px">{{ __('Other Expenses') }}</span> </strong>
                                                 </div>
                                                 <!-- /.col-md-6 -->
                                             </div>
@@ -402,8 +402,8 @@
 
                                             <div class="col-xs-12 p-n" style="background-color: #D3D3D3; ">
                                                 <div class="col-xs-5 p-n" style="margin-top: 10px; margin-bottom: -10px;">
-                                                    <strong><span style="margin-left:5px">NET PROFIT</span></strong>
-                                                    <p style="margin-left:5px">As a percentage of Total Revenue</p>
+                                                    <strong><span style="margin-left:5px">{{ __('NET PROFIT') }}</span></strong>
+                                                    <p style="margin-left:5px">{{ __('As a percentage of Total Revenue') }}</p>
                                                 </div>
                                                 <!-- /.col-md-6 -->
 

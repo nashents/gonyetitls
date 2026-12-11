@@ -302,7 +302,7 @@ class Edit extends Component
       
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Product Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Product Updated Successfully!!")
         ]);
 
         if ($this->department == "asset") {
@@ -322,14 +322,14 @@ class Edit extends Component
             $this->brands = Brand::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Brands Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Brands Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "categories"){
             $this->categories = Category::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Categories Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Categories Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "subcategories"){
@@ -341,7 +341,7 @@ class Edit extends Component
           
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Sub Categories Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Sub Categories Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "expense_accounts"){
@@ -350,7 +350,7 @@ class Edit extends Component
             })->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Expense Accounts Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Expense Accounts Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "income_expenses"){
@@ -359,7 +359,7 @@ class Edit extends Component
                 })->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Income Accounts Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Income Accounts Refreshed Successfully!!.")
             ]);
         }
          elseif($category == 'taxes'){
@@ -368,7 +368,7 @@ class Edit extends Component
                 })->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Sales Taxes Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Sales Taxes Refreshed Successfully!!.")
             ]);
         }
     }

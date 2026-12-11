@@ -276,7 +276,7 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Ticket Status Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Ticket Status Updated Successfully!!")
                 ]);
 
         

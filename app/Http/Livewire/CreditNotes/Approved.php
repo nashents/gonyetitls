@@ -51,7 +51,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-credit_noteAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Credit Note Approved Already"
+                'message'=>\App\Support\Localization::msg("Credit Note Approved Already")
             ]);
             return redirect()->route('credit_notes.approved');
         }else {
@@ -61,7 +61,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-credit_noteAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Credit Note Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Credit Note Rejected Successfully")
             ]);
             return redirect()->route('credit_notes.rejected');
         }
@@ -70,7 +70,7 @@ catch(\Exception $e){
     $this->dispatchBrowserEvent('hide-credit_noteAuthorizationModal');
     $this->dispatchBrowserEvent('alert',[
         'type'=>'error',
-        'message'=>"Something went wrong while trying to authorize an Credit Note!!"
+        'message'=>\App\Support\Localization::msg("Something went wrong while trying to authorize an Credit Note!!")
     ]);
     }
 

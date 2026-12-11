@@ -22,7 +22,7 @@ class Archived extends Component
             $vendor->archive = 0;
             $vendor->status  = 1;
             $vendor->save();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Vendor restored.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Vendor restored.')]);
         }
     }
 

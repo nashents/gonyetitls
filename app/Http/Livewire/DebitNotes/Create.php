@@ -230,7 +230,7 @@ class Create extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Debit Note Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Debit Note Created Successfully!!")
         ]);
 
         return redirect()->route('debit_notes.index');

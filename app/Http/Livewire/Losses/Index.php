@@ -59,7 +59,7 @@ class Index extends Component
             $this->loss_categories = LossCategory::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Loss Categories Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Loss Categories Refreshed Successfully!!.")
             ]);
         }
        
@@ -67,7 +67,7 @@ class Index extends Component
             $this->loss_groups = LossGroup::with('loss_category')->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Loss Groups Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Loss Groups Refreshed Successfully!!.")
             ]);
         }
     }
@@ -85,7 +85,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Loss Cause Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Loss Cause Created Successfully!!")
         ]);
         return redirect(request()->header('Referer'));
     }
@@ -119,7 +119,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Loss Cause Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Loss Cause Updated Successfully!!")
         ]);
 
         }

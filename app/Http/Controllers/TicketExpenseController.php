@@ -96,17 +96,17 @@ class TicketExpenseController extends Controller
                 $bill->delete();
         
                 $ticketExpense->delete();
-                Session::flash('success','Tickect Expense Deleted Successfully');
+                Session::flash('success',\App\Support\Localization::msg('Tickect Expense Deleted Successfully'));
                 return redirect()->back();
             }else {
-                Session::flash('error','Tickect Expense Deleted Usuccessful, Bill paid already');
+                Session::flash('error',\App\Support\Localization::msg('Tickect Expense Deleted Usuccessful, Bill paid already'));
                 return redirect()->back();
             }
        
 
         }else {
             $ticketExpense->delete();
-            Session::flash('success','Tickect Expense Deleted Successfully');
+            Session::flash('success',\App\Support\Localization::msg('Tickect Expense Deleted Successfully'));
             return redirect()->back();
         }
 

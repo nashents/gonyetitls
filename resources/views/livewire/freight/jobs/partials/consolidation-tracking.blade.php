@@ -12,9 +12,9 @@
         @php $mc = $shipment->master_consolidation; @endphp
         <div class="alert alert-info">
             <i class="fa fa-cubes"></i>
-            <strong>{{ $shipment->shipment_number }}</strong> is the master shipment of consolidation
+            <strong>{{ $shipment->shipment_number }}</strong> {{ __('is the master shipment of consolidation') }}
             <a href="{{ route('freight.consolidations.show', $mc->id) }}" target="_blank"><strong>{{ $mc->consolidation_number }}</strong></a>
-            carrying {{ $mc->house_shipments->count() }} client shipment(s):
+            {{ __('carrying') }} {{ $mc->house_shipments->count() }} client shipment(s):
             {{ $mc->house_shipments->map(fn ($s) => ($s->freight_job?->job_number ?? $s->shipment_number) . ($s->freight_job?->customer ? ' (' . $s->freight_job->customer->name . ')' : ''))->implode(', ') ?: '-' }}.
             @if ($section === 'containers')
                 Stages recorded here show on every client job.
@@ -32,25 +32,25 @@
         <div class="panel panel-info mb-15">
             <div class="panel-heading">
                 <i class="fa fa-cubes"></i>
-                <strong>{{ $shipment->shipment_number }}</strong> is consolidated in
+                <strong>{{ $shipment->shipment_number }}</strong> {{ __('is consolidated in') }}
                 <a href="{{ route('freight.consolidations.show', $consolidation->id) }}" target="_blank"><strong>{{ $consolidation->consolidation_number }}</strong></a>
                 &mdash; master shipment {{ $master->shipment_number }}
                 @if ($masterJob)
                     on job <a href="{{ route('freight.jobs.show', $masterJob->id) }}" target="_blank"><strong>{{ $masterJob->job_number }}</strong></a>
                 @endif
-                <small class="pull-right">Read only - update the container on the master job</small>
+                <small class="pull-right">{{ __('Read only - update the container on the master job') }}</small>
             </div>
             <div class="panel-body">
                 @if ($section === 'containers')
                     <table class="table table-striped table-bordered mb-0">
                         <thead>
                             <tr>
-                                <th>Container #</th>
-                                <th>Type</th>
-                                <th>Seal #</th>
-                                <th>Shipping Line</th>
-                                <th>Current Stage</th>
-                                <th>Last Update</th>
+                                <th>{{ __('Container #') }}</th>
+                                <th>{{ __('Type') }}</th>
+                                <th>{{ __('Seal #') }}</th>
+                                <th>{{ __('Shipping Line') }}</th>
+                                <th>{{ __('Current Stage') }}</th>
+                                <th>{{ __('Last Update') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -70,7 +70,7 @@
                                     <td>{{ $last ? $last->milestone_name . ' - ' . optional($last->actual_at ?? $last->planned_at)->format('d M Y H:i') : '-' }}</td>
                                 </tr>
                             @empty
-                                <tr><td colspan="6" class="text-center">No container recorded on the master shipment yet.</td></tr>
+                                <tr><td colspan="6" class="text-center">{{ __('No container recorded on the master shipment yet.') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -78,12 +78,12 @@
                     <table class="table table-striped table-bordered mb-0">
                         <thead>
                             <tr>
-                                <th>Container</th>
-                                <th>Milestone</th>
-                                <th>Status</th>
-                                <th>Planned</th>
-                                <th>Actual</th>
-                                <th>Customer Visible</th>
+                                <th>{{ __('Container') }}</th>
+                                <th>{{ __('Milestone') }}</th>
+                                <th>{{ __('Status') }}</th>
+                                <th>{{ __('Planned') }}</th>
+                                <th>{{ __('Actual') }}</th>
+                                <th>{{ __('Customer Visible') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -93,7 +93,7 @@
                                     <td>{{ $milestone->milestone_name }}</td>
                                     <td>
                                         @if ($milestone->status == 'completed')
-                                            <span class="label label-success label-wide">Completed</span>
+                                            <span class="label label-success label-wide">{{ __('Completed') }}</span>
                                         @else
                                             <span class="label label-warning label-wide">{{ ucfirst($milestone->status) }}</span>
                                         @endif
@@ -103,7 +103,7 @@
                                     <td><i class="fa {{ $milestone->is_customer_visible ? 'fa-eye' : 'fa-eye-slash' }}"></i></td>
                                 </tr>
                             @empty
-                                <tr><td colspan="6" class="text-center">No milestones on the master shipment yet.</td></tr>
+                                <tr><td colspan="6" class="text-center">{{ __('No milestones on the master shipment yet.') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>

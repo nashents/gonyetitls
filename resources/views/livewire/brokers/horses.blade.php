@@ -4,7 +4,7 @@
             @include('includes.messages')
         </div>
         <div class="panel-title">
-            <a href="#" data-toggle="modal" data-target="#addHorseModal"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Horse</a>
+            <a href="#" data-toggle="modal" data-target="#addHorseModal"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Horse') }}</a>
         </div>
     </div>
     <div class="panel-body p-20" style="overflow-x:auto; width:100%; height:100%;">
@@ -12,26 +12,26 @@
         <table id="broker_horsesTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead >
                 <tr>
-                <th class="th-sm">Horse#
+                <th class="th-sm">{{ __('Horse#') }}
                 </th>
-                <th class="th-sm">Fleet#
+                <th class="th-sm">{{ __('Fleet#') }}
                 </th>
-                <th class="th-sm">Transporter
+                <th class="th-sm">{{ __('Transporter') }}
                 </th>
-                <th class="th-sm">Make
+                <th class="th-sm">{{ __('Make') }}
                 </th>
-                <th class="th-sm">HRN
+                <th class="th-sm">{{ __('HRN') }}
                 </th>
-                <th class="th-sm">Mileage
+                <th class="th-sm">{{ __('Mileage') }}
                 </th>
-                <th class="th-sm"><i class="fa fa-arrow-right" aria-hidden="true"></i> Service
+                <th class="th-sm"><i class="fa fa-arrow-right" aria-hidden="true"></i> {{ __('Service') }}
                 </th>
-                <th class="th-sm">Fitness
+                <th class="th-sm">{{ __('Fitness') }}
                 </th>
-                <th class="th-sm">Availability
+                <th class="th-sm">{{ __('Availability') }}
                 </th>
                
-                <th class="th-sm">Actions
+                <th class="th-sm">{{ __('Actions') }}
                 </th>
               </tr>
             </thead>
@@ -59,7 +59,7 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="{{route('horses.show', $horse->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
+                            <li><a href="{{route('horses.show', $horse->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                         </ul>
                     </div>
                     @include('horses.delete')
@@ -86,8 +86,8 @@
                 <form wire:submit.prevent="removeHorse()" >
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>Remove</button>
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>{{ __('Remove') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -100,7 +100,7 @@
         <div class="modal-dialog" role="horse">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Add Horse(s) <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Add Horse(s)') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
@@ -109,7 +109,7 @@
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%"  style="height: 400px">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Add Horse<span class="required" style="color: red">*</span></th>
+                                    <th class="th-sm">{{ __('Add Horse') }}<span class="required" style="color: red">*</span></th>
                                   </tr>
                                 </thead>
                                 @if ($horses->count()>0)
@@ -134,8 +134,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

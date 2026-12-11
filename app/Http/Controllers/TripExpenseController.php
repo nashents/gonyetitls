@@ -93,7 +93,7 @@ class TripExpenseController extends Controller
         }
        
         $tripExpense->delete();
-        Session::flash('success','Trip Expense Deleted Successfull!!');
+        Session::flash('success',\App\Support\Localization::msg('Trip Expense Deleted Successfull!!'));
         return redirect()->back();
     }
 }

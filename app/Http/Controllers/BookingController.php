@@ -146,7 +146,7 @@ class BookingController extends Controller
             $inspection->delete();
         }
         $booking->delete();
-        Session::flash('success','Booking Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Booking Deleted Successfully!!'));
         return redirect()->back();
     }
 }

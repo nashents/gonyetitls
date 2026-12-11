@@ -22,7 +22,7 @@
                                     <div class="col company-details">
                                       
                                         <h4 class="name" >
-                                            <a target="_blank" href="javascript:;" style="color:  {{Auth::user()->employee->company ? Auth::user()->employee->company->color : Auth::user()->company->color }}">
+                                            <a target="_blank" href="javascript:;" style="color: {{ $company->color ?? (Auth::user()?->employee?->company?->color ?? Auth::user()?->company?->color) }}">
                                                 {{$company->name}}
                                             </a>
                                         </h4>

@@ -13,29 +13,29 @@
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                             <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search deleted payments...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search deleted payments...') }}">
                                 </div>
                             </div>
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Payment#
+                                    <th class="th-sm">{{ __('Payment#') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Description
+                                    <th class="th-sm">{{ __('Description') }}
                                     </th>
-                                    <th class="th-sm">MOP
+                                    <th class="th-sm">{{ __('MOP') }}
                                     </th>
-                                    <th class="th-sm">Account
+                                    <th class="th-sm">{{ __('Account') }}
                                     </th>
-                                    <th class="th-sm">Currency
+                                    <th class="th-sm">{{ __('Currency') }}
                                     </th>
-                                    <th class="th-sm">Amt
+                                    <th class="th-sm">{{ __('Amt') }}
                                     </th>
-                                    <th class="th-sm">Deleted By
+                                    <th class="th-sm">{{ __('Deleted By') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -47,8 +47,8 @@
                                         {{$payment->payment_number}}
                                         <br>
                                         <small>
-                                            <strong>Recorded By:</strong> {{$payment->user?->name}} {{$payment->user?->surname}} <br>
-                                            <strong>On:</strong> {{ \Carbon\Carbon::parse($payment->created_at)->format('d M Y H:i:s') }}
+                                            <strong>{{ __('Recorded By:') }}</strong> {{$payment->user?->name}} {{$payment->user?->surname}} <br>
+                                            <strong>{{ __('On:') }}</strong> {{ \Carbon\Carbon::parse($payment->created_at)->format('d M Y H:i:s') }}
                                         </small>
                                     </td>
                                     <td>{{Carbon\Carbon::parse($payment->date)->format('d M Y')}}</td>
@@ -86,7 +86,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                               <li><a href="#" wire:click="restore({{$payment->id}})"><i class="fas fa-refresh color-success"></i> Restore</a></li>
+                                               <li><a href="#" wire:click="restore({{$payment->id}})"><i class="fas fa-refresh color-success"></i> {{ __('Restore') }}</a></li>
                                             </ul>
                                         </div>
                                     </td>
@@ -95,7 +95,7 @@
                                   <tr>
                                     <td colspan="9">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Deleted Payments Found ....
+                                            {{ __('No Deleted Payments Found ....') }}
                                         </div>
 
                                     </td>
@@ -133,14 +133,14 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-danger">
                     <div class="modal-body">
-                    <center> <strong>Are you sure you want to restore this Payment?</strong> </center>
+                    <center> <strong>{{ __('Are you sure you want to restore this Payment?') }}</strong> </center>
                     </div>
                     <form wire:submit.prevent="update()" >
 
                     <div class="modal-footer no-border">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i>Restore</button>
+                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i>{{ __('Restore') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

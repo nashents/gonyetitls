@@ -165,7 +165,7 @@ class CreditNoteController extends Controller
         }
     }
         $credit_note->delete();
-        Session::flash('success','Credit Note Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Credit Note Deleted Successfully!!'));
         return redirect()->back();
     }
 }

@@ -64,7 +64,7 @@ class Show extends Component
         $trip->update();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip removed from Tracking Group Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trip removed from Tracking Group Successfully!!")
         ]);
         return redirect(request()->header('Referer'));
     }
@@ -87,7 +87,7 @@ class Show extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trip(s) added to a Tracking Group Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trip(s) added to a Tracking Group Successfully!!")
         ]);
         return redirect(request()->header('Referer'));
     }

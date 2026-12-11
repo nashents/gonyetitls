@@ -158,7 +158,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Tyre Assignment Saved Successfully!!"
+            'message'=>\App\Support\Localization::msg("Tyre Assignment Saved Successfully!!")
         ]);
 
         return redirect(request()->header('Referer'));
@@ -264,7 +264,7 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Tyre Assignment Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Tyre Assignment Updated Successfully!!")
                 ]);
 
                 return redirect(request()->header('Referer'));
@@ -273,7 +273,7 @@ class Index extends Component
                 $this->dispatchBrowserEvent('hide-tyre_assignmentEditModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Tyre Assignment Not Found!!"
+                    'message'=>\App\Support\Localization::msg("Tyre Assignment Not Found!!")
                 ]);
             }
         }
@@ -351,7 +351,7 @@ class Index extends Component
             if (!$assignment || $assignment->status != 1) {
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Active Tyre Assignment Not Found!!"
+                    'message'=>\App\Support\Localization::msg("Active Tyre Assignment Not Found!!")
                 ]);
                 return;
             }
@@ -377,7 +377,7 @@ class Index extends Component
                 $this->dispatchBrowserEvent('hide-unAssignmentModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Active Tyre Assignment Not Found!!"
+                    'message'=>\App\Support\Localization::msg("Active Tyre Assignment Not Found!!")
                 ]);
                 return;
             }

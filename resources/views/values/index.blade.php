@@ -30,9 +30,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fas fa-home"></i> Home</a></li>
-            							<li><a href="{{route('attributes.index')}}"><i class="fas fa-tasks"></i> Attributes</a></li>
-            							<li class="active"> <i class="fas fa-tasks"></i> Value(s)</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fas fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('attributes.index')}}"><i class="fas fa-tasks"></i> {{ __('Attributes') }}</a></li>
+            							<li class="active"> <i class="fas fa-tasks"></i> {{ __('Value(s)') }}</li>
             						</ul>
                                 </div>
                             </div>

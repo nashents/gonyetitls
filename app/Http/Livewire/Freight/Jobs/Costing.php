@@ -133,7 +133,7 @@ class Costing extends Component
             return false;
         }
 
-        $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => "This freight job must be approved before {$what} can be generated."]);
+        $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('This freight job must be approved before :p1 can be generated.', ['p1' => $what])]);
         return true;
     }
 
@@ -179,7 +179,7 @@ class Costing extends Component
     {
         $costing->saveEstimates($this->job, $this->estimated_revenue ?: null, $this->estimated_cost ?: null);
         $this->refreshJob();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Estimates saved.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Estimates saved.')]);
     }
 
     protected function rules()
@@ -282,7 +282,7 @@ class Costing extends Component
                 ? 'No matching ' . ($isCost ? 'buying' : 'selling') . ' rate card - enter the amount manually.'
                 : null;
             if ($explicit) {
-                $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'No matching rate card for this line.']);
+                $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('No matching rate card for this line.')]);
             }
             return;
         }
@@ -390,14 +390,14 @@ class Costing extends Component
         $this->resetCostForm();
         $this->refreshJob();
         $this->dispatchBrowserEvent('hide-costModal-' . $this->job->id);
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Freight cost saved.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Freight cost saved.')]);
     }
 
     public function deleteCost($id, FreightCostService $service)
     {
         $service->delete(FreightCost::findOrFail($id));
         $this->refreshJob();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Freight cost removed.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Freight cost removed.')]);
     }
 
     /** Quick status change from the actions column. Disputed/Rejected open the edit modal for a reason. */
@@ -524,14 +524,14 @@ class Costing extends Component
         $this->resetChargeForm();
         $this->refreshJob();
         $this->dispatchBrowserEvent('hide-chargeModal-' . $this->job->id);
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Freight charge saved.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Freight charge saved.')]);
     }
 
     public function deleteCharge($id, FreightChargeService $service)
     {
         $service->delete(FreightCharge::findOrFail($id));
         $this->refreshJob();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Freight charge removed.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Freight charge removed.')]);
     }
 
     /** Quick status change from the actions column. */
@@ -577,19 +577,19 @@ class Costing extends Component
     {
         if ($category === 'vendors') {
             $this->vendors = Vendor::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Vendors Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Vendors Refreshed Successfully!!.')]);
         } elseif ($category === 'charge_types') {
             $this->chargeTypes = ChargeType::selectable()->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Charge Types Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Charge Types Refreshed Successfully!!.')]);
         } elseif ($category === 'customers') {
             $this->customers = Customer::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Customers Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Customers Refreshed Successfully!!.')]);
         } elseif ($category === 'currencies') {
             $this->currencies = Currency::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Currencies Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Currencies Refreshed Successfully!!.')]);
         } elseif ($category === 'taxes') {
             $this->taxes = Tax::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Taxes Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Taxes Refreshed Successfully!!.')]);
         }
     }
 

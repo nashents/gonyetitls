@@ -83,7 +83,7 @@ class TrailerAssignmentController extends Controller
     public function destroy(TrailerAssignment $trailerAssignment)
     {
         $trailerAssignment->delete();
-        Session::flash('success','Horse - Trailer Assignment Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Horse - Trailer Assignment Deleted Successfully!!'));
         return redirect()->back();
     }
 }

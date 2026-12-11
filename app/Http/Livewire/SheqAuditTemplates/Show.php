@@ -80,7 +80,7 @@ class Show extends Component
         $this->resetSectionFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Section Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Section Created Successfully!!")
         ]);
     }
 
@@ -108,7 +108,7 @@ class Show extends Component
         $this->resetSectionFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Section Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Section Updated Successfully!!")
         ]);
     }
 
@@ -129,7 +129,7 @@ class Show extends Component
         $this->resetSectionFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Section Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Section Deleted Successfully!!")
         ]);
     }
 
@@ -158,7 +158,7 @@ class Show extends Component
         $this->resetItemFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Requirement Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Requirement Created Successfully!!")
         ]);
     }
 
@@ -193,7 +193,7 @@ class Show extends Component
         $this->resetItemFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Requirement Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Requirement Updated Successfully!!")
         ]);
     }
 
@@ -211,7 +211,7 @@ class Show extends Component
         $this->resetItemFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Requirement Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Requirement Deleted Successfully!!")
         ]);
     }
 

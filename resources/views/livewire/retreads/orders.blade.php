@@ -10,7 +10,7 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                <a href="{{route('retreads.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Retread</a>
+                                <a href="{{route('retreads.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Retread') }}</a>
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
@@ -18,21 +18,21 @@
                             <table id="retreadsTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Retread#
+                                    <th class="th-sm">{{ __('Retread#') }}
                                     </th>
-                                    <th class="th-sm">Vendor
+                                    <th class="th-sm">{{ __('Vendor') }}
                                     </th>
-                                    <th class="th-sm">Currency
+                                    <th class="th-sm">{{ __('Currency') }}
                                     </th>
-                                    <th class="th-sm">Total
+                                    <th class="th-sm">{{ __('Total') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Collection Date
+                                    <th class="th-sm">{{ __('Collection Date') }}
                                     </th>
-                                    <th class="th-sm">Description
+                                    <th class="th-sm">{{ __('Description') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -54,9 +54,9 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('retreads.show', $retread->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
-                                                <li><a href="{{route('retreads.edit', $retread->id)}}"><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#retreadDeleteModal{{ $retread->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="{{route('retreads.show', $retread->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                <li><a href="{{route('retreads.edit', $retread->id)}}"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#retreadDeleteModal{{ $retread->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('retreads.delete')

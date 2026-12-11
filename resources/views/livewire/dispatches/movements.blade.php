@@ -5,15 +5,15 @@
         <table id="itemsTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead>
               <tr>
-                <th class="th-sm">Equipment
+                <th class="th-sm">{{ __('Equipment') }}
                 </th>
-                <th class="th-sm">Product
+                <th class="th-sm">{{ __('Product') }}
                 </th>
-                <th class="th-sm">Mileage
+                <th class="th-sm">{{ __('Mileage') }}
                 </th>
-                <th class="th-sm">Qty
+                <th class="th-sm">{{ __('Qty') }}
                 </th>
-                <th class="th-sm">Position
+                <th class="th-sm">{{ __('Position') }}
                 </th>
               </tr>
             </thead>

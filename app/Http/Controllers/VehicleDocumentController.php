@@ -82,7 +82,7 @@ class VehicleDocumentController extends Controller
     public function destroy(VehicleDocument $vehicleDocument)
     {
         $vehicleDocument->delete();
-        Session::flash('success','Document Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Document Deleted Successfully!!'));
         return redirect()->back();
     }
 }

@@ -83,7 +83,7 @@ class IncomeStreamController extends Controller
     public function destroy(IncomeStream $incomeStream)
     {
         $incomeStream->delete();
-        Session::flash('success','Income Stream Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Income Stream Deleted Successfully'));
         return redirect()->back();
     }
 }

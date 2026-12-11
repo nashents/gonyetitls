@@ -3,12 +3,12 @@
     <div class="row mt-30">
     <div class="col-md-10 col-md-offset-1">
         <ul class="nav nav-tabs nav-justified" role="tablist">
-            <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Incident Details</a></li>
-            <li role="presentation"><a href="#contacts" aria-controls="contacts" role="tab" data-toggle="tab">Contacts</a></li>
-            <li role="presentation" ><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">Documents</a></li>
-            <li role="presentation" ><a href="#injuries" aria-controls="injuries" role="tab" data-toggle="tab">Injuries</a></li>
-            <li role="presentation" ><a href="#damages" aria-controls="damages" role="tab" data-toggle="tab">Damages</a></li>
-            <li role="presentation" ><a href="#others" aria-controls="others" role="tab" data-toggle="tab">Other Incidents</a></li>
+            <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">{{ __('Incident Details') }}</a></li>
+            <li role="presentation"><a href="#contacts" aria-controls="contacts" role="tab" data-toggle="tab">{{ __('Contacts') }}</a></li>
+            <li role="presentation" ><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">{{ __('Documents') }}</a></li>
+            <li role="presentation" ><a href="#injuries" aria-controls="injuries" role="tab" data-toggle="tab">{{ __('Injuries') }}</a></li>
+            <li role="presentation" ><a href="#damages" aria-controls="damages" role="tab" data-toggle="tab">{{ __('Damages') }}</a></li>
+            <li role="presentation" ><a href="#others" aria-controls="others" role="tab" data-toggle="tab">{{ __('Other Incidents') }}</a></li>
         </ul>
         <div class="tab-content bg-white p-15">
             <div role="tabpanel" class="tab-pane active" id="basic">
@@ -17,19 +17,19 @@
                     <tbody class="text-center line-height-35 ">
 
                         <tr>
-                            <th class="w-10 text-center line-height-35">Incident#</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Incident#') }}</th>
                             <td class="w-20 line-height-35">{{ucfirst($incident->incident_number)}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">CreatedBy</th>
+                            <th class="w-10 text-center line-height-35">{{ __('CreatedBy') }}</th>
                             <td class="w-20 line-height-35">{{ucfirst($incident->user ? $incident->user->name : "")}} {{ucfirst($incident->user ? $incident->user->surname : "")}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Transporter</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Transporter') }}</th>
                             <td class="w-20 line-height-35">{{$incident->transporter ? $incident->transporter->name : ""}}</td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">MOT</th>
+                            <th class="w-10 text-center line-height-35">{{ __('MOT') }}</th>
                             <td class="w-20 line-height-35">
                                 @if (isset($incident->horse))
                                     Horse | {{ucfirst($incident->horse->horse_make ? $incident->horse->horse_make->name : "")}} {{ucfirst($incident->horse->horse_model ? $incident->horse->horse_model->name : "" )}} {{ucfirst($incident->horse ? $incident->horse->identifier_label : "")}}
@@ -41,7 +41,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <th class="w-10 text-center line-height-35">Incident Report For</th>
+                            <th class="w-10 text-center line-height-35">{{ __('Incident Report For') }}</th>
                             <td class="w-20 line-height-35">
                                 @if ($incident->employee)
                                 {{ucfirst($incident->employee ? $incident->employee->name : "")}} {{ucfirst($incident->employee ? $incident->employee->surname : "")}}
@@ -52,17 +52,17 @@
                         </tr>
                         
                             <tr>
-                                <th class="w-10 text-center line-height-35">Incident Date</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Incident Date') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->date}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Report Date</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Report Date') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->report_date}}</td>
                             </tr>
                            
                            
                             <tr>
-                                <th class="w-10 text-center line-height-35">Destination</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Destination') }}</th>
                                 <td class="w-20 line-height-35">
                                     @if ($incident->destination)
                                         {{$incident->destination->country ? $incident->destination->country->name : ""}} {{$incident->destination->city}}
@@ -71,23 +71,23 @@
                             </tr>
                        
                             <tr>
-                                <th class="w-10 text-center line-height-35">Location</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Location') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->location}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Cargo</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Cargo') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->cargo ? $incident->cargo->name : ""}}</td>
                             </tr>
                             @if ($incident->weight)
                             <tr>
-                                <th class="w-10 text-center line-height-35">Weight</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Weight') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->weight."tons"}}</td>
                             </tr>
                             @endif
                             
                             @if ($incident->quantity)
                             <tr>
-                                <th class="w-10 text-center line-height-35">Quantity</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Quantity') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->quantity}} {{$incident->measurement ? $incident->measurement->name : ""}}</td>
                             </tr> 
                             @endif
@@ -106,36 +106,36 @@
                             </tr>
                             @endif
                             <tr>
-                                <th class="w-10 text-center line-height-35">Occupation</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Occupation') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->occupation}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Experience</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Experience') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->experience}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Person Controlling Activity at Time Of Occurrence</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Person Controlling Activity at Time Of Occurrence') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->controling_activity}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Media Coverage</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Media Coverage') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->media_coverage}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Loss Potential</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Loss Potential') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->loss_potential}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Probability of Occurrence</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Probability of Occurrence') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->occurance}}</td>
                             </tr>
                            
                             <tr>
-                                <th class="w-10 text-center line-height-35">Event Description:</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Event Description:') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->description}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Immediate Causes:</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Immediate Causes:') }}</th>
                                 <td class="w-20 line-height-35">
                                     @if (isset($incident->immediate_causes))
                                         @if ($incident->immediate_causes->count()>0)
@@ -148,7 +148,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Basic Causes:</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Basic Causes:') }}</th>
                                 <td class="w-20 line-height-35">
                                     @php
                                         $basic_causes = App\Models\BasicCause::where('incident_id',$incident->id)->get();
@@ -165,19 +165,19 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Corrective Actions:</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Corrective Actions:') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->corrections}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Authorities on site?</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Authorities on site?') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->authorities}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Where to lodge police report:</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Where to lodge police report:') }}</th>
                                 <td class="w-20 line-height-35">{{$incident->report}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Followup Dates</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Followup Dates') }}</th>
                                 <td class="w-20 line-height-35">
                                     @foreach ($incident->incident_dates as $date)
                                     {{$date->date}} <br>       
@@ -185,11 +185,11 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Authorization</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Authorization') }}</th>
                                 <td class="w-20 line-height-35"><span class="badge bg-{{($incident->authorization == 'approved') ? 'success' : (($incident->authorization == 'rejected') ? 'danger' : 'warning') }}">{{($incident->authorization == 'approved') ? 'approved' : (($incident->authorization == 'rejected') ? 'rejected' : 'pending') }}</span></td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Status</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Status') }}</th>
                                 <td class="w-20 line-height-35"><span class="badge bg-{{$incident->status == 1 ? "warning" : "success"}}">{{$incident->status == 1 ? "Open" : "Closed"}}</span></td>
                             </tr>
                     </tbody>
@@ -216,7 +216,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="btn-group pull-right mt-10" >
-                       <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                       <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                     </div>
                 </div>
                 </div>

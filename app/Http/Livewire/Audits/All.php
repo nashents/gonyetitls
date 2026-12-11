@@ -14,11 +14,11 @@ class All extends Component
     public $trip;
 
     public function mount(){
-          
-            $this->audits = $this->trip->audits;
-            $this->latest_audit =  $this->trip->audits()->latest()->first();
-            $this->modified_audits = $this->latest_audit->getModified();
-       
+        // No trip is passed on the audits page, so guard every step
+        // (previously "Attempt to read property audits on null").
+        $this->audits = $this->trip ? $this->trip->audits : collect();
+        $this->latest_audit = $this->trip ? $this->trip->audits()->latest()->first() : null;
+        $this->modified_audits = $this->latest_audit ? $this->latest_audit->getModified() : [];
     }
 
     public function render()

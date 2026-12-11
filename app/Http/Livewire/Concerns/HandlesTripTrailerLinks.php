@@ -95,7 +95,7 @@ trait HandlesTripTrailerLinks
         $this->ensureSelectedTrailersListed();
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Linked trailer {$partner->registration_number} added automatically.",
+            'message' => \App\Support\Localization::msg('Linked trailer :p1 added automatically.', ['p1' => $partner->registration_number]),
         ]);
     }
 
@@ -147,7 +147,7 @@ trait HandlesTripTrailerLinks
         if (!in_array($this->selectedStatus ?? null, $specialStatuses, true) && ((int) $partner->status !== 1 || $partner->service)) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'warning',
-                'message' => "Linked trailer {$partner->registration_number} is not available, so it was not added.",
+                'message' => \App\Support\Localization::msg('Linked trailer :p1 is not available, so it was not added.', ['p1' => $partner->registration_number]),
             ]);
             return null;
         }

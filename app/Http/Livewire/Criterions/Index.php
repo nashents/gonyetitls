@@ -65,7 +65,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Recruitment Criterion Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Recruitment Criterion Created Successfully!!")
         ]);
 
    
@@ -98,7 +98,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Recruitment Criterion Deleted Successfully!!"
+                'message'=>\App\Support\Localization::msg("Recruitment Criterion Deleted Successfully!!")
             ]);
     }
 
@@ -119,7 +119,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Recruitment Criterion Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Recruitment Criterion Updated Successfully!!")
             ]);
             // return redirect()->route('criterions.index');
        

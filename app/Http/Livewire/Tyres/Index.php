@@ -179,7 +179,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-tyreEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Tyre Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Tyre Updated Successfully!!")
             ]);
         }
 
@@ -233,7 +233,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Tyre Disposed Successfully!!"
+                'message'=>\App\Support\Localization::msg("Tyre Disposed Successfully!!")
             ]);
 
             return redirect()->route('disposes.index');

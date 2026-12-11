@@ -99,7 +99,7 @@ class ProductAttributes extends Component
         $this->dispatchBrowserEvent('hide-removeProductAttributeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Attribute Removed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Attribute Removed Successfully!!")
         ]);
     }
     public function removeProductAttributeValue(){
@@ -109,7 +109,7 @@ class ProductAttributes extends Component
         $this->dispatchBrowserEvent('hide-removeProductAttributeValueModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Attribute Value Removed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Attribute Value Removed Successfully!!")
         ]);
     }
     public function addAttributes(){
@@ -130,7 +130,7 @@ class ProductAttributes extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Attribute & Value(s) Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Attribute & Value(s) Added Successfully!!")
         ]);
         return redirect(request()->header('Referer'));
     }

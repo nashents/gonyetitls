@@ -256,7 +256,7 @@ class Create extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Category Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Category Created Successfully!!")
         ]);
        
     }
@@ -275,7 +275,7 @@ class Create extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Brand Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Brand Added Successfully!!")
         ]);
         
     }
@@ -286,14 +286,14 @@ class Create extends Component
             $this->brands = Brand::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Brands Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Brands Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "categories"){
             $this->categories = Category::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Categories Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Categories Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "subcategories"){
@@ -305,7 +305,7 @@ class Create extends Component
           
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Sub Categories Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Sub Categories Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "expense_accounts"){
@@ -314,7 +314,7 @@ class Create extends Component
             })->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Expense Accounts Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Expense Accounts Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "income_expenses"){
@@ -323,7 +323,7 @@ class Create extends Component
                 })->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Income Accounts Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Income Accounts Refreshed Successfully!!.")
             ]);
         }
          elseif($category == 'taxes'){
@@ -332,7 +332,7 @@ class Create extends Component
             })->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Sales Taxes Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Sales Taxes Refreshed Successfully!!.")
             ]);
         }
     }
@@ -350,7 +350,7 @@ class Create extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Sub Category Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Sub Category Created Successfully!!")
             ]);
         }
 
@@ -426,7 +426,7 @@ class Create extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Product Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Product Created Successfully!!")
         ]);
         if ($this->department == "asset") {
             return redirect(route('products.index'));

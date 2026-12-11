@@ -221,7 +221,7 @@ class InvoiceController extends Controller
 
         $this->sendEmailWithAttachment($data, $filePath);
 
-        Session::flash('success','Customer Statement Send Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Customer Statement Send Successfully'));
         return redirect()->back();
         // return response()->json(['message' => 'PDF generated and email sent.']);
 
@@ -367,7 +367,7 @@ class InvoiceController extends Controller
             return redirect()->back();
         }
 
-        Session::flash('success','Invoice Deleted and related transactions reversed Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Invoice Deleted and related transactions reversed Successfully!!'));
         return redirect()->back();
     }
 }

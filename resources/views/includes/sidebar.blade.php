@@ -80,6 +80,65 @@
         transform: rotate(90deg);
     }
 
+    /* --- Sidebar search --- */
+    #sidebar .sidebar-content{ background:inherit; }
+    .sidebar-search{
+        position:sticky;
+        top:0;
+        z-index:5;
+        padding:8px 10px;
+        background:inherit;
+    }
+    .sidebar-search-box{
+        display:flex;
+        align-items:center;
+        gap:6px;
+        padding:0 6px 0 10px;
+        border-radius:4px;
+        border:1px solid rgba(255,255,255,.2);
+        background:rgba(255,255,255,.1);
+    }
+    .sidebar-search-box:focus-within{ border-color:rgba(255,255,255,.5); }
+    .sidebar-search-icon{
+        flex:0 0 auto;
+        color:rgba(255,255,255,.6);
+        font-size:12px;
+    }
+    #sidebar .sidebar-search-input{
+        flex:1 1 auto;
+        min-width:0;
+        width:auto;
+        height:auto;
+        margin:0;
+        padding:6px 0;
+        border:0;
+        background:transparent;
+        box-shadow:none;
+        color:#fff;
+        font-size:13px;
+        outline:none;
+    }
+    #sidebar .sidebar-search-input::placeholder{ color:rgba(255,255,255,.6); }
+    .sidebar-search-clear{
+        flex:0 0 auto;
+        background:none;
+        border:0;
+        color:rgba(255,255,255,.7);
+        font-size:18px;
+        line-height:1;
+        cursor:pointer;
+        padding:0 4px;
+    }
+    .sidebar-search-empty{
+        padding:10px 14px;
+        color:rgba(255,255,255,.6);
+        font-size:13px;
+        display:none;
+    }
+    .side-nav li.search-first > a{
+        background:rgba(255,255,255,.12);
+    }
+
     /* optional: small spacing so it looks like your old nav-header */
     .nav-group{
         margin-top: 6px;
@@ -99,6 +158,15 @@
             @endif
             <h6 class="title">{{ $user?->name }} {{ $user?->surname }}</h6>
             <small class="info">{{ $employee?->post }}</small>
+        </div>
+
+        <div class="sidebar-search">
+            <div class="sidebar-search-box">
+                <i class="fas fa-search sidebar-search-icon"></i>
+                <input type="text" id="sidebarSearch" class="sidebar-search-input"
+                       placeholder="{{ __('Search menu... (Ctrl+K)') }}" autocomplete="off">
+                <button type="button" id="sidebarSearchClear" class="sidebar-search-clear" title="{{ __('Clear') }}" style="display:none;">&times;</button>
+            </div>
         </div>
 
         <div class="sidebar-nav">
@@ -163,7 +231,7 @@
                         <a href="javascript:void(0)"
                            class="nav-group-toggle"
                            aria-expanded="{{ $groupActive ? 'true' : 'false' }}">
-                            <span class="nav-group-title">{{ $group->name }}</span>
+                            <span class="nav-group-title" data-en="{{ $group->name }}">{{ \App\Support\Localization::label($group->name) }}</span>
                             <i class="fas fa-angle-right group-arrow"></i>
                         </a>
 
@@ -216,10 +284,10 @@
                                 @endphp
 
                                 @if($hasChildren)
-                                    <li class="has-children {{ $moduleActive ? 'active' : '' }}">
+                                    <li class="has-children {{ $moduleActive ? 'active open' : '' }}">
                                         <a href="{{ $parentHref }}">
                                             @if($module->icon)<i class="{{ $module->icon }}"></i>@endif
-                                            <span>{{ $module->name }}</span>
+                                            <span data-en="{{ $module->name }}">{{ \App\Support\Localization::label($module->name) }}</span>
 
                                             @if($badgeVal > 0)
                                                 <span class="label label-success ml-5">{{ $badgeVal }}</span>
@@ -242,7 +310,7 @@
                                                 <li class="{{ $subActive ? 'active' : '' }}">
                                                     <a href="{{ $subHref }}">
                                                         @if($sub->icon)<i class="{{ $sub->icon }}"></i>@endif
-                                                        <span>{{ $sub->name }}</span>
+                                                        <span data-en="{{ $sub->name }}">{{ \App\Support\Localization::label($sub->name) }}</span>
 
                                                         @if($subBadgeVal > 0)
                                                             <span class="label label-success ml-5">{{ $subBadgeVal }}</span>
@@ -256,7 +324,7 @@
                                     <li class="{{ $moduleActive ? 'active' : '' }}">
                                         <a href="{{ $moduleHref }}">
                                             @if($module->icon)<i class="{{ $module->icon }}"></i>@endif
-                                            <span>{{ $module->name }}</span>
+                                            <span data-en="{{ $module->name }}">{{ \App\Support\Localization::label($module->name) }}</span>
 
                                             @if($badgeVal > 0)
                                                 <span class="label label-success ml-5">{{ $badgeVal }}</span>
@@ -272,6 +340,7 @@
                 @endforeach
 
             </ul>
+            <div class="sidebar-search-empty" id="sidebarSearchEmpty">{{ __('No menu items match.') }}</div>
         </div>
     </div>
 </div>
@@ -281,31 +350,131 @@ document.addEventListener('DOMContentLoaded', function () {
     const groups = document.querySelectorAll('.nav-group');
 
     groups.forEach(group => {
-        const key = group.dataset.group;
         const isActive = group.dataset.active === '1';
-        const storageKey = 'sidebar_group_' + key;
 
-        // Restore saved state (but active route forces open)
-        if (!isActive) {
-            const saved = localStorage.getItem(storageKey);
-            if (saved === 'open') group.classList.add('open');
-            if (saved === 'closed') group.classList.remove('open');
-        } else {
-            group.classList.add('open');
-        }
+        // Closed on every load unless the group holds the active page.
+        // (Old saved open/closed state is cleared so it no longer re-opens groups.)
+        localStorage.removeItem('sidebar_group_' + group.dataset.group);
+        group.classList.toggle('open', isActive);
 
         const toggle = group.querySelector('.nav-group-toggle');
         if (!toggle) return;
+        toggle.setAttribute('aria-expanded', isActive ? 'true' : 'false');
 
         toggle.addEventListener('click', function (e) {
             e.preventDefault();
-
-            group.classList.toggle('open');
-
-            const openNow = group.classList.contains('open');
+            const openNow = group.classList.toggle('open');
             toggle.setAttribute('aria-expanded', openNow ? 'true' : 'false');
-            localStorage.setItem(storageKey, openNow ? 'open' : 'closed');
         });
+    });
+
+    /* ---------- Sidebar search ---------- */
+    const input = document.getElementById('sidebarSearch');
+    const clearBtn = document.getElementById('sidebarSearchClear');
+    const emptyMsg = document.getElementById('sidebarSearchEmpty');
+    if (!input) return;
+
+    const norm = s => (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const textOf = el => norm(el ? el.textContent + ' ' + (el.dataset.en || '') : '');
+    const setChildNav = (li, show) => {
+        const nav = li.querySelector(':scope > .child-nav');
+        if (nav) nav.style.display = show ? 'block' : 'none';
+    };
+
+    function resetSidebar() {
+        document.querySelectorAll('#sidebar .side-nav li').forEach(li => {
+            li.style.display = '';
+            li.classList.remove('search-first');
+        });
+        groups.forEach(group => {
+            const isActive = group.dataset.active === '1';
+            group.classList.toggle('open', isActive);
+            group.querySelectorAll('.has-children').forEach(li => {
+                setChildNav(li, li.classList.contains('open'));
+            });
+        });
+        emptyMsg.style.display = 'none';
+    }
+
+    function runSearch() {
+        const q = norm(input.value);
+        clearBtn.style.display = q ? '' : 'none';
+        if (!q) { resetSidebar(); return; }
+
+        const terms = q.split(' ');
+        const matches = t => terms.every(w => t.includes(w));
+        let first = null;
+        let any = false;
+
+        groups.forEach(group => {
+            const groupHit = matches(textOf(group.querySelector('.nav-group-title')));
+            let groupHasMatch = false;
+
+            group.querySelectorAll(':scope > .nav-group-list > li').forEach(mod => {
+                mod.classList.remove('search-first');
+                const modText = textOf(mod.querySelector(':scope > a > span'));
+                const modHit = groupHit || matches(modText);
+                const subs = mod.querySelectorAll(':scope > .child-nav > li');
+                let subHit = false;
+
+                subs.forEach(sub => {
+                    sub.classList.remove('search-first');
+                    const hit = modHit || matches(textOf(sub.querySelector('a > span')) + ' ' + modText);
+                    sub.style.display = hit ? '' : 'none';
+                    if (hit) {
+                        subHit = true;
+                        if (!first) first = sub;
+                    }
+                });
+
+                const show = modHit || subHit;
+                mod.style.display = show ? '' : 'none';
+                if (subs.length) {
+                    setChildNav(mod, show);
+                } else if (show && !first) {
+                    first = mod;
+                }
+                if (show) groupHasMatch = true;
+            });
+
+            group.style.display = groupHasMatch ? '' : 'none';
+            group.classList.toggle('open', groupHasMatch);
+            if (groupHasMatch) any = true;
+        });
+
+        if (first) first.classList.add('search-first');
+        emptyMsg.style.display = any ? 'none' : 'block';
+    }
+
+    input.addEventListener('input', runSearch);
+
+    input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+            const target = document.querySelector('#sidebar li.search-first > a');
+            if (target && target.getAttribute('href') && !target.getAttribute('href').startsWith('javascript')) {
+                e.preventDefault();
+                window.location.href = target.href;
+            }
+        } else if (e.key === 'Escape') {
+            input.value = '';
+            runSearch();
+            input.blur();
+        }
+    });
+
+    clearBtn.addEventListener('click', function () {
+        input.value = '';
+        runSearch();
+        input.focus();
+    });
+
+    // Ctrl+K / Cmd+K focuses the menu search from anywhere
+    document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            input.focus();
+            input.select();
+        }
     });
 });
 </script>

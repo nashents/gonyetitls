@@ -26,24 +26,24 @@
                                         <div class="col-lg-3">
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                Show
+                                                {{ __('Show') }}
                                                 </span>
                                                 <select wire:model="document_type" class="form-control" aria-label="...">
                                                     <option value="all">All (Quotations &amp; Sales Orders)</option>
-                                                    <option value="quotation">Quotations Only</option>
-                                                    <option value="sales_order">Sales Orders Only</option>
+                                                    <option value="quotation">{{ __('Quotations Only') }}</option>
+                                                    <option value="sales_order">{{ __('Sales Orders Only') }}</option>
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="col-lg-3">
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                                Filter By
+                                                {{ __('Filter By') }}
                                                 </span>
                                                 <select wire:model.debounce.300ms="quotation_filter" class="form-control" aria-label="..." >
-                                                    <option value="created_at">Quotation Created At</option>
-                                                    <option value="date">Quotation Date</option>
-                                                    <option value="sales_order_date">Sales Order Date</option>
+                                                    <option value="created_at">{{ __('Quotation Created At') }}</option>
+                                                    <option value="date">{{ __('Quotation Date') }}</option>
+                                                    <option value="sales_order_date">{{ __('Sales Order Date') }}</option>
                                                 </select>
                                             </div>
                                             <!-- /input-group -->
@@ -52,7 +52,7 @@
                                         <div class="col-lg-2" style="margin-right: 7px; margin-left:-15px;">
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                        From
+                                        {{ __('From') }}
                                         </span>
                                         <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                             </div>
@@ -61,7 +61,7 @@
                                         <div class="col-lg-2" style="margin-left: 7px">
                                             <div class="input-group">
                                                 <span class="input-group-addon">
-                                        To
+                                        {{ __('To') }}
                                         </span>
                                         <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                             </div>
@@ -70,7 +70,7 @@
                                 </div>
                             </div>
                             <div class="panel-title" style="margin-top:10px; margin-left:-1px">
-                                <a href="{{route('quotations.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Quotation</a>
+                                <a href="{{route('quotations.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Quotation') }}</a>
                                 <a href="#" wire:click.prevent="exportQuotationsExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                 <a href="#" wire:click.prevent="exportQuotationsCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                 <a href="#" wire:click.prevent="exportQuotationsPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a> 
@@ -79,36 +79,36 @@
                             
                             <div class="col-md-3" style="float: right; padding-right:0px; ">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search quotations...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search quotations...') }}">
                                 </div>
                             </div>
                             <table  class="table table-striped table-bordered table-sm table-responsive quotations-table" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
 
-                                    <th class="th-sm">Quotation#
+                                    <th class="th-sm">{{ __('Quotation#') }}
                                     </th>
-                                    <th class="th-sm">CreatedBy
+                                    <th class="th-sm">{{ __('CreatedBy') }}
                                     </th>
-                                    <th class="th-sm">Customer
+                                    <th class="th-sm">{{ __('Customer') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Expiry
+                                    <th class="th-sm">{{ __('Expiry') }}
                                     </th>
-                                    <th class="th-sm">Ccy
+                                    <th class="th-sm">{{ __('Ccy') }}
                                     </th>
-                                    <th class="th-sm">Subtotal
+                                    <th class="th-sm">{{ __('Subtotal') }}
                                     </th>
-                                    <th class="th-sm">Tax Amt
+                                    <th class="th-sm">{{ __('Tax Amt') }}
                                     </th>
-                                    <th class="th-sm">Add Cost
+                                    <th class="th-sm">{{ __('Add Cost') }}
                                     </th>
-                                    <th class="th-sm">Total
+                                    <th class="th-sm">{{ __('Total') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -122,12 +122,12 @@
                                         $datetime2 = new DateTime($expiry);
                                     @endphp
                                     <td>
-                                        <span class="label label-warning">Quote</span> {{$quotation->quotation_number}}
+                                        <span class="label label-warning">{{ __('Quote') }}</span> {{$quotation->quotation_number}}
                                         @if ($quotation->isSalesOrder())
                                             <br>
-                                            <span class="label label-success">SO</span> {{$quotation->sales_order_number}}
+                                            <span class="label label-success">{{ __('SO') }}</span> {{$quotation->sales_order_number}}
                                             @if ($quotation->sales_order_ref)
-                                                <br><small><strong>SO Ref:</strong> {{$quotation->sales_order_ref}}</small>
+                                                <br><small><strong>{{ __('SO Ref:') }}</strong> {{$quotation->sales_order_ref}}</small>
                                             @endif
                                         @endif
                                     </td>
@@ -169,19 +169,19 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('quotations.show',$quotation->id)}}"  ><i class="fa fa-eye color-default"></i>View</a></li>
+                                                <li><a href="{{route('quotations.show',$quotation->id)}}"  ><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 @if ($quotation->isSalesOrder())
-                                                    <li><a href="{{route('quotations.preview',$quotation->id)}}"  ><i class="fa fa-file-invoice color-warning"></i> Quote Preview</a></li>
-                                                    <li><a href="{{route('quotations.preview',['id' => $quotation->id, 'document' => 'sales_order'])}}"  ><i class="fa fa-file-invoice color-success"></i> SO Preview</a></li>
+                                                    <li><a href="{{route('quotations.preview',$quotation->id)}}"  ><i class="fa fa-file-invoice color-warning"></i> {{ __('Quote Preview') }}</a></li>
+                                                    <li><a href="{{route('quotations.preview',['id' => $quotation->id, 'document' => 'sales_order'])}}"  ><i class="fa fa-file-invoice color-success"></i> {{ __('SO Preview') }}</a></li>
                                                 @else
-                                                    <li><a href="{{route('quotations.preview',$quotation->id)}}"  ><i class="fa fa-file-invoice color-primary"></i> Preview</a></li>
-                                                    <li><a href="#" wire:click.prevent="convertToSalesOrderShow({{$quotation->id}})"  ><i class="fa fa-exchange color-success"></i> Convert to Sales Order</a></li>
+                                                    <li><a href="{{route('quotations.preview',$quotation->id)}}"  ><i class="fa fa-file-invoice color-primary"></i> {{ __('Preview') }}</a></li>
+                                                    <li><a href="#" wire:click.prevent="convertToSalesOrderShow({{$quotation->id}})"  ><i class="fa fa-exchange color-success"></i> {{ __('Convert to Sales Order') }}</a></li>
                                                 @endif
                                                 @if ($quotation->status == True)
-                                                    <li><a href="#" wire:click.prevent="closeQuoteShow({{$quotation->id}})"  ><i class="fa fa-remove color-active"></i> Close Quote</a></li>
+                                                    <li><a href="#" wire:click.prevent="closeQuoteShow({{$quotation->id}})"  ><i class="fa fa-remove color-active"></i> {{ __('Close Quote') }}</a></li>
                                                     @if ($quotation->trips_count == 0 && !$quotation->isSalesOrder())
-                                                        <li><a href="{{route('quotations.edit',$quotation->id)}}"><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                        <li><a href="#" data-toggle="modal" data-target="#quotationDeleteModal{{ $quotation->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                        <li><a href="{{route('quotations.edit',$quotation->id)}}"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                        <li><a href="#" data-toggle="modal" data-target="#quotationDeleteModal{{ $quotation->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                     @endif
                                                 @endif
                                                  
@@ -194,7 +194,7 @@
                                   <tr>
                                     <td colspan="12">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Quotations Found ....
+                                            {{ __('No Quotations Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -232,16 +232,16 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-window-close"></i> Close Quotation<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-window-close"></i> {{ __('Close Quotation') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="closeQuotation()" >
                     <div class="modal-body">
-                        <p>Are you sure you want to close quotation {{$quotation?->quotation_number}}</p>
+                        <p>{{ __('Are you sure you want to close quotation') }} {{$quotation?->quotation_number}}</p>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>
@@ -254,31 +254,31 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="convertQuoteLabel"><i class="fa fa-exchange"></i> Convert Quotation to Sales Order<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="convertQuoteLabel"><i class="fa fa-exchange"></i> {{ __('Convert Quotation to Sales Order') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="convertToSalesOrder()" >
                     <div class="modal-body">
-                        <p>Convert quotation <strong>{{$convert_quotation_number}}</strong>@if ($convert_customer) for <strong>{{$convert_customer}}</strong>@endif to a sales order.</p>
+                        <p>{{ __('Convert quotation') }} <strong>{{$convert_quotation_number}}</strong>@if ($convert_customer) for <strong>{{$convert_customer}}</strong>@endif to a sales order.</p>
                         <div class="form-group">
-                            <label>Sales Order#</label>
+                            <label>{{ __('Sales Order#') }}</label>
                             <input type="text" class="form-control" value="{{$sales_order_number_preview}}" disabled>
-                            <small class="text-muted">Auto generated on conversion.</small>
+                            <small class="text-muted">{{ __('Auto generated on conversion.') }}</small>
                         </div>
                         <div class="form-group">
-                            <label for="sales_order_ref">Sales Order Reference <small>(optional)</small></label>
-                            <input type="text" id="sales_order_ref" class="form-control" wire:model.debounce.300ms="sales_order_ref" placeholder="Enter custom sales order reference">
+                            <label for="sales_order_ref">{{ __('Sales Order Reference') }} <small>{{ __('(optional)') }}</small></label>
+                            <input type="text" id="sales_order_ref" class="form-control" wire:model.debounce.300ms="sales_order_ref" placeholder="{{ __('Enter custom sales order reference') }}">
                             @error('sales_order_ref') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="sales_order_date">Sales Order Date<span class="required" style="color: red">*</span></label>
+                            <label for="sales_order_date">{{ __('Sales Order Date') }}<span class="required" style="color: red">*</span></label>
                             <input type="date" id="sales_order_date" class="form-control" wire:model.defer="sales_order_date" required>
                             @error('sales_order_date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" wire:loading.attr="disabled" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-exchange"></i>Convert</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" wire:loading.attr="disabled" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-exchange"></i>{{ __('Convert') }}</button>
                         </div>
                     </div>
                 </form>

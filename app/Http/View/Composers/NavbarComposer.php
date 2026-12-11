@@ -145,15 +145,15 @@ class NavbarComposer
             $diff = Carbon::today()->diffInDays($expiry_date, false);
 
             if ($diff > 7) {
-                $license = ['color' => 'green', 'text' => "License expires in {$diff} day(s)"];
+                $license = ['color' => 'green', 'text' => \App\Support\Localization::msg('License expires in :p1 day(s)', ['p1' => $diff])];
             } elseif ($diff <= 7 && $diff > 1) {
-                $license = ['color' => 'orange', 'text' => "License expires in {$diff} day(s)"];
+                $license = ['color' => 'orange', 'text' => \App\Support\Localization::msg('License expires in :p1 day(s)', ['p1' => $diff])];
             } elseif ($diff === 1) {
-                $license = ['color' => 'red', 'text' => "License expires in {$diff} day(s)"];
+                $license = ['color' => 'red', 'text' => \App\Support\Localization::msg('License expires in :p1 day(s)', ['p1' => $diff])];
             } elseif ($diff === 0) {
-                $license = ['color' => 'red', 'text' => "License expires today"];
+                $license = ['color' => 'red', 'text' => \App\Support\Localization::msg('License expires today')];
             } else {
-                $license = ['color' => 'red', 'text' => "License expired ".$expiry_date->format('Y-m-d')];
+                $license = ['color' => 'red', 'text' => \App\Support\Localization::msg('License expired :p1', ['p1' => $expiry_date->format('Y-m-d')])];
             }
         }
 

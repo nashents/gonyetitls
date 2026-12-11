@@ -17,16 +17,16 @@
                                 <div class="col-lg-2" >
                                     <div class="dropdown">
                                         <button class="btn btn-default border-primary btn-rounded btn-wide dropdown-toggle" type="button" id="menu12" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-                                            <i class="fa fa-bars"></i> Bulk Actions
+                                            <i class="fa fa-bars"></i> {{ __('Bulk Actions') }}
                                             <span class="caret"></span>
                                         </button>
                                         <ul class="dropdown-menu bg-gray" aria-labelledby="menu12">
-                                            <li><a href="#"  wire:click="showBulkyAuthorize()"><i class="fa fa-gavel"></i>Authorize Invoices</a></li>
+                                            <li><a href="#"  wire:click="showBulkyAuthorize()"><i class="fa fa-gavel"></i>{{ __('Authorize Invoices') }}</a></li>
                                         </ul>
                                     </div>
                                 </div>
                                 <div class="col-lg-3" style="margin-top: 5px; margin-left: -30px;">
-                                <span >selected {{ count($selectedRows) }} invoice(s) to authorize.</span>
+                                <span >{{ __('selected') }} {{ count($selectedRows) }} invoice(s) to authorize.</span>
                                 </div>
                             </div>
                             <br>
@@ -38,27 +38,27 @@
                                     <th class="th-sm">
                                         <input type="checkbox" wire:model.debounce.300ms="selectPageRows" >
                                     </th>
-                                    <th class="th-sm">Invoice#
+                                    <th class="th-sm">{{ __('Invoice#') }}
                                     </th>
-                                    <th class="th-sm">InvoiceTo
+                                    <th class="th-sm">{{ __('InvoiceTo') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Payment Due
+                                    <th class="th-sm">{{ __('Payment Due') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>  
-                                    <th class="th-sm">Currency
+                                    <th class="th-sm">{{ __('Currency') }}
                                     </th>
-                                    <th class="th-sm">Total
+                                    <th class="th-sm">{{ __('Total') }}
                                     </th>
-                                    <th class="th-sm">Paid
+                                    <th class="th-sm">{{ __('Paid') }}
                                     </th>
-                                    <th class="th-sm">Amount Due
+                                    <th class="th-sm">{{ __('Amount Due') }}
                                     </th>
-                                    <th class="th-sm">Authorization
+                                    <th class="th-sm">{{ __('Authorization') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -111,8 +111,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('invoices.show',$invoice->id)}}"  ><i class="fas fa-eye color-default"></i> View</a></li>
-                                                <li><a href="#" wire:click="authorize({{$invoice->id}})"><i class="fas fa-gavel color-success"></i> Authorization</a></li>
+                                                <li><a href="{{route('invoices.show',$invoice->id)}}"  ><i class="fas fa-eye color-default"></i> {{ __('View') }}</a></li>
+                                                <li><a href="#" wire:click="authorize({{$invoice->id}})"><i class="fas fa-gavel color-success"></i> {{ __('Authorization') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('invoices.delete')
@@ -122,7 +122,7 @@
                                   <tr>
                                     <td colspan="12">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Rejected Invoices Found ....
+                                            {{ __('No Rejected Invoices Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -155,21 +155,21 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> Authorize Invoice <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> {{ __('Authorize Invoice') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Authorize</label>
+                        <label for="name">{{ __('Authorize') }}</label>
                     <select class="form-control" wire:model.debounce.300ms="authorize">
-                        <option value="">Select Decision</option>
-                        <option value="approved">Approve</option>
-                        <option value="rejected">Reject</option>
+                        <option value="">{{ __('Select Decision') }}</option>
+                        <option value="approved">{{ __('Approve') }}</option>
+                        <option value="rejected">{{ __('Reject') }}</option>
                     </select>
                         @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="comment">Comment</label>
+                        <label for="comment">{{ __('Comment') }}</label>
                         <textarea class="form-control" wire:model.debounce.300ms="comments" cols="30" rows="3"></textarea>
                         @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
@@ -177,8 +177,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

@@ -13,61 +13,61 @@
                                 {{-- Products are pull-only when Sage is active — hide create/import. --}}
                                 @unless ($this->sageEnabled)
                                 @if ($department == "tyre")
-                                <a href="{{route('tyre_products.create')}}" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Product</a>
+                                <a href="{{route('tyre_products.create')}}" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Product') }}</a>
                                 @elseif ($department == "inventory")
-                                <a href="{{route('inventory_products.create')}}" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Product</a>
+                                <a href="{{route('inventory_products.create')}}" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Product') }}</a>
                                 @elseif ($department == "asset")
-                                <a href="{{route('products.create')}}" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Product</a>
+                                <a href="{{route('products.create')}}" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Product') }}</a>
                                 @endif
-                                  <a href="" data-toggle="modal" data-target="#importModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>Import Products (Pastel)</a>
+                                  <a href="" data-toggle="modal" data-target="#importModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>{{ __('Import Products (Pastel)') }}</a>
                                 @endunless
                                 @if ($this->sageEnabled)
-                                <button wire:click="pullFromSage" wire:loading.attr="disabled" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-cloud-download"></i>Pull from Sage</button>
+                                <button wire:click="pullFromSage" wire:loading.attr="disabled" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-cloud-download"></i>{{ __('Pull from Sage') }}</button>
                                 @endif
                                 <a href="#" wire:click="exportProductsExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                 <a href="#" wire:click="exportProductsCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                 <a href="#" wire:click="exportProductsPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
-                                <a href="#" wire:click="exportStockValuationExcel()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-line-chart"></i>Stock Valution</a>
+                                <a href="#" wire:click="exportStockValuationExcel()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-line-chart"></i>{{ __('Stock Valution') }}</a>
                             </div>
                         </div>
                        
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                             <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search products...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search products...') }}">
                                 </div>
                             </div>
                             <small style="color: green">
-                                Average Lead Time(ALT): is the days difference from purchase order submission to the supplier to the receiving of items in store. <br>
-                                Total Value: is the average cost of the items in store across multiple currency converted to the base currency.
+                                {{ __('Average Lead Time(ALT): is the days difference from purchase order submission to the supplier to the receiving of items in store.') }} <br>
+                                {{ __('Total Value: is the average cost of the items in store across multiple currency converted to the base currency.') }}
                             </small>
                             @include('partials.dashboard-drilldown')
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Image
+                                    <th class="th-sm">{{ __('Image') }}
                                     </th>
-                                    <th class="th-sm">Name
+                                    <th class="th-sm">{{ __('Name') }}
                                     </th>
-                                    <th class="th-sm">Code
+                                    <th class="th-sm">{{ __('Code') }}
                                     </th>
-                                    <th class="th-sm">ID/Part#
+                                    <th class="th-sm">{{ __('ID/Part#') }}
                                     </th>
-                                    <th class="th-sm">Item(s) in Inventory
+                                    <th class="th-sm">{{ __('Item(s) in Inventory') }}
                                     </th>
-                                    <th class="th-sm">UOM
+                                    <th class="th-sm">{{ __('UOM') }}
                                     </th>
-                                    <th class="th-sm">Buy Price
+                                    <th class="th-sm">{{ __('Buy Price') }}
                                     </th>
-                                    <th class="th-sm">Sell Price
+                                    <th class="th-sm">{{ __('Sell Price') }}
                                     </th>
-                                    <th class="th-sm">Total Value
+                                    <th class="th-sm">{{ __('Total Value') }}
                                     </th>
-                                    <th class="th-sm">ALT(Days)
+                                    <th class="th-sm">{{ __('ALT(Days)') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -84,13 +84,13 @@
                                         <br>
                                         @php $sm = $product->sageMapping; @endphp
                                         <small class="badge bg-{{ $sm ? ($sm->sync_status === 'synced' ? 'success' : ($sm->sync_status === 'failed' ? 'danger' : ($sm->sync_status === 'requires_attention' ? 'warning' : 'secondary'))) : 'secondary' }}"
-                                               title="{{ $sm->last_error ?? '' }}">Sage: {{ $sm ? ucwords(str_replace('_',' ', $sm->sync_status)) : 'Not synced' }}</small>
+                                               title="{{ $sm->last_error ?? '' }}">{{ __('Sage:') }} {{ $sm ? ucwords(str_replace('_',' ', $sm->sync_status)) : 'Not synced' }}</small>
                                         @endif
                                         <small>
                                             <br>
-                                            <strong>Min Stock Level</strong> {{number_format($product->min ? $product->min : 0)}}
+                                            <strong>{{ __('Min Stock Level') }}</strong> {{number_format($product->min ? $product->min : 0)}}
                                             <br>
-                                            <strong>Max Stock Level</strong> {{number_format($product->max ? $product->max : 0)}}
+                                            <strong>{{ __('Max Stock Level') }}</strong> {{number_format($product->max ? $product->max : 0)}}
                                         </small>
                                     </td>
                                     <td>{{$product->product_number}}</td>
@@ -113,10 +113,10 @@
                                             $fmtQty = fn ($v) => rtrim(rtrim(number_format($v, 2), '0'), '.');
                                         @endphp
                                         @if (in_array($department, ['tyre', 'inventory', 'asset']))
-                                            <span title="Physically in stores">On hand: <strong>{{ $fmtQty($onHand) }}</strong></span>
+                                            <span title="{{ __('Physically in stores') }}">{{ __('On hand:') }} <strong>{{ $fmtQty($onHand) }}</strong></span>
                                             @if ($onHold > 0)
-                                                <br><span class="badge bg-warning" title="On dispatches still waiting for approval. Still in stores, but already promised.">On hold: {{ $fmtQty($onHold) }} (pending dispatches)</span>
-                                                <br><span title="On hand minus on hold: what can still be dispatched">Available: <strong>{{ $fmtQty(max(0, $onHand - $onHold)) }}</strong></span>
+                                                <br><span class="badge bg-warning" title="{{ __('On dispatches still waiting for approval. Still in stores, but already promised.') }}">{{ __('On hold:') }} {{ $fmtQty($onHold) }} (pending dispatches)</span>
+                                                <br><span title="{{ __('On hand minus on hold: what can still be dispatched') }}">{{ __('Available:') }} <strong>{{ $fmtQty(max(0, $onHand - $onHold)) }}</strong></span>
                                             @endif
                                         @endif
                                     </td>
@@ -157,17 +157,17 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('products.show',$product->id )}}"  ><i class="fa fa-eye color-default"></i> View</a></li>
+                                                <li><a href="{{route('products.show',$product->id )}}"  ><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
                                                 @unless ($this->sageEnabled)
                                                 @if ($department == "tyre")
-                                                <li><a href="{{route('tyre_products.edit',$product->id )}}"  ><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                                <li><a href="{{route('tyre_products.edit',$product->id )}}"  ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
                                                 @elseif ($department == "inventory")
-                                                <li><a href="{{route('inventory_products.edit',$product->id )}}"  ><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                                <li><a href="{{route('inventory_products.edit',$product->id )}}"  ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
                                                 @elseif ($department == "asset")
-                                                <li><a href="{{route('products.edit',$product->id )}}"  ><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                                <li><a href="{{route('products.edit',$product->id )}}"  ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
                                                 @endif
 
-                                                <li><a href="#" data-toggle="modal" data-target="#productDeleteModal{{ $product->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#productDeleteModal{{ $product->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                 @endunless
                                             </ul>
                                         </div>
@@ -178,7 +178,7 @@
                                   <tr>
                                     <td colspan="12">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Products Found ....
+                                            {{ __('No Products Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -209,22 +209,22 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>Import Product(s) <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>{{ __('Import Product(s)') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="importProducts()" method="POST" enctype="multipart/form-data">
                   
                 <div class="modal-body">
                    <div class="form-group">
-                        <label for="name">Upload Products Excel File<span class="required" style="color: red">*</span></label>
+                        <label for="name">{{ __('Upload Products Excel File') }}<span class="required" style="color: red">*</span></label>
                         @include('includes.import-template-link', ['template' => 'Products Import File.xlsx'])
-                        <input type="file" class="form-control" wire:model.debounce.300ms="importFile"placeholder="Upload Products File" required>
+                        <input type="file" class="form-control" wire:model.debounce.300ms="importFile"placeholder="{{ __('Upload Products File') }}" required>
                         @error('importFile') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button  type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Upload</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button  type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Upload') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

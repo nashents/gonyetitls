@@ -51,7 +51,7 @@ class Rejected extends Component
         if (! $requisition?->canBeAuthorizedBy(Auth::user())) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => "Only Finance can authorize payment requisitions.",
+                'message' => \App\Support\Localization::msg("Only Finance can authorize payment requisitions."),
             ]);
             return;
         }
@@ -110,7 +110,7 @@ class Rejected extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert', [
                     'type' => 'error',
-                    'message' => "Only Finance can authorize payment requisitions.",
+                    'message' => \App\Support\Localization::msg("Only Finance can authorize payment requisitions."),
                 ]);
                 return;
             }
@@ -198,14 +198,14 @@ class Rejected extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Requisition Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Requisition Approved Successfully")
             ]);
             return redirect()->route('requisitions.approved');
         }else {
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Requisition Rejected Already"
+                'message'=>\App\Support\Localization::msg("Requisition Rejected Already")
             ]);
             return redirect()->route('requisitions.rejected');
         }

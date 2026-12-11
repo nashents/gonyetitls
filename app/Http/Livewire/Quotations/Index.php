@@ -77,7 +77,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-closeQuoteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Quotation Closed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Quotation Closed Successfully!!")
         ]);
     }
 

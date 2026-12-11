@@ -117,7 +117,7 @@ class TicketInventoryController extends Controller
 
         $ticketInventory->delete();
 
-        Session::flash('success','Ticket Inventory Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Ticket Inventory Deleted Successfully'));
         return redirect()->back();
     }
 }

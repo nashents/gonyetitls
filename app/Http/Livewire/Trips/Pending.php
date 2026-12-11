@@ -167,7 +167,7 @@ class Pending extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Filters Cleared Successfully!!"
+            'message'=>\App\Support\Localization::msg("Filters Cleared Successfully!!")
         ]);
     }
    
@@ -277,14 +277,14 @@ class Pending extends Component
             $trip->update();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>" Customer Updates Unset Successfully!!"
+                'message'=>\App\Support\Localization::msg(" Customer Updates Unset Successfully!!")
             ]);
         }elseif($customer_updates == 0){
             $trip->customer_updates = 1; 
             $trip->update();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>" Customer Updates Set Successfully!!"
+                'message'=>\App\Support\Localization::msg(" Customer Updates Set Successfully!!")
             ]);
         }
        
@@ -783,7 +783,7 @@ class Pending extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Trip & Fuel Order Approved Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Trip & Fuel Order Approved Successfully!!")
                 ]);
                return $this->redirectOrStay('trips.approved');
             }else {
@@ -791,7 +791,7 @@ class Pending extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Trip Approved Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Trip Approved Successfully!!")
                 ]);
                return $this->redirectOrStay('trips.approved');
             }
@@ -802,7 +802,7 @@ class Pending extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Trip & Fuel Order Rejected Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Trip & Fuel Order Rejected Successfully!!")
                 ]);
                 return $this->redirectOrStay('trips.rejected');
             }else{
@@ -811,7 +811,7 @@ class Pending extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Trip Rejected Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Trip Rejected Successfully!!")
                 ]);
                 return $this->redirectOrStay('trips.rejected');
             }
@@ -1226,7 +1226,7 @@ class Pending extends Component
                         $this->reset(['selectPageRows','selectedRows']);
                         $this->dispatchBrowserEvent('alert',[
                             'type'=>'success',
-                            'message'=>" All Selected Trip(s) & Fuel Order(s) Approved Successfully!!"
+                            'message'=>\App\Support\Localization::msg(" All Selected Trip(s) & Fuel Order(s) Approved Successfully!!")
                         ]);
 
                         return $this->redirectOrStay('trips.approved');
@@ -1236,7 +1236,7 @@ class Pending extends Component
                         $this->reset(['selectPageRows','selectedRows']);
                         $this->dispatchBrowserEvent('alert',[
                             'type'=>'success',
-                            'message'=>"All Selected Trip(s) Approved Successfully!!"
+                            'message'=>\App\Support\Localization::msg("All Selected Trip(s) Approved Successfully!!")
                         ]);
                         return $this->redirectOrStay('trips.approved');
                         }
@@ -1247,7 +1247,7 @@ class Pending extends Component
                         $this->reset(['selectPageRows','selectedRows']);
                         $this->dispatchBrowserEvent('alert',[
                             'type'=>'success',
-                            'message'=>" All Selected Trip(s) & Fuel Order(s) Rejected Successfully!!"
+                            'message'=>\App\Support\Localization::msg(" All Selected Trip(s) & Fuel Order(s) Rejected Successfully!!")
                         ]);
                         return $this->redirectOrStay('trips.rejected');
                     }else{
@@ -1257,7 +1257,7 @@ class Pending extends Component
                         $this->reset(['selectPageRows','selectedRows']);
                         $this->dispatchBrowserEvent('alert',[
                             'type'=>'success',
-                            'message'=>"All Selected Trip(s) Rejected Successfully!!"
+                            'message'=>\App\Support\Localization::msg("All Selected Trip(s) Rejected Successfully!!")
                         ]);
                         return $this->redirectOrStay('trips.rejected');
                     }

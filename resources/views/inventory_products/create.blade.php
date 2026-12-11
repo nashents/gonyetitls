@@ -34,9 +34,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fas fa-home"></i> Home</a></li>
-            							<li><a href="{{route('inventory_products.index')}}"><i class="fas fa-list"></i> Inventory Products</a></li>
-            							<li class="active"> <i class="fas fa-plus"></i> Create Inventory Product</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fas fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('inventory_products.index')}}"><i class="fas fa-list"></i> {{ __('Inventory Products') }}</a></li>
+            							<li class="active"> <i class="fas fa-plus"></i> {{ __('Create Inventory Product') }}</li>
             						</ul>
                                 </div>
                                 <!-- /.col-md-6 -->

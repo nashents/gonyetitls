@@ -99,7 +99,7 @@ class DebitNoteItems extends Component
         $this->dispatchBrowserEvent('hide-adddebit_noteItemModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Debit Note Item(s) Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Debit Note Item(s) Added Successfully!!")
         ]);
 
 
@@ -146,7 +146,7 @@ class DebitNoteItems extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Debit Note Item Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Debit Note Item Updated Successfully!!")
             ]);
             return redirect(request()->header('Referer'));
 
@@ -178,7 +178,7 @@ class DebitNoteItems extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Debit Note Item Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Debit Note Item Deleted Successfully!!")
         ]);
     }
 

@@ -82,7 +82,7 @@ class ServiceTypeController extends Controller
     public function destroy(ServiceType $serviceType)
     {
         $serviceType->delete();
-        Session::flash('success','Service Type successfully deleted');
+        Session::flash('success',\App\Support\Localization::msg('Service Type successfully deleted'));
         return redirect()->back();
     }
 }

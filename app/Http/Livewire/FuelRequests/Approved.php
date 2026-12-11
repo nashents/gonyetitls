@@ -102,11 +102,11 @@ class Approved extends Component
             }
 
             $this->dispatchBrowserEvent('hide-fuelRequestAuthorizationModal');
-            Session::flash('success','Fuel Request approved successfully');
+            Session::flash('success',\App\Support\Localization::msg('Fuel Request approved successfully'));
             return redirect()->route('fuel_requests.approved');
         }else {
             $this->dispatchBrowserEvent('hide-fuelRequestAuthorizationModal');
-            Session::flash('success','Fuel Request rejected successfully');
+            Session::flash('success',\App\Support\Localization::msg('Fuel Request rejected successfully'));
             return redirect()->route('fuel_requests.rejected');
         }
     

@@ -31,9 +31,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-                                        <li><a href="{{route('tyre_purchases.index')}}"><i class="fa fa-list"></i> All Tyre Purchase Orders</a></li>
-            							<li class="active"> <i class="fa fa-check"></i> Approved Tyre Purchase Orders</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+                                        <li><a href="{{route('tyre_purchases.index')}}"><i class="fa fa-list"></i> {{ __('All Tyre Purchase Orders') }}</a></li>
+            							<li class="active"> <i class="fa fa-check"></i> {{ __('Approved Tyre Purchase Orders') }}</li>
             						</ul>
                                 </div>
                             </div>

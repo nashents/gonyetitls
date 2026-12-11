@@ -3,19 +3,19 @@
 <div class="row">
     <div class="col-md-3">
         <div class="form-group">
-            <label>Categories<span class="required" style="color: red">*</span></label>
+            <label>{{ __('Categories') }}<span class="required" style="color: red">*</span></label>
             <select class="form-control" wire:model.debounce.300ms="fuel_category">
-                <option value="">Select Category</option>
-                <option value="Customer">Customer</option>
-                <option value="Self">Self</option>
-                @unless ($this->companyFleet)<option value="Transporter">Transporter</option>@endunless
+                <option value="">{{ __('Select Category') }}</option>
+                <option value="Customer">{{ __('Customer') }}</option>
+                <option value="Self">{{ __('Self') }}</option>
+                @unless ($this->companyFleet)<option value="Transporter">{{ __('Transporter') }}</option>@endunless
             </select>
             @error('fuel_category') <span class="text-danger error">{{ $message }}</span>@enderror
         </div>
     </div>
     <div class="col-md-9">
         <small class="text-muted d-block" style="padding-top: 30px">
-            Fuel orders already on this trip are ticked - change the litres, or untick an order to take it off the trip. Tick any other order{{ ($selectedHorse || $selectedVehicle) ? ' for the selected ' . strtolower($mode_of_transport ?? 'unit') : '' }} with unallocated litres and enter the litres going to this trip (defaults to all that is available) - the rest stays available for other trips and posts to Fuel - Ops until allocated.
+            {{ __('Fuel orders already on this trip are ticked - change the litres, or untick an order to take it off the trip. Tick any other order') }}{{ ($selectedHorse || $selectedVehicle) ? ' for the selected ' . strtolower($mode_of_transport ?? 'unit') : '' }} with unallocated litres and enter the litres going to this trip (defaults to all that is available) - the rest stays available for other trips and posts to Fuel - Ops until allocated.
             The category applies to orders not yet on a trip; an order already on a trip keeps its own category.
         </small>
     </div>
@@ -31,18 +31,18 @@
         <thead>
             <tr>
                 <th></th>
-                <th>Order #</th>
-                <th>Reference</th>
-                <th>Date</th>
-                <th>Horse/Vehicle</th>
-                <th>Station</th>
-                <th>Qty (L)</th>
-                <th>On Other Trips (L)</th>
-                <th>Available (L)</th>
-                <th style="min-width: 110px">To This Trip (L)</th>
-                <th>Amount</th>
+                <th>{{ __('Order #') }}</th>
+                <th>{{ __('Reference') }}</th>
+                <th>{{ __('Date') }}</th>
+                <th>{{ __('Horse/Vehicle') }}</th>
+                <th>{{ __('Station') }}</th>
+                <th>{{ __('Qty (L)') }}</th>
+                <th>{{ __('On Other Trips (L)') }}</th>
+                <th>{{ __('Available (L)') }}</th>
+                <th style="min-width: 110px">{{ __('To This Trip (L)') }}</th>
+                <th>{{ __('Amount') }}</th>
                 <th>This Trip's Cost</th>
-                <th>Status</th>
+                <th>{{ __('Status') }}</th>
             </tr>
         </thead>
         <tbody>
@@ -95,29 +95,29 @@
                     <td>
                         {{ ucfirst($attachableFuel->authorization ?? 'pending') }}
                         @if ($attachOnTrip)
-                            <span class="badge badge-success">On this trip</span>
+                            <span class="badge badge-success">{{ __('On this trip') }}</span>
                         @endif
                         @if ($attachableFuel->supplied_by_customer)
-                            <span class="badge badge-info">Customer funded</span>
+                            <span class="badge badge-info">{{ __('Customer funded') }}</span>
                         @endif
                         @if ($attachOtherTrips > 0)
-                            <span class="badge badge-warning">Split</span>
+                            <span class="badge badge-warning">{{ __('Split') }}</span>
                         @endif
                         @if ($attachLocked)
-                            <small class="text-muted d-block">Change from Fuel Orders</small>
+                            <small class="text-muted d-block">{{ __('Change from Fuel Orders') }}</small>
                         @endif
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="13" class="text-center">No fuel orders with unallocated litres found{{ ($selectedHorse || $selectedVehicle) ? ' for this ' . strtolower($mode_of_transport ?? 'unit') : '' }}.</td>
+                    <td colspan="13" class="text-center">{{ __('No fuel orders with unallocated litres found') }}{{ ($selectedHorse || $selectedVehicle) ? ' for this ' . strtolower($mode_of_transport ?? 'unit') : '' }}.</td>
                 </tr>
             @endforelse
         </tbody>
         @if ($attachTotals['litres'] > 0)
             <tfoot>
                 <tr>
-                    <th colspan="9" class="text-right">Total to this trip</th>
+                    <th colspan="9" class="text-right">{{ __('Total to this trip') }}</th>
                     <th>{{ round($attachTotals['litres'], 2) }}</th>
                     <th></th>
                     <th>

@@ -82,7 +82,7 @@ class AssetDocumentController extends Controller
     public function destroy(AssetDocument $assetDocument)
     {
         $assetDocument->delete();
-        Session::flash('success','Document deleted successfully');
+        Session::flash('success',\App\Support\Localization::msg('Document deleted successfully'));
         return redirect()->back();
     }
 }

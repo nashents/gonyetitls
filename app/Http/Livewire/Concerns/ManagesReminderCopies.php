@@ -163,7 +163,7 @@ trait ManagesReminderCopies
         }
         $copy->delete();
         $this->selected_copies = array_values(array_filter((array) $this->selected_copies, fn ($v) => (string) $v !== (string) $id));
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => "{$copy->email} removed from your copy list."]);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg(':p1 removed from your copy list.', ['p1' => $copy->email])]);
     }
 
     public function selectAllCopies(): void

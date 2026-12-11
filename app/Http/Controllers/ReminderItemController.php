@@ -83,7 +83,7 @@ class ReminderItemController extends Controller
     public function destroy(ReminderItem $reminderItem)
     {
         $reminderItem->delete();
-        Session::flash('success','Reminder Item Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Reminder Item Deleted Successfully'));
         return redirect()->back();
     }
 }

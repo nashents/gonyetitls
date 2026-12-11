@@ -11,7 +11,7 @@
                             </div>
 
                             <div class="panel-title">
-                                <a href="{{route('sales.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Sale</a>
+                                <a href="{{route('sales.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Sale') }}</a>
                             </div>
                             
                         </div>
@@ -22,11 +22,11 @@
                                 <div class="col-lg-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                        Filter By
+                                        {{ __('Filter By') }}
                                         </span>
                                         <select wire:model.debounce.300ms="sale_filter" class="form-control" aria-label="..." >
-                                            <option value="created_at">Sale Created At</option>
-                                            <option value="date">Sale Date</option>
+                                            <option value="created_at">{{ __('Sale Created At') }}</option>
+                                            <option value="date">{{ __('Sale Date') }}</option>
                                         </select>
                                     </div>
                                     <!-- /input-group -->
@@ -35,7 +35,7 @@
                                 <div class="col-lg-2" style="margin-right: 7px">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  From
+                                  {{ __('From') }}
                                   </span>
                                   <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                     </div>
@@ -44,7 +44,7 @@
                                 <div class="col-lg-2" style="margin-left: 7px">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  To
+                                  {{ __('To') }}
                                   </span>
                                   <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                     </div>
@@ -58,31 +58,31 @@
                             
                             <div class="col-md-3" style="float: right; padding-right:0px; ">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search sales...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search sales...') }}">
                                 </div>
                             </div>
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Sale#
+                                    <th class="th-sm">{{ __('Sale#') }}
                                     </th>
-                                    <th class="th-sm">Customer
+                                    <th class="th-sm">{{ __('Customer') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Item(s)
+                                    <th class="th-sm">{{ __('Item(s)') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>  
-                                    <th class="th-sm">Currency
+                                    <th class="th-sm">{{ __('Currency') }}
                                     </th>
-                                    <th class="th-sm">Total
+                                    <th class="th-sm">{{ __('Total') }}
                                     </th>
-                                    <th class="th-sm">Paid
+                                    <th class="th-sm">{{ __('Paid') }}
                                     </th>
-                                    <th class="th-sm">Due
+                                    <th class="th-sm">{{ __('Due') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -137,9 +137,9 @@
                                                     $receipt = App\Models\Receipt::where('sale_id',$sale->id)->first()
                                                 @endphp
                                                 @if (isset($receipt))
-                                                    <li><a href="{{route('receipts.preview',$receipt->id)}}"  ><i class="fas fa-file-sale color-primary"></i> Receipt</a></li>
+                                                    <li><a href="{{route('receipts.preview',$receipt->id)}}"  ><i class="fas fa-file-sale color-primary"></i> {{ __('Receipt') }}</a></li>
                                                 @endif
-                                                <li><a href="#" data-toggle="modal" data-target="#saleDeleteModal{{ $sale->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#saleDeleteModal{{ $sale->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('sales.delete')
@@ -149,7 +149,7 @@
                                   <tr>
                                     <td colspan="10">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Sales Found ....
+                                            {{ __('No Sales Found ....') }}
                                         </div>
                                        
                                     </td>

@@ -13,7 +13,7 @@
 
                             <div class="panel-title">
                                 <a href="#" data-toggle="modal" data-target="#dealModal" class="btn btn-default">
-                                    <i class="fa fa-plus-square-o"></i> Deal
+                                    <i class="fa fa-plus-square-o"></i> {{ __('Deal') }}
                                 </a>
                             </div>
                         </div>
@@ -21,7 +21,7 @@
                         <div class="panel-body p-20" style="overflow-x:auto; width:100%; height:100%;">
                             <div class="col-md-5" style="float: right; padding-right:2px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search deals...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search deals...') }}">
                                 </div>
                             </div>
 
@@ -36,18 +36,18 @@
                             <table class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                     <tr>
-                                        <th>Deal#</th>
-                                        <th>Reference</th>
-                                        <th>Customer</th>
-                                        <th>Cargo</th>
-                                        <th>Allocation</th>
-                                        <th>Progress</th>
-                                        <th>Timeline</th>
-                                        <th>Ccy</th>
-                                        <th>Freight</th>
-                                        <th>Status</th>
-                                        <th>Closure</th>
-                                        <th>Action</th>
+                                        <th>{{ __('Deal#') }}</th>
+                                        <th>{{ __('Reference') }}</th>
+                                        <th>{{ __('Customer') }}</th>
+                                        <th>{{ __('Cargo') }}</th>
+                                        <th>{{ __('Allocation') }}</th>
+                                        <th>{{ __('Progress') }}</th>
+                                        <th>{{ __('Timeline') }}</th>
+                                        <th>{{ __('Ccy') }}</th>
+                                        <th>{{ __('Freight') }}</th>
+                                        <th>{{ __('Status') }}</th>
+                                        <th>{{ __('Closure') }}</th>
+                                        <th>{{ __('Action') }}</th>
                                     </tr>
                                 </thead>
 
@@ -65,16 +65,16 @@
                                                 <td>{{ $deal->cargo ? $deal->cargo->name : 'N/A' }}</td>
                                                 <td>
                                                     @if ($deal->weight)
-                                                        <strong>Weight:</strong> {{ number_format($deal->weight, 2) }}t
+                                                        <strong>{{ __('Weight:') }}</strong> {{ number_format($deal->weight, 2) }}t
                                                         <br>
                                                     @endif
 
                                                     @if ($deal->litreage)
-                                                        <strong>Litreage:</strong> {{ number_format($deal->litreage, 2) }}l<br>
+                                                        <strong>{{ __('Litreage:') }}</strong> {{ number_format($deal->litreage, 2) }}l<br>
                                                     @endif
 
                                                     @if ($deal->quantity)
-                                                        <strong>Quantity:</strong> {{ number_format($deal->quantity, 2) }} {{ $deal->units_of_measure ? $deal->units_of_measure->name : '' }}
+                                                        <strong>{{ __('Quantity:') }}</strong> {{ number_format($deal->quantity, 2) }} {{ $deal->units_of_measure ? $deal->units_of_measure->name : '' }}
                                                     @endif
 
                                                     @if (!$deal->weight && !$deal->litreage && !$deal->quantity)
@@ -84,7 +84,7 @@
                                                     {{-- Actual amount pushed/delivered at completion (kept alongside the target). --}}
                                                     @if ($deal->completed && ($deal->completed_weight || $deal->completed_litreage || $deal->completed_quantity))
                                                         <br>
-                                                        <span class="badge bg-success" style="margin-top:3px">Delivered</span>
+                                                        <span class="badge bg-success" style="margin-top:3px">{{ __('Delivered') }}</span>
                                                         <small class="text-success">
                                                             @if ($deal->completed_weight) {{ number_format($deal->completed_weight, 2) }}t @endif
                                                             @if ($deal->completed_litreage) {{ number_format($deal->completed_litreage, 2) }}l @endif
@@ -95,7 +95,7 @@
                                                 <td>
                                                     @if ($deal->weight)
                                                         @php $wPct = min(100, round((($deal->trips_sum_weight ?? 0) / $deal->weight) * 100)); @endphp
-                                                        <strong>Weight:</strong> {{ number_format($deal->trips_sum_weight ?? 0, 2) }} / {{ number_format($deal->weight, 2) }}t
+                                                        <strong>{{ __('Weight:') }}</strong> {{ number_format($deal->trips_sum_weight ?? 0, 2) }} / {{ number_format($deal->weight, 2) }}t
                                                         <div class="progress" style="height:4px; margin-top:2px; margin-bottom:2px;">
                                                             <div class="progress-bar {{ $wPct >= 100 ? 'bg-success' : 'bg-info' }}" style="width:{{ $wPct }}%"></div>
                                                         </div>
@@ -104,7 +104,7 @@
 
                                                     @if ($deal->litreage)
                                                         @php $lPct = min(100, round((($deal->trips_sum_litreage ?? 0) / $deal->litreage) * 100)); @endphp
-                                                        <strong>Litreage:</strong> {{ number_format($deal->trips_sum_litreage ?? 0, 2) }} / {{ number_format($deal->litreage, 2) }}l
+                                                        <strong>{{ __('Litreage:') }}</strong> {{ number_format($deal->trips_sum_litreage ?? 0, 2) }} / {{ number_format($deal->litreage, 2) }}l
                                                         <div class="progress" style="height:4px; margin-top:2px; margin-bottom:2px;">
                                                             <div class="progress-bar {{ $lPct >= 100 ? 'bg-success' : 'bg-info' }}" style="width:{{ $lPct }}%"></div>
                                                         </div>
@@ -113,7 +113,7 @@
 
                                                     @if ($deal->quantity)
                                                         @php $qPct = min(100, round((($deal->trips_sum_quantity ?? 0) / $deal->quantity) * 100)); @endphp
-                                                        <strong>Quantity:</strong> {{ number_format($deal->trips_sum_quantity ?? 0, 2) }} / {{ number_format($deal->quantity, 2) }} {{ $deal->units_of_measure ? $deal->units_of_measure->name : '' }}
+                                                        <strong>{{ __('Quantity:') }}</strong> {{ number_format($deal->trips_sum_quantity ?? 0, 2) }} / {{ number_format($deal->quantity, 2) }} {{ $deal->units_of_measure ? $deal->units_of_measure->name : '' }}
                                                         <div class="progress" style="height:4px; margin-top:2px; margin-bottom:2px;">
                                                             <div class="progress-bar {{ $qPct >= 100 ? 'bg-success' : 'bg-info' }}" style="width:{{ $qPct }}%"></div>
                                                         </div>
@@ -125,61 +125,61 @@
                                                     @endif
                                                 </td>
                                               <td>
-                                                    <strong>Start:</strong>
+                                                    <strong>{{ __('Start:') }}</strong>
                                                     {{ $deal->start_date ? \Carbon\Carbon::parse($deal->start_date)->format('d M Y H:i') : 'N/A' }}
                                                     <br>
 
-                                                    <strong>End:</strong>
+                                                    <strong>{{ __('End:') }}</strong>
                                                     {{ $deal->end_date ? \Carbon\Carbon::parse($deal->end_date)->format('d M Y H:i') : 'N/A' }}
 
                                                     @if($deal->end_date)
                                                         <br>
 
                                                         @if(!$deal->is_closed && \Carbon\Carbon::parse($deal->end_date)->lt(now()))
-                                                            <span class="badge bg-danger">Expired</span>
+                                                            <span class="badge bg-danger">{{ __('Expired') }}</span>
                                                         @elseif($deal->is_closed)
-                                                            <span class="badge bg-secondary">Closed</span>
+                                                            <span class="badge bg-secondary">{{ __('Closed') }}</span>
                                                         @else
-                                                            <span class="badge bg-success">Valid</span>
+                                                            <span class="badge bg-success">{{ __('Valid') }}</span>
                                                         @endif
                                                     @endif
                                                 </td>
                                                 <td>{{$deal->currency?->name}}</td>
                                                  <td>
-                                                    <strong>Rate:</strong>
+                                                    <strong>{{ __('Rate:') }}</strong>
                                                         {{$deal->currency?->symbol}}{{ $deal->rate }}
                                                     <br>
-                                                    <strong>Freight:</strong>
+                                                    <strong>{{ __('Freight:') }}</strong>
                                                         {{$deal->currency?->symbol}}{{ $deal->freight }}
                                                 </td>
                                                 <td>
                                                     @if ($deal->status == 1)
-                                                        <span class="badge bg-success">Active</span>
+                                                        <span class="badge bg-success">{{ __('Active') }}</span>
                                                     @else
-                                                        <span class="badge bg-danger">Inactive</span>
+                                                        <span class="badge bg-danger">{{ __('Inactive') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>
                                                     @if ($dealState === 'Completed')
-                                                        <span class="badge bg-success">Completed</span>
+                                                        <span class="badge bg-success">{{ __('Completed') }}</span>
                                                         <br>
                                                         <small>
-                                                            <strong>By:</strong> {{ $deal->completedBy?->name }} {{ $deal->completedBy?->surname }} <br>
-                                                            <strong>On:</strong> {{ $deal->completed_at?->format('d M Y H:i') }}
+                                                            <strong>{{ __('By:') }}</strong> {{ $deal->completedBy?->name }} {{ $deal->completedBy?->surname }} <br>
+                                                            <strong>{{ __('On:') }}</strong> {{ $deal->completed_at?->format('d M Y H:i') }}
                                                             @if ($deal->status_comment)
-                                                                <br><strong>Comment:</strong> {{ $deal->status_comment }}
+                                                                <br><strong>{{ __('Comment:') }}</strong> {{ $deal->status_comment }}
                                                             @endif
                                                         </small>
                                                     @elseif ($dealState === 'Cancelled')
-                                                        <span class="badge bg-danger">Cancelled</span>
+                                                        <span class="badge bg-danger">{{ __('Cancelled') }}</span>
                                                         <br>
                                                         <small>
-                                                            <strong>By:</strong> {{ $deal->cancelledBy?->name }} {{ $deal->cancelledBy?->surname }} <br>
-                                                            <strong>On:</strong> {{ $deal->cancelled_at?->format('d M Y H:i') }} <br>
-                                                            <strong>Comment:</strong> {{ $deal->status_comment }}
+                                                            <strong>{{ __('By:') }}</strong> {{ $deal->cancelledBy?->name }} {{ $deal->cancelledBy?->surname }} <br>
+                                                            <strong>{{ __('On:') }}</strong> {{ $deal->cancelled_at?->format('d M Y H:i') }} <br>
+                                                            <strong>{{ __('Comment:') }}</strong> {{ $deal->status_comment }}
                                                         </small>
                                                     @else
-                                                        <span class="badge bg-success">Open</span>
+                                                        <span class="badge bg-success">{{ __('Open') }}</span>
                                                     @endif
                                                 </td>
                                                 <td class="w-10 line-height-35 table-dropdown">
@@ -191,25 +191,25 @@
                                                         <ul class="dropdown-menu">
                                                             <li>
                                                                 <a href="{{ route('deals.show', $deal->id) }}" target="_blank">
-                                                                    <i class="fas fa-eye color-default"></i> View
+                                                                    <i class="fas fa-eye color-default"></i> {{ __('View') }}
                                                                 </a>
                                                             </li>
                                                             <li>
                                                                 <a href="#" wire:click.prevent="edit({{ $deal->id }})">
-                                                                    <i class="fa fa-edit color-success"></i> Edit
+                                                                    <i class="fa fa-edit color-success"></i> {{ __('Edit') }}
                                                                 </a>
                                                             </li>
                                                             @if ($dealState === 'Active')
                                                             <li>
                                                                 <a href="#" wire:click.prevent="openStatusUpdate({{ $deal->id }}, 'Completed')">
-                                                                    <i class="fa fa-check-circle color-success"></i> Mark as Completed
+                                                                    <i class="fa fa-check-circle color-success"></i> {{ __('Mark as Completed') }}
                                                                 </a>
                                                             </li>
                                                             @endif
                                                             @if ($dealState === 'Active')
                                                             <li>
                                                                 <a href="#" wire:click.prevent="openStatusUpdate({{ $deal->id }}, 'Cancelled')">
-                                                                    <i class="fa fa-ban color-danger"></i> Cancel
+                                                                    <i class="fa fa-ban color-danger"></i> {{ __('Cancel') }}
                                                                 </a>
                                                             </li>
                                                             @endif
@@ -217,7 +217,7 @@
                                                             @unless ($deal->completed || $deal->cancelled)
                                                             <li>
                                                                 <a href="#" wire:click.prevent="delete({{ $deal->id }})">
-                                                                    <i class="fa fa-trash color-danger"></i> Delete
+                                                                    <i class="fa fa-trash color-danger"></i> {{ __('Delete') }}
                                                                 </a>
                                                             </li>
                                                             @endunless
@@ -230,7 +230,7 @@
                                             <tr>
                                                 <td colspan="12">
                                                     <div style="text-align:center; color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                        No Deals Found ....
+                                                        {{ __('No Deals Found ....') }}
                                                     </div>
                                                 </td>
                                             </tr>
@@ -239,7 +239,7 @@
                                 @else
                                     <tbody>
                                         <tr>
-                                            <td colspan="8" class="text-center">No data available.</td>
+                                            <td colspan="8" class="text-center">{{ __('No data available.') }}</td>
                                         </tr>
                                     </tbody>
                                 @endif
@@ -263,13 +263,13 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                    <center><strong>Are you sure you want to delete this Deal?</strong></center> 
+                    <center><strong>{{ __('Are you sure you want to delete this Deal?') }}</strong></center> 
                 </div>
                 <form wire:submit.prevent="destroy()">
                     <div class="modal-footer no-border">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>Delete</button>
+                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>{{ __('Delete') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>
@@ -283,33 +283,33 @@
             <div class="modal-content {{ $statusUpdateTarget === 'Cancelled' ? 'bg-danger' : '' }}">
                 <div class="modal-header">
                     <h4 class="modal-title">
-                        Mark Deal {{$deal?->deal_number}}{{$deal?->reference ? "/".$deal?->reference : ""}} as {{ $statusUpdateTarget }}
+                        {{ __('Mark Deal') }} {{$deal?->deal_number}}{{$deal?->reference ? "/".$deal?->reference : ""}} as {{ $statusUpdateTarget }}
                     </h4>
                     <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
                 </div>
                 <form wire:submit.prevent="saveStatusUpdate">
                     <div class="modal-body">
                         @if ($statusUpdateTarget === 'Completed')
-                            <p>Optionally correct the final quantities pushed for this deal before marking it Completed.</p>
+                            <p>{{ __('Optionally correct the final quantities pushed for this deal before marking it Completed.') }}</p>
                             <div class="row">
                                 @if ($statusUpdateCargoType === 'Solid')
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Weight(t)</label>
+                                            <label>{{ __('Weight(t)') }}</label>
                                             <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="statusUpdateWeight">
                                         </div>
                                     </div>
                                 @elseif ($statusUpdateCargoType === 'Liquid')
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Litreage(l)</label>
+                                            <label>{{ __('Litreage(l)') }}</label>
                                             <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="statusUpdateLitreage">
                                         </div>
                                     </div>
                                 @endif
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label>Quantity</label>
+                                        <label>{{ __('Quantity') }}</label>
                                         <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="statusUpdateQuantity">
                                     </div>
                                 </div>
@@ -317,11 +317,11 @@
                         @endif
                         <div class="form-group">
                             <label>
-                                Comments
+                                {{ __('Comments') }}
                                 @if ($statusUpdateTarget === 'Cancelled')
                                     <span class="required" style="color:red">*</span>
                                 @else
-                                    <small class="text-muted">(optional)</small>
+                                    <small class="text-muted">{{ __('(optional)') }}</small>
                                 @endif
                             </label>
                             <textarea class="form-control" rows="3" wire:model.debounce.300ms="statusUpdateComment" placeholder="{{ $statusUpdateTarget === 'Cancelled' ? 'Please provide a reason for cancelling (required)' : 'Add a comment (optional)' }}"></textarea>
@@ -330,8 +330,8 @@
                     </div>
                     <div class="modal-footer no-border">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn {{ $statusUpdateTarget === 'Cancelled' ? 'bg-danger' : 'bg-success' }} btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn {{ $statusUpdateTarget === 'Cancelled' ? 'bg-danger' : 'bg-success' }} btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>
@@ -346,7 +346,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title">
-                        <i class="fas fa-plus"></i> Add Deal
+                        <i class="fas fa-plus"></i> {{ __('Add Deal') }}
                         <button type="button" class="close" data-dismiss="modal">
                             <span>×</span>
                         </button>
@@ -361,10 +361,10 @@
                     <div class="modal-footer">
                         <div class="btn-group">
                             <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
                             <button type="submit" class="btn bg-success btn-wide btn-rounded">
-                                <i class="fa fa-save"></i> Save
+                                <i class="fa fa-save"></i> {{ __('Save') }}
                             </button>
                         </div>
                     </div>
@@ -379,7 +379,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title">
-                        <i class="fas fa-edit"></i> Edit Deal
+                        <i class="fas fa-edit"></i> {{ __('Edit Deal') }}
                         <button type="button" class="close" data-dismiss="modal">
                             <span>×</span>
                         </button>
@@ -396,10 +396,10 @@
                     <div class="modal-footer">
                         <div class="btn-group">
                             <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal">
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
                             <button type="submit" class="btn bg-success btn-wide btn-rounded">
-                                <i class="fa fa-refresh"></i> Update
+                                <i class="fa fa-refresh"></i> {{ __('Update') }}
                             </button>
                         </div>
                     </div>

@@ -63,14 +63,14 @@ class Rejected extends Component
             $this->dispatchBrowserEvent('hide-debit_noteAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Debit Note Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Debit Note Approved Successfully")
             ]);
             return redirect()->route('debit_notes.approved');
         }else {
             $this->dispatchBrowserEvent('hide-debit_noteAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Debit Note Rejected Already"
+                'message'=>\App\Support\Localization::msg("Debit Note Rejected Already")
             ]);
             return redirect()->route('debit_notes.rejected');
         }
@@ -79,7 +79,7 @@ catch(\Exception $e){
     $this->dispatchBrowserEvent('hide-debit_noteAuthorizationModal');
     $this->dispatchBrowserEvent('alert',[
         'type'=>'error',
-        'message'=>"Something went wrong while trying to authorize a Debit Note!!"
+        'message'=>\App\Support\Localization::msg("Something went wrong while trying to authorize a Debit Note!!")
     ]);
     }
 

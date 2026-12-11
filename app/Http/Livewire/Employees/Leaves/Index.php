@@ -70,7 +70,7 @@ class Index extends Component
         if (!$this->enforce_accrual_rate && !$this->enforce_leave_days && !$this->enforce_maximum_leave_days) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'danger',
-                'message' => 'Select at least one field to enforce.'
+                'message' => \App\Support\Localization::msg('Select at least one field to enforce.')
             ]);
             return;
         }
@@ -175,7 +175,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Leave Type Defaults Enforced for {$scopeLabel}!! ({$enforced} record(s) updated)"
+            'message' => \App\Support\Localization::msg('Leave Type Defaults Enforced for :p1!! (:p2 record(s) updated)', ['p1' => $scopeLabel, 'p2' => $enforced])
         ]);
     }
 
@@ -380,7 +380,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Leave Details Updated Successfully!!'
+            'message' => \App\Support\Localization::msg('Leave Details Updated Successfully!!')
         ]);
     }
 

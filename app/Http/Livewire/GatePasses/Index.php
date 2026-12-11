@@ -191,21 +191,21 @@ class Index extends Component
             $this->gates = Gate::latest()->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Gates Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Gates Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "visitors"){
             $this->visitors = Visitor::latest()->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Visitors Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Visitors Refreshed Successfully!!.")
             ]);
         } 
         elseif($category == "groups"){
             $this->groups = Group::latest()->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Groups Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Groups Refreshed Successfully!!.")
             ]);
         } 
     }
@@ -233,7 +233,7 @@ class Index extends Component
         $this->resetGroupInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Group Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Group Created Successfully!!")
         ]);
 
       
@@ -264,7 +264,7 @@ class Index extends Component
         $this->resetGateInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Gate Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Gate Created Successfully!!")
         ]);
 
       
@@ -302,7 +302,7 @@ class Index extends Component
         $this->resetVisitorInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Visitor Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Visitor Created Successfully!!")
         ]);
 
      
@@ -370,7 +370,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Gatepass Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Gatepass Created Successfully!!")
         ]);
     }
 
@@ -430,7 +430,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Gatepass Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Gatepass Updated Successfully!!")
         ]);
     }
 

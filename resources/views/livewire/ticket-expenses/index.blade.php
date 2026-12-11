@@ -3,23 +3,23 @@
     <table  class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
         <thead >
          <tr>
-            <th class="th-sm">Vendor
+            <th class="th-sm">{{ __('Vendor') }}
             </th>
-            <th class="th-sm">Item
+            <th class="th-sm">{{ __('Item') }}
             </th>
-            <th class="th-sm">MOP
+            <th class="th-sm">{{ __('MOP') }}
             </th>
-            <th class="th-sm">Ccy
+            <th class="th-sm">{{ __('Ccy') }}
             </th>
-            <th class="th-sm">Qty
+            <th class="th-sm">{{ __('Qty') }}
             </th>
-            <th class="th-sm">Amt
+            <th class="th-sm">{{ __('Amt') }}
             </th>
-            <th class="th-sm">Subtotal
+            <th class="th-sm">{{ __('Subtotal') }}
             </th>
-            <th class="th-sm">Tax Amt
+            <th class="th-sm">{{ __('Tax Amt') }}
             </th>
-            <th class="th-sm">Total
+            <th class="th-sm">{{ __('Total') }}
             </th>
           
           </tr>
@@ -47,7 +47,7 @@
                 <tr>
                 <td colspan="10">
                     <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                        No Additional Expenses Found ....
+                        {{ __('No Additional Expenses Found ....') }}
                     </div>
                 </td>
                 </tr> 

@@ -160,7 +160,7 @@ class Items extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Item Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Item Created Successfully!!")
             ]);
     
             }
@@ -168,7 +168,7 @@ class Items extends Component
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while creating item!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while creating item!!")
                 ]);
              }
         }
@@ -219,7 +219,7 @@ class Items extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Item Added Successfully!!"
+                'message'=>\App\Support\Localization::msg("Item Added Successfully!!")
             ]);
     
     }
@@ -255,7 +255,7 @@ class Items extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item Deleted Successfully!!")
         ]);
 
    
@@ -329,7 +329,7 @@ class Items extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item Updated Successfully!!")
         ]);
     }
 

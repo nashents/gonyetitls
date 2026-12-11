@@ -3,9 +3,9 @@
 <div class="row">
     <div class="col-md-12">
         <div class="form-group">
-            <label>Departments</label>
+            <label>{{ __('Departments') }}</label>
             <select class="form-control" wire:model="department_picker">
-                <option value="">+ Add a department</option>
+                <option value="">{{ __('+ Add a department') }}</option>
                 @foreach ($departments as $department)
                     @if (! in_array($department->id, $department_ids ?? []))
                         <option value="{{ $department->id }}">{{ $department->name }}{{ $department->is_locked ? ' (Core)' : '' }}</option>
@@ -18,8 +18,8 @@
                 <table class="table table-bordered table-condensed" style="margin-top:10px; margin-bottom:5px;">
                     <thead>
                         <tr>
-                            <th>Department</th>
-                            <th class="text-center" style="width:110px;">Default</th>
+                            <th>{{ __('Department') }}</th>
+                            <th class="text-center" style="width:110px;">{{ __('Default') }}</th>
                             <th class="text-center" style="width:60px;"></th>
                         </tr>
                     </thead>
@@ -30,27 +30,27 @@
                                 <td>
                                     {{ $selected_department ? $selected_department->name : 'Department #'.$selected_department_id }}
                                     @if ($selected_department && $selected_department->is_locked)
-                                        <span class="label label-primary" title="Core system department"><i class="fa fa-lock"></i> Core</span>
+                                        <span class="label label-primary" title="{{ __('Core system department') }}"><i class="fa fa-lock"></i> {{ __('Core') }}</span>
                                     @else
-                                        <span class="label label-default" title="Custom department - does not grant system access on its own">Custom</span>
+                                        <span class="label label-default" title="{{ __('Custom department - does not grant system access on its own') }}">{{ __('Custom') }}</span>
                                     @endif
                                     @if ((int) $default_department_id === (int) $selected_department_id)
-                                        <span class="label label-success">Default</span>
+                                        <span class="label label-success">{{ __('Default') }}</span>
                                     @endif
                                 </td>
                                 <td class="text-center">
-                                    <input type="radio" name="default_department_id" wire:model="default_department_id" value="{{ $selected_department_id }}" title="Make this the default department">
+                                    <input type="radio" name="default_department_id" wire:model="default_department_id" value="{{ $selected_department_id }}" title="{{ __('Make this the default department') }}">
                                 </td>
                                 <td class="text-center">
-                                    <a href="#" wire:click.prevent="removeDepartment({{ $selected_department_id }})" title="Remove department"><i class="fa fa-trash color-danger"></i></a>
+                                    <a href="#" wire:click.prevent="removeDepartment({{ $selected_department_id }})" title="{{ __('Remove department') }}"><i class="fa fa-trash color-danger"></i></a>
                                 </td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
-                <small class="text-muted">The default department is used for leave, payroll and attendance. Include at least one <strong>Core</strong> department so the employee can view their part of the system.</small>
+                <small class="text-muted">{{ __('The default department is used for leave, payroll and attendance. Include at least one') }} <strong>{{ __('Core') }}</strong> {{ __('department so the employee can view their part of the system.') }}</small>
             @else
-                <br><small class="text-muted">No departments selected yet.</small>
+                <br><small class="text-muted">{{ __('No departments selected yet.') }}</small>
             @endif
         </div>
     </div>

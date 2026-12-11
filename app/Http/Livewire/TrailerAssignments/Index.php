@@ -118,7 +118,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trailer - Horse Assignment Successful!!"
+            'message'=>\App\Support\Localization::msg("Trailer - Horse Assignment Successful!!")
         ]);
       
 
@@ -205,7 +205,7 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Trailer - Horse Assignment Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Trailer - Horse Assignment Updated Successfully!!")
                 ]);
 
             }else {
@@ -213,7 +213,7 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Assignment not found!!"
+                    'message'=>\App\Support\Localization::msg("Assignment not found!!")
                 ]);
             }
         }
@@ -236,7 +236,7 @@ class Index extends Component
            $this->resetInputFields();
            $this->dispatchBrowserEvent('alert',[
                'type'=>'success',
-               'message'=>"Trailer - Horse UnAssignment Successful!!"
+               'message'=>\App\Support\Localization::msg("Trailer - Horse UnAssignment Successful!!")
            ]);
         }
 

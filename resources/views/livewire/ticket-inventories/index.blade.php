@@ -3,13 +3,13 @@
                     <table class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead >
                          <tr>
-                            <th class="th-sm">Item
+                            <th class="th-sm">{{ __('Item') }}
                             </th>
-                            <th class="th-sm">Quantity
+                            <th class="th-sm">{{ __('Quantity') }}
                             </th>
-                            <th class="th-sm">Currency
+                            <th class="th-sm">{{ __('Currency') }}
                             </th>
-                            <th class="th-sm">Amount
+                            <th class="th-sm">{{ __('Amount') }}
                             </th>
                            
                           </tr>
@@ -57,7 +57,7 @@
                             <tr>
                             <td colspan="5">
                                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                    No Dispatched Items Found ....
+                                    {{ __('No Dispatched Items Found ....') }}
                                 </div>
                             </td>
                             </tr> 

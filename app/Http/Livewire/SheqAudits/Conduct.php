@@ -54,7 +54,7 @@ class Conduct extends Component
         $sheq_audit->update();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Audit Started!!"
+            'message'=>\App\Support\Localization::msg("Audit Started!!")
         ]);
     }
 
@@ -69,7 +69,7 @@ class Conduct extends Component
         if (!is_null($mark) && $mark > $possible) {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Actual mark cannot exceed possible mark of {$possible}!!"
+                'message'=>\App\Support\Localization::msg('Actual mark cannot exceed possible mark of :p1!!', ['p1' => $possible])
             ]);
             return;
         }
@@ -95,7 +95,7 @@ class Conduct extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Response Saved Successfully!!"
+            'message'=>\App\Support\Localization::msg("Response Saved Successfully!!")
         ]);
     }
 
@@ -145,7 +145,7 @@ class Conduct extends Component
         $this->dispatchBrowserEvent('hide-auditActionModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Action Raised Successfully!!"
+            'message'=>\App\Support\Localization::msg("Action Raised Successfully!!")
         ]);
     }
 
@@ -159,7 +159,7 @@ class Conduct extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Audit Completed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Audit Completed Successfully!!")
         ]);
 
         return redirect()->route('sheq_audits.show', $sheq_audit->id);

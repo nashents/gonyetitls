@@ -13,23 +13,23 @@
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                             <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search deleted tyres...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search deleted tyres...') }}">
                                 </div>
                             </div>
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Tyre
+                                    <th class="th-sm">{{ __('Tyre') }}
                                     </th>
-                                    <th class="th-sm">Dimensions
+                                    <th class="th-sm">{{ __('Dimensions') }}
                                     </th>
-                                    <th class="th-sm">Location
+                                    <th class="th-sm">{{ __('Location') }}
                                     </th>
-                                    <th class="th-sm">Qty
+                                    <th class="th-sm">{{ __('Qty') }}
                                     </th>
-                                    <th class="th-sm">Deleted On
+                                    <th class="th-sm">{{ __('Deleted On') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -42,12 +42,12 @@
                                         <br>
                                         {{$tyre->product ? $tyre->product->name : ""}} {{$tyre->product && $tyre->product->brand ? "(".$tyre->product->brand->name.")" : ""}}
                                         <br>
-                                        <small><strong>SN#:</strong> {{$tyre->serial_label}}</small>
+                                        <small><strong>{{ __('SN#:') }}</strong> {{$tyre->serial_label}}</small>
                                     </td>
                                     <td>{{$tyre->width}} / {{$tyre->aspect_ratio}} R {{$tyre->diameter}}</td>
                                     <td>
                                         @if ($tyre->store)
-                                            <strong>Store:</strong> {{$tyre->store->name}}
+                                            <strong>{{ __('Store:') }}</strong> {{$tyre->store->name}}
                                         @endif
                                     </td>
                                     <td>{{$tyre->qty}}</td>
@@ -59,7 +59,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#" wire:click.prevent="showRestore({{$tyre->id}})"><i class="fa fa-refresh color-default"></i> Restore</a></li>
+                                                <li><a href="#" wire:click.prevent="showRestore({{$tyre->id}})"><i class="fa fa-refresh color-default"></i> {{ __('Restore') }}</a></li>
                                             </ul>
                                         </div>
                                 </td>
@@ -68,7 +68,7 @@
                                   <tr>
                                     <td colspan="6">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Deleted Tyres Found ....
+                                            {{ __('No Deleted Tyres Found ....') }}
                                         </div>
                                     </td>
                                   </tr>
@@ -102,13 +102,13 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                    <center><strong>Are you sure you want to restore this tyre?</strong></center>
+                    <center><strong>{{ __('Are you sure you want to restore this tyre?') }}</strong></center>
                 </div>
                 <form wire:submit.prevent="restore()">
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-black btn-wide btn-rounded"><i class="fas fa-undo"></i> Restore</button>
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-black btn-wide btn-rounded"><i class="fas fa-undo"></i> {{ __('Restore') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

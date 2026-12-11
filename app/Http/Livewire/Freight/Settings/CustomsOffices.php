@@ -102,7 +102,7 @@ class CustomsOffices extends Component
         $used = CustomsDeclaration::where('customs_office', $office->name)->count();
 
         if ($used) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => "{$office->name} is used on {$used} customs declaration(s). Deactivate it instead."]);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg(':p1 is used on :p2 customs declaration(s). Deactivate it instead.', ['p1' => $office->name, 'p2' => $used])]);
             return;
         }
 
@@ -112,7 +112,7 @@ class CustomsOffices extends Component
             $this->resetForm();
         }
 
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Customs office removed.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Customs office removed.')]);
     }
 
     public function resetForm()

@@ -4,17 +4,17 @@
         <table class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead >
               <tr>
-                <th class="th-sm">Product
+                <th class="th-sm">{{ __('Product') }}
                 </th>
-                <th class="th-sm">SN#
+                <th class="th-sm">{{ __('SN#') }}
                 </th>
-                <th class="th-sm text-right">Qty
+                <th class="th-sm text-right">{{ __('Qty') }}
                 </th>
-                <th class="th-sm">Currency
+                <th class="th-sm">{{ __('Currency') }}
                 </th>
-                <th class="th-sm text-right">Unit Cost
+                <th class="th-sm text-right">{{ __('Unit Cost') }}
                 </th>
-                <th class="th-sm text-right">Subtotal
+                <th class="th-sm text-right">{{ __('Subtotal') }}
                 </th>
               </tr>
             </thead>
@@ -33,7 +33,7 @@
                 <tr>
                   <td colspan="6">
                       <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                          No Items Found ....
+                          {{ __('No Items Found ....') }}
                       </div>
 
                   </td>
@@ -43,7 +43,7 @@
             @if (isset($items) && $items->isNotEmpty())
             <tfoot>
               <tr>
-                <th colspan="5" class="text-right">Total</th>
+                <th colspan="5" class="text-right">{{ __('Total') }}</th>
                 <th class="text-right">{{number_format($items->sum('subtotal'), 2)}}</th>
               </tr>
             </tfoot>

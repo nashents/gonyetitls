@@ -160,10 +160,10 @@ class Signup extends Component
             $employee->ranks()->sync($this->rank_id);
 
             if(Auth::user()->is_admin()){
-                Session::flash('success','Welcome to your Admin Dashboard');
+                Session::flash('success',\App\Support\Localization::msg('Welcome to your Admin Dashboard'));
                 return redirect(route('dashboard.index'));
             }else{
-                Session::flash('error','Not authorised to login');
+                Session::flash('error',\App\Support\Localization::msg('Not authorised to login'));
                 return redirect()->back();
             }
 

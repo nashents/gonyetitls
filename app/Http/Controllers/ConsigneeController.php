@@ -109,7 +109,7 @@ class ConsigneeController extends Controller
         }
 
         $consignee->delete();
-        Session::flash('success','Consignee Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Consignee Deleted Successfully!!'));
         return redirect()->back();
     }
 }

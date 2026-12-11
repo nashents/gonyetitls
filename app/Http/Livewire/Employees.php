@@ -152,7 +152,7 @@ class Employees extends Component
           $leave_type->user_id = Auth::user()->id;
           $leave_type->name = $this->name;
           $leave_type->save();
-          Session::flash('success','Leave Type saved successfully');
+          Session::flash('success',\App\Support\Localization::msg('Leave Type saved successfully'));
           $this->resetInputFields();
           $this->dispatchBrowserEvent('hide-leaveTypeModal',['message',"Leave Type successfully added"]);
           return redirect()->route('leave_types.index');

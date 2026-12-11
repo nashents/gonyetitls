@@ -212,7 +212,7 @@ class Edit extends Component
         $vehicle->update();
 
 
-        Session::flash('success','Vehicle Updated Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Vehicle Updated Successfully'));
         return redirect()->route('vehicles.index');
     }
     public function render()

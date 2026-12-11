@@ -26,7 +26,7 @@ class Deleted extends Component
         Driver::withTrashed()->find($this->driver_id)->restore();
         Employee::withTrashed()->find($employee_id)->restore();
         User::withTrashed()->find( $user_id)->restore();
-        Session::flash('success','Driver Restored Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Driver Restored Successfully!!'));
         $this->dispatchBrowserEvent('hide-driverRestoreModal');
         return redirect()->route('drivers.deleted');
     }

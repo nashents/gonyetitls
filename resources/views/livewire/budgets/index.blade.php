@@ -17,7 +17,7 @@
 
                             <div class="panel-title">
                                 <a href="#" data-toggle="modal" data-target="#addModal" class="btn btn-default">
-                                    <i class="fa fa-plus-square-o"></i> Add Budget
+                                    <i class="fa fa-plus-square-o"></i> {{ __('Add Budget') }}
                                 </a>
                             </div>
 
@@ -26,19 +26,19 @@
                         <div class="panel-body p-20" style="overflow-x:auto; width:100%; height:100%;">
                             <div class="col-md-5" style="float: right; padding-right:2px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search budgets...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search budgets...') }}">
                                 </div>
                             </div>
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
 
                                 <thead>
                                     <tr>
-                                        <th>Module</th>
-                                        <th>Name</th>
-                                        <th>Period</th>
-                                        <th>Value</th>
-                                        <th>Status</th>
-                                        <th>Actions</th>
+                                        <th>{{ __('Module') }}</th>
+                                        <th>{{ __('Name') }}</th>
+                                        <th>{{ __('Period') }}</th>
+                                        <th>{{ __('Value') }}</th>
+                                        <th>{{ __('Status') }}</th>
+                                        <th>{{ __('Actions') }}</th>
                                     </tr>
                                 </thead>
 
@@ -81,7 +81,7 @@
 
                                                         <li>
                                                             <a href="#" wire:click.prevent="edit({{ $budget->id }})">
-                                                                <i class="fa fa-edit color-success"></i> Edit
+                                                                <i class="fa fa-edit color-success"></i> {{ __('Edit') }}
                                                             </a>
                                                         </li>
 
@@ -89,7 +89,7 @@
                                                             <a href="#"
                                                                data-toggle="modal"
                                                                data-target="#budgetDeleteModal{{ $budget->id }}">
-                                                                <i class="fa fa-trash color-danger"></i> Delete
+                                                                <i class="fa fa-trash color-danger"></i> {{ __('Delete') }}
                                                             </a>
                                                         </li>
 
@@ -107,7 +107,7 @@
                                       <tr>
                                         <td colspan="6">
                                             <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                No Budgets Found ....
+                                                {{ __('No Budgets Found ....') }}
                                             </div>
                                            
                                         </td>
@@ -159,7 +159,7 @@
                 <div class="modal-header">
 
                     <h4 class="modal-title">
-                        <i class="fa fa-plus"></i> Add Budget
+                        <i class="fa fa-plus"></i> {{ __('Add Budget') }}
                     </h4>
 
                     <button type="button"
@@ -182,7 +182,7 @@
                                 <div class="form-group">
 
                                     <label>
-                                        Module
+                                        {{ __('Module') }}
                                         <span class="required" style="color:red">*</span>
                                     </label>
 
@@ -190,9 +190,9 @@
                                             wire:model.debounce.300ms="module.0"
                                             required>
 
-                                        <option value="">Select Module</option>
-                                        <option value="Shifts">Shifts</option>
-                                        <option value="Trips">Trips</option>
+                                        <option value="">{{ __('Select Module') }}</option>
+                                        <option value="Shifts">{{ __('Shifts') }}</option>
+                                        <option value="Trips">{{ __('Trips') }}</option>
 
                                     </select>
 
@@ -207,14 +207,14 @@
                                 <div class="form-group">
 
                                     <label>
-                                        Budget Name
+                                        {{ __('Budget Name') }}
                                         <span class="required" style="color:red">*</span>
                                     </label>
 
                                     <input type="text"
                                            class="form-control"
                                            wire:model.debounce.300ms="name.0"
-                                           placeholder="Enter Budget Name"
+                                           placeholder="{{ __('Enter Budget Name') }}"
                                            required>
 
                                     @error('name.0')
@@ -232,7 +232,7 @@
                                 <div class="form-group">
 
                                     <label>
-                                        Period
+                                        {{ __('Period') }}
                                         <span class="required" style="color:red">*</span>
                                     </label>
 
@@ -240,12 +240,12 @@
                                             wire:model.debounce.300ms="period.0"
                                             required>
 
-                                        <option value="">Select Period</option>
-                                        <option value="Daily">Daily</option>
-                                        <option value="Weekly">Weekly</option>
-                                        <option value="Monthly">Monthly</option>
-                                        <option value="Quarterly">Quarterly</option>
-                                        <option value="Yearly">Yearly</option>
+                                        <option value="">{{ __('Select Period') }}</option>
+                                        <option value="Daily">{{ __('Daily') }}</option>
+                                        <option value="Weekly">{{ __('Weekly') }}</option>
+                                        <option value="Monthly">{{ __('Monthly') }}</option>
+                                        <option value="Quarterly">{{ __('Quarterly') }}</option>
+                                        <option value="Yearly">{{ __('Yearly') }}</option>
 
                                     </select>
 
@@ -259,12 +259,12 @@
                             <div class="col-md-4">
                                 <div class="form-group">
 
-                                    <label>Currency</label>
+                                    <label>{{ __('Currency') }}</label>
 
                                     <select class="form-control"
                                             wire:model.debounce.300ms="currency_id.0">
 
-                                        <option value="">Select Currency</option>
+                                        <option value="">{{ __('Select Currency') }}</option>
 
                                         @foreach ($currencies as $currency)
 
@@ -289,7 +289,7 @@
                                 <div class="form-group">
 
                                     <label>
-                                        Budget Value
+                                        {{ __('Budget Value') }}
                                         <span class="required" style="color:red">*</span>
                                     </label>
 
@@ -298,7 +298,7 @@
                                            min="0"
                                            class="form-control"
                                            wire:model.debounce.300ms="value.0"
-                                           placeholder="Enter Budget Value"
+                                           placeholder="{{ __('Enter Budget Value') }}"
                                            required>
 
                                     @error('value.0')
@@ -326,7 +326,7 @@
                                     <div class="form-group">
 
                                         <label>
-                                            Module
+                                            {{ __('Module') }}
                                             <span class="required" style="color:red">*</span>
                                         </label>
 
@@ -334,9 +334,9 @@
                                                 wire:model.debounce.300ms="module.{{ $valueIndex }}"
                                                 required>
 
-                                            <option value="">Select Module</option>
-                                            <option value="Shifts">Shifts</option>
-                                            <option value="Trips">Trips</option>
+                                            <option value="">{{ __('Select Module') }}</option>
+                                            <option value="Shifts">{{ __('Shifts') }}</option>
+                                            <option value="Trips">{{ __('Trips') }}</option>
 
                                         </select>
 
@@ -351,14 +351,14 @@
                                     <div class="form-group">
 
                                         <label>
-                                            Budget Name
+                                            {{ __('Budget Name') }}
                                             <span class="required" style="color:red">*</span>
                                         </label>
 
                                         <input type="text"
                                                class="form-control"
                                                wire:model.debounce.300ms="name.{{ $valueIndex }}"
-                                               placeholder="Enter Budget Name"
+                                               placeholder="{{ __('Enter Budget Name') }}"
                                                required>
 
                                         @error('name.'.$valueIndex)
@@ -376,7 +376,7 @@
                                     <div class="form-group">
 
                                         <label>
-                                            Period
+                                            {{ __('Period') }}
                                             <span class="required" style="color:red">*</span>
                                         </label>
 
@@ -384,12 +384,12 @@
                                                 wire:model.debounce.300ms="period.{{ $valueIndex }}"
                                                 required>
 
-                                            <option value="">Select Period</option>
-                                            <option value="Daily">Daily</option>
-                                            <option value="Weekly">Weekly</option>
-                                            <option value="Monthly">Monthly</option>
-                                            <option value="Quarterly">Quarterly</option>
-                                            <option value="Yearly">Yearly</option>
+                                            <option value="">{{ __('Select Period') }}</option>
+                                            <option value="Daily">{{ __('Daily') }}</option>
+                                            <option value="Weekly">{{ __('Weekly') }}</option>
+                                            <option value="Monthly">{{ __('Monthly') }}</option>
+                                            <option value="Quarterly">{{ __('Quarterly') }}</option>
+                                            <option value="Yearly">{{ __('Yearly') }}</option>
 
                                         </select>
 
@@ -403,12 +403,12 @@
                                 <div class="col-md-3">
                                     <div class="form-group">
 
-                                        <label>Currency</label>
+                                        <label>{{ __('Currency') }}</label>
 
                                         <select class="form-control"
                                                 wire:model.debounce.300ms="currency_id.{{ $valueIndex }}">
 
-                                            <option value="">Select Currency</option>
+                                            <option value="">{{ __('Select Currency') }}</option>
 
                                             @foreach ($currencies as $currency)
 
@@ -432,7 +432,7 @@
                                     <div class="form-group">
 
                                         <label>
-                                            Budget Value
+                                            {{ __('Budget Value') }}
                                             <span class="required" style="color:red">*</span>
                                         </label>
 
@@ -441,7 +441,7 @@
                                                min="0"
                                                class="form-control"
                                                wire:model.debounce.300ms="value.{{ $valueIndex }}"
-                                               placeholder="Enter Budget Value"
+                                               placeholder="{{ __('Enter Budget Value') }}"
                                                required>
 
                                         @error('value.'.$valueIndex)
@@ -483,7 +483,7 @@
                                             style="float:right"
                                             wire:click.prevent="add({{ $i }})">
 
-                                        <i class="fa fa-plus"></i> Budget
+                                        <i class="fa fa-plus"></i> {{ __('Budget') }}
 
                                     </button>
 
@@ -503,14 +503,14 @@
                                     class="btn btn-gray btn-wide btn-rounded"
                                     data-dismiss="modal">
 
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
 
                             </button>
 
                             <button type="submit"
                                     class="btn bg-success btn-wide btn-rounded">
 
-                                <i class="fa fa-save"></i> Save
+                                <i class="fa fa-save"></i> {{ __('Save') }}
 
                             </button>
 
@@ -549,7 +549,7 @@
                 <div class="modal-header">
 
                     <h4 class="modal-title">
-                        <i class="fa fa-edit"></i> Edit Budget
+                        <i class="fa fa-edit"></i> {{ __('Edit Budget') }}
                     </h4>
 
                     <button type="button"
@@ -569,14 +569,14 @@
                             <div class="col-md-6">
                                 <div class="form-group">
 
-                                    <label>Module</label>
+                                    <label>{{ __('Module') }}</label>
 
                                     <select class="form-control"
                                             wire:model.debounce.300ms="module">
 
-                                        <option value="">Select Module</option>
-                                        <option value="Shifts">Shifts</option>
-                                        <option value="Trips">Trips</option>
+                                        <option value="">{{ __('Select Module') }}</option>
+                                        <option value="Shifts">{{ __('Shifts') }}</option>
+                                        <option value="Trips">{{ __('Trips') }}</option>
 
                                     </select>
 
@@ -590,12 +590,12 @@
                             <div class="col-md-6">
                                 <div class="form-group">
 
-                                    <label>Budget Name</label>
+                                    <label>{{ __('Budget Name') }}</label>
 
                                     <input type="text"
                                            class="form-control"
                                            wire:model.debounce.300ms="name"
-                                           placeholder="Enter Budget Name">
+                                           placeholder="{{ __('Enter Budget Name') }}">
 
                                     @error('name')
                                         <span class="error" style="color:red">{{ $message }}</span>
@@ -611,17 +611,17 @@
                             <div class="col-md-4">
                                 <div class="form-group">
 
-                                    <label>Period</label>
+                                    <label>{{ __('Period') }}</label>
 
                                     <select class="form-control"
                                             wire:model.debounce.300ms="period">
 
-                                        <option value="">Select Period</option>
-                                        <option value="Daily">Daily</option>
-                                        <option value="Weekly">Weekly</option>
-                                        <option value="Monthly">Monthly</option>
-                                        <option value="Quarterly">Quarterly</option>
-                                        <option value="Yearly">Yearly</option>
+                                        <option value="">{{ __('Select Period') }}</option>
+                                        <option value="Daily">{{ __('Daily') }}</option>
+                                        <option value="Weekly">{{ __('Weekly') }}</option>
+                                        <option value="Monthly">{{ __('Monthly') }}</option>
+                                        <option value="Quarterly">{{ __('Quarterly') }}</option>
+                                        <option value="Yearly">{{ __('Yearly') }}</option>
 
                                     </select>
 
@@ -635,12 +635,12 @@
                             <div class="col-md-4">
                                 <div class="form-group">
 
-                                    <label>Currency</label>
+                                    <label>{{ __('Currency') }}</label>
 
                                     <select class="form-control"
                                             wire:model.debounce.300ms="currency_id">
 
-                                        <option value="">Select Currency</option>
+                                        <option value="">{{ __('Select Currency') }}</option>
 
                                         @foreach ($currencies as $currency)
 
@@ -663,7 +663,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
 
-                                    <label>Budget Value</label>
+                                    <label>{{ __('Budget Value') }}</label>
 
                                     <input type="number"
                                            step="0.01"
@@ -682,14 +682,14 @@
 
                         <div class="form-group">
 
-                            <label>Status</label>
+                            <label>{{ __('Status') }}</label>
 
                             <select class="form-control"
                                     wire:model.debounce.300ms="status">
 
-                                <option value="">Select Status</option>
-                                <option value="1">Active</option>
-                                <option value="0">Inactive</option>
+                                <option value="">{{ __('Select Status') }}</option>
+                                <option value="1">{{ __('Active') }}</option>
+                                <option value="0">{{ __('Inactive') }}</option>
 
                             </select>
 
@@ -709,14 +709,14 @@
                                     class="btn btn-gray btn-wide btn-rounded"
                                     data-dismiss="modal">
 
-                                <i class="fa fa-times"></i> Close
+                                <i class="fa fa-times"></i> {{ __('Close') }}
 
                             </button>
 
                             <button type="submit"
                                     class="btn bg-success btn-wide btn-rounded">
 
-                                <i class="fa fa-save"></i> Update
+                                <i class="fa fa-save"></i> {{ __('Update') }}
 
                             </button>
 

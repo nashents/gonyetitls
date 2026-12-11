@@ -87,7 +87,7 @@ class EmployeeController extends Controller
             $user = User::find($id);
             $user->profile = $filename;
             $user->update();
-            Session::flash('success','Profile picture successfully uploaded');
+            Session::flash('success',\App\Support\Localization::msg('Profile picture successfully uploaded'));
             return redirect()->back();
 
         }
@@ -114,7 +114,7 @@ class EmployeeController extends Controller
         $user = $employee->user;
         $user->active = 0 ;
         $user->update();
-        Session::flash('success','User Account Suspended Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('User Account Suspended Successfully!!'));
         return redirect()->back();
     }
 
@@ -132,7 +132,7 @@ class EmployeeController extends Controller
         $user = $employee->user;
         $user->active = 1 ;
         $user->update();
-        Session::flash('success','User Account Unsuspended Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('User Account Unsuspended Successfully!!'));
         return redirect()->back();
     }
     public function archive($id){
@@ -140,7 +140,7 @@ class EmployeeController extends Controller
         $employee->archive = 1;
         $employee->status = 0;
         $employee->update();
-        Session::flash('success','Employee Archived Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Employee Archived Successfully!!'));
         return redirect(route('employees.archived'));
     }
 
@@ -215,7 +215,7 @@ class EmployeeController extends Controller
             $user->delete();
         }
         $employee->delete();
-        Session::flash('success','Employee Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Employee Deleted Successfully!!'));
         return redirect()->route('employees.index');
     }
 }

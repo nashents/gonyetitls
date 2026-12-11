@@ -91,7 +91,7 @@ class Myallocation extends Component
             ]);
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Allocation Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Allocation Updated Successfully!!")
             ]);
 
             $this->dispatchBrowserEvent('hide-allocationEditModal',['message',"allocation successfully updated"]);

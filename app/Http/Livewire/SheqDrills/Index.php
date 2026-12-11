@@ -84,7 +84,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Drill Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Drill Created Successfully!!")
         ]);
     }
 
@@ -130,7 +130,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Drill Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Drill Updated Successfully!!")
         ]);
     }
 
@@ -147,7 +147,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_drillDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Drill Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Drill Deleted Successfully!!")
         ]);
     }
 

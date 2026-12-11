@@ -151,7 +151,7 @@ public function store(){
     $this->resetInputFields();
     $this->dispatchBrowserEvent('alert',[
         'type'=>'success',
-        'message'=>"Quotation Product(s) Added Successfully!!"
+        'message'=>\App\Support\Localization::msg("Quotation Product(s) Added Successfully!!")
     ]);
    
 }
@@ -191,7 +191,7 @@ public function store(){
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Quotation Product Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Quotation Product Deleted Successfully!!")
         ]);
 
    
@@ -238,7 +238,7 @@ public function store(){
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Quotation Product Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Quotation Product Updated Successfully!!")
         ]);
     }
 

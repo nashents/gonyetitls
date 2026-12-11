@@ -288,7 +288,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-bookingAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Bulk Booking(s) Approved Successfully !!"
+                    'message'=>\App\Support\Localization::msg("Bulk Booking(s) Approved Successfully !!")
                 ]);
                 return $this->redirectOrStay('bookings.approved');
 
@@ -297,7 +297,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-bookingAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Bulk Booking(s) Rejected Successfully"
+                    'message'=>\App\Support\Localization::msg("Bulk Booking(s) Rejected Successfully")
                 ]);
                 return $this->redirectOrStay('bookings.rejected');
             }
@@ -447,7 +447,7 @@ class Pending extends Component
         $this->dispatchBrowserEvent('hide-authorizationModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Booking Approved Successfully"
+            'message'=>\App\Support\Localization::msg("Booking Approved Successfully")
         ]);
         return $this->redirectOrStay('bookings.approved');
         }
@@ -456,7 +456,7 @@ class Pending extends Component
         $this->dispatchBrowserEvent('hide-authorizationModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Booking Rejected Successfully"
+            'message'=>\App\Support\Localization::msg("Booking Rejected Successfully")
         ]);
         return $this->redirectOrStay('bookings.rejected');
 

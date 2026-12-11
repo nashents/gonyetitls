@@ -104,7 +104,7 @@ class TyrePurchaseController extends Controller
     public function destroy(TyrePurchase $tyrePurchase)
     {
         $tyrePurchase->delete();
-        Session::flash('success','Purchase Order Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Purchase Order Deleted Successfully!!'));
         return redirect()->back();
     }
 }

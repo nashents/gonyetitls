@@ -105,7 +105,7 @@ class Documents extends Component
         $this->dispatchBrowserEvent('hide-tripDocumentDeleteModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Document Deleted Successfully!!',
+            'message' => \App\Support\Localization::msg('Document Deleted Successfully!!'),
         ]);
     }
 
@@ -155,14 +155,14 @@ class Documents extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Document(s) Uploaded Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Document(s) Uploaded Successfully!!")
                 ]);
             }else{
                 $this->dispatchBrowserEvent('hide-documentModal');
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Attach File(s) Failed to Upload!!"
+                    'message'=>\App\Support\Localization::msg("Attach File(s) Failed to Upload!!")
                 ]);
             }
        
@@ -219,7 +219,7 @@ class Documents extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Document Details Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Document Details Updated Successfully!!")
                 ]);
                        
 

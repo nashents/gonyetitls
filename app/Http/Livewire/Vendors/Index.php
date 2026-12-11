@@ -292,7 +292,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Vendor Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Vendor Created Successfully!!")
         ]);
 
     });
@@ -406,7 +406,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Vendor Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Vendor Updated Successfully!!")
             ]);
            
         }
@@ -421,7 +421,7 @@ class Index extends Component
             $vendor->archive = 1;
             $vendor->status  = 0;
             $vendor->save();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Vendor archived.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Vendor archived.')]);
         }
     }
 

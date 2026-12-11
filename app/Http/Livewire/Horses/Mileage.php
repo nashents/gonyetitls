@@ -79,7 +79,7 @@ class Mileage extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Horse Service Details Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Horse Service Details Updated Successfully!!")
         ]);
     }
 

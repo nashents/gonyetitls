@@ -90,7 +90,7 @@ class AssetController extends Controller
     public function destroy(Asset $asset)
     {
         $asset->delete();
-        Session::flash('success','Asset Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Asset Deleted Successfully'));
         return redirect()->back();
     }
 }

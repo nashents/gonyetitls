@@ -4,7 +4,7 @@
             @include('includes.messages')
         </div>
         <div class="panel-title">
-            <a href="{{route('horses.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Horse</a>
+            <a href="{{route('horses.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Horse') }}</a>
           
         </div>
     </div>
@@ -13,28 +13,28 @@
         <table id="horsesTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead >
                 <tr>
-                <th class="th-sm">Horse#
+                <th class="th-sm">{{ __('Horse#') }}
                 </th>
-                <th class="th-sm">Fleet#
+                <th class="th-sm">{{ __('Fleet#') }}
                 </th>
-                <th class="th-sm">Transporter
+                <th class="th-sm">{{ __('Transporter') }}
                 </th>
-                <th class="th-sm">Make
+                <th class="th-sm">{{ __('Make') }}
                 </th>
-                <th class="th-sm">HRN
+                <th class="th-sm">{{ __('HRN') }}
                 </th>
-                <th class="th-sm">Revenue
+                <th class="th-sm">{{ __('Revenue') }}
                 </th>
-                <th class="th-sm">Mileage
+                <th class="th-sm">{{ __('Mileage') }}
                 </th>
-                <th class="th-sm"><i class="fa fa-arrow-right" aria-hidden="true"></i> Service
+                <th class="th-sm"><i class="fa fa-arrow-right" aria-hidden="true"></i> {{ __('Service') }}
                 </th>
-                <th class="th-sm">Fitness
+                <th class="th-sm">{{ __('Fitness') }}
                 </th>
-                <th class="th-sm">Availability
+                <th class="th-sm">{{ __('Availability') }}
                 </th>
                
-                <th class="th-sm">Actions
+                <th class="th-sm">{{ __('Actions') }}
                 </th>
               </tr>
             </thead>
@@ -72,7 +72,7 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="{{route('horses.show', $horse->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
+                            <li><a href="{{route('horses.show', $horse->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                         </ul>
                     </div>
                     @include('horses.delete')

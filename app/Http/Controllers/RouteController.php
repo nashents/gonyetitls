@@ -96,7 +96,7 @@ class RouteController extends Controller
         }
         $route->delete();
 
-        Session::flash('success','Route Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Route Deleted Successfully!!'));
         return redirect()->back();
 
     }

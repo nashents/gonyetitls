@@ -82,7 +82,7 @@ class TyreDetailController extends Controller
     public function destroy(TyreDetail $tyreDetail)
     {
         $tyreDetail->delete();
-        Session::flash('success','Tyre Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Tyre Deleted Successfully'));
         return redirect()->back();
     }
 }

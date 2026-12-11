@@ -83,7 +83,7 @@ class LocationController extends Controller
     public function destroy(Location $location)
     {
         $location->delete();
-        Session::flash('success','Location Update Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Location Update Deleted Successfully'));
         return redirect()->back();
     }
 }

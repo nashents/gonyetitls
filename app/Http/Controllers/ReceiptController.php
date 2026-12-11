@@ -156,7 +156,7 @@ class ReceiptController extends Controller
     public function destroy(Receipt $receipt)
     {
         $receipt->delete();
-        Session::flash('success','Receipt successfully deleted');
+        Session::flash('success',\App\Support\Localization::msg('Receipt successfully deleted'));
         return redirect()->back();
     }
 }

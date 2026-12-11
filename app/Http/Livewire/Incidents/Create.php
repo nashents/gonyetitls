@@ -678,7 +678,7 @@ class Create extends Component
             }
         }
 
-        Session::flash('success','Incident Created Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Incident Created Successfully!!'));
         return redirect()->route('incidents.index');
     }
 

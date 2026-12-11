@@ -22,7 +22,7 @@ class Archived extends Component
             $expense->archive = 0;
             $expense->status  = 1;
             $expense->save();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Expense restored.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Expense restored.')]);
         }
     }
 

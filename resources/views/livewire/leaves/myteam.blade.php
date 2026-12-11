@@ -20,22 +20,22 @@
                             </div>
                             <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                                 <table id="employeesTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
-                                    <caption>Reporting To</caption>
+                                    <caption>{{ __('Reporting To') }}</caption>
                                     <thead >
                                         <th class="th-sm">
-                                            Profile
+                                            {{ __('Profile') }}
                                         </th>
-                                        <th class="th-sm">Fullname
+                                        <th class="th-sm">{{ __('Fullname') }}
                                         </th>
-                                        <th class="th-sm">Gender
+                                        <th class="th-sm">{{ __('Gender') }}
                                         </th>
                                         <th class="th-sm">Email
                                         </th>
-                                        <th class="th-sm">Department
+                                        <th class="th-sm">{{ __('Department') }}
                                         </th>
-                                        <th class="th-sm">Post
+                                        <th class="th-sm">{{ __('Post') }}
                                         </th>
-                                        <th class="th-sm">Leave Status
+                                        <th class="th-sm">{{ __('Leave Status') }}
                                         </th>
                                       </tr>
                                     </thead>
@@ -64,9 +64,9 @@
                                                         @endphp
 
                                                         @if ($onLeave)
-                                                            <span class="badge bg-primary">On Leave</span>
+                                                            <span class="badge bg-primary">{{ __('On Leave') }}</span>
                                                         @else
-                                                            <span class="badge bg-success">Available</span>
+                                                            <span class="badge bg-success">{{ __('Available') }}</span>
                                                         @endif
                                                     </td>
                                                 </tr>
@@ -77,22 +77,22 @@
                                   </table>
 
                                 <table id="employeesTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
-                                    <caption>My Team</caption>
+                                    <caption>{{ __('My Team') }}</caption>
                                     <thead >
                                         <th class="th-sm">
-                                            Profile
+                                            {{ __('Profile') }}
                                         </th>
-                                        <th class="th-sm">Fullname
+                                        <th class="th-sm">{{ __('Fullname') }}
                                         </th>
-                                        <th class="th-sm">Gender
+                                        <th class="th-sm">{{ __('Gender') }}
                                         </th>
                                         <th class="th-sm">Email
                                         </th>
-                                        <th class="th-sm">Department(s)
+                                        <th class="th-sm">{{ __('Department(s)') }}
                                         </th>
-                                        <th class="th-sm">Post
+                                        <th class="th-sm">{{ __('Post') }}
                                         </th>
-                                        <th class="th-sm">Leave Status
+                                        <th class="th-sm">{{ __('Leave Status') }}
                                         </th>
                                       </tr>
                                     </thead>
@@ -118,9 +118,9 @@
                                                     @endphp
 
                                                     @if ($onLeave)
-                                                        <span class="badge bg-primary">On Leave</span>
+                                                        <span class="badge bg-primary">{{ __('On Leave') }}</span>
                                                     @else
-                                                        <span class="badge bg-success">Available</span>
+                                                        <span class="badge bg-success">{{ __('Available') }}</span>
                                                     @endif
                                                 </td>
                                             </tr>

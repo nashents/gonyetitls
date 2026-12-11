@@ -329,7 +329,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"All Totals Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("All Totals Updated Successfully!!")
         ]);
     }
 
@@ -669,19 +669,19 @@ class Index extends Component
             $this->products = Product::where('buy',True)->where('status',True)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Products Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Products Refreshed Successfully!!.")
             ]);
         }elseif ($category == "expenses") {
             $this->expenses = Expense::orderBy('name','asc')->where('status',1)->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Expenses Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Expenses Refreshed Successfully!!.")
             ]);
         }elseif($category == "allowances"){
             $this->allowances = Allowance::orderBy('name','asc')->where('status',1)->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Allowances Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Allowances Refreshed Successfully!!.")
             ]);
         }
     }
@@ -727,7 +727,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Item Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Item Created Successfully!!")
             ]);
     
             // }
@@ -1052,7 +1052,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Requisition Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Requisition Created Successfully!!")
         ]);
 
  
@@ -1085,7 +1085,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Requisition Marked As Paid Successfully!!"
+            'message'=>\App\Support\Localization::msg("Requisition Marked As Paid Successfully!!")
         ]);
     }
     public function showStatus($id){
@@ -1106,7 +1106,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Requisition Marked As Completed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Requisition Marked As Completed Successfully!!")
         ]);
     }
 
@@ -1659,7 +1659,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Requisition Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Requisition Updated Successfully!!")
         ]);
 
 

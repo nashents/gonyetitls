@@ -95,7 +95,7 @@ class ClearingAgentController extends Controller
            }
         }
         $clearingAgent->delete();
-        Session::flash('success','Clearing Agent Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Clearing Agent Deleted Successfully!!'));
         return redirect()->back();
     }
 }

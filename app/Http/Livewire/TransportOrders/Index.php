@@ -716,7 +716,7 @@ public function getAuthorizer($id){
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Transport Order Created Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Transport Order Created Successfully!!")
                 ]);
               
 
@@ -886,7 +886,7 @@ public function getAuthorizer($id){
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Transport Order Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Transport Order Updated Successfully!!")
                 ]);
               
 
@@ -1111,7 +1111,7 @@ public function getAuthorizer($id){
             $this->customers = Customer::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Customers Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Customers Refreshed Successfully!!.")
             ]);
         }
         if($category == 'deals'){
@@ -1121,21 +1121,21 @@ public function getAuthorizer($id){
                         ->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Deals Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Deals Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'consignees'){
             $this->consignees = Consignee::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Consignees Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Consignees Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'consignors'){
             $this->consignors = Consignor::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Consignors Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Consignors Refreshed Successfully!!.")
             ]);
         }
      
@@ -1143,7 +1143,7 @@ public function getAuthorizer($id){
             $this->currencies = Currency::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Currencies Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Currencies Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'destinations'){
@@ -1151,35 +1151,35 @@ public function getAuthorizer($id){
             $this->to_destinations = Destination::with('country')->get()->sortBy('city')->sortBy('country.name');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Destinations Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Destinations Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'loading_points'){
             $this->loading_points = LoadingPoint::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Loading Points Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Loading Points Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'offloading_points'){
             $this->offloading_points = OffloadingPoint::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Offloading Points Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Offloading Points Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'cargos'){
             $this->cargos = Cargo::selectable($this->selectedCargo)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Cargos Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Cargos Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'rates'){
             $this->defined_customer_rates = Rate::where('category','Customer')->with('loading_point:id,name','offloading_point:id,name')->latest()->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Rates Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Rates Refreshed Successfully!!.")
             ]);
         } 
     }
@@ -1201,7 +1201,7 @@ public function getAuthorizer($id){
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Transport Order Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Transport Order Deleted Successfully!!")
         ]);
     }
 
@@ -1215,7 +1215,7 @@ public function getAuthorizer($id){
         if ($target === 'Cancelled' && $transport_order->trips()->where('trip_status', '!=', 'Cancelled')->exists()) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'This transport order has trips attached that are not Cancelled. Cancel those trips first.'
+                'message' => \App\Support\Localization::msg('This transport order has trips attached that are not Cancelled. Cancel those trips first.')
             ]);
             return;
         }
@@ -1245,7 +1245,7 @@ public function getAuthorizer($id){
         if ($this->statusUpdateTarget === 'Cancelled' && $transport_order->trips()->where('trip_status', '!=', 'Cancelled')->exists()) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'This transport order has trips attached that are not Cancelled. Cancel those trips first.'
+                'message' => \App\Support\Localization::msg('This transport order has trips attached that are not Cancelled. Cancel those trips first.')
             ]);
             return;
         }
@@ -1282,7 +1282,7 @@ public function getAuthorizer($id){
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Transport Order marked as {$targetLabel}!!"
+            'message'=>\App\Support\Localization::msg('Transport Order marked as :p1!!', ['p1' => $targetLabel])
         ]);
     }
 

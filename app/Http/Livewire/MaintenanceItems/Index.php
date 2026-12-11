@@ -229,7 +229,7 @@ class Index extends Component
         if ($item->schedules_count > 0) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => "{$item->name} is tracked on {$item->schedules_count} schedule(s). Remove those schedules or set the item Inactive instead.",
+                'message' => \App\Support\Localization::msg(':p1 is tracked on :p2 schedule(s). Remove those schedules or set the item Inactive instead.', ['p1' => $item->name, 'p2' => $item->schedules_count]),
             ]);
 
             return;

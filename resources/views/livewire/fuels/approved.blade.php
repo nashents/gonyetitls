@@ -19,10 +19,10 @@
                                 <div class="col-lg-3">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  Filter By
+                                  {{ __('Filter By') }}
                                   </span>
                                   <select wire:model.debounce.300ms="fuel_filter" class="form-control" aria-label="..." >
-                                    <option value="created_at">Order Created At</option>
+                                    <option value="created_at">{{ __('Order Created At') }}</option>
                               </select>
                                     </div>
                                     <!-- /input-group -->
@@ -31,7 +31,7 @@
                                 <div class="col-lg-2" style="margin-right: 7px">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  From
+                                  {{ __('From') }}
                                   </span>
                                   <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                     </div>
@@ -40,7 +40,7 @@
                                 <div class="col-lg-2" style="margin-left: 7px">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  To
+                                  {{ __('To') }}
                                   </span>
                                   <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                     </div>
@@ -50,7 +50,7 @@
                                 <div class="col-lg-2" style="margin-right: 42px">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  From
+                                  {{ __('From') }}
                                   </span>
                                   <input type="datetime-local" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                     </div>
@@ -59,7 +59,7 @@
                                 <div class="col-lg-2" style="margin-left: 42px">
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                  To
+                                  {{ __('To') }}
                                   </span>
                                   <input type="datetime-local" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                     </div>
@@ -77,16 +77,16 @@
                             <table class="table table-hover table-bordered table-sm align-middle" cellspacing="0" width="100%">
                                 <thead class="thead-light">
                                     <tr>
-                                        <th>FOrder#</th>
-                                        <th>Fuel Request</th>
-                                        <th>Date</th>
-                                        <th>Order For</th>
-                                        <th>Station</th>
-                                        <th>Fill Up</th>
-                                        <th class="text-right">Qty (l)</th>
-                                        <th class="text-right">Amount</th>
+                                        <th>{{ __('FOrder#') }}</th>
+                                        <th>{{ __('Fuel Request') }}</th>
+                                        <th>{{ __('Date') }}</th>
+                                        <th>{{ __('Order For') }}</th>
+                                        <th>{{ __('Station') }}</th>
+                                        <th>{{ __('Fill Up') }}</th>
+                                        <th class="text-right">{{ __('Qty (l)') }}</th>
+                                        <th class="text-right">{{ __('Amount') }}</th>
                                         <th>Auth</th>
-                                        <th class="text-center">Action</th>
+                                        <th class="text-center">{{ __('Action') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -115,8 +115,8 @@
                                                 <td>
                                                     <strong>{{ $fuel->order_number }}</strong>
                                                     <div class="fuel-meta text-muted">
-                                                        <small><strong>By:</strong> {{ optional($fuel->user)->name }} {{ optional($fuel->user)->surname }}</small><br>
-                                                        <small><strong>On:</strong> {{ $fuel->created_at }}</small>
+                                                        <small><strong>{{ __('By:') }}</strong> {{ optional($fuel->user)->name }} {{ optional($fuel->user)->surname }}</small><br>
+                                                        <small><strong>{{ __('On:') }}</strong> {{ $fuel->created_at }}</small>
                                                     </div>
                                                 </td>
 
@@ -127,9 +127,9 @@
                                                             {{ $fuelRequest->request_number }}
                                                         </a><br>
                                                         <div class="fuel-meta text-muted">
-                                                            <small><strong>Requested By:</strong> {{ optional($fuelRequest->employee)->name }} {{ optional($fuelRequest->employee)->surname }}</small><br>
+                                                            <small><strong>{{ __('Requested By:') }}</strong> {{ optional($fuelRequest->employee)->name }} {{ optional($fuelRequest->employee)->surname }}</small><br>
                                                             <small>
-                                                                <strong>Requested For:</strong>
+                                                                <strong>{{ __('Requested For:') }}</strong>
                                                                 @if($fuelRequest->horse) <br>
                                                                     {{ $fuelRequest->horse->identifier_label }}
                                                                 @elseif($fuelRequest->vehicle) <br>
@@ -141,8 +141,8 @@
                                                                     Other
                                                                 @endif
                                                             </small><br>
-                                                            <small><strong>Fuel Type:</strong> {{ $fuelRequest->fuel_type }}</small><br>
-                                                            <small><strong>Requested Qty:</strong> {{ $fuelRequest->quantity ? $fuelRequest->quantity . 'l' : '-' }}</small>
+                                                            <small><strong>{{ __('Fuel Type:') }}</strong> {{ $fuelRequest->fuel_type }}</small><br>
+                                                            <small><strong>{{ __('Requested Qty:') }}</strong> {{ $fuelRequest->quantity ? $fuelRequest->quantity . 'l' : '-' }}</small>
                                                         </div>
                                                     @else
                                                         <span class="text-muted">-</span>
@@ -155,17 +155,17 @@
                                                 {{-- Order For --}}
                                                 <td>
                                                     @if($fuel->type === 'Horse' && isset($fuel->horse))
-                                                        <span class="badge badge-info">Horse</span>
+                                                        <span class="badge badge-info">{{ __('Horse') }}</span>
                                                         {{ $fuel->horse->identifier_label }}
                                                     @elseif($fuel->type === 'Vehicle' && isset($fuel->vehicle))
-                                                        <span class="badge badge-info">Vehicle</span>
+                                                        <span class="badge badge-info">{{ __('Vehicle') }}</span>
                                                         {{ $fuel->vehicle->identifier_label }}
                                                     @elseif($fuel->type === 'Asset' && isset($fuel->asset))
-                                                        <span class="badge badge-info">Asset</span>
+                                                        <span class="badge badge-info">{{ __('Asset') }}</span>
                                                         {{ optional($fuel->asset->product->brand)->name }}
                                                         {{ optional($fuel->asset->product)->name }}
                                                     @elseif($fuel->type === 'Other')
-                                                        <span class="badge badge-secondary">Other</span>
+                                                        <span class="badge badge-secondary">{{ __('Other') }}</span>
                                                     @endif
 
                                                     @if(in_array($fuel->type, ['Horse', 'Vehicle']) && isset($fuel->trip))
@@ -174,19 +174,19 @@
                                                             $to   = App\Models\Destination::find($fuel->trip->to);
                                                         @endphp
                                                         <div class="fuel-meta text-muted">
-                                                            <small><strong>Trip:</strong> {{ $fuel->trip->trip_number }}{{ $fuel->trip->trip_ref ? '/' . $fuel->trip->trip_ref : '' }}
+                                                            <small><strong>{{ __('Trip:') }}</strong> {{ $fuel->trip->trip_number }}{{ $fuel->trip->trip_ref ? '/' . $fuel->trip->trip_ref : '' }}
                                                             {{ optional($from?->country)->name }} {{ $from?->city }} -
                                                             {{ optional($to?->country)->name }} {{ $to?->city }}</small>
                                                         </div>
                                                     @endif
                                                     @if ($fuel->shift)
                                                         <div class="fuel-meta text-muted">
-                                                            <small><strong>Shift:</strong> {{ $fuel->shift->shift_number }}</small>
+                                                            <small><strong>{{ __('Shift:') }}</strong> {{ $fuel->shift->shift_number }}</small>
                                                         </div>
                                                     @endif
                                                     @if ($fuel->comments)
                                                         <div class="fuel-meta text-muted">
-                                                            <small><strong>Comments:</strong> {{ $fuel->comments }}</small>
+                                                            <small><strong>{{ __('Comments:') }}</strong> {{ $fuel->comments }}</small>
                                                         </div>
                                                     @endif
                                                 </td>
@@ -195,7 +195,7 @@
                                                 <td>
                                                     {{ ucfirst(optional($fuel->container)->name) }}
                                                     <div class="fuel-meta text-muted">
-                                                        <small><strong>Fuel Type:</strong> {{ $fuel->container->fuel_type ?? '' }}</small>
+                                                        <small><strong>{{ __('Fuel Type:') }}</strong> {{ $fuel->container->fuel_type ?? '' }}</small>
                                                     </div>
                                                 </td>
 
@@ -207,9 +207,9 @@
                                                     <span class="font-weight-bold">{{ number_format($fuel->quantity, 2) }}</span>
                                                     <div>
                                                         @if($fuel->is_full_tank)
-                                                            <span class="badge badge-success mt-1">Full Tank</span>
+                                                            <span class="badge badge-success mt-1">{{ __('Full Tank') }}</span>
                                                         @else
-                                                            <span class="badge badge-warning mt-1">Partial</span>
+                                                            <span class="badge badge-warning mt-1">{{ __('Partial') }}</span>
                                                         @endif
                                                     </div>
                                                 </td>
@@ -234,13 +234,13 @@
 
                                                     @if($fuel->authorized_by_id)
                                                         @php $authorizer = App\Models\User::find($fuel->authorized_by_id); @endphp
-                                                        <div class="fuel-meta text-muted"><small><strong>Auth By:</strong> {{ optional($authorizer)->name }} {{ optional($authorizer)->surname }}</small></div>
+                                                        <div class="fuel-meta text-muted"><small><strong>{{ __('Auth By:') }}</strong> {{ optional($authorizer)->name }} {{ optional($authorizer)->surname }}</small></div>
                                                     @endif
                                                     @if($fuel->authorization_date)
-                                                        <div class="fuel-meta text-muted"><small><strong>Date:</strong> {{ $fuel->authorization_date }}</small></div>
+                                                        <div class="fuel-meta text-muted"><small><strong>{{ __('Date:') }}</strong> {{ $fuel->authorization_date }}</small></div>
                                                     @endif
                                                     @if($fuel->reason)
-                                                        <div class="fuel-meta text-muted"><small><strong>Comments:</strong> {{ $fuel->reason }}</small></div>
+                                                        <div class="fuel-meta text-muted"><small><strong>{{ __('Comments:') }}</strong> {{ $fuel->reason }}</small></div>
                                                     @endif
                                                 </td>
 
@@ -252,8 +252,8 @@
                                                             <i class="fa fa-bars"></i>
                                                         </button>
                                                         <ul class="dropdown-menu dropdown-menu-right">
-                                                            <li><a href="{{route('fuels.show',$fuel->id)}}"  ><i class="fa fa-eye color-default"></i>View</a></li>
-                                                            <li><a href="#" wire:click="authorize({{$fuel->id}})"><i class="fas fa-gavel color-success"></i> Authorization</a></li>
+                                                            <li><a href="{{route('fuels.show',$fuel->id)}}"  ><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                            <li><a href="#" wire:click="authorize({{$fuel->id}})"><i class="fas fa-gavel color-success"></i> {{ __('Authorization') }}</a></li>
                                                         </ul>
                                                     </div>
                                                 </td>
@@ -263,7 +263,7 @@
                                         @empty
                                             <tr>
                                                 <td colspan="10" class="text-center text-muted py-3" style="font-size: 17px;">
-                                                    No Fuel Orders Found.
+                                                    {{ __('No Fuel Orders Found.') }}
                                                 </td>
                                             </tr>
                                         @endforelse
@@ -298,29 +298,29 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gas-pump"></i> Authorize Fuel Order <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gas-pump"></i> {{ __('Authorize Fuel Order') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Authorize</label>
+                        <label for="name">{{ __('Authorize') }}</label>
                     <select class="form-control" wire:model.debounce.300ms="authorize" required>
-                        <option value="">Select Decision</option>
-                        <option value="approved">Approve</option>
-                        <option value="rejected">Reject</option>
+                        <option value="">{{ __('Select Decision') }}</option>
+                        <option value="approved">{{ __('Approve') }}</option>
+                        <option value="rejected">{{ __('Reject') }}</option>
                     </select>
                         @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="comment">Comment</label>
+                        <label for="comment">{{ __('Comment') }}</label>
                   <textarea class="form-control" wire:model.debounce.300ms="comments" cols="30" rows="3"></textarea>
                         @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

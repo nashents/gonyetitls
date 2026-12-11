@@ -437,7 +437,7 @@ class TripStatusManager extends Component
 
         $this->resetInputFields();
         $this->dispatchBrowserEvent('hide-statusModal');
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Trip Status Updated Successfully!!']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Trip Status Updated Successfully!!')]);
         $this->emit('tripStatusUpdated', $this->trip_id);
     }
 

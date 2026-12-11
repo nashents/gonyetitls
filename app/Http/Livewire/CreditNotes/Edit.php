@@ -294,7 +294,7 @@ class Edit extends Component
 
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Credit Note Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Credit Note Updated Successfully!!")
             ]);
             return redirect()->route('credit_notes.index');
 

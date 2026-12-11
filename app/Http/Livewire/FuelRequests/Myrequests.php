@@ -163,7 +163,7 @@ class Myrequests extends Component
             $this->dispatchBrowserEvent('hide-fuel_requestModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Fuel Request Submitted Successfully!!"
+                'message'=>\App\Support\Localization::msg("Fuel Request Submitted Successfully!!")
             ]);
        
      });
@@ -218,7 +218,7 @@ class Myrequests extends Component
             $this->dispatchBrowserEvent('hide-fuel_requestEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Fuel Request Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Fuel Request Updated Successfully!!")
             ]);
 
         }
@@ -235,7 +235,7 @@ class Myrequests extends Component
         $request->delete();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Fuel Request Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Fuel Request Deleted Successfully!!")
         ]);
 
         $this->dispatchBrowserEvent('hide-deleteModal');

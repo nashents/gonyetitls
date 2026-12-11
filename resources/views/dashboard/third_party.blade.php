@@ -57,8 +57,8 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-sm-6">
                                     <ul class="breadcrumb">
-            							<li><a href="#"><i class="fa fa-home"></i>Home</a></li>
-            							<li class="active">Dashboard</li>
+            							<li><a href="#"><i class="fa fa-home"></i>{{ __('Home') }}</a></li>
+            							<li class="active">{{ __('Dashboard') }}</li>
             						</ul>
                                 </div>
 
@@ -66,7 +66,7 @@
                             <!-- /.row -->
                         </div>
                         <!-- /.container-fluid -->
-                        @livewire('dashboard.third_party')
+                        @livewire('dashboard.third-party')
 
                     </div>
                     <!-- /.main-page -->

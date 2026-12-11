@@ -47,7 +47,7 @@ class Deleted extends Component
         $this->dispatchBrowserEvent('hide-goods_receivedRestoreModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Goods Received Voucher Restored Successfully!!"
+            'message'=>\App\Support\Localization::msg("Goods Received Voucher Restored Successfully!!")
         ]);
     }
 

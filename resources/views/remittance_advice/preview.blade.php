@@ -24,11 +24,11 @@ Remittance Advice Preview |@if (Auth::user()->employee->company)
                 <x-loading/>
                 <div class="toolbar hidden-print">
                     <div class="text-end">
-                        <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color:black"></i> Back</button>
-                        <a href="javascript:void(0)" onclick="printSection()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> Print</a>
-                        <a href="{{route('remittance_advice.pdf',['payment' => $payment->id])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> Export as PDF</a>
+                        <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-arrow-left" style="color:black"></i> {{ __('Back') }}</button>
+                        <a href="javascript:void(0)" onclick="printSection()" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> {{ __('Print') }}</a>
+                        <a href="{{route('remittance_advice.pdf',['payment' => $payment->id])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color:red"></i> {{ __('Export as PDF') }}</a>
                         @if ($vendor->email)
-                        <a href="{{route('remittance_advice.email',['payment' => $payment->id])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-envelope" style="color:red"></i> Send Email</a>
+                        <a href="{{route('remittance_advice.email',['payment' => $payment->id])}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-envelope" style="color:red"></i> {{ __('Send Email') }}</a>
                         @endif
                     </div>
                     <hr>

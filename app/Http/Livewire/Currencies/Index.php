@@ -47,7 +47,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Currency Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Currency Created Successfully!!")
         ]);
 
         }
@@ -55,7 +55,7 @@ class Index extends Component
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while creating currency!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while creating currency!!")
             ]);
          }
 
@@ -90,14 +90,14 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Currency Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Currency Updated Successfully!!")
             ]);
             }
                 catch(\Exception $e){
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while updating currency!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while updating currency!!")
                 ]);
              }
 

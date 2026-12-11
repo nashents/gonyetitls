@@ -82,7 +82,7 @@ class AttributeController extends Controller
     public function destroy(Attribute $attribute)
     {
         $attribute->delete();
-        Session::flash('success','Attribute successfully deleted');
+        Session::flash('success',\App\Support\Localization::msg('Attribute successfully deleted'));
         return redirect()->back();
     }
 }

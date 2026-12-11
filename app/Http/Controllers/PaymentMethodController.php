@@ -83,12 +83,12 @@ class PaymentMethodController extends Controller
     public function destroy(PaymentMethod $paymentMethod)
     {
         if ($paymentMethod->is_locked) {
-            Session::flash('error', 'This payment method is a core system payment method required by the application and cannot be deleted.');
+            Session::flash('error', \App\Support\Localization::msg('This payment method is a core system payment method required by the application and cannot be deleted.'));
             return redirect()->back();
         }
 
         $paymentMethod->delete();
-        Session::flash('success','Payment Method Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Payment Method Deleted Successfully'));
         return redirect()->back();
     }
 }

@@ -55,7 +55,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Checklist Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Checklist Created Successfully!!")
         ]);
 
 
@@ -87,7 +87,7 @@ class Index extends Component
            if ($checklist_category->is_locked && $this->name !== $checklist_category->name) {
                $this->dispatchBrowserEvent('alert',[
                    'type'=>'error',
-                   'message'=>"This checklist category is a core system category - its name cannot be changed."
+                   'message'=>\App\Support\Localization::msg("This checklist category is a core system category - its name cannot be changed.")
                ]);
                return;
            }
@@ -98,7 +98,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Checklist Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Checklist Updated Successfully!!")
             ]);
 
             }
@@ -106,7 +106,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-checklist_categoryEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating checklist !!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating checklist !!")
             ]);
           }
         }

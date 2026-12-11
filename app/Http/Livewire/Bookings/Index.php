@@ -199,7 +199,7 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Booking(s) Status Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Booking(s) Status Updated Successfully!!")
                 ]);
 
         
@@ -263,7 +263,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Booking Status Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Booking Status Updated Successfully!!")
         ]);
     }
 

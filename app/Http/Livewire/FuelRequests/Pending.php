@@ -212,12 +212,12 @@ class Pending extends Component
             }
             
             $this->dispatchBrowserEvent('hide-fuelRequestAuthorizationModal');
-            Session::flash('success','Fuel Request approved successfully');
+            Session::flash('success',\App\Support\Localization::msg('Fuel Request approved successfully'));
             return $this->redirectOrStay('fuel_requests.approved');
 
         }else {
             $this->dispatchBrowserEvent('hide-fuelRequestAuthorizationModal');
-            Session::flash('success','Fuel Request Rejected Successfully!!');
+            Session::flash('success',\App\Support\Localization::msg('Fuel Request Rejected Successfully!!'));
             return $this->redirectOrStay('fuel_requests.rejected');
         }
 
@@ -299,12 +299,12 @@ class Pending extends Component
 
             if ($this->authorize == "approved") {
                 $this->dispatchBrowserEvent('hide-fuelRequestAuthorizationModal');
-                Session::flash('success','Fuel Request approved successfully');
+                Session::flash('success',\App\Support\Localization::msg('Fuel Request approved successfully'));
                 return $this->redirectOrStay('fuel_requests.approved');
 
             }else {
                 $this->dispatchBrowserEvent('hide-fuelRequestAuthorizationModal');
-                Session::flash('success','Fuel Request Rejected Successfully!!');
+                Session::flash('success',\App\Support\Localization::msg('Fuel Request Rejected Successfully!!'));
                 return $this->redirectOrStay('fuel_requests.rejected');
             }
 

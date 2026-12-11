@@ -184,7 +184,7 @@ class Manage extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trailer Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trailer Updated Successfully!!")
         ]);
     }
     public function render()

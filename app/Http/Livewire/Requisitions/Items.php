@@ -104,7 +104,7 @@ class Items extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Requisition Item(s) Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Requisition Item(s) Added Successfully!!")
         ]);
     }
 
@@ -140,7 +140,7 @@ class Items extends Component
         $this->dispatchBrowserEvent('hide-requisition_itemDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Requisition Item Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Requisition Item Deleted Successfully!!")
         ]);
     }
 
@@ -168,7 +168,7 @@ class Items extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Requisition Item Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Requisition Item Updated Successfully!!")
         ]);
     }
 

@@ -105,7 +105,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Notification Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Notification Created Successfully!!")
         ]);
 
          });
@@ -146,7 +146,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Notification Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Notification Updated Successfully!!")
             ]);
 
 
@@ -184,7 +184,7 @@ class Index extends Component
             $this->resetTripEditAuthorizerFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Edit Authorizer Added Successfully!!"
+                'message'=>\App\Support\Localization::msg("Edit Authorizer Added Successfully!!")
             ]);
         });
     }
@@ -220,7 +220,7 @@ class Index extends Component
                 $this->resetTripEditAuthorizerFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Edit Authorizer Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Edit Authorizer Updated Successfully!!")
                 ]);
             }
         });
@@ -234,7 +234,7 @@ class Index extends Component
             $authorizer->delete();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Edit Authorizer Removed Successfully!!"
+                'message'=>\App\Support\Localization::msg("Edit Authorizer Removed Successfully!!")
             ]);
         }
     }

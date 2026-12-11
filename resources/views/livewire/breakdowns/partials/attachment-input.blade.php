@@ -1,9 +1,9 @@
 {{-- Photos / files for an Incident/Defect Report form (HandlesReportAttachments). Pass $inputId (unique per page). --}}
 <div class="form-group">
-    <label><i class="fa fa-camera"></i> {{ $label ?? 'Photos / Attachments' }} <small class="text-muted">(optional, up to 10 files, 12 MB each)</small></label>
+    <label><i class="fa fa-camera"></i> {{ $label ?? 'Photos / Attachments' }} <small class="text-muted">{{ __('(optional, up to 10 files, 12 MB each)') }}</small></label>
     <input type="file" id="{{ $inputId }}" wire:model="attachments" multiple
            accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx" class="form-control">
-    <div wire:loading wire:target="attachments" class="text-muted"><i class="fa fa-spinner fa-spin"></i> Uploading...</div>
+    <div wire:loading wire:target="attachments" class="text-muted"><i class="fa fa-spinner fa-spin"></i> {{ __('Uploading...') }}</div>
     @error('attachments') <span class="text-danger error">{{ $message }}</span>@enderror
     @foreach ($errors->get('attachments.*') as $messages)
         <span class="text-danger error d-block">{{ $messages[0] }}</span>
@@ -22,7 +22,7 @@
                         <div style="width: 90px; height: 70px; border: 1px solid #ddd; border-radius: 3px; line-height: 70px;"><i class="fa fa-file-o fa-2x text-muted"></i></div>
                     @endif
                     <small class="d-block text-muted" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ $file?->getClientOriginalName() }}">{{ $file?->getClientOriginalName() }}</small>
-                    <a href="#" wire:click.prevent="removeAttachmentUpload({{ $i }})" class="text-danger"><small><i class="fa fa-times"></i> Remove</small></a>
+                    <a href="#" wire:click.prevent="removeAttachmentUpload({{ $i }})" class="text-danger"><small><i class="fa fa-times"></i> {{ __('Remove') }}</small></a>
                 </div>
             @endforeach
         </div>

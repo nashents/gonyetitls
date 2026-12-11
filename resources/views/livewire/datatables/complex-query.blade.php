@@ -10,9 +10,9 @@
     }" class=""
 >
     <div class="my-4 flex justify-between text-xl uppercase tracking-wide font-medium leading-none">
-        <span>Query Builder</span>
+        <span>{{ __('Query Builder') }}</span>
         <span>@if($errors->any())
-            <div class="text-red-500">You have missing values in your rules</div>
+            <div class="text-red-500">{{ __('You have missing values in your rules') }}</div>
         @endif</span>
     </div>
 
@@ -37,7 +37,7 @@
                                 this.name = null
                             }
                         }">
-                            <input x-model="name" wire:loading.attr="disabled" x-on:keydown.enter="saveQuery" placeholder="save as..." class="flex-grow px-3 py-3 border text-sm text-gray-900 leading-4 block rounded-md border-gray-300 shadow-sm focus:outline-none focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" />
+                            <input x-model="name" wire:loading.attr="disabled" x-on:keydown.enter="saveQuery" placeholder="{{ __('save as...') }}" class="flex-grow px-3 py-3 border text-sm text-gray-900 leading-4 block rounded-md border-gray-300 shadow-sm focus:outline-none focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" />
                             <button x-bind:disabled="! name" x-show="rules" x-on:click="saveQuery" class="flex items-center space-x-2 px-3 py-0.5 border border-green-400 disabled:border-gray-300 rounded-md bg-white text-green-500 disabled:text-gray-300 text-xs leading-4 font-medium uppercase tracking-wider hover:bg-green-200 disabled:hover:bg-white focus:outline-none disabled:pointer-events-none">
                                 <span>{{ __('Save') }}</span>
                                 <span wire:loading.remove><x-icons.check-circle class="m-2" /></span>
@@ -56,7 +56,7 @@
     @endif
     @if(count($savedQueries ?? []))
         <div>
-            <div class="mt-8 my-4 text-xl uppercase tracking-wide font-medium leading-none">Saved Queries</div>
+            <div class="mt-8 my-4 text-xl uppercase tracking-wide font-medium leading-none">{{ __('Saved Queries') }}</div>
             <div class="grid md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-2">
                 @foreach($savedQueries as $saved)
                     <div class="flex" wire:key="{{ $saved['id'] }}">

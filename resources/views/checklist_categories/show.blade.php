@@ -29,9 +29,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('checklist_categories.index')}}"><i class="fa fa-list"></i> Checklists</a></li>
-            							<li class="active"> <i class="fas fa-list"></i> Checklist items</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('checklist_categories.index')}}"><i class="fa fa-list"></i> {{ __('Checklists') }}</a></li>
+            							<li class="active"> <i class="fas fa-list"></i> {{ __('Checklist items') }}</li>
             						</ul>
                                 </div>
                             </div>

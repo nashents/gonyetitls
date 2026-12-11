@@ -69,14 +69,14 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Service Checklist Item Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Service Checklist Item Created Successfully!!")
             ]);
         }
         catch(\Exception $e){
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating Service Checklist Item!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating Service Checklist Item!!")
         ]);
     }
     }
@@ -109,7 +109,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Service Checklist Item Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Service Checklist Item Updated Successfully!!")
             ]);
 
 
@@ -119,7 +119,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-inspection_typeEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating Service Checklist Item!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating Service Checklist Item!!")
             ]);
           }
         }

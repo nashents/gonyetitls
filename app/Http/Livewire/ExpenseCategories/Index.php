@@ -52,14 +52,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Expense Category Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Expense Category Created Successfully!!")
         ]);
         }
         catch(\Exception $e){
         $this->dispatchBrowserEvent('hide-expense_categoryModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating expense_categories!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating expense_categories!!")
         ]);
     }
 
@@ -92,14 +92,14 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Expense Category Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Expense Category Updated Successfully!!")
             ]);
             }
             catch(\Exception $e){
             $this->dispatchBrowserEvent('hide-expense_categoryEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while updating expense_categories!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while updating expense_categories!!")
             ]);
         }
         }

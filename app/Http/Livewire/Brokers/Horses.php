@@ -59,7 +59,7 @@ class Horses extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"horse(s) Removed Successfully!!"
+            'message'=>\App\Support\Localization::msg("horse(s) Removed Successfully!!")
         ]);
     }
 
@@ -73,14 +73,14 @@ class Horses extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"horse(s) Added Successfully!!"
+                'message'=>\App\Support\Localization::msg("horse(s) Added Successfully!!")
             ]);
 
         }catch(\Exception $e){
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while uploading horse(s)!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while uploading horse(s)!!")
             ]);
         }
     }

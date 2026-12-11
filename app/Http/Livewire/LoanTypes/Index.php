@@ -37,14 +37,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Loan Type Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Loan Type Created Successfully!!")
         ]);
 
         }catch(\Exception $e){
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while creating loan Type!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while creating loan Type!!")
             ]);
         }
     }
@@ -70,7 +70,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Loan Type Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Loan Type Updated Successfully!!")
             ]);
 
 
@@ -78,7 +78,7 @@ class Index extends Component
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while creating loan Type!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while creating loan Type!!")
                 ]);
             }
         }

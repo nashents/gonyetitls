@@ -204,7 +204,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-djCreateModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Debtors journal {$journal->journal_number} posted",
+            'message' => \App\Support\Localization::msg('Debtors journal :p1 posted', ['p1' => $journal->journal_number]),
         ]);
     }
 
@@ -255,7 +255,7 @@ class Index extends Component
         $this->allocate_amount = $this->selected_journal->unallocatedAmount();
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Applied {$allocation->amount} to Invoice# {$invoice->invoice_number}",
+            'message' => \App\Support\Localization::msg('Applied :p1 to Invoice# :p2', ['p1' => $allocation->amount, 'p2' => $invoice->invoice_number]),
         ]);
     }
 
@@ -271,7 +271,7 @@ class Index extends Component
         $this->allocate_amount = $this->selected_journal->unallocatedAmount();
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Allocation released back onto the invoice balance',
+            'message' => \App\Support\Localization::msg('Allocation released back onto the invoice balance'),
         ]);
     }
 
@@ -323,7 +323,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-djVoidModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Debtors journal {$journal->journal_number} voided and its journal entry reversed",
+            'message' => \App\Support\Localization::msg('Debtors journal :p1 voided and its journal entry reversed', ['p1' => $journal->journal_number]),
         ]);
     }
 

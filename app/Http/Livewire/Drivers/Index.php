@@ -86,7 +86,7 @@ class Index extends Component
         }
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Drivers Imported Successfully!!"
+            'message'=>\App\Support\Localization::msg("Drivers Imported Successfully!!")
         ]);
 
         return redirect(request()->header('Referer'));
@@ -128,21 +128,21 @@ class Index extends Component
             $this->job_titles = JobTitle::orderBy('title','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Jop Titles Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Jop Titles Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "grades"){
             $this->grades = Grade::orderBy('grade_name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Grades Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Grades Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "branches"){
             $this->branches = Branch::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Branches Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Branches Refreshed Successfully!!.")
             ]);
         }
        
@@ -232,7 +232,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Driver Position Changed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Driver Position Changed Successfully!!")
         ]);
 
       }

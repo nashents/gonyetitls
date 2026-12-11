@@ -290,7 +290,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-paymentDrawdownModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Payment Drawdown Effected Successfully!!"
+            'message'=>\App\Support\Localization::msg("Payment Drawdown Effected Successfully!!")
         ]);
        
     }
@@ -456,7 +456,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-paymentModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Payment Recorded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Payment Recorded Successfully!!")
         ]);
         return redirect()->route('payments.index');
        

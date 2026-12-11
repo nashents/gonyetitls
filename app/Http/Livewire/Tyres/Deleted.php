@@ -36,7 +36,7 @@ class Deleted extends Component
         $this->dispatchBrowserEvent('hide-tyreRestoreModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Tyre Restored Successfully!!"
+            'message'=>\App\Support\Localization::msg("Tyre Restored Successfully!!")
         ]);
     }
 

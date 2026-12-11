@@ -123,7 +123,7 @@ class Index extends Component
 
         $request = $this->findRequest($this->request_id);
         if (!$request->isPending()) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'This request is no longer pending.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('This request is no longer pending.')]);
             return;
         }
 
@@ -191,7 +191,7 @@ class Index extends Component
         $link->tripLinked($request, $trip);
 
         $this->dispatchBrowserEvent('hide-tripRequestLinkModal');
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => "Trip {$trip->trip_number} linked to {$request->request_number}."]);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Trip :p1 linked to :p2.', ['p1' => $trip->trip_number, 'p2' => $request->request_number])]);
     }
 
     // ---------------------------------------------------------------
@@ -217,7 +217,7 @@ class Index extends Component
         $link->rejectRequest($request, $this->rejection_reason);
 
         $this->dispatchBrowserEvent('hide-tripRequestRejectModal');
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => "{$request->request_number} rejected; the freight team has been told."]);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg(':p1 rejected; the freight team has been told.', ['p1' => $request->request_number])]);
     }
 
     /** Clears the "changed after the trip was created" flag once the trip has been checked. */

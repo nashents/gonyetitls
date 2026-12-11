@@ -1,6 +1,6 @@
 <div>
   @if (Auth::user()->is_admin())
-      <a href="#" wire:click.prevent="deleteShow()" class="btn btn-danger"><i class="fa fa-trash"></i>Delete All Inventory Items</a>
+      <a href="#" wire:click.prevent="deleteShow()" class="btn btn-danger"><i class="fa fa-trash"></i>{{ __('Delete All Inventory Items') }}</a>
       <br>
       <br>
   @endif
@@ -8,29 +8,29 @@
     <div style="overflow-x:auto; max-width:100%;">
     <table id="itemsTable" class="table  table-striped table-bordered table-sm" cellspacing="0" width="100%">
         <thead >
-        <th class="th-sm">Item#
+        <th class="th-sm">{{ __('Item#') }}
         </th>
-        <th class="th-sm">Product
+        <th class="th-sm">{{ __('Product') }}
         </th>
-        <th class="th-sm">Part/Serial#
+        <th class="th-sm">{{ __('Part/Serial#') }}
         </th>
-        <th class="th-sm">Location
+        <th class="th-sm">{{ __('Location') }}
         </th>
-        <th class="th-sm">Qty / Bal
+        <th class="th-sm">{{ __('Qty / Bal') }}
         </th>
-        <th class="th-sm">Purchase Date
+        <th class="th-sm">{{ __('Purchase Date') }}
         </th>
-        <th class="th-sm">Currency
+        <th class="th-sm">{{ __('Currency') }}
         </th>
-        <th class="th-sm">Amt
+        <th class="th-sm">{{ __('Amt') }}
         </th>
-        <th class="th-sm">Tax Amt
+        <th class="th-sm">{{ __('Tax Amt') }}
         </th>
-        <th class="th-sm">Total
+        <th class="th-sm">{{ __('Total') }}
         </th>
-        <th class="th-sm">Status
+        <th class="th-sm">{{ __('Status') }}
         </th>
-        <th class="th-sm">Dispatch(es)
+        <th class="th-sm">{{ __('Dispatch(es)') }}
         </th>
           </tr>
         </thead>
@@ -43,7 +43,7 @@
                 {{$item->inventory_number ?? $item->tyre_number ?? $item->asset_number}}
                 <br>
                 <small class="text-muted">
-                    <strong>GRV#:</strong>
+                    <strong>{{ __('GRV#:') }}</strong>
                     @if ($item->goods_received)
                         <a href="{{route('goods_receiveds.show',$item->goods_received->id)}}">{{$item->goods_received->goods_received_number}}</a>
                     @else
@@ -78,8 +78,8 @@
                     $uom = $item->measurement ?: optional($item->product)->unit_of_measure;
                     $num = fn ($n) => rtrim(rtrim(number_format((float) $n, 2, '.', ''), '0'), '.');
                 @endphp
-                <strong>Qty:</strong> {{ $num($received) }} {{ $uom }}
-                <br><strong>Bal:</strong> {{ $num($item->balance ?? 0) }} {{ $uom }}
+                <strong>{{ __('Qty:') }}</strong> {{ $num($received) }} {{ $uom }}
+                <br><strong>{{ __('Bal:') }}</strong> {{ $num($item->balance ?? 0) }} {{ $uom }}
                 @if ($unitSize != 1)
                     <br><small class="text-muted">{{ $num($unitSize) }} {{ $uom }} per unit</small>
                 @endif
@@ -104,7 +104,7 @@
             <td>
                 <span class="badge bg-{{$item->status == 1 ? "success" : "danger"}}">{{$item->status == 1 ? "Instore" : "Out Of stock"}}</span>
                 @if ($item->disposed)
-                    <br><span class="badge bg-dark">Disposed</span>
+                    <br><span class="badge bg-dark">{{ __('Disposed') }}</span>
                 @endif
             </td>
             <td style="min-width:10rem;">
@@ -116,7 +116,7 @@
                                     <small>
                                         <a href="{{route('dispatches.show',$dispatch_item->dispatch->id)}}">{{$dispatch_item->dispatch->dispatch_number}}</a>
                                         &middot; <span class="text-nowrap">{{$dispatch_item->dispatch->date}}</span>
-                                        &middot; <span class="text-nowrap">Qty: {{$dispatch_item->qty}}</span>
+                                        &middot; <span class="text-nowrap">{{ __('Qty:') }} {{$dispatch_item->qty}}</span>
                                         @if ($dispatch_item->dispatch->authorization !== 'approved')
                                             <span class="badge bg-warning">{{ ucfirst($dispatch_item->dispatch->authorization ?: 'pending') }}</span>
                                         @endif
@@ -145,13 +145,13 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                   <center> <strong>Are you sure you want to delete every {{$product?->name}} in inventory</strong> </center>
+                   <center> <strong>{{ __('Are you sure you want to delete every') }} {{$product?->name}} in inventory</strong> </center>
                 </div>
                 <form wire:submit.prevent="deleteItems()" >
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>Delete</button>
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>{{ __('Delete') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

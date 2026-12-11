@@ -71,7 +71,7 @@ class Approved extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Waste disposal Approved Successfully!!"
+                'message'=>\App\Support\Localization::msg("Waste disposal Approved Successfully!!")
             ]);
              return redirect()->route('waste_disposals.approved');
 
@@ -81,7 +81,7 @@ class Approved extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Waste disposal approved Successfully!!"
+                'message'=>\App\Support\Localization::msg("Waste disposal approved Successfully!!")
             ]);
              return redirect()->route('waste_disposals.approved');
 

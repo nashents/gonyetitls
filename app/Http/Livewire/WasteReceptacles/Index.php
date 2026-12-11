@@ -66,7 +66,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Waste Receptacle Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Waste Receptacle Created Successfully!!")
         ]);
 
   
@@ -99,7 +99,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Waste Receptacle Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Waste Receptacle Updated Successfully!!")
         ]);
 
   
@@ -119,7 +119,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Waste Receptacle Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Waste Receptacle Deleted Successfully!!")
         ]);
     }
 

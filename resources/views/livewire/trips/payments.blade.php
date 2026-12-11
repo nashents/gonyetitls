@@ -2,23 +2,23 @@
    
     <table id="paymentsTable" class="table  table-spaymented table-bordered table-sm table-responsive" cellspacing="0" width="100%" style=" width:100%; height:100%;">
         <thead >
-            <th class="th-sm">Payment#
+            <th class="th-sm">{{ __('Payment#') }}
             </th>
-            <th class="th-sm">Trip#
+            <th class="th-sm">{{ __('Trip#') }}
             </th>
-            <th class="th-sm">Customer
+            <th class="th-sm">{{ __('Customer') }}
             </th>
-            <th class="th-sm">PaidBy
+            <th class="th-sm">{{ __('PaidBy') }}
             </th>
-            <th class="th-sm">MOP
+            <th class="th-sm">{{ __('MOP') }}
             </th>
-            <th class="th-sm">Currency
+            <th class="th-sm">{{ __('Currency') }}
             </th>
-            <th class="th-sm">Amount
+            <th class="th-sm">{{ __('Amount') }}
             </th>
-            <th class="th-sm">Balance
+            <th class="th-sm">{{ __('Balance') }}
             </th>
-            <th class="th-sm">Actions
+            <th class="th-sm">{{ __('Actions') }}
             </th>
 
           </tr>
@@ -48,7 +48,7 @@
                         <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu">
-                        <li><a href="{{route('payments.show', $payment->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                        <li><a href="{{route('payments.show', $payment->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                     </ul>
                 </div>
          

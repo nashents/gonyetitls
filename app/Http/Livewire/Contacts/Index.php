@@ -188,14 +188,14 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Contact(s) Uploaded Successfully!!"
+                'message'=>\App\Support\Localization::msg("Contact(s) Uploaded Successfully!!")
             ]);
 
         }catch(\Exception $e){
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while uploading contact(s)!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while uploading contact(s)!!")
             ]);
         }
     }
@@ -268,13 +268,13 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Contact Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Contact Updated Successfully!!")
                 ]);
             }catch(\Exception $e){
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while updating contact(s)!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while updating contact(s)!!")
                 ]);
             }
 

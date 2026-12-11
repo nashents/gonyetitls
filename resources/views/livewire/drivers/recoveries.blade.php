@@ -21,27 +21,27 @@
                                 <thead>
                                   <tr>
 
-                                    <th class="th-sm">Recovery#
+                                    <th class="th-sm">{{ __('Recovery#') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Driver
+                                    <th class="th-sm">{{ __('Driver') }}
                                     </th>
-                                    <th class="th-sm">Deduction
+                                    <th class="th-sm">{{ __('Deduction') }}
                                     </th>
-                                    <th class="th-sm">Currency
+                                    <th class="th-sm">{{ __('Currency') }}
                                     </th>
-                                    <th class="th-sm">Amount
+                                    <th class="th-sm">{{ __('Amount') }}
                                     </th>
-                                    <th class="th-sm">Balance
+                                    <th class="th-sm">{{ __('Balance') }}
                                     </th>
-                                    <th class="th-sm">Payment
+                                    <th class="th-sm">{{ __('Payment') }}
                                     </th>
-                                    <th class="th-sm">Progress
+                                    <th class="th-sm">{{ __('Progress') }}
                                     </th>
-                                    <th class="th-sm">Authorization
+                                    <th class="th-sm">{{ __('Authorization') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -76,15 +76,15 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('recoveries.show',$recovery->id)}}"  ><i class="fa fa-eye color-default"></i>View</a></li>
+                                                <li><a href="{{route('recoveries.show',$recovery->id)}}"  ><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 @if ($recovery->authorization == "approved")
-                                                <li><a href="#" wire:click="showPayment({{$recovery->id}})"  ><i class="fas fa-credit-card color-primary"></i> Record Payment</a></li>
+                                                <li><a href="#" wire:click="showPayment({{$recovery->id}})"  ><i class="fas fa-credit-card color-primary"></i> {{ __('Record Payment') }}</a></li>
                                                 @endif
                                                 @if ($recovery->payments->count()>0)
                                                 @else 
-                                                <li><a href="{{route('recoveries.edit',$recovery->id)}}" ><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                                <li><a href="{{route('recoveries.edit',$recovery->id)}}" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
                                                 @endif
-                                                <li><a href="#" data-toggle="modal" data-target="#recoveryDeleteModal{{ $recovery->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#recoveryDeleteModal{{ $recovery->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('recoveries.delete')
@@ -94,7 +94,7 @@
                                   <tr>
                                     <td colspan="11">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Recoveries Found ....
+                                            {{ __('No Recoveries Found ....') }}
                                         </div>
                                        
                                     </td>

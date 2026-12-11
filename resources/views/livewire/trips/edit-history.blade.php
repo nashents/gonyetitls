@@ -4,10 +4,10 @@
             <thead>
                 <tr>
                     <th style="width:14%">Date &amp; Time</th>
-                    <th style="width:14%">Done By</th>
-                    <th style="width:12%">Section</th>
-                    <th style="width:8%">Action</th>
-                    <th>Changes</th>
+                    <th style="width:14%">{{ __('Done By') }}</th>
+                    <th style="width:12%">{{ __('Section') }}</th>
+                    <th style="width:8%">{{ __('Action') }}</th>
+                    <th>{{ __('Changes') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -32,9 +32,9 @@
                                 <table class="table table-condensed mb-0" style="background:transparent">
                                     @if ($row['event'] === 'updated')
                                         <tr>
-                                            <th style="width:30%">Field</th>
-                                            <th style="width:35%">From</th>
-                                            <th style="width:35%">To</th>
+                                            <th style="width:30%">{{ __('Field') }}</th>
+                                            <th style="width:35%">{{ __('From') }}</th>
+                                            <th style="width:35%">{{ __('To') }}</th>
                                         </tr>
                                     @endif
                                     @foreach ($row['changes'] as $i => $change)
@@ -58,7 +58,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center text-muted">No edits recorded for this trip yet.</td>
+                        <td colspan="5" class="text-center text-muted">{{ __('No edits recorded for this trip yet.') }}</td>
                     </tr>
                 @endforelse
             </tbody>

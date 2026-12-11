@@ -16,15 +16,15 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="from">From</label>
-                                                <input type="date" class="form-control" wire:model.debounce.300ms="from" placeholder="From Date">
+                                                <label for="from">{{ __('From') }}</label>
+                                                <input type="date" class="form-control" wire:model.debounce.300ms="from" placeholder="{{ __('From Date') }}">
                                                 @error('from') <span class="text-danger error">{{ $message }}</span>@enderror
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="to">To</label>
-                                                <input type="date" class="form-control" wire:model.debounce.300ms="to" placeholder="To Date">
+                                                <label for="to">{{ __('To') }}</label>
+                                                <input type="date" class="form-control" wire:model.debounce.300ms="to" placeholder="{{ __('To Date') }}">
                                                 @error('to') <span class="text-danger error">{{ $message }}</span>@enderror
                                             </div>
                                         </div>
@@ -33,8 +33,8 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="btn-group pull-right mt-10" >
-                                               <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
-                                                <button type="submit" class="btn bg-success btn-wide btn-rounded" > <i class="fa fa-save"></i>Generate Report</button>
+                                               <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
+                                                <button type="submit" class="btn bg-success btn-wide btn-rounded" > <i class="fa fa-save"></i>{{ __('Generate Report') }}</button>
                                             </div>
                                         </div>
                                         </div>
@@ -49,25 +49,25 @@
 
                                     <th class="th-sm">#
                                     </th>
-                                    <th class="th-sm">Name
+                                    <th class="th-sm">{{ __('Name') }}
                                     </th>
-                                    <th class="th-sm">C Name
+                                    <th class="th-sm">{{ __('C Name') }}
                                     </th>
-                                    <th class="th-sm">C Surname
+                                    <th class="th-sm">{{ __('C Surname') }}
                                     </th>
                                     <th class="th-sm">Email
                                     </th>
-                                    <th class="th-sm">Phonenumber
+                                    <th class="th-sm">{{ __('Phonenumber') }}
                                     </th>
-                                    <th class="th-sm">Country
+                                    <th class="th-sm">{{ __('Country') }}
                                     </th>
-                                    <th class="th-sm">City
+                                    <th class="th-sm">{{ __('City') }}
                                     </th>
-                                    <th class="th-sm">Suburb
+                                    <th class="th-sm">{{ __('Suburb') }}
                                     </th>
-                                    <th class="th-sm">Street Address
+                                    <th class="th-sm">{{ __('Street Address') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -93,8 +93,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#"  wire:click="edit({{$broker->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#brokerDeleteModal{{ $broker->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#"  wire:click="edit({{$broker->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#brokerDeleteModal{{ $broker->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('brokers.delete')

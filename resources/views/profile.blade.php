@@ -19,7 +19,7 @@
                         <div class="container-fluid">
                             <div class="row page-title-div">
                                 <div class="col-md-6">
-                                <h4 class="title">{{ucfirst(Auth::user()->name)}} {{ucfirst(Auth::user()->surname)}}<small class="ml-10">My Profile</small></h4>
+                                <h4 class="title">{{ucfirst(Auth::user()->name)}} {{ucfirst(Auth::user()->surname)}}<small class="ml-10">{{ __('My Profile') }}</small></h4>
 
                                 </div>
                             </div>
@@ -27,8 +27,8 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i>Dashboard</a></li>
-            							<li class="active"> <i class="fa fa-user"></i> Profile</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i>{{ __('Dashboard') }}</a></li>
+            							<li class="active"> <i class="fa fa-user"></i> {{ __('Profile') }}</li>
                                         <li class="active">{{ucfirst(Auth::user()->name)}} {{ucfirst(Auth::user()->surname)}}</li>
             						</ul>
                                 </div>

@@ -105,7 +105,7 @@ class RetreadController extends Controller
             }
         }
         $retread->delete();
-        Session::flash('success','Retread Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Retread Deleted Successfully!!'));
         return redirect()->back();
     }
 }

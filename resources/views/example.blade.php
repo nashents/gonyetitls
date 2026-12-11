@@ -25,35 +25,35 @@
 
                                 <table id="tripsTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%" style=" width:100%; height:100%;">
                                     <thead >
-                                        <th class="th-sm">Trip Number
+                                        <th class="th-sm">{{ __('Trip Number') }}
                                         </th>
-                                        <th class="th-sm">Created By
+                                        <th class="th-sm">{{ __('Created By') }}
                                         </th>
-                                        <th class="th-sm">Start Date
+                                        <th class="th-sm">{{ __('Start Date') }}
                                         </th>
-                                        <th class="th-sm">Customer
+                                        <th class="th-sm">{{ __('Customer') }}
                                         </th>
-                                        <th class="th-sm">Horse
+                                        <th class="th-sm">{{ __('Horse') }}
                                         </th>
-                                        <th class="th-sm">Trailer(s)
+                                        <th class="th-sm">{{ __('Trailer(s)') }}
                                         </th>
-                                        <th class="th-sm">Driver
+                                        <th class="th-sm">{{ __('Driver') }}
                                         </th>
-                                        <th class="th-sm">Loading Point
+                                        <th class="th-sm">{{ __('Loading Point') }}
                                         </th>
-                                        <th class="th-sm">Offloading Point
+                                        <th class="th-sm">{{ __('Offloading Point') }}
                                         </th>
-                                        <th class="th-sm">Payment Status
+                                        <th class="th-sm">{{ __('Payment Status') }}
                                         </th>
-                                        <th class="th-sm">Trip Status
+                                        <th class="th-sm">{{ __('Trip Status') }}
                                         </th>
-                                        <th class="th-sm">Authorization
+                                        <th class="th-sm">{{ __('Authorization') }}
                                         </th>
-                                        <th class="th-sm">FOS
+                                        <th class="th-sm">{{ __('FOS') }}
                                         </th>
-                                        <th class="th-sm">PODS
+                                        <th class="th-sm">{{ __('PODS') }}
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
 
                                       </tr>
@@ -75,7 +75,7 @@
                                         @if ($trip->horse)
                                         <td>{{ucfirst($trip->horse->horse_make ? $trip->horse->horse_make->name : "undefined")}} {{ucfirst($trip->horse->horse_model ? $trip->horse->horse_model->name : "undefined")}} ({{ucfirst($trip->horse ? $trip->horse->registration_number : "undefined")}})</td>
                                         @else
-                                            <td>undefined</td>
+                                            <td>{{ __('undefined') }}</td>
                                         @endif
 
                                         <td>[
@@ -123,11 +123,11 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
-                                                    <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-list color-default"></i>Trip Sheet</a></li>
-                                                    <li><a href="{{route('invoices.create', $trip->id)}}"><i class="fas fa-list color-default"></i>Generate Invoice</a></li>
-                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                    <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-list color-default"></i>{{ __('Trip Sheet') }}</a></li>
+                                                    <li><a href="{{route('invoices.create', $trip->id)}}"><i class="fas fa-list color-default"></i>{{ __('Generate Invoice') }}</a></li>
+                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
 
                                                 </ul>
                                             </div>
@@ -149,7 +149,7 @@
                                         @if ($trip->horse)
                                         <td>{{ucfirst($trip->horse->horse_make ? $trip->horse->horse_make->name : "undefined")}} {{ucfirst($trip->horse->horse_model ? $trip->horse->horse_model->name : "undefined")}} ({{ucfirst($trip->horse ? $trip->horse->registration_number : "undefined")}})</td>
                                         @else
-                                            <td>undefined</td>
+                                            <td>{{ __('undefined') }}</td>
                                         @endif
 
                                         <td>[
@@ -198,9 +198,9 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
-                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
 
                                                 </ul>
                                             </div>
@@ -222,7 +222,7 @@
                                         @if ($trip->horse)
                                         <td>{{ucfirst($trip->horse->horse_make ? $trip->horse->horse_make->name : "undefined")}} {{ucfirst($trip->horse->horse_model ? $trip->horse->horse_model->name : "undefined")}} ({{ucfirst($trip->horse ? $trip->horse->registration_number : "undefined")}})</td>
                                         @else
-                                            <td>undefined</td>
+                                            <td>{{ __('undefined') }}</td>
                                         @endif
 
                                         <td>[
@@ -270,9 +270,9 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
-                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
 
                                                 </ul>
                                             </div>
@@ -294,7 +294,7 @@
                                         @if ($trip->horse)
                                         <td>{{ucfirst($trip->horse->horse_make ? $trip->horse->horse_make->name : "undefined")}} {{ucfirst($trip->horse->horse_model ? $trip->horse->horse_model->name : "undefined")}} ({{ucfirst($trip->horse ? $trip->horse->registration_number : "undefined")}})</td>
                                         @else
-                                            <td>undefined</td>
+                                            <td>{{ __('undefined') }}</td>
                                         @endif
 
                                         <td>[
@@ -342,9 +342,9 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
-                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
 
                                                 </ul>
                                             </div>
@@ -366,7 +366,7 @@
                                         @if ($trip->horse)
                                         <td>{{ucfirst($trip->horse->horse_make ? $trip->horse->horse_make->name : "undefined")}} {{ucfirst($trip->horse->horse_model ? $trip->horse->horse_model->name : "undefined")}} ({{ucfirst($trip->horse ? $trip->horse->registration_number : "undefined")}})</td>
                                         @else
-                                            <td>undefined</td>
+                                            <td>{{ __('undefined') }}</td>
                                         @endif
 
                                         <td>[
@@ -414,9 +414,9 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
-                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
 
                                                 </ul>
                                             </div>
@@ -438,7 +438,7 @@
                                        @if ($trip->horse)
                                        <td>{{ucfirst($trip->horse->horse_make ? $trip->horse->horse_make->name : "undefined")}} {{ucfirst($trip->horse->horse_model ? $trip->horse->horse_model->name : "undefined")}} ({{ucfirst($trip->horse ? $trip->horse->registration_number : "undefined")}})</td>
                                        @else
-                                           <td>undefined</td>
+                                           <td>{{ __('undefined') }}</td>
                                        @endif
 
                                         <td>[
@@ -486,9 +486,9 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
-                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
 
                                                 </ul>
                                             </div>
@@ -523,24 +523,24 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-copy"></i> Trip Document(s) <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fas fa-copy"></i> {{ __('Trip Document(s)') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form wire:submit.prevent="updateDocuments()" >
                     <div class="modal-body">
-                        <h5 class="underline mt-n">Upload Trip Documents (<i> eg Delivery Note</i>)</h5>
+                        <h5 class="underline mt-n">{{ __('Upload Trip Documents (') }}<i> {{ __('eg Delivery Note') }}</i>)</h5>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="title">Document Title</label>
-                                    <input type="text" class="form-control" wire:model.debounce.300ms="title.0" placeholder="Enter File Title eg Identity Card">
+                                    <label for="title">{{ __('Document Title') }}</label>
+                                    <input type="text" class="form-control" wire:model.debounce.300ms="title.0" placeholder="{{ __('Enter File Title eg Identity Card') }}">
                                     @error('title.0') <span class="text-danger error">{{ $message }}</span>@enderror
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="file">File</label>
-                                     <small style="color:red;">Accepted file types: doc, docx, pdf, xls </small>
-                                    <input type="file" class="form-control" wire:model.debounce.300ms="file.0"  placeholder="Upload File ">
+                                    <label for="file">{{ __('File') }}</label>
+                                     <small style="color:red;">{{ __('Accepted file types: doc, docx, pdf, xls') }} </small>
+                                    <input type="file" class="form-control" wire:model.debounce.300ms="file.0"  placeholder="{{ __('Upload File') }}">
                                     @error('file.0') <span class="text-danger error">{{ $message }}</span>@enderror
                                 </div>
                             </div>
@@ -550,16 +550,16 @@
                         <div class="row">
                             <div class="col-md-5">
                                 <div class="form-group">
-                                    <label for="title">Document Title</label>
-                                    <input type="text" class="form-control" wire:model.debounce.300ms="title.{{$value}}" placeholder="Enter File Title eg Identity Card">
+                                    <label for="title">{{ __('Document Title') }}</label>
+                                    <input type="text" class="form-control" wire:model.debounce.300ms="title.{{$value}}" placeholder="{{ __('Enter File Title eg Identity Card') }}">
                                     @error('title.'.$value) <span class="text-danger error">{{ $message }}</span>@enderror
                                 </div>
                             </div>
                             <div class="col-md-5">
                                 <div class="form-group">
-                                    <label for="file">File</label>
-                                    <small style="color:red;">Accepted file types: doc, docx, pdf, xls </small>
-                                    <input type="file" class="form-control" wire:model.debounce.300ms="file.{{$value}}"  placeholder="Upload File ">
+                                    <label for="file">{{ __('File') }}</label>
+                                    <small style="color:red;">{{ __('Accepted file types: doc, docx, pdf, xls') }} </small>
+                                    <input type="file" class="form-control" wire:model.debounce.300ms="file.{{$value}}"  placeholder="{{ __('Upload File') }}">
                                     @error('file.'.$value) <span class="text-danger error">{{ $message }}</span>@enderror
                                 </div>
                             </div>
@@ -575,15 +575,15 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> Document</button>
+                                    <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> {{ __('Document') }}</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

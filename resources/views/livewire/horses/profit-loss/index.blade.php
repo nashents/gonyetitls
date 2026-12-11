@@ -26,9 +26,9 @@
                                         <div class="row" style="margin-bottom: 10px">
                                             <div class="col-lg-4">
                                                 <div class="input-group">
-                                                    <span class="input-group-addon">Transporter</span>
+                                                    <span class="input-group-addon">{{ __('Transporter') }}</span>
                                                     <select wire:model="horseTransporter" class="form-control">
-                                                        <option value="">All Transporters</option>
+                                                        <option value="">{{ __('All Transporters') }}</option>
                                                         @foreach ($transporters as $transporter)
                                                             <option value="{{ $transporter->id }}">
                                                                 {{ $transporter->name }}
@@ -41,15 +41,15 @@
                                             <div class="col-lg-3">
                                                 <div class="input-group">
                                                     <span class="input-group-addon"><i class="fa fa-search"></i></span>
-                                                    <input type="text" wire:model.debounce.400ms="horseSearch" class="form-control" placeholder="Search horse by Reg # or Fleet #">
+                                                    <input type="text" wire:model.debounce.400ms="horseSearch" class="form-control" placeholder="{{ __('Search horse by Reg # or Fleet #') }}">
                                                 </div>
                                             </div>
                                             <div class="col-lg-3">
                                                 <div class="input-group" title="Which trip date places a trip (its freight and trip costs) in the period. Offloading date = delivery note offloaded date, else the date the trip was set to Offloaded; trips not yet offloaded are left out.">
-                                                    <span class="input-group-addon">Trips By</span>
+                                                    <span class="input-group-addon">{{ __('Trips By') }}</span>
                                                     <select wire:model="dateBasis" class="form-control">
-                                                        <option value="offloading">Trip Offloading Date</option>
-                                                        <option value="start">Trip Start Date</option>
+                                                        <option value="offloading">{{ __('Trip Offloading Date') }}</option>
+                                                        <option value="start">{{ __('Trip Start Date') }}</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -63,9 +63,9 @@
                                             <form wire:submit.prevent="generateStatement()">
                                                 <div class="col-lg-4">
                                                     <div class="input-group">
-                                                        <span class="input-group-addon">Select Horse</span>
+                                                        <span class="input-group-addon">{{ __('Select Horse') }}</span>
                                                         <select wire:model.debounce.300ms="selectedHorse" class="form-control">
-                                                            <option value="">Select Horse</option>
+                                                            <option value="">{{ __('Select Horse') }}</option>
                                                             @foreach ($horses as $horse)
                                                                 <option value="{{ $horse->id }}">
                                                                     {{ $horse->identifier_label }}
@@ -79,14 +79,14 @@
 
                                                 <div class="col-lg-2">
                                                     <div class="input-group">
-                                                        <span class="input-group-addon">From</span>
+                                                        <span class="input-group-addon">{{ __('From') }}</span>
                                                         <input type="date" wire:model.debounce.300ms="from" class="form-control">
                                                     </div>
                                                 </div>
 
                                                 <div class="col-lg-2" style="margin-left: 10px">
                                                     <div class="input-group">
-                                                        <span class="input-group-addon">To</span>
+                                                        <span class="input-group-addon">{{ __('To') }}</span>
                                                         <input type="date" wire:model.debounce.300ms="to" class="form-control">
                                                     </div>
                                                 </div>
@@ -96,7 +96,7 @@
                                                 <div class="col-lg-2">
                                                     <a href="{{ route('horses.statement.preview', ['selectedHorse' => $selectedHorse, 'from' => $from, 'to' => $to, 'basis' => $dateBasis]) }}"
                                                        class="btn btn-default border-primary btn-rounded btn-wide">
-                                                        <i class="fa fa-eye"></i> Preview Report (PDF)
+                                                        <i class="fa fa-eye"></i> {{ __('Preview Report (PDF)') }}
                                                     </a>
                                                 </div>
                                             @endif
@@ -118,7 +118,7 @@
                                                         <button type="button" id="pl-btn-summary" wire:ignore.self
                                                                 onclick="plSetReport('summary')"
                                                                 class="btn btn-default border-primary btn-wide btn-rounded">
-                                                            Summary
+                                                            {{ __('Summary') }}
                                                         </button>
                                                     </div>
                                                 </div>
@@ -128,7 +128,7 @@
                                                         <button type="button" id="pl-btn-details" wire:ignore.self
                                                                 onclick="plSetReport('details')"
                                                                 class="btn btn-default btn-wide btn-rounded">
-                                                            Details
+                                                            {{ __('Details') }}
                                                         </button>
                                                     </div>
                                                 </div>
@@ -147,7 +147,7 @@
                                                 <div class="col-md-2"></div>
 
                                                 <div class="col-md-2">
-                                                    <h5>Income</h5>
+                                                    <h5>{{ __('Income') }}</h5>
                                                     <br>
                                                     <h4 style="margin-top:-15px">
                                                         {{ $default_currency->name }} {{ $default_currency->symbol }}
@@ -156,7 +156,7 @@
                                                 </div>
 
                                                 <div class="col-md-2">
-                                                    <h5>Cost Of Goods Sold</h5>
+                                                    <h5>{{ __('Cost Of Goods Sold') }}</h5>
                                                     <br>
                                                     <h4 style="margin-top:-15px">
                                                         {{ $default_currency->name }} {{ $default_currency->symbol }}
@@ -165,7 +165,7 @@
                                                 </div>
 
                                                 <div class="col-md-2">
-                                                    <h5>Operating Expenses</h5>
+                                                    <h5>{{ __('Operating Expenses') }}</h5>
                                                     <br>
                                                     <h4 style="margin-top:-15px">
                                                         {{ $default_currency->name }} {{ $default_currency->symbol }}
@@ -174,7 +174,7 @@
                                                 </div>
 
                                                 <div class="col-md-2">
-                                                    <h5>Net Profit</h5>
+                                                    <h5>{{ __('Net Profit') }}</h5>
                                                     <br>
                                                     <h4 style="margin-top:-15px">
                                                         {{ $default_currency->name }} {{ $default_currency->symbol }}
@@ -208,13 +208,13 @@
 
                                             <div class="col-xs-6 p-n">
                                                 <p style="font-size: 15px;">
-                                                    <strong><span style="float:right">From: {{ $from }}</span></strong>
+                                                    <strong><span style="float:right">{{ __('From:') }} {{ $from }}</span></strong>
                                                 </p>
                                                 <p style="font-size: 15px;">
-                                                    <strong><span style="float:right">To: {{ $to }}</span></strong>
+                                                    <strong><span style="float:right">{{ __('To:') }} {{ $to }}</span></strong>
                                                 </p>
                                                 <p style="font-size: 13px;">
-                                                    <span style="float:right" class="text-muted">Trips by {{ $dateBasis === 'start' ? 'start date' : 'offloading date' }}</span>
+                                                    <span style="float:right" class="text-muted">{{ __('Trips by') }} {{ $dateBasis === 'start' ? 'start date' : 'offloading date' }}</span>
                                                 </p>
                                             </div>
                                         </div>
@@ -229,7 +229,7 @@
                                         <div id="pl-summary" wire:ignore.self>
 
                                             <div class="col-xs-12 p-n">
-                                                <div class="col-xs-5 p-n"><span style="margin-left:5px">Income</span></div>
+                                                <div class="col-xs-5 p-n"><span style="margin-left:5px">{{ __('Income') }}</span></div>
                                                 <div class="col-xs-6 p-n">
                                                     <span style="float:right">
                                                         {{ $default_currency->name }} {{ $default_currency->symbol }}
@@ -240,7 +240,7 @@
                                             <hr style="width:100%;" size="3" color="black">
 
                                             <div class="col-xs-12 p-n">
-                                                <div class="col-xs-5 p-n"><span style="margin-left:5px">Cost of Goods Sold</span></div>
+                                                <div class="col-xs-5 p-n"><span style="margin-left:5px">{{ __('Cost of Goods Sold') }}</span></div>
                                                 <div class="col-xs-6 p-n">
                                                     <span style="float:right">
                                                         {{ $default_currency->name }} {{ $default_currency->symbol }}
@@ -252,8 +252,8 @@
 
                                             <div class="col-xs-12 p-n" style="background-color:#D3D3D3">
                                                 <div class="col-xs-5 p-n" style="margin-top:10px; margin-bottom:-10px;">
-                                                    <strong><span style="margin-left:5px">GROSS PROFIT</span></strong>
-                                                    <p style="margin-left:5px">As a percentage of Total Income</p>
+                                                    <strong><span style="margin-left:5px">{{ __('GROSS PROFIT') }}</span></strong>
+                                                    <p style="margin-left:5px">{{ __('As a percentage of Total Income') }}</p>
                                                 </div>
                                                 <div class="col-xs-6 p-n" style="margin-top:10px; margin-bottom:-10px;">
                                                     <strong>
@@ -271,7 +271,7 @@
                                             <hr style="width:100%;" size="3" color="black">
 
                                             <div class="col-xs-12 p-n">
-                                                <div class="col-xs-5 p-n"><span style="margin-left:5px">Operating Expenses</span></div>
+                                                <div class="col-xs-5 p-n"><span style="margin-left:5px">{{ __('Operating Expenses') }}</span></div>
                                                 <div class="col-xs-6 p-n">
                                                     <span style="float:right">
                                                         {{ $default_currency->name }} {{ $default_currency->symbol }}
@@ -283,8 +283,8 @@
 
                                             <div class="col-xs-12 p-n" style="background-color:#D3D3D3">
                                                 <div class="col-xs-5 p-n" style="margin-top:10px; margin-bottom:-10px;">
-                                                    <strong><span style="margin-left:5px">NET PROFIT</span></strong>
-                                                    <p style="margin-left:5px">As a percentage of Total Income</p>
+                                                    <strong><span style="margin-left:5px">{{ __('NET PROFIT') }}</span></strong>
+                                                    <p style="margin-left:5px">{{ __('As a percentage of Total Income') }}</p>
                                                 </div>
                                                 <div class="col-xs-6 p-n" style="margin-top:10px; margin-bottom:-10px;">
                                                     <strong>
@@ -306,13 +306,13 @@
                                             {{-- Income --}}
                                             <div class="col-xs-12 p-n" style="background-color:#D3D3D3">
                                                 <div class="col-xs-5 p-n">
-                                                    <strong><span style="margin-left:5px">Income</span></strong>
+                                                    <strong><span style="margin-left:5px">{{ __('Income') }}</span></strong>
                                                 </div>
                                             </div>
                                             <hr style="width:100%;" size="3" color="black">
 
                                             <div class="col-xs-12 p-n">
-                                                <div class="col-xs-5 p-n"><span style="margin-left:5px">Sales</span></div>
+                                                <div class="col-xs-5 p-n"><span style="margin-left:5px">{{ __('Sales') }}</span></div>
                                                 <div class="col-xs-6 p-n">
                                                     <span style="float:right">
                                                         {{ $default_currency->name }} {{ $default_currency->symbol }}
@@ -325,7 +325,7 @@
                                             {{-- COGS line items --}}
                                             <div class="col-xs-12 p-n" style="background-color:#D3D3D3">
                                                 <div class="col-xs-12 p-n">
-                                                    <strong><span style="margin-left:5px">Cost of Goods Sold (Line Items)</span></strong>
+                                                    <strong><span style="margin-left:5px">{{ __('Cost of Goods Sold (Line Items)') }}</span></strong>
                                                 </div>
                                             </div>
                                             <hr style="width:100%;" size="3" color="black">
@@ -334,13 +334,13 @@
                                                 <table class="table table-bordered table-striped">
                                                     <thead>
                                                         <tr>
-                                                            <th style="width:120px;">Date</th>
-                                                            <th style="width:140px;">Bill #</th>
-                                                            <th style="width:140px;">Trip</th>
-                                                            <th style="width:180px;">Account</th>
-                                                            <th>Item</th>
-                                                            <th style="width:170px;">Original Amount</th>
-                                                            <th style="width:220px;" class="text-right">Amount ({{ $default_currency->name }} {{ $default_currency->symbol }})</th>
+                                                            <th style="width:120px;">{{ __('Date') }}</th>
+                                                            <th style="width:140px;">{{ __('Bill #') }}</th>
+                                                            <th style="width:140px;">{{ __('Trip') }}</th>
+                                                            <th style="width:180px;">{{ __('Account') }}</th>
+                                                            <th>{{ __('Item') }}</th>
+                                                            <th style="width:170px;">{{ __('Original Amount') }}</th>
+                                                            <th style="width:220px;" class="text-right">{{ __('Amount (') }}{{ $default_currency->name }} {{ $default_currency->symbol }})</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -356,13 +356,13 @@
                                                             </tr>
                                                         @empty
                                                             <tr>
-                                                                <td colspan="7" class="text-center">No COGS line items for this period.</td>
+                                                                <td colspan="7" class="text-center">{{ __('No COGS line items for this period.') }}</td>
                                                             </tr>
                                                         @endforelse
                                                     </tbody>
                                                     <tfoot>
                                                         <tr>
-                                                            <th colspan="6" class="text-right">Total COGS</th>
+                                                            <th colspan="6" class="text-right">{{ __('Total COGS') }}</th>
                                                             <th class="text-right">{{ number_format((float)($total_cost_of_goods_sold ?? 0), 2) }}</th>
                                                         </tr>
                                                     </tfoot>
@@ -372,8 +372,8 @@
                                             {{-- Gross Profit --}}
                                             <div class="col-xs-12 p-n" style="background-color:#D3D3D3">
                                                 <div class="col-xs-5 p-n" style="margin-top:10px; margin-bottom:-10px;">
-                                                    <strong><span style="margin-left:5px">GROSS PROFIT</span></strong>
-                                                    <p style="margin-left:5px">As a percentage of Total Income</p>
+                                                    <strong><span style="margin-left:5px">{{ __('GROSS PROFIT') }}</span></strong>
+                                                    <p style="margin-left:5px">{{ __('As a percentage of Total Income') }}</p>
                                                 </div>
 
                                                 <div class="col-xs-6 p-n" style="margin-top:10px; margin-bottom:-10px;">
@@ -391,7 +391,7 @@
                                                  Exchange, etc.) --}}
                                             <div class="col-xs-12 p-n" style="background-color:#D3D3D3">
                                                 <div class="col-xs-12 p-n">
-                                                    <strong><span style="margin-left:5px">Operating Expenses (Line Items)</span></strong>
+                                                    <strong><span style="margin-left:5px">{{ __('Operating Expenses (Line Items)') }}</span></strong>
                                                 </div>
                                             </div>
                                             <hr style="width:100%;" size="3" color="black">
@@ -405,13 +405,13 @@
                                                     <table class="table table-bordered table-striped">
                                                         <thead>
                                                             <tr>
-                                                                <th style="width:120px;">Date</th>
-                                                                <th style="width:140px;">Bill #</th>
-                                                                <th style="width:140px;">Trip</th>
-                                                                <th style="width:180px;">Account</th>
-                                                                <th>Item</th>
-                                                                <th style="width:170px;">Original Amount</th>
-                                                                <th style="width:220px;" class="text-right">Amount ({{ $default_currency->name }} {{ $default_currency->symbol }})</th>
+                                                                <th style="width:120px;">{{ __('Date') }}</th>
+                                                                <th style="width:140px;">{{ __('Bill #') }}</th>
+                                                                <th style="width:140px;">{{ __('Trip') }}</th>
+                                                                <th style="width:180px;">{{ __('Account') }}</th>
+                                                                <th>{{ __('Item') }}</th>
+                                                                <th style="width:170px;">{{ __('Original Amount') }}</th>
+                                                                <th style="width:220px;" class="text-right">{{ __('Amount (') }}{{ $default_currency->name }} {{ $default_currency->symbol }})</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -429,7 +429,7 @@
                                                         </tbody>
                                                         <tfoot>
                                                             <tr>
-                                                                <th colspan="6" class="text-right">Total {{ $group['type_name'] ?? 'Uncategorized' }}</th>
+                                                                <th colspan="6" class="text-right">{{ __('Total') }} {{ $group['type_name'] ?? 'Uncategorized' }}</th>
                                                                 <th class="text-right">{{ number_format((float)($group['total'] ?? 0), 2) }}</th>
                                                             </tr>
                                                         </tfoot>
@@ -438,12 +438,12 @@
                                                 </div>
                                             @empty
                                                 <div class="col-xs-12 p-n">
-                                                    <span style="margin-left:5px">No Operating Expense line items for this period.</span>
+                                                    <span style="margin-left:5px">{{ __('No Operating Expense line items for this period.') }}</span>
                                                 </div>
                                             @endforelse
 
                                             <div class="col-xs-12 p-n" style="background-color:#f5f5f5">
-                                                <div class="col-xs-5 p-n"><strong><span style="margin-left:5px">Total Operating Expenses (all types)</span></strong></div>
+                                                <div class="col-xs-5 p-n"><strong><span style="margin-left:5px">{{ __('Total Operating Expenses (all types)') }}</span></strong></div>
                                                 <div class="col-xs-6 p-n">
                                                     <strong>
                                                         <span style="float:right">{{ number_format((float)($total_operating_expenses ?? 0), 2) }}</span>
@@ -454,8 +454,8 @@
                                             {{-- Net Profit --}}
                                             <div class="col-xs-12 p-n" style="background-color:#D3D3D3">
                                                 <div class="col-xs-5 p-n" style="margin-top:10px; margin-bottom:-10px;">
-                                                    <strong><span style="margin-left:5px">NET PROFIT</span></strong>
-                                                    <p style="margin-left:5px">As a percentage of Total Income</p>
+                                                    <strong><span style="margin-left:5px">{{ __('NET PROFIT') }}</span></strong>
+                                                    <p style="margin-left:5px">{{ __('As a percentage of Total Income') }}</p>
                                                 </div>
 
                                                 <div class="col-xs-6 p-n" style="margin-top:10px; margin-bottom:-10px;">

@@ -142,7 +142,7 @@ class Edit extends Component
 
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Trailer Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Trailer Updated Successfully!!")
             ]);
             return redirect()->route('trailers.manage');
 

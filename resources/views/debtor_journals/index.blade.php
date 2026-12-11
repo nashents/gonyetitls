@@ -28,9 +28,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('customer_statements.index')}}"><i class="fa fa-list"></i> Customer Statements</a></li>
-            							<li class="active"> <i class="fa fa-book"></i> Debtors Journal</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('customer_statements.index')}}"><i class="fa fa-list"></i> {{ __('Customer Statements') }}</a></li>
+            							<li class="active"> <i class="fa fa-book"></i> {{ __('Debtors Journal') }}</li>
             						</ul>
                                 </div>
                             </div>

@@ -224,7 +224,7 @@ class Pending extends Component
             $this->dispatchBrowserEvent('hide-bulkyAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"You are not allowed to authorize leave applications."
+                'message'=>\App\Support\Localization::msg("You are not allowed to authorize leave applications.")
             ]);
             return;
         }

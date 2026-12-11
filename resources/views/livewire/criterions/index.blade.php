@@ -10,25 +10,25 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                <a href="#" wire:click.prevent="create" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Criterion</a>
+                                <a href="#" wire:click.prevent="create" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Criterion') }}</a>
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                             <div class="col-md-5" style="float: right; padding-right:2px">
                                     <div class="form-group">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search criterions...">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search criterions...') }}">
                                     </div>
                                 </div>
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Name
+                                    <th class="th-sm">{{ __('Name') }}
                                     </th>
-                                    <th class="th-sm">Description
+                                    <th class="th-sm">{{ __('Description') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -46,8 +46,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#"  wire:click="edit({{$criterion->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" wire:click.prevent="delete({{ $criterion->id }})" ><i class="fa fa-trash color-danger"></i> Delete</a></li>
+                                                <li><a href="#"  wire:click="edit({{$criterion->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" wire:click.prevent="delete({{ $criterion->id }})" ><i class="fa fa-trash color-danger"></i> {{ __('Delete') }}</a></li>
                                             </ul>
                                         </div>
                                       
@@ -57,7 +57,7 @@
                                       <tr>
                                         <td colspan="11">
                                             <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                No Recruitement Criterions Found ....
+                                                {{ __('No Recruitement Criterions Found ....') }}
                                             </div>
                                         </td>
                                       </tr> 
@@ -94,31 +94,31 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Criterion <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Add Criterion') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="name">Name<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Criterion Name" required>
+                                <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Criterion Name') }}" required>
                                 @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="name">Description</label>
+                                <label for="name">{{ __('Description') }}</label>
                                 <textarea class="form-control" wire:model.debounce.300ms="description" rows="2"></textarea>
                                 @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="name">Status</label>
+                                <label for="name">{{ __('Status') }}</label>
                                <select class="form-control" wire:model.debounce.300ms="status">
-                                    <option value="1">Active</option>
-                                    <option value="0">InActive</option>
+                                    <option value="1">{{ __('Active') }}</option>
+                                    <option value="0">{{ __('InActive') }}</option>
                                </select>
                                 @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -127,8 +127,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -140,7 +140,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Criterion <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Edit Criterion') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
               
@@ -148,24 +148,24 @@
                    <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="name">Name<span class="required" style="color: red">*</span></label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Criterion Name" required>
+                                <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Criterion Name') }}" required>
                                 @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="name">Description</label>
+                                <label for="name">{{ __('Description') }}</label>
                                 <textarea class="form-control" wire:model.debounce.300ms="description" rows="2"></textarea>
                                 @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="name">Status</label>
+                                <label for="name">{{ __('Status') }}</label>
                                <select class="form-control" wire:model.debounce.300ms="status">
-                                    <option value="1">Active</option>
-                                    <option value="0">InActive</option>
+                                    <option value="1">{{ __('Active') }}</option>
+                                    <option value="0">{{ __('InActive') }}</option>
                                </select>
                                 @error('status') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -174,8 +174,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -190,12 +190,12 @@
             <div class="modal-content bg-danger">
                 <div class="modal-body">
                     <center><strong id="criterionDeleteLabel">Are you sure you want to delete the Recruitment Criterion "{{ $name }}"?</strong></center>
-                    <center><small>Records already captured on applications keep their values.</small></center>
+                    <center><small>{{ __('Records already captured on applications keep their values.') }}</small></center>
                 </div>
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="button" class="btn bg-black btn-wide btn-rounded" wire:click="destroy" wire:loading.attr="disabled"><i class="fa fa-trash"></i>Delete</button>
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="button" class="btn bg-black btn-wide btn-rounded" wire:click="destroy" wire:loading.attr="disabled"><i class="fa fa-trash"></i>{{ __('Delete') }}</button>
                     </div>
                 </div>
             </div>

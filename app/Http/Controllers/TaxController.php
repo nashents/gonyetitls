@@ -83,7 +83,7 @@ class TaxController extends Controller
     public function destroy(Tax $tax)
     {
         $tax->delete();
-        Session::flash('success','Tax Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Tax Deleted Successfully!!'));
         return redirect()->back();
     }
 }

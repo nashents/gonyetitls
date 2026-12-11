@@ -82,7 +82,7 @@ class VehicleGroupController extends Controller
     public function destroy(VehicleGroup $vehicleGroup)
     {
         $vehicleGroup->delete();
-        Session::flash('success','Vehicle Group Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Vehicle Group Deleted Successfully!!'));
         return redirect()->back();
     }
 }

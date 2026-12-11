@@ -61,7 +61,7 @@ class Pending extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Transfer Order Approved Already"
+                'message'=>\App\Support\Localization::msg("Transfer Order Approved Already")
             ]);
         }else {
             
@@ -98,7 +98,7 @@ class Pending extends Component
             $this->dispatchBrowserEvent('hide-transferAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transfer Order Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Transfer Order Approved Successfully")
             ]);
             if ($this->department == "tyre") {
                 return $this->redirectOrStay('tyre_transfers.approved');
@@ -110,7 +110,7 @@ class Pending extends Component
             $this->dispatchBrowserEvent('hide-transferAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transfer Order Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Transfer Order Approved Successfully")
             ]);
             if ($this->department == "tyre") {
                 return $this->redirectOrStay('tyre_transfers.rejected');

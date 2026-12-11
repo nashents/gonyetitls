@@ -35,8 +35,16 @@ class Preview extends Component
   
        public function mount($filters = [])
     {
+        // The report header shows the company; it was declared but never set.
+        $this->company = \App\Support\Localization::companyForUser(\Illuminate\Support\Facades\Auth::user())
+            ?? new \App\Models\Company();
+
         // 2. Unpack them into named properties for easier use:
-        $this->shift_filter = $filters['shift_filter'] ?? null;
+        // Only the date columns the report forms offer; anything else (missing or
+        // typed into the URL) falls back to created_at instead of breaking the SQL.
+        $this->shift_filter = in_array($filters['shift_filter'] ?? null, ['created_at', 'date', 'shift_start_time'], true)
+            ? $filters['shift_filter']
+            : 'created_at';
         $this->selectedTransporter = $filters['selectedTransporter'] ?? null;
         $this->selectedCustomer = $filters['selectedCustomer'] ?? null;
         $this->selectedDriver = $filters['driver'] ?? null;
@@ -86,10 +94,14 @@ class Preview extends Component
         }
 
         // Final Query Execution
+        // Set the public property: Livewire passes public properties to the view
+        // after render() data, so the null $shifts property used to hide the result.
+        $this->shifts = $query
+            ->orderBy($this->shift_filter, 'desc')
+            ->get();
+
         return view('livewire.shifts.preview', [
-            'shifts' => $query
-                ->orderBy($this->shift_filter, 'desc')
-                ->get(),
+            'shifts' => $this->shifts,
         ]);
         
     }

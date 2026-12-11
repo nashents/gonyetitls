@@ -83,7 +83,7 @@ class QualificationController extends Controller
     public function destroy(Qualification $qualification)
     {
         $qualification->delete();
-        Session::flash('success','Qualification Deleted Successfully!');
+        Session::flash('success',\App\Support\Localization::msg('Qualification Deleted Successfully!'));
         return redirect()->back();
     }
 }

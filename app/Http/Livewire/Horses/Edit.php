@@ -308,7 +308,7 @@ class Edit extends Component
         $horse->update();
     
 
-        Session::flash('success','Horse Updated Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Horse Updated Successfully'));
         return redirect()->route('horses.index');
     }
     public function render()

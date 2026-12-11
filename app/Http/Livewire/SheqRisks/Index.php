@@ -112,7 +112,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Risk Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Risk Created Successfully!!")
         ]);
     }
 
@@ -158,7 +158,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Risk Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Risk Updated Successfully!!")
         ]);
     }
 
@@ -186,7 +186,7 @@ class Index extends Component
         $this->resetControlFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Control Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Control Added Successfully!!")
         ]);
     }
 
@@ -197,7 +197,7 @@ class Index extends Component
         }
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Control Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Control Deleted Successfully!!")
         ]);
     }
 
@@ -209,7 +209,7 @@ class Index extends Component
             $control->update();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Control Evaluated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Control Evaluated Successfully!!")
             ]);
         }
     }
@@ -230,7 +230,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_riskDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Risk Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Risk Deleted Successfully!!")
         ]);
     }
 

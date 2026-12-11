@@ -65,21 +65,21 @@
     ])
 
     <div class="notice">
-      Please record <strong class="order-ref">{{ $fuel->order_number }}</strong> against this fill-up and quote it on your invoice or statement.
+      {{ __('Please record') }} <strong class="order-ref">{{ $fuel->order_number }}</strong> {{ __('against this fill-up and quote it on your invoice or statement.') }}
     </div>
 
     <div class="hr"></div>
 
     <div class="grid-2">
       <section class="card">
-        <h3>Fuel Order To</h3>
+        <h3>{{ __('Fuel Order To') }}</h3>
         @if ($container)
           <p><strong>{{ $container->name }}</strong></p>
           @if ($container->address) <p>{{ $container->address }}</p> @endif
           @if ($container->email) <p>{{ $container->email }}</p> @endif
         @elseif ($source_horse)
-          <p><strong>Truck: {{ $source_horse->identifier_label }}</strong></p>
-          <p>Truck-to-truck transfer</p>
+          <p><strong>{{ __('Truck:') }} {{ $source_horse->identifier_label }}</strong></p>
+          <p>{{ __('Truck-to-truck transfer') }}</p>
         @else
           <p>-</p>
         @endif
@@ -89,9 +89,9 @@
         <h3>{{ $unitLabel }} &amp; Driver</h3>
         <div class="kv">
           <div class="k">{{ $unitLabel }}</div><div class="v"><strong>{{ $unit }}</strong></div>
-          <div class="k">Driver</div><div class="v">{{ $driver ? $driver->name.' '.$driver->surname : '-' }}</div>
+          <div class="k">{{ __('Driver') }}</div><div class="v">{{ $driver ? $driver->name.' '.$driver->surname : '-' }}</div>
           @if ($fuel->odometer)
-            <div class="k">Mileage</div><div class="v">{{ $fuel->odometer }}</div>
+            <div class="k">{{ __('Mileage') }}</div><div class="v">{{ $fuel->odometer }}</div>
           @endif
         </div>
       </section>
@@ -102,10 +102,10 @@
     <table class="tbl" aria-label="Fuel">
       <thead>
         <tr>
-          <th>Order #</th>
-          <th>Fuel Type</th>
-          <th class="right">Quantity</th>
-          <th class="center">Full Tank</th>
+          <th>{{ __('Order #') }}</th>
+          <th>{{ __('Fuel Type') }}</th>
+          <th class="right">{{ __('Quantity') }}</th>
+          <th class="center">{{ __('Full Tank') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -120,14 +120,14 @@
 
     @if ($fuel->comments)
       <section class="card" style="margin-top: 12px;">
-        <h3>Comments</h3>
+        <h3>{{ __('Comments') }}</h3>
         <p>{{ $fuel->comments }}</p>
       </section>
     @endif
 
     <section class="signatures">
       <div class="sig">
-        <div class="label">Driver{{ $driver ? ': '.$driver->name.' '.$driver->surname : '' }} (Sign)</div>
+        <div class="label">{{ __('Driver') }}{{ $driver ? ': '.$driver->name.' '.$driver->surname : '' }} (Sign)</div>
         <div class="line"></div>
       </div>
       <div class="sig">
@@ -136,17 +136,17 @@
       </div>
       <div class="sig">
         <div class="label">
-          Checked By{{ $checkedBy ? ': '.$checkedBy->name.' '.$checkedBy->surname : '' }}
-          @if ($authoriser)<br>Authorised By: {{ $authoriser->name }} {{ $authoriser->surname }}@endif
+          {{ __('Checked By') }}{{ $checkedBy ? ': '.$checkedBy->name.' '.$checkedBy->surname : '' }}
+          @if ($authoriser)<br>{{ __('Authorised By:') }} {{ $authoriser->name }} {{ $authoriser->surname }}@endif
         </div>
         <div class="line"></div>
       </div>
-      <div class="sig label-only"><div class="label">Station (Stamp)</div></div>
+      <div class="sig label-only"><div class="label">{{ __('Station (Stamp)') }}</div></div>
     </section>
 
     <footer class="footer">
       <div>{{ ucfirst($company->name) }} - Fuel Order {{ $fuel->order_number }}</div>
-      <div>Generated: <span id="printTimestamp">{{ now()->format('Y-m-d H:i') }}</span></div>
+      <div>{{ __('Generated:') }} <span id="printTimestamp">{{ now()->format('Y-m-d H:i') }}</span></div>
     </footer>
   </section>
 @endsection

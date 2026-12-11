@@ -24,10 +24,43 @@ class Show extends Component
     public $cost_allocation_basis;
     public $allocation_values = [];
 
+    /** Status picked in the "Change status" dropdown. */
+    public $new_status;
+
     public function mount($id)
     {
         $this->consolidation = Consolidation::findOrFail($id);
         $this->refresh();
+        $this->new_status = $this->consolidation->status;
+    }
+
+    public function updateStatus(ConsolidationService $service)
+    {
+        $this->validate(['new_status' => 'required|in:' . implode(',', array_keys(Consolidation::STATUSES))]);
+
+        if ($this->new_status === $this->consolidation->status) {
+            return;
+        }
+
+        $service->setStatus($this->consolidation, $this->new_status);
+        $this->refresh();
+
+        $message = 'Consolidation is now ' . $this->consolidation->statusLabel() . '.';
+        if ($this->consolidation->membershipLockedReason()) {
+            $message .= ' House shipments are locked.';
+        }
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => $message]);
+    }
+
+    /** Show a closed consolidation's lock reason as an alert instead of a hidden field error. */
+    private function blockedByStatus(): bool
+    {
+        if ($reason = $this->consolidation->fresh()->membershipLockedReason()) {
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => $reason]);
+            return true;
+        }
+
+        return false;
     }
 
     private function refresh()
@@ -61,13 +94,17 @@ class Show extends Component
             'allocation_value' => 'nullable|numeric|min:0',
         ]);
 
+        if ($this->blockedByStatus()) {
+            return;
+        }
+
         $service->attachShipment($this->consolidation, $this->house_shipment_id, [
             'allocation_value' => is_numeric($this->allocation_value) ? $this->allocation_value : null,
         ]);
 
         $this->reset(['house_shipment_id', 'allocation_value']);
         $this->refresh();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'House shipment attached - master costs re-split.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('House shipment attached - master costs re-split.')]);
     }
 
     public function updatedCostAllocationBasis($value)
@@ -78,7 +115,7 @@ class Show extends Component
 
         app(ConsolidationService::class)->updateBasis($this->consolidation, $value);
         $this->refresh();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Allocation basis updated - master costs re-split.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Allocation basis updated - master costs re-split.')]);
     }
 
     public function saveAllocationValue($shipmentId, ConsolidationService $service)
@@ -92,14 +129,18 @@ class Show extends Component
 
         $service->updateAllocationValue($this->consolidation, (int) $shipmentId, $value);
         $this->refresh();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Allocation value saved - master costs re-split.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Allocation value saved - master costs re-split.')]);
     }
 
     public function detachShipment($shipmentId, ConsolidationService $service)
     {
+        if ($this->blockedByStatus()) {
+            return;
+        }
+
         $service->detachShipment($this->consolidation, $shipmentId);
         $this->refresh();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'House shipment detached - master costs re-split.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('House shipment detached - master costs re-split.')]);
     }
 
     public function render(ConsolidationCostAllocator $allocator)

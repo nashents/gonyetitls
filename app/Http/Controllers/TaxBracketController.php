@@ -83,7 +83,7 @@ class TaxBracketController extends Controller
     public function destroy(TaxBracket $taxBracket)
     {
         $taxBracket->delete();
-        Session::flash('success','Tax Bracket Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Tax Bracket Deleted Successfully!!'));
         return redirect()->back();
     }
 }

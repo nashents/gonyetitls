@@ -4,21 +4,21 @@
         <table id="quotation_itemsTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead>
               <tr>
-                <th class="th-sm">quotation#
+                <th class="th-sm">{{ __('quotation#') }}
                 </th>
-                <th class="th-sm">Item
+                <th class="th-sm">{{ __('Item') }}
                 </th>
-                <th class="th-sm">Qty
+                <th class="th-sm">{{ __('Qty') }}
                 </th>
-                <th class="th-sm">Ccy
+                <th class="th-sm">{{ __('Ccy') }}
                 </th>
-                <th class="th-sm">Rate
+                <th class="th-sm">{{ __('Rate') }}
                 </th>
-                <th class="th-sm">Subtotal
+                <th class="th-sm">{{ __('Subtotal') }}
                 </th>
-                <th class="th-sm">Tax Amt
+                <th class="th-sm">{{ __('Tax Amt') }}
                 </th>
-                <th class="th-sm">Subtotal(Incl)
+                <th class="th-sm">{{ __('Subtotal(Incl)') }}
                 </th>
              
               </tr>

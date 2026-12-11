@@ -79,7 +79,7 @@ class Settings extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Operational Settings Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Operational Settings Updated Successfully!!")
         ]);
      
     }
@@ -112,7 +112,7 @@ class Settings extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"{$label} applied to {$count} customer(s)!!"
+            'message'=>\App\Support\Localization::msg(':p1 applied to :p2 customer(s)!!', ['p1' => $label, 'p2' => $count])
         ]);
     }
 

@@ -19,21 +19,21 @@
                         </div> --}}
                             <table  class="table  table-striped table-bordered table-sm table-responsive sortable" cellspacing="0" width="100%" style=" width:100%; height:100%;">
                                 <thead>
-                                    <th class="th-sm">Trip#
+                                    <th class="th-sm">{{ __('Trip#') }}
                                     </th>
-                                    <th class="th-sm">Customer
+                                    <th class="th-sm">{{ __('Customer') }}
                                     </th>
-                                    <th class="th-sm">Transporter
+                                    <th class="th-sm">{{ __('Transporter') }}
                                     </th>
-                                    <th class="th-sm">From
+                                    <th class="th-sm">{{ __('From') }}
                                     </th>
-                                    <th class="th-sm">To
+                                    <th class="th-sm">{{ __('To') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">PODS
+                                    <th class="th-sm">{{ __('PODS') }}
                                     </th>
-                                    <th class="th-sm">Actions
+                                    <th class="th-sm">{{ __('Actions') }}
                                     </th>
 
                                     </tr>
@@ -129,7 +129,7 @@
                                         <span class="label label-{{isset($pod) ? "success" : "warning"}}"> {{isset($pod) ? "submitted" : "pending"}}</span>
                                         @if (isset($pod))
                                         <center>
-                                            POD#: {{ $pod->document_number }}
+                                            {{ __('POD#:') }} {{ $pod->document_number }}
                                         </center>
                                             
                                         @endif
@@ -143,7 +143,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('trips.delete')
@@ -233,7 +233,7 @@
                                             <span class="label label-{{isset($pod) ? "success" : "warning"}}"> {{isset($pod) ? "submitted" : "pending"}}</span>
                                             @if (isset($pod))
                                             <center>
-                                                POD#: {{ $pod->document_number }}
+                                                {{ __('POD#:') }} {{ $pod->document_number }}
                                             </center>
                                                 
                                             @endif
@@ -247,12 +247,12 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 @if (Auth::user()->employee)
-                                                <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
+                                                <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
                                                 {{-- <li><a href="{{route('invoices.create', $trip->id)}}"><i class="fas fa-file-invoice-dollar color-primary"></i> Invoice</a></li> --}}
-                                                <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                 @endif
                                             
                                             </ul>
@@ -343,7 +343,7 @@
                                         <span class="label label-{{isset($pod) ? "success" : "warning"}}"> {{isset($pod) ? "submitted" : "pending"}}</span>
                                         @if (isset($pod))
                                         <center>
-                                            POD#: {{ $pod->document_number }}
+                                            {{ __('POD#:') }} {{ $pod->document_number }}
                                         </center>
                                             
                                         @endif
@@ -357,13 +357,13 @@
                                             <span class="caret"></span>
                                         </button>
                                         <ul class="dropdown-menu">
-                                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                             
                                             @if (Auth::user()->employee)
-                                            <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
+                                            <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
                                             {{-- <li><a href="{{route('invoices.create', $trip->id)}}"><i class="fas fa-file-invoice-dollar color-primary"></i> Invoice</a></li> --}}
-                                            <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                            <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                            <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                            <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             @endif
                                             
 
@@ -454,7 +454,7 @@
                                             <span class="label label-{{isset($pod) ? "success" : "warning"}}"> {{isset($pod) ? "submitted" : "pending"}}</span>
                                             @if (isset($pod))
                                             <center>
-                                                POD#: {{ $pod->document_number }}
+                                                {{ __('POD#:') }} {{ $pod->document_number }}
                                             </center>
                                                 
                                             @endif
@@ -468,13 +468,13 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 
                                                 @if (Auth::user()->employee)
-                                                <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
+                                                <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
                                                 {{-- <li><a href="{{route('invoices.create', $trip->id)}}"><i class="fas fa-file-invoice-dollar color-primary"></i> Invoice</a></li> --}}
-                                                <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                 @endif
                                                 
 
@@ -565,7 +565,7 @@
                                             <span class="label label-{{isset($pod) ? "success" : "warning"}}"> {{isset($pod) ? "submitted" : "pending"}}</span>
                                             @if (isset($pod))
                                             <center>
-                                                POD#: {{ $pod->document_number }}
+                                                {{ __('POD#:') }} {{ $pod->document_number }}
                                             </center>
                                                 
                                             @endif
@@ -579,12 +579,12 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 @if (Auth::user()->employee)
-                                                <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
+                                                <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
                                                 {{-- <li><a href="{{route('invoices.create', $trip->id)}}"><i class="fas fa-file-invoice-dollar color-primary"></i> Invoice</a></li> --}}
-                                                <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                 @endif
                                             </ul>
                                         </div>
@@ -673,7 +673,7 @@
                                             <span class="label label-{{isset($pod) ? "success" : "warning"}}"> {{isset($pod) ? "submitted" : "pending"}}</span>
                                             @if (isset($pod))
                                             <center>
-                                                POD#:{{ $pod->document_number }}
+                                                {{ __('POD#:') }}{{ $pod->document_number }}
                                             </center>
                                                 
                                             @endif
@@ -687,12 +687,12 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 @if (Auth::user()->employee)
-                                                <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
+                                                <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
                                                 {{-- <li><a href="{{route('invoices.create', $trip->id)}}"><i class="fas fa-file-invoice-dollar color-primary"></i> Invoice</a></li> --}}
-                                                <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                 @endif
                                                 
 
@@ -783,7 +783,7 @@
                                             <span class="label label-{{isset($pod) ? "success" : "warning"}}"> {{isset($pod) ? "submitted" : "pending"}}</span>
                                             @if (isset($pod))
                                             <center>
-                                                POD#: {{ $pod->document_number }}
+                                                {{ __('POD#:') }} {{ $pod->document_number }}
                                             </center>
                                                 
                                             @endif
@@ -797,12 +797,12 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 @if (Auth::user()->employee)
-                                                <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> Trip Sheet</a></li>
+                                                <li><a href="{{route('trips.trip_sheet', $trip->id)}}"><i class="fas fa-file color-warning"></i> {{ __('Trip Sheet') }}</a></li>
                                                 {{-- <li><a href="{{route('invoices.create', $trip->id)}}"><i class="fas fa-file-invoice-dollar color-primary"></i> Invoice</a></li> --}}
-                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                 @endif
                                             </ul>
                                         </div>

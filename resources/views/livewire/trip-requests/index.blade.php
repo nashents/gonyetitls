@@ -16,14 +16,14 @@
                             @if ($waiting)
                                 <div class="alert alert-warning" style="padding:8px 12px">
                                     <i class="fa fa-exclamation-triangle"></i> {{ $waiting }} update(s) haven't reached the freight instance yet.
-                                    <a href="#" wire:click.prevent="retryDelivery" class="btn btn-xs btn-warning" style="margin-left:6px"><i class="fa fa-refresh"></i> Retry now</a>
+                                    <a href="#" wire:click.prevent="retryDelivery" class="btn btn-xs btn-warning" style="margin-left:6px"><i class="fa fa-refresh"></i> {{ __('Retry now') }}</a>
                                 </div>
                             @endif
 
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-md-7">
                                     <div class="btn-group" role="group">
-                                        <button type="button" wire:click="$set('filterStatus', '')" class="btn btn-sm {{ $filterStatus === '' ? 'btn-primary' : 'btn-default' }}">All</button>
+                                        <button type="button" wire:click="$set('filterStatus', '')" class="btn btn-sm {{ $filterStatus === '' ? 'btn-primary' : 'btn-default' }}">{{ __('All') }}</button>
                                         @foreach ($statuses as $key => $label)
                                             <button type="button" wire:click="$set('filterStatus', '{{ $key }}')" class="btn btn-sm {{ $filterStatus === $key ? 'btn-primary' : 'btn-default' }}">
                                                 {{ $label }} <span class="badge">{{ $counts[$key] ?? 0 }}</span>
@@ -32,20 +32,20 @@
                                     </div>
                                 </div>
                                 <div class="col-md-5">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search request#, job#, shipment#, place, container...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search request#, job#, shipment#, place, container...') }}">
                                 </div>
                             </div>
 
                             <table class="table table-striped table-bordered table-sm" width="100%">
                                 <thead>
                                     <tr>
-                                        <th>Request#</th>
-                                        <th>Freight Job / Shipment</th>
-                                        <th>Route</th>
-                                        <th>Planned</th>
-                                        <th>Cargo</th>
-                                        <th>Status</th>
-                                        <th>Actions</th>
+                                        <th>{{ __('Request#') }}</th>
+                                        <th>{{ __('Freight Job / Shipment') }}</th>
+                                        <th>{{ __('Route') }}</th>
+                                        <th>{{ __('Planned') }}</th>
+                                        <th>{{ __('Cargo') }}</th>
+                                        <th>{{ __('Status') }}</th>
+                                        <th>{{ __('Actions') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -62,12 +62,12 @@
                                             <td>
                                                 {{ $req->origin_text ?: '-' }} &rarr; {{ $req->destination_text ?: '-' }}
                                                 @if ((!$req->origin_id || !$req->destination_id) && $req->isPending())
-                                                    <br><small class="text-warning" title="No matching destination here - pick one when creating the trip"><i class="fa fa-map-marker"></i> place not matched</small>
+                                                    <br><small class="text-warning" title="{{ __('No matching destination here - pick one when creating the trip') }}"><i class="fa fa-map-marker"></i> {{ __('place not matched') }}</small>
                                                 @endif
                                             </td>
                                             <td>
                                                 {{ optional($req->planned_departure)->format('d M Y') ?? '-' }}
-                                                @if ($req->planned_arrival) <br><small class="text-muted">arr {{ $req->planned_arrival->format('d M Y') }}</small> @endif
+                                                @if ($req->planned_arrival) <br><small class="text-muted">{{ __('arr') }} {{ $req->planned_arrival->format('d M Y') }}</small> @endif
                                             </td>
                                             <td style="max-width:260px">
                                                 {{ \Illuminate\Support\Str::limit($req->cargo_description, 60) }}
@@ -84,22 +84,22 @@
                                                     <br><small class="text-muted" title="{{ $req->rejection_reason }}">{{ \Illuminate\Support\Str::limit($req->rejection_reason, 50) }}</small>
                                                 @endif
                                                 @if ($req->changed_since_trip)
-                                                    <br><span class="label label-danger" title="The freight team changed the leg after the trip was created - check the trip">Leg changed</span>
-                                                    <a href="#" wire:click.prevent="acknowledgeChange({{ $req->id }})" title="Mark as checked"><small>checked</small></a>
+                                                    <br><span class="label label-danger" title="{{ __('The freight team changed the leg after the trip was created - check the trip') }}">{{ __('Leg changed') }}</span>
+                                                    <a href="#" wire:click.prevent="acknowledgeChange({{ $req->id }})" title="{{ __('Mark as checked') }}"><small>{{ __('checked') }}</small></a>
                                                 @endif
                                             </td>
                                             <td class="text-nowrap">
                                                 @if ($req->isPending())
-                                                    <a href="#" wire:click.prevent="openCreate({{ $req->id }})" class="btn btn-xs btn-success"><i class="fa fa-truck"></i> Create Trip</a>
-                                                    <a href="#" wire:click.prevent="openLink({{ $req->id }})" class="btn btn-xs btn-default" title="A trip for this already exists"><i class="fa fa-link"></i> Link Trip</a>
-                                                    <a href="#" wire:click.prevent="openReject({{ $req->id }})" class="btn btn-xs btn-danger"><i class="fa fa-ban"></i> Reject</a>
+                                                    <a href="#" wire:click.prevent="openCreate({{ $req->id }})" class="btn btn-xs btn-success"><i class="fa fa-truck"></i> {{ __('Create Trip') }}</a>
+                                                    <a href="#" wire:click.prevent="openLink({{ $req->id }})" class="btn btn-xs btn-default" title="{{ __('A trip for this already exists') }}"><i class="fa fa-link"></i> {{ __('Link Trip') }}</a>
+                                                    <a href="#" wire:click.prevent="openReject({{ $req->id }})" class="btn btn-xs btn-danger"><i class="fa fa-ban"></i> {{ __('Reject') }}</a>
                                                 @elseif ($req->responder)
-                                                    <small class="text-muted">by {{ $req->responder->name }} {{ $req->responder->surname }}<br>{{ optional($req->responded_at)->format('d/m/Y H:i') }}</small>
+                                                    <small class="text-muted">{{ __('by') }} {{ $req->responder->name }} {{ $req->responder->surname }}<br>{{ optional($req->responded_at)->format('d/m/Y H:i') }}</small>
                                                 @endif
                                             </td>
                                         </tr>
                                     @empty
-                                        <tr><td colspan="7" class="text-center text-muted" style="padding:15px">No trip requests{{ $filterStatus ? ' with this status' : '' }}.</td></tr>
+                                        <tr><td colspan="7" class="text-center text-muted" style="padding:15px">{{ __('No trip requests') }}{{ $filterStatus ? ' with this status' : '' }}.</td></tr>
                                     @endforelse
                                 </tbody>
                             </table>
@@ -116,14 +116,14 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><i class="fa fa-truck"></i> Create Trip from Request <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button></h4>
+                    <h4 class="modal-title"><i class="fa fa-truck"></i> {{ __('Create Trip from Request') }} <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button></h4>
                 </div>
                 <form wire:submit.prevent="createTrip">
                     <div class="modal-body">
                         <div class="form-group">
-                            <label>Customer (billed) <span class="text-danger">*</span></label>
+                            <label>{{ __('Customer (billed)') }} <span class="text-danger">*</span></label>
                             <select class="form-control" wire:model.defer="customer_id">
-                                <option value="">Select</option>
+                                <option value="">{{ __('Select') }}</option>
                                 @foreach ($customers as $customer)
                                     <option value="{{ $customer->id }}">{{ $customer->name }}</option>
                                 @endforeach
@@ -131,9 +131,9 @@
                             @error('customer_id') <span class="text-danger">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label>Transporter <span class="text-danger">*</span></label>
+                            <label>{{ __('Transporter') }} <span class="text-danger">*</span></label>
                             <select class="form-control" wire:model="transporter_id">
-                                <option value="">Select</option>
+                                <option value="">{{ __('Select') }}</option>
                                 @foreach ($transporters as $transporter)
                                     <option value="{{ $transporter->id }}">{{ $transporter->name }}{{ $transporter->default ? ' (Own Fleet)' : '' }}</option>
                                 @endforeach
@@ -143,9 +143,9 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Horse</label>
+                                    <label>{{ __('Horse') }}</label>
                                     <select class="form-control" wire:model.defer="horse_id">
-                                        <option value="">None</option>
+                                        <option value="">{{ __('None') }}</option>
                                         @foreach ($horses as $horse)
                                             <option value="{{ $horse->id }}">{{ $horse->identifier_label }}</option>
                                         @endforeach
@@ -154,9 +154,9 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Vehicle</label>
+                                    <label>{{ __('Vehicle') }}</label>
                                     <select class="form-control" wire:model.defer="vehicle_id">
-                                        <option value="">None</option>
+                                        <option value="">{{ __('None') }}</option>
                                         @foreach ($vehicles as $vehicle)
                                             <option value="{{ $vehicle->id }}">{{ $vehicle->identifier_label }}</option>
                                         @endforeach
@@ -165,9 +165,9 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Driver <span class="text-danger">*</span></label>
+                            <label>{{ __('Driver') }} <span class="text-danger">*</span></label>
                             <select class="form-control" wire:model.defer="driver_id">
-                                <option value="">Select</option>
+                                <option value="">{{ __('Select') }}</option>
                                 @foreach ($drivers as $driver)
                                     @if ($driver->employee)
                                         <option value="{{ $driver->id }}">{{ $driver->employee->name }} {{ $driver->employee->surname }}</option>
@@ -179,9 +179,9 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>From <span class="text-danger">*</span></label>
+                                    <label>{{ __('From') }} <span class="text-danger">*</span></label>
                                     <select class="form-control" wire:model.defer="from">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($destinations as $destination)
                                             <option value="{{ $destination->id }}">{{ $destination->country ? $destination->country->name : '' }} {{ $destination->city }}</option>
                                         @endforeach
@@ -191,9 +191,9 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>To <span class="text-danger">*</span></label>
+                                    <label>{{ __('To') }} <span class="text-danger">*</span></label>
                                     <select class="form-control" wire:model.defer="to">
-                                        <option value="">Select</option>
+                                        <option value="">{{ __('Select') }}</option>
                                         @foreach ($destinations as $destination)
                                             <option value="{{ $destination->id }}">{{ $destination->country ? $destination->country->name : '' }} {{ $destination->city }}</option>
                                         @endforeach
@@ -205,13 +205,13 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Start Date</label>
+                                    <label>{{ __('Start Date') }}</label>
                                     <input type="date" class="form-control" wire:model.defer="start_date">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Trip Status</label>
+                                    <label>{{ __('Trip Status') }}</label>
                                     <select class="form-control" wire:model.defer="trip_status">
                                         @foreach ($tripStatuses as $status)
                                             <option value="{{ $status }}">{{ $status }}</option>
@@ -220,11 +220,11 @@
                                 </div>
                             </div>
                         </div>
-                        <small class="text-muted">Freight, rates and route details can be completed on the trip afterwards. The trip number goes back to the freight team.</small>
+                        <small class="text-muted">{{ __('Freight, rates and route details can be completed on the trip afterwards. The trip number goes back to the freight team.') }}</small>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-gray btn-rounded" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn bg-success btn-rounded" wire:loading.attr="disabled"><i class="fa fa-save"></i> Create Trip</button>
+                        <button type="button" class="btn btn-gray btn-rounded" data-dismiss="modal">{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-rounded" wire:loading.attr="disabled"><i class="fa fa-save"></i> {{ __('Create Trip') }}</button>
                     </div>
                 </form>
             </div>
@@ -236,20 +236,20 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><i class="fa fa-link"></i> Link an Existing Trip <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button></h4>
+                    <h4 class="modal-title"><i class="fa fa-link"></i> {{ __('Link an Existing Trip') }} <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button></h4>
                 </div>
                 <form wire:submit.prevent="linkTrip">
                     <div class="modal-body">
                         <div class="form-group">
-                            <label>Trip Number <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" wire:model.defer="link_trip_number" placeholder="e.g. FHT00123">
+                            <label>{{ __('Trip Number') }} <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" wire:model.defer="link_trip_number" placeholder="{{ __('e.g. FHT00123') }}">
                             @error('link_trip_number') <span class="text-danger">{{ $message }}</span> @enderror
                         </div>
-                        <small class="text-muted">Use this when the trip was already created by hand. Its number and progress go back to the freight team.</small>
+                        <small class="text-muted">{{ __('Use this when the trip was already created by hand. Its number and progress go back to the freight team.') }}</small>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-gray btn-rounded" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn bg-success btn-rounded" wire:loading.attr="disabled"><i class="fa fa-link"></i> Link</button>
+                        <button type="button" class="btn btn-gray btn-rounded" data-dismiss="modal">{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-rounded" wire:loading.attr="disabled"><i class="fa fa-link"></i> {{ __('Link') }}</button>
                     </div>
                 </form>
             </div>
@@ -261,20 +261,20 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><i class="fa fa-ban"></i> Reject Trip Request <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button></h4>
+                    <h4 class="modal-title"><i class="fa fa-ban"></i> {{ __('Reject Trip Request') }} <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button></h4>
                 </div>
                 <form wire:submit.prevent="reject">
                     <div class="modal-body">
                         <div class="form-group">
-                            <label>Reason <span class="text-danger">*</span></label>
+                            <label>{{ __('Reason') }} <span class="text-danger">*</span></label>
                             <textarea class="form-control" rows="3" wire:model.defer="rejection_reason" placeholder="e.g. No trucks available on that date"></textarea>
                             @error('rejection_reason') <span class="text-danger">{{ $message }}</span> @enderror
                         </div>
-                        <small class="text-muted">The freight team sees this reason on the leg and can send the request again.</small>
+                        <small class="text-muted">{{ __('The freight team sees this reason on the leg and can send the request again.') }}</small>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-gray btn-rounded" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-danger btn-rounded" wire:loading.attr="disabled"><i class="fa fa-ban"></i> Reject</button>
+                        <button type="button" class="btn btn-gray btn-rounded" data-dismiss="modal">{{ __('Close') }}</button>
+                        <button type="submit" class="btn btn-danger btn-rounded" wire:loading.attr="disabled"><i class="fa fa-ban"></i> {{ __('Reject') }}</button>
                     </div>
                 </form>
             </div>

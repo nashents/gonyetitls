@@ -98,14 +98,14 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-bulkyAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Bulk Invoice(s) Approved Successfully"
+                    'message'=>\App\Support\Localization::msg("Bulk Invoice(s) Approved Successfully")
                 ]);
                 return $this->redirectOrStay('invoices.approved');
             }else {
                 $this->dispatchBrowserEvent('hide-bulkyAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Bulk Invoice(s) Rejected Successfully"
+                    'message'=>\App\Support\Localization::msg("Bulk Invoice(s) Rejected Successfully")
                 ]);
                 return $this->redirectOrStay('invoices.rejected');
             }
@@ -181,7 +181,7 @@ class Pending extends Component
             $this->dispatchBrowserEvent('hide-invoiceAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Invoice Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Invoice Approved Successfully")
             ]);
 
             return $this->redirectOrStay('invoices.approved');
@@ -189,7 +189,7 @@ class Pending extends Component
             $this->dispatchBrowserEvent('hide-invoiceAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Invoice Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Invoice Rejected Successfully")
             ]);
             return $this->redirectOrStay('invoices.rejected');
         }

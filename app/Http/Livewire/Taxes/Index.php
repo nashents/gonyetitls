@@ -75,7 +75,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'abbreviation'=>'success',
-            'message'=>"Tax Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Tax Created Successfully!!")
         ]);
 
      
@@ -118,7 +118,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'abbreviation'=>'success',
-                'message'=>"Tax Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Tax Updated Successfully!!")
             ]);
 
         }

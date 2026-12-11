@@ -10,9 +10,9 @@
     <div id="invoice">
         <div class="toolbar hidden-print">
             <div class="text-end">
-                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded" ><i class="fa fa-arrow-left"></i> Back</button>
-                <a href="{{route('tickets.print',$ticket->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> Print</a>
-                <a href="{{route('tickets.pdf', $ticket->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color: red"></i> Export as PDF</a>
+                <button type="button" onclick="goBack()" class="btn btn-default border-primary btn-wide btn-rounded" ><i class="fa fa-arrow-left"></i> {{ __('Back') }}</button>
+                <a href="{{route('tickets.print',$ticket->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-print" style="color:black"></i> {{ __('Print') }}</a>
+                <a href="{{route('tickets.pdf', $ticket->id)}}" class="btn btn-default border-primary btn-wide btn-rounded"><i class="fa fa-file-pdf-o" style="color: red"></i> {{ __('Export as PDF') }}</a>
             </div>
             <hr>
         </div>
@@ -41,8 +41,8 @@
                 <main>
                     <div class="row contacts">
                         <div class="col invoice-to">
-                            <div class="text-gray-light">JOB CARD FOR</div>
-                            <div class="date"><strong>Category: </strong> 
+                            <div class="text-gray-light">{{ __('JOB CARD FOR') }}</div>
+                            <div class="date"><strong>{{ __('Category:') }} </strong> 
                                 @if (isset($ticket->horse))
                                    Horse
                                 @elseif(isset($ticket->vehicle))
@@ -53,7 +53,7 @@
                                     Trailer
                                 @endif
                             </div>
-                            <div class="date"><strong>Equipment: </strong> 
+                            <div class="date"><strong>{{ __('Equipment:') }} </strong> 
                                  @if (isset($ticket->horse))
                                     {{ucfirst($ticket->horse->horse_make ? $ticket->horse->horse_make->name : "")}} {{ucfirst($ticket->horse->horse_model ? $ticket->horse->horse_model->name : "" )}} {{$ticket->horse->identifier_label}}
                                 @elseif(isset($ticket->vehicle))
@@ -66,23 +66,23 @@
                             </div>
                         </div>
                         <div class="col invoice-details">
-                            <div class="date"> <strong>Booking Number:</strong> {{$ticket->booking ? $ticket->booking->booking_number : ""}}</div>
-                            <div class="date"><strong>Job Card Number:</strong> {{$ticket->ticket_number}}</div>
-                            <div class="date"><strong>Date:</strong> {{$ticket->in_date}}</div>
-                            <div class="date"><strong>Status:</strong> {{$ticket->status == 1 ? "Open" : "Closed"}}</div>
+                            <div class="date"> <strong>{{ __('Booking Number:') }}</strong> {{$ticket->booking ? $ticket->booking->booking_number : ""}}</div>
+                            <div class="date"><strong>{{ __('Job Card Number:') }}</strong> {{$ticket->ticket_number}}</div>
+                            <div class="date"><strong>{{ __('Date:') }}</strong> {{$ticket->in_date}}</div>
+                            <div class="date"><strong>{{ __('Status:') }}</strong> {{$ticket->status == 1 ? "Open" : "Closed"}}</div>
                         </div>
                     </div>
                     <table class="table table-striped table-bordered">
 
                         <tbody>
                             <tr>
-                                <th class="text-center"><strong>Job Type</strong></th>
+                                <th class="text-center"><strong>{{ __('Job Type') }}</strong></th>
                                 <td class="text-center">
                                     {{$ticket->service_type ? $ticket->service_type->name : ""}}
                                 </td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>Booked By</strong></th>
+                                <th class="text-center"><strong>{{ __('Booked By') }}</strong></th>
                                 <td class="text-center">
                                     @if ($ticket->booking)
                                     {{$ticket->booking->user ? $ticket->booking->user->name : ""}} {{$ticket->booking->user ? $ticket->booking->user->surname : ""}}
@@ -90,14 +90,14 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>Booked On</strong></th>
+                                <th class="text-center"><strong>{{ __('Booked On') }}</strong></th>
                                 <td class="text-center"> 
                                     {{$ticket->booking ? $ticket->booking->created_at : ""}}
                                 </td>
                             </tr>
                            
                             <tr>
-                                <th class="text-center"><strong>Assigned To</strong></th>
+                                <th class="text-center"><strong>{{ __('Assigned To') }}</strong></th>
                                 <td class="text-center">
                                     @if (isset($ticket->booking->employees) && $ticket->booking->employees->count()>0)
                                     @foreach ($ticket->booking->employees as $mechanic)
@@ -110,19 +110,19 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>Job Card Opened</strong></th>
+                                <th class="text-center"><strong>{{ __('Job Card Opened') }}</strong></th>
                                 <td class="text-center">{{$ticket->in_date}} @ {{$ticket->in_time}}</td>
                             </tr>
                            
                             <tr>
-                                <th class="text-center"><strong>Job Card Closed</strong></th>
+                                <th class="text-center"><strong>{{ __('Job Card Closed') }}</strong></th>
                                 <td class="text-center">
                                     {{$ticket->out_date}} @ {{$ticket->out_time}}
                                 </td>
                             </tr>
                             @if ($ticket->odometer)
                             <tr>
-                                <th class="text-center"><strong>Mileage</strong></th>
+                                <th class="text-center"><strong>{{ __('Mileage') }}</strong></th>
                                 <td class="text-center"> 
                                    {{ $ticket->odometer ? $ticket->odometer." Kms" : "" }}
                                 </td>
@@ -130,7 +130,7 @@
                             @endif
                             @if ($ticket->next_service)
                             <tr>
-                                <th class="text-center"><strong>Next Service Mileage</strong></th>
+                                <th class="text-center"><strong>{{ __('Next Service Mileage') }}</strong></th>
                                 <td class="text-center"> 
                                    {{ $ticket->next_service ? $ticket->next_service." Kms" : "" }}
                                 </td>
@@ -138,7 +138,7 @@
                             @endif
                             @if ($ticket->hours)
                             <tr>
-                                <th class="text-center"><strong>Hours</strong></th>
+                                <th class="text-center"><strong>{{ __('Hours') }}</strong></th>
                                 <td class="text-center"> 
                                    {{ $ticket->hours ? $ticket->hours." Hrs" : "" }}
                                 </td>
@@ -146,26 +146,26 @@
                             @endif
                             @if ($ticket->next_service_hours)
                             <tr>
-                                <th class="text-center"><strong>Next Service Hours</strong></th>
+                                <th class="text-center"><strong>{{ __('Next Service Hours') }}</strong></th>
                                 <td class="text-center"> 
                                    {{ $ticket->next_service_hours ? $ticket->next_service_hours." Hrs" : "" }}
                                 </td>
                             </tr>
                             @endif
                             <tr>
-                                <th class="text-center"><strong>Station</strong></th>
+                                <th class="text-center"><strong>{{ __('Station') }}</strong></th>
                                 <td class="text-center"> {{$ticket->station}}</td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>Problem Description</strong></th>
+                                <th class="text-center"><strong>{{ __('Problem Description') }}</strong></th>
                                 <td class="text-center"> {{$ticket->booking ? $ticket->booking->description : ""}}</td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>Mechanic Report</strong></th>
+                                <th class="text-center"><strong>{{ __('Mechanic Report') }}</strong></th>
                                 <td class="text-center"> {{$ticket->report}}</td>
                             </tr>
                             <tr>
-                                <th class="text-center"><strong>Authorized By</strong></th>
+                                <th class="text-center"><strong>{{ __('Authorized By') }}</strong></th>
                                 <td class="text-center"> {{$authorizer->name}} {{$authorizer->surname}}</td>
                             </tr>
                   
@@ -175,17 +175,17 @@
                         <tbody>
                             <tr>
                                 <th>
-                                    <strong>Foreman: </strong>
+                                    <strong>{{ __('Foreman:') }} </strong>
                                 </th>
-                                <td><strong>Signature: </strong></td>
-                                <td><strong>Date: </strong></td>
+                                <td><strong>{{ __('Signature:') }} </strong></td>
+                                <td><strong>{{ __('Date:') }} </strong></td>
                             </tr>
                             <tr>
                                 <th>
-                                    <strong>Production: </strong>
+                                    <strong>{{ __('Production:') }} </strong>
                                 </th>
-                                <td><strong>Signature: </strong></td>
-                                <td><strong>Date: </strong></td>
+                                <td><strong>{{ __('Signature:') }} </strong></td>
+                                <td><strong>{{ __('Date:') }} </strong></td>
                             </tr>
                         </tbody>
                     </table>

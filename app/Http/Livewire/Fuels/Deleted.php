@@ -34,7 +34,7 @@ class Deleted extends Component
        
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Fuel Order Restored Successfully!!"
+            'message'=>\App\Support\Localization::msg("Fuel Order Restored Successfully!!")
         ]);
         
       

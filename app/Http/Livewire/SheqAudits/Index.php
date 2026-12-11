@@ -81,7 +81,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Audit Scheduled Successfully!!"
+            'message'=>\App\Support\Localization::msg("Audit Scheduled Successfully!!")
         ]);
     }
 
@@ -113,7 +113,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Audit Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Audit Updated Successfully!!")
         ]);
     }
 
@@ -130,7 +130,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_auditDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Audit Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Audit Deleted Successfully!!")
         ]);
     }
 

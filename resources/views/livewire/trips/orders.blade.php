@@ -15,7 +15,7 @@
                                     @include('includes.messages')
                                 </div>
                                 <div class="panel-title">
-                                    <a href="{{route('trips.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Trip</a>
+                                    <a href="{{route('trips.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Trip') }}</a>
 
                                 </div>
                                 <div class="panel-title" style="float: right">
@@ -29,27 +29,27 @@
 
                                 <table id="tripsTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
-                                        <th class="th-sm">Trip#
+                                        <th class="th-sm">{{ __('Trip#') }}
                                         </th>
-                                        <th class="th-sm">Customer
+                                        <th class="th-sm">{{ __('Customer') }}
                                         </th>
-                                        <th class="th-sm">Horse
+                                        <th class="th-sm">{{ __('Horse') }}
                                         </th>
-                                        <th class="th-sm">Driver
+                                        <th class="th-sm">{{ __('Driver') }}
                                         </th>
-                                        <th class="th-sm">Type
+                                        <th class="th-sm">{{ __('Type') }}
                                         </th>
-                                        <th class="th-sm">From
+                                        <th class="th-sm">{{ __('From') }}
                                         </th>
-                                        <th class="th-sm">To
+                                        <th class="th-sm">{{ __('To') }}
                                         </th>
-                                        <th class="th-sm">Date
+                                        <th class="th-sm">{{ __('Date') }}
                                         </th>
-                                        <th class="th-sm">Payment Status
+                                        <th class="th-sm">{{ __('Payment Status') }}
                                         </th>
-                                        <th class="th-sm">Trip Status
+                                        <th class="th-sm">{{ __('Trip Status') }}
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
 
                                       </tr>
@@ -95,9 +95,9 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
-                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                    <li><a href="{{route('trips.edit', $trip->id)}}"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#tripDeleteModal{{$trip->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')

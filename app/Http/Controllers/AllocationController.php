@@ -95,7 +95,7 @@ class AllocationController extends Controller
     public function destroy(Allocation $allocation)
     {
         $allocation->delete();
-        Session::flash('success','Allocation deleted successfully');
+        Session::flash('success',\App\Support\Localization::msg('Allocation deleted successfully'));
         return redirect()->back();
     }
 }

@@ -51,14 +51,14 @@ class Approved extends Component
                         $this->dispatchBrowserEvent('hide-authorizationModal');
                         $this->dispatchBrowserEvent('alert',[
                             'type'=>'success',
-                            'message'=>"Gate Pass Approved Successfully"
+                            'message'=>\App\Support\Localization::msg("Gate Pass Approved Successfully")
                         ]);
                         return redirect()->route('gate_passes.approved',['department'=>'logistics']);
                     }else {
                         $this->dispatchBrowserEvent('hide-authorizationModal');
                         $this->dispatchBrowserEvent('alert',[
                             'type'=>'success',
-                            'message'=>"Gate Pass Rejected Successfully"
+                            'message'=>\App\Support\Localization::msg("Gate Pass Rejected Successfully")
                         ]);
                         return redirect()->route('gate_passes.rejected',['department'=>'logistics']);
                     }
@@ -73,14 +73,14 @@ class Approved extends Component
                         $this->dispatchBrowserEvent('hide-authorizationModal');
                         $this->dispatchBrowserEvent('alert',[
                             'type'=>'success',
-                            'message'=>"Gate Pass Approved Successfully"
+                            'message'=>\App\Support\Localization::msg("Gate Pass Approved Successfully")
                         ]);
                         return redirect()->route('gate_passes.approved',['department'=>'workshop']);
                     }else {
                         $this->dispatchBrowserEvent('hide-authorizationModal');
                         $this->dispatchBrowserEvent('alert',[
                             'type'=>'success',
-                            'message'=>"Gate Pass Rejected Successfully"
+                            'message'=>\App\Support\Localization::msg("Gate Pass Rejected Successfully")
                         ]);
                         return redirect()->route('gate_passes.rejected',['department'=>'workshop']);
                     }
@@ -95,14 +95,14 @@ class Approved extends Component
                         $this->dispatchBrowserEvent('hide-authorizationModal');
                         $this->dispatchBrowserEvent('alert',[
                             'type'=>'success',
-                            'message'=>"Gate Pass Approved Successfully"
+                            'message'=>\App\Support\Localization::msg("Gate Pass Approved Successfully")
                         ]);
                         return redirect()->route('gate_passes.approved',['department'=>'security']);
                     }else {
                         $this->dispatchBrowserEvent('hide-authorizationModal');
                         $this->dispatchBrowserEvent('alert',[
                             'type'=>'success',
-                            'message'=>"Gate Pass Rejected Successfully"
+                            'message'=>\App\Support\Localization::msg("Gate Pass Rejected Successfully")
                         ]);
                         return redirect()->route('gate_passes.rejected',['department'=>'security']);
                     }
@@ -115,7 +115,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while trying to authorize Gate Pass!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while trying to authorize Gate Pass!!")
             ]);
             }
     

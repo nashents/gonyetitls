@@ -81,7 +81,7 @@ class ValueController extends Controller
     public function destroy(Value $value)
     {
         $value->delete();
-        Session::flash('success','Value deleted successfully');
+        Session::flash('success',\App\Support\Localization::msg('Value deleted successfully'));
         return redirect()->back();
     }
 }

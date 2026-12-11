@@ -85,7 +85,7 @@ class VehicleMakeController extends Controller
             $model->delete();
         }
         $vehicleMake->delete();
-        Session::flash('success','Vehicle Make & Models Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Vehicle Make & Models Deleted Successfully!!'));
         return redirect()->back();
     }
 }

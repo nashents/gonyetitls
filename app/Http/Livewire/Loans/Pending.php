@@ -49,14 +49,14 @@ class Pending extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Loan Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Loan Approved Successfully")
             ]);
             return $this->redirectOrStay('loans.approved');
         }else {
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Loan Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Loan Rejected Successfully")
             ]);
             return $this->redirectOrStay('loans.rejected');
         }
@@ -65,7 +65,7 @@ catch(\Exception $e){
     $this->dispatchBrowserEvent('hide-authorizationModal');
     $this->dispatchBrowserEvent('alert',[
         'type'=>'error',
-        'message'=>"Something went wrong while trying to authorize loan!!"
+        'message'=>\App\Support\Localization::msg("Something went wrong while trying to authorize loan!!")
     ]);
     }
 

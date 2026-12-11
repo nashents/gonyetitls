@@ -29,15 +29,15 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
                                         @if ($product->department == "inventory")
-                                        <li><a href="{{route('inventory_products.index')}}"><i class="fa fa-list"></i> Products</a></li>
+                                        <li><a href="{{route('inventory_products.index')}}"><i class="fa fa-list"></i> {{ __('Products') }}</a></li>
                                         @elseif ($product->department == "asset")
-                                        <li><a href="{{route('products.index')}}"><i class="fa fa-list"></i> Products</a></li>
+                                        <li><a href="{{route('products.index')}}"><i class="fa fa-list"></i> {{ __('Products') }}</a></li>
                                         @elseif ($product->department == "tyre")
-                                        <li><a href="{{route('tyre_products.index')}}"><i class="fa fa-list"></i> Products</a></li>
+                                        <li><a href="{{route('tyre_products.index')}}"><i class="fa fa-list"></i> {{ __('Products') }}</a></li>
                                         @endif
-            							<li class="active"> <i class="fas fa-eye"></i> Product</li>
+            							<li class="active"> <i class="fas fa-eye"></i> {{ __('Product') }}</li>
             						</ul>
                                 </div>
                             </div>
@@ -55,13 +55,13 @@
                 <div class="modal-dialog" role="document">
                     <div class="modal-content bg-danger">
                         <div class="modal-body">
-                           <center> <strong>Are you sure you want to remove this Attribute?</strong> </center> 
+                           <center> <strong>{{ __('Are you sure you want to remove this Attribute?') }}</strong> </center> 
                         </div>
                         <form wire:submit.prevent="removeAttribute()">
                         <div class="modal-footer no-border">
                             <div class="btn-group" role="group">
-                                <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                                <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>Remove</button>
+                                <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                                <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>{{ __('Remove') }}</button>
                             </div>
                             <!-- /.btn-group -->
                         </div>
@@ -73,13 +73,13 @@
                 <div class="modal-dialog" role="document">
                     <div class="modal-content bg-danger">
                         <div class="modal-body">
-                           <center> <strong>Are you sure you want to remove this Value?</strong> </center> 
+                           <center> <strong>{{ __('Are you sure you want to remove this Value?') }}</strong> </center> 
                         </div>
                         <form wire:submit.prevent="removeAttributeValue()">
                         <div class="modal-footer no-border">
                             <div class="btn-group" role="group">
-                                <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                                <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>Remove</button>
+                                <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                                <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>{{ __('Remove') }}</button>
                             </div>
                             <!-- /.btn-group -->
                         </div>

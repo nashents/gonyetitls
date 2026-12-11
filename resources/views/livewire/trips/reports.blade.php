@@ -18,18 +18,18 @@
                                     <div class="panel-body">
                                         <div class="row">
                                             <div class="panel-title">
-                                                <h5>Reports Date Range</h5>
+                                                <h5>{{ __('Reports Date Range') }}</h5>
                                                 <div class="row">
                                     
                                                     <div class="col-lg-3">
                                                         <div class="input-group">
                                                             <span class="input-group-addon">
-                                                      Filter By
+                                                      {{ __('Filter By') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="trip_filter" class="form-control" aria-label="..." >
-                                                        <option value="created_at">Trip Created At</option>
+                                                        <option value="created_at">{{ __('Trip Created At') }}</option>
                                                         {{-- <option value="offloading_date">Trip Offloading Date</option> --}}
-                                                        <option value="start_date">Trip Start Date</option>
+                                                        <option value="start_date">{{ __('Trip Start Date') }}</option>
                                                   </select>
                                                         </div>
                                                         <!-- /input-group -->
@@ -37,7 +37,7 @@
                                                     <div class="col-lg-2" style="margin-right: 7px">
                                                         <div class="input-group">
                                                             <span class="input-group-addon">
-                                                      From
+                                                      {{ __('From') }}
                                                       </span>
                                                       <input type="date" wire:model.debounce.300ms="from" wire:change="dateRange()" class="form-control" aria-label="...">
                                                         </div>
@@ -46,7 +46,7 @@
                                                     <div class="col-lg-2" style="margin-left: 7px">
                                                         <div class="input-group">
                                                             <span class="input-group-addon">
-                                                      To
+                                                      {{ __('To') }}
                                                       </span>
                                                       <input type="date" wire:model.debounce.300ms="to" wire:change="dateRange()" class="form-control" aria-label="...">
                                                         </div>
@@ -55,16 +55,16 @@
                                                    
                                                     <!-- /input-group -->
                                                 </div>
-                                                <h5>Filter reports by</h5>
+                                                <h5>{{ __('Filter reports by') }}</h5>
                                                 <div class="row">
                                                     
                                                     <div class="col-md-3">
                                                 		<div class="input-group">
                                                 			<span class="input-group-addon">
-                                                       Transporters
+                                                       {{ __('Transporters') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="selectedTransporter" class="form-control" aria-label="..." >
-                                                            <option value="">Select Transporter</option>
+                                                            <option value="">{{ __('Select Transporter') }}</option>
                                                             @foreach ($transporters as $transporter)
                                                                  <option value="{{ $transporter->id }}"  >{{ ucfirst($transporter->name) }}</option>
                                                             @endforeach
@@ -76,10 +76,10 @@
                                                     <div class="col-md-3">
                                                 	  <div class="input-group">
                                                 			<span class="input-group-addon">
-                                                       Horses
+                                                       {{ __('Horses') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="selectedHorse" class="form-control" aria-label="..." >
-                                                            <option value="">Select Horse</option>
+                                                            <option value="">{{ __('Select Horse') }}</option>
                                                             @foreach ($horses as $horse)
                                                                 <option value="{{ $horse->id }}"  > {{ $horse->identifier_label }} </option>
                                                             @endforeach
@@ -91,10 +91,10 @@
                                                     <div class="col-md-3">
                                                 		<div class="input-group">
                                                 			<span class="input-group-addon">
-                                                       Drivers
+                                                       {{ __('Drivers') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="selectedDriver" class="form-control" aria-label="..." >
-                                                            <option value="">Select Driver</option>
+                                                            <option value="">{{ __('Select Driver') }}</option>
                                                             @foreach ($drivers as $driver)
                                                                 <option value="{{ $driver->id }}"  >{{ ucfirst($driver->employee ? $driver->employee->name : " employee") }} {{ ucfirst($driver->employee ? $driver->employee->surname : "") }}</option>
                                                             @endforeach
@@ -106,10 +106,10 @@
                                                     <div class="col-md-3">
                                                 		<div class="input-group">
                                                 			<span class="input-group-addon">
-                                                       Customers
+                                                       {{ __('Customers') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="selectedCustomer" class="form-control" aria-label="..." >
-                                                            <option value="">Select Customer</option>
+                                                            <option value="">{{ __('Select Customer') }}</option>
                                                             @foreach ($customers as $customer)
                                                                 <option value="{{ $customer->id }}" >{{ ucfirst($customer->name) }}</option>
                                                             @endforeach
@@ -124,10 +124,10 @@
                                                     <div class="col-md-3">
                                                 		<div class="input-group ">
                                                 			<span class="input-group-addon">
-                                                       Routes
+                                                       {{ __('Routes') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="selectedRoute" class="form-control  " aria-label="..." >
-                                                            <option value="">Select Route</option>
+                                                            <option value="">{{ __('Select Route') }}</option>
                                                             @foreach ($customers as $customer)
                                                                 <option value="{{ $customer->id }}" >{{ ucfirst($customer->name) }}</option>
                                                             @endforeach
@@ -139,10 +139,10 @@
                                                     <div class="col-md-3">
                                                 		<div class="input-group ">
                                                 			<span class="input-group-addon">
-                                                       Agents
+                                                       {{ __('Agents') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="selectedAgent" class="form-control  " aria-label="..." >
-                                                            <option value="">Select Agent</option>
+                                                            <option value="">{{ __('Select Agent') }}</option>
                                                             @foreach ($agents as $agent)
                                                                 <option value="{{ $agent->id }}"  >{{ ucfirst($agent->name) }} {{ ucfirst($agent->surname) }}</option>
                                                             @endforeach
@@ -154,10 +154,10 @@
                                                     <div class="col-md-3">
                                                 		<div class="input-group ">
                                                 			<span class="input-group-addon">
-                                                       Cargos
+                                                       {{ __('Cargos') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="selectedCargo" class="form-control  " aria-label="..." >
-                                                            <option value="">Select Cargo</option>
+                                                            <option value="">{{ __('Select Cargo') }}</option>
                                                             @foreach ($cargos as $cargo)
                                                               <option value="{{ $cargo->id }}"  >{{ ucfirst($cargo->name) }}</option>
                                                              @endforeach
@@ -169,10 +169,10 @@
                                                     <div class="col-md-3">
                                                 		<div class="input-group ">
                                                 			<span class="input-group-addon">
-                                                       Destinations
+                                                       {{ __('Destinations') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="selectedDestination" class="form-control  " aria-label="..." >
-                                                            <option value="">Select Destination</option>
+                                                            <option value="">{{ __('Select Destination') }}</option>
                                                             @foreach ($destinations as $destination)
                                                                  <option value="{{ $destination->id }}"  >{{ ucfirst($destination->country ? $destination->country->name : "") }} {{ ucfirst($destination->city) }}</option>
                                                             @endforeach
@@ -186,17 +186,17 @@
                                                     <div class="col-md-3">
                                                 		<div class="input-group ">
                                                 			<span class="input-group-addon">
-                                                       Trip Statuses
+                                                       {{ __('Trip Statuses') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="selectedStatus" class="form-control  " aria-label="..." >
-                                                            <option value="">Select Status</option>
-                                                            <option value="Scheduled">Scheduled</option>
-                                                            <option value="Loading Point">Loading Point</option>
-                                                            <option value="Loaded">Loaded</option>
-                                                            <option value="InTransit">InTransit</option>
-                                                            <option value="Offloading Point">Offloading Point</option>
-                                                            <option value="Offloaded">Offloaded</option>
-                                                            <option value="Onhold">Onhold</option>
+                                                            <option value="">{{ __('Select Status') }}</option>
+                                                            <option value="Scheduled">{{ __('Scheduled') }}</option>
+                                                            <option value="Loading Point">{{ __('Loading Point') }}</option>
+                                                            <option value="Loaded">{{ __('Loaded') }}</option>
+                                                            <option value="InTransit">{{ __('InTransit') }}</option>
+                                                            <option value="Offloading Point">{{ __('Offloading Point') }}</option>
+                                                            <option value="Offloaded">{{ __('Offloaded') }}</option>
+                                                            <option value="Onhold">{{ __('Onhold') }}</option>
                                                       </select>
                                                 			
                                                 		</div>
@@ -205,10 +205,10 @@
                                                     <div class="col-md-3">
                                                 		<div class="input-group ">
                                                 			<span class="input-group-addon">
-                                                       Trip Type
+                                                       {{ __('Trip Type') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="selectedTripType" class="form-control  " aria-label="..." >
-                                                            <option value="">Select Trip Type</option>
+                                                            <option value="">{{ __('Select Trip Type') }}</option>
                                                             @foreach ($trip_types as $trip_type)
                                                                 <option value="{{ $trip_type->id }}">{{ $trip_type->name }}</option> 
                                                             @endforeach
@@ -221,10 +221,10 @@
                                                     <div class="col-md-3">
                                                 		<div class="input-group ">
                                                 			<span class="input-group-addon">
-                                                      Employee
+                                                      {{ __('Employee') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="selectedUser" class="form-control  " aria-label="..." >
-                                                            <option value="">Select Employee</option>
+                                                            <option value="">{{ __('Select Employee') }}</option>
                                                             @foreach ($users as $user)
                                                         
                                                             <option value="{{ $user->id }}">{{ $user->employee ? $user->employee->name : "" }} {{ $user->employee ? $user->employee->surname : "" }}</option> 
@@ -240,10 +240,10 @@
                                                     <div class="col-md-3">
                                                 		<div class="input-group ">
                                                 			<span class="input-group-addon">
-                                                      Currency
+                                                      {{ __('Currency') }}
                                                       </span>
                                                       <select wire:model.debounce.300ms="selectedCurrency" class="form-control  " aria-label="..." >
-                                                            <option value="">Select Currency</option>
+                                                            <option value="">{{ __('Select Currency') }}</option>
                                                             @foreach ($currencies as $currency)
                                                         
                                                             <option value="{{ $currency->id }}">{{ $currency->name}}</option> 
@@ -260,13 +260,13 @@
                                                
                                                 <div class="row">
                                                     <div class="col-md-4">
-                                                    <h5>Compact Trips Reports</h5>
+                                                    <h5>{{ __('Compact Trips Reports') }}</h5>
                                                     <a href="#" wire:click.prevent="exportCompactTripsExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                                     <a href="#" wire:click.prevent="exportCompactTripsCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                                     <a href="#" wire:click.prevent="exportCompactTripsPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
                                                     </div>
                                                     <div class="col-md-4" style="margin-left: -60px">
-                                                        <h5>Extended Trips Reports</h5>
+                                                        <h5>{{ __('Extended Trips Reports') }}</h5>
                                                     <a href="#" wire:click.prevent="exportTripsExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                                     <a href="#" wire:click.prevent="exportTripsCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                                     <a href="#" wire:click.prevent="exportTripsPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
@@ -287,27 +287,27 @@
                                
                                 <table  class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%" style=" width:100%; height:100%;">
                                     <thead >
-                                        <th class="th-sm">Trip#
+                                        <th class="th-sm">{{ __('Trip#') }}
                                         </th>
-                                        <th class="th-sm">Customer
+                                        <th class="th-sm">{{ __('Customer') }}
                                         </th>
-                                        <th class="th-sm">Transporter
+                                        <th class="th-sm">{{ __('Transporter') }}
                                         </th>
-                                        <th class="th-sm">Horse
+                                        <th class="th-sm">{{ __('Horse') }}
                                         </th>
-                                        <th class="th-sm">LP
+                                        <th class="th-sm">{{ __('LP') }}
                                         </th>
-                                        <th class="th-sm">OP
+                                        <th class="th-sm">{{ __('OP') }}
                                         </th>
-                                        <th class="th-sm">Status
+                                        <th class="th-sm">{{ __('Status') }}
                                         </th>
-                                        <th class="th-sm">Invoice
+                                        <th class="th-sm">{{ __('Invoice') }}
                                         </th>
-                                        <th class="th-sm">PODS
+                                        <th class="th-sm">{{ __('PODS') }}
                                         </th>
-                                        <th class="th-sm">Authorization
+                                        <th class="th-sm">{{ __('Authorization') }}
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
                                       </tr>
                                     </thead>
@@ -362,7 +362,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')
@@ -416,7 +416,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                
                                                 </ul>
                                             </div>
@@ -471,7 +471,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('trips.delete')
@@ -525,7 +525,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')
@@ -579,7 +579,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')
@@ -633,7 +633,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')
@@ -687,7 +687,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')
@@ -741,7 +741,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
+                                                    <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('trips.delete')
@@ -753,7 +753,7 @@
                                       <tr>
                                         <td colspan="11">
                                             <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                No Trips Found ....
+                                                {{ __('No Trips Found ....') }}
                                             </div>
                                            
                                         </td>

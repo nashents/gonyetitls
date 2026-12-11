@@ -18,7 +18,7 @@
                 <span class="small-nav-handle hidden-sm hidden-xs"><i class="fa fa-outdent"></i></span>
 
                 <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-1" aria-expanded="false">
-                    <span class="sr-only">Toggle navigation</span>
+                    <span class="sr-only">{{ __('Toggle navigation') }}</span>
                     <i class="fa fa-ellipsis-v"></i>
                 </button>
 
@@ -32,7 +32,7 @@
                 <ul class="nav navbar-nav" data-dropdown-in="fadeIn" data-dropdown-out="fadeOut">
                     <li class="hidden-sm hidden-xs"><a href="#" class="user-info-handle"><i class="fa fa-user"></i></a></li>
                     <li class="hidden-sm hidden-xs"><a href="#" class="full-screen-handle"><i class="fa fa-arrows-alt"></i></a></li>
-                    <li><a href="#">Version: {{ config('app.version') }}</a></li>
+                    <li><a href="#">{{ __('Version:') }} {{ config('app.version') }}</a></li>
                 </ul>
 
                 <ul class="nav navbar-nav navbar-right" data-dropdown-in="fadeIn" data-dropdown-out="fadeOut">
@@ -48,7 +48,7 @@
                     @if ($employee)
                         <li class="dropdown">
                             <a href="#" class="dropdown-toggle bg-default tour-one" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
-                                Create new <span class="caret"></span>
+                                {{ __('Create new') }} <span class="caret"></span>
                             </a>
 
                             @php $sageActive = \App\Services\Sage\SageIntegration::enabledForUser(); @endphp
@@ -56,10 +56,10 @@
                                 @if (in_array('Human Resources', $department_names) || in_array('Super Admin', $role_names))
                                     {{-- Driver is pull-only master data when Sage is active. --}}
                                     @unless ($sageActive)
-                                    <li><a href="{{ route('drivers.create') }}"><i class="fa fa-plus-square-o"></i>Driver</a></li>
+                                    <li><a href="{{ route('drivers.create') }}"><i class="fa fa-plus-square-o"></i>{{ __('Driver') }}</a></li>
                                     @endunless
                                     @unless (\App\Support\HrAccess::isBlockedRoute('employees.create'))
-                                    <li><a href="{{ route('employees.create') }}"><i class="fa fa-plus-square-o"></i>Employee</a></li>
+                                    <li><a href="{{ route('employees.create') }}"><i class="fa fa-plus-square-o"></i>{{ __('Employee') }}</a></li>
                                     @endunless
                                 @endif
 
@@ -67,39 +67,39 @@
                                     <li role="separator" class="divider"></li>
                                     {{-- Asset is pull-only master data when Sage is active. --}}
                                     @unless ($sageActive)
-                                    <li><a href="{{ route('assets.create') }}"><i class="fa fa-plus-square-o"></i>Asset</a></li>
+                                    <li><a href="{{ route('assets.create') }}"><i class="fa fa-plus-square-o"></i>{{ __('Asset') }}</a></li>
                                     @endunless
-                                    <li><a href="{{ route('bills.create') }}"><i class="fa fa-plus-square-o"></i>Bill</a></li>
-                                    <li><a href="{{ route('invoices.create') }}"><i class="fa fa-plus-square-o"></i>Invoice</a></li>
-                                    <li><a href="{{ route('quotations.create') }}"><i class="fa fa-plus-square-o"></i>Quotation</a></li>
+                                    <li><a href="{{ route('bills.create') }}"><i class="fa fa-plus-square-o"></i>{{ __('Bill') }}</a></li>
+                                    <li><a href="{{ route('invoices.create') }}"><i class="fa fa-plus-square-o"></i>{{ __('Invoice') }}</a></li>
+                                    <li><a href="{{ route('quotations.create') }}"><i class="fa fa-plus-square-o"></i>{{ __('Quotation') }}</a></li>
                                 @endif
 
                                 @if (in_array('Transport & Logistics', $department_names) || in_array('Super Admin', $role_names))
                                     <li role="separator" class="divider"></li>
-                                    <li><a href="{{ route('fuels.index') }}"><i class="fa fa-plus-square-o"></i>Fuel</a></li>
+                                    <li><a href="{{ route('fuels.index') }}"><i class="fa fa-plus-square-o"></i>{{ __('Fuel') }}</a></li>
                                     {{-- Horse is pull-only master data when Sage is active. --}}
                                     @unless ($sageActive)
-                                    <li><a href="{{ route('horses.create') }}"><i class="fa fa-plus-square-o"></i>Horse</a></li>
+                                    <li><a href="{{ route('horses.create') }}"><i class="fa fa-plus-square-o"></i>{{ __('Horse') }}</a></li>
                                     @endunless
-                                    <li><a href="{{ route('trailers.index') }}"><i class="fa fa-plus-square-o"></i>Trailer</a></li>
-                                    <li><a href="{{ route('shifts.index') }}"><i class="fa fa-plus-square-o"></i>Shift</a></li>
+                                    <li><a href="{{ route('trailers.index') }}"><i class="fa fa-plus-square-o"></i>{{ __('Trailer') }}</a></li>
+                                    <li><a href="{{ route('shifts.index') }}"><i class="fa fa-plus-square-o"></i>{{ __('Shift') }}</a></li>
                                     @if (\App\Support\DriverRestrictions::isRestrictedDriver(Auth::user()))
-                                    <li><a href="{{ route('trip_captures.index') }}"><i class="fa fa-plus-square-o"></i>Capture Trip</a></li>
+                                    <li><a href="{{ route('trip_captures.index') }}"><i class="fa fa-plus-square-o"></i>{{ __('Capture Trip') }}</a></li>
                                     @else
-                                    <li><a href="{{ route('trips.create') }}"><i class="fa fa-plus-square-o"></i>Trip</a></li>
+                                    <li><a href="{{ route('trips.create') }}"><i class="fa fa-plus-square-o"></i>{{ __('Trip') }}</a></li>
                                     @endif
-                                    <li><a href="{{ route('vehicles.create') }}"><i class="fa fa-plus-square-o"></i>Vehicle</a></li>
+                                    <li><a href="{{ route('vehicles.create') }}"><i class="fa fa-plus-square-o"></i>{{ __('Vehicle') }}</a></li>
                                 @endif
 
                                 @if (in_array('Workshop', $department_names) || in_array('Super Admin', $role_names))
                                     <li role="separator" class="divider"></li>
-                                    <li><a href="{{ route('bookings.create') }}"><i class="fa fa-plus-square-o"></i>Booking</a></li>
+                                    <li><a href="{{ route('bookings.create') }}"><i class="fa fa-plus-square-o"></i>{{ __('Booking') }}</a></li>
                                 @endif
 
                                 @if (in_array('Stores', $department_names) || in_array('Super Admin', $role_names))
                                     <li role="separator" class="divider"></li>
-                                    <li><a href="{{ route('inventories.create') }}"><i class="fa fa-plus-square-o"></i>Inventory</a></li>
-                                    <li><a href="{{ route('tyres.create') }}"><i class="fa fa-plus-square-o"></i>Tyre</a></li>
+                                    <li><a href="{{ route('inventories.create') }}"><i class="fa fa-plus-square-o"></i>{{ __('Inventory') }}</a></li>
+                                    <li><a href="{{ route('tyres.create') }}"><i class="fa fa-plus-square-o"></i>{{ __('Tyre') }}</a></li>
                                 @endif
                             </ul>
                         </li>
@@ -107,45 +107,45 @@
                         {{-- Reports --}}
                         <li class="dropdown">
                             <a href="#" class="dropdown-toggle bg-primary tour-one" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
-                                <i class="fa fa-line-chart"></i> Reports <span class="caret"></span>
+                                <i class="fa fa-line-chart"></i> {{ __('Reports') }} <span class="caret"></span>
                             </a>
 
                             <ul class="dropdown-menu" style="overflow-x:auto; width:50px; height:400px;">
                                 @if ((in_array('Finance', $department_names) && in_array('Admin', $role_names)) || in_array('Super Admin', $role_names))
-                                    <li><a href="{{ route('reports.index') }}"><i class="fa fa-plus-square-o"></i>Financial Statements</a></li>
-                                    <li><a href="{{ route('creditors.reports') }}"><i class="fa fa-plus-square-o"></i>Creditors</a></li>
-                                    <li><a href="{{ route('debtors.reports') }}"><i class="fa fa-plus-square-o"></i>Debtors</a></li>
+                                    <li><a href="{{ route('reports.index') }}"><i class="fa fa-plus-square-o"></i>{{ __('Financial Statements') }}</a></li>
+                                    <li><a href="{{ route('creditors.reports') }}"><i class="fa fa-plus-square-o"></i>{{ __('Creditors') }}</a></li>
+                                    <li><a href="{{ route('debtors.reports') }}"><i class="fa fa-plus-square-o"></i>{{ __('Debtors') }}</a></li>
                                 @endif
 
                                 @if ((in_array('Transport & Logistics', $department_names) && in_array('Admin', $role_names)) || in_array('Super Admin', $role_names))
                                     @if (!Auth::user()->driver)
-                                        <li><a href="{{ route('trips.reports') }}"><i class="fa fa-plus-square-o"></i>Trips</a></li>
-                                        <li><a href="{{ route('reports.fuel_consumption') }}"><i class="fa fa-plus-square-o"></i>F/Consumption</a></li>
+                                        <li><a href="{{ route('trips.reports') }}"><i class="fa fa-plus-square-o"></i>{{ __('Trips') }}</a></li>
+                                        <li><a href="{{ route('reports.fuel_consumption') }}"><i class="fa fa-plus-square-o"></i>{{ __('F/Consumption') }}</a></li>
 
                                         <li role="separator" class="divider"></li>
-                                        <li><a href="#"><strong>Age Pyramids</strong></a></li>
-                                        <li><a href="{{ route('customers.age') }}"><i class="fa fa-plus-square-o"></i>Customers Age</a></li>
-                                        <li><a href="{{ route('drivers.age') }}"><i class="fa fa-plus-square-o"></i>Drivers Age</a></li>
-                                        <li><a href="{{ route('employees.age') }}"><i class="fa fa-plus-square-o"></i>Employees Age</a></li>
-                                        <li><a href="{{ route('horses.age') }}"><i class="fa fa-plus-square-o"></i>Horses Age</a></li>
-                                        <li><a href="{{ route('trailers.age') }}"><i class="fa fa-plus-square-o"></i>Trailers Age</a></li>
-                                        <li><a href="{{ route('vehicles.age') }}"><i class="fa fa-plus-square-o"></i>Vehicles Age</a></li>
-                                        <li><a href="{{ route('vendors.age') }}"><i class="fa fa-plus-square-o"></i>Vendors Age</a></li>
+                                        <li><a href="#"><strong>{{ __('Age Pyramids') }}</strong></a></li>
+                                        <li><a href="{{ route('customers.age') }}"><i class="fa fa-plus-square-o"></i>{{ __('Customers Age') }}</a></li>
+                                        <li><a href="{{ route('drivers.age') }}"><i class="fa fa-plus-square-o"></i>{{ __('Drivers Age') }}</a></li>
+                                        <li><a href="{{ route('employees.age') }}"><i class="fa fa-plus-square-o"></i>{{ __('Employees Age') }}</a></li>
+                                        <li><a href="{{ route('horses.age') }}"><i class="fa fa-plus-square-o"></i>{{ __('Horses Age') }}</a></li>
+                                        <li><a href="{{ route('trailers.age') }}"><i class="fa fa-plus-square-o"></i>{{ __('Trailers Age') }}</a></li>
+                                        <li><a href="{{ route('vehicles.age') }}"><i class="fa fa-plus-square-o"></i>{{ __('Vehicles Age') }}</a></li>
+                                        <li><a href="{{ route('vendors.age') }}"><i class="fa fa-plus-square-o"></i>{{ __('Vendors Age') }}</a></li>
 
                                         <li role="separator" class="divider"></li>
-                                        <li><a href="#"><strong>Next Service</strong></a></li>
-                                        <li><a href="{{ route('horses.mileage') }}"><i class="fa fa-plus-square-o"></i>Horses</a></li>
-                                        <li><a href="{{ route('trailers.mileage') }}"><i class="fa fa-plus-square-o"></i>Trailers</a></li>
-                                        <li><a href="{{ route('vehicles.mileage') }}"><i class="fa fa-plus-square-o"></i>Vehicles</a></li>
+                                        <li><a href="#"><strong>{{ __('Next Service') }}</strong></a></li>
+                                        <li><a href="{{ route('horses.mileage') }}"><i class="fa fa-plus-square-o"></i>{{ __('Horses') }}</a></li>
+                                        <li><a href="{{ route('trailers.mileage') }}"><i class="fa fa-plus-square-o"></i>{{ __('Trailers') }}</a></li>
+                                        <li><a href="{{ route('vehicles.mileage') }}"><i class="fa fa-plus-square-o"></i>{{ __('Vehicles') }}</a></li>
 
                                         <li role="separator" class="divider"></li>
-                                        <li><a href="#"><strong>Perfomance</strong></a></li>
-                                        <li><a href="{{ route('drivers.performance') }}"><i class="fa fa-plus-square-o"></i>Drivers</a></li>
-                                        <li><a href="{{ route('horses.performance') }}"><i class="fa fa-plus-square-o"></i>Horses</a></li>
+                                        <li><a href="#"><strong>{{ __('Perfomance') }}</strong></a></li>
+                                        <li><a href="{{ route('drivers.performance') }}"><i class="fa fa-plus-square-o"></i>{{ __('Drivers') }}</a></li>
+                                        <li><a href="{{ route('horses.performance') }}"><i class="fa fa-plus-square-o"></i>{{ __('Horses') }}</a></li>
 
                                         <li><a href="#"><strong>Profit &amp; Loss</strong></a></li>
-                                        <li><a href="{{ route('horses.statement.index') }}"><i class="fa fa-plus-square-o"></i>Horses</a></li>
-                                        <li><a href="{{ route('transporters.statement.index') }}"><i class="fa fa-plus-square-o"></i>Transporters</a></li>
+                                        <li><a href="{{ route('horses.statement.index') }}"><i class="fa fa-plus-square-o"></i>{{ __('Horses') }}</a></li>
+                                        <li><a href="{{ route('transporters.statement.index') }}"><i class="fa fa-plus-square-o"></i>{{ __('Transporters') }}</a></li>
                                     @endif
                                 @endif
                             </ul>
@@ -251,14 +251,14 @@
 
                                 <ul class="dropdown-menu" style="max-height:400px; overflow-y:auto;">
                                     <li class="dropdown-header">
-                                        <strong>Operational Notifications</strong>
+                                        <strong>{{ __('Operational Notifications') }}</strong>
                                     </li>
 
                                     @if ($pendingTotal === 0)
                                         <li>
                                             <a href="#">
                                                 <i class="fa fa-check text-success"></i>
-                                                No pending items
+                                                {{ __('No pending items') }}
                                             </a>
                                         </li>
                                     @else
@@ -284,7 +284,19 @@
                                                 <li>
                                                     <a href="{{ route($meta['route'], $routeParams) }}">
                                                         <i class="fa {{ $meta['icon'] }}"></i>
-                                                        {{ $count }} pending {{ $meta['label'] }}{{ $count > 1 ? 's' : '' }}
+                                                        @php
+                                                            $pendingLabel = $meta['label'];
+                                                            if ($count > 1) {
+                                                                if (preg_match('/(s|ch|sh|x)$/', $pendingLabel)) {
+                                                                    $pendingLabel .= 'es';
+                                                                } elseif (preg_match('/[^aeiou]y$/', $pendingLabel)) {
+                                                                    $pendingLabel = substr($pendingLabel, 0, -1) . 'ies';
+                                                                } else {
+                                                                    $pendingLabel .= 's';
+                                                                }
+                                                            }
+                                                        @endphp
+                                                        {{ \App\Support\Localization::msg(':p1 pending :p2', ['p1' => $count, 'p2' => \App\Support\Localization::label($pendingLabel)]) }}
                                                     </a>
                                                 </li>
                                             @endif
@@ -308,14 +320,14 @@
                             <ul class="dropdown-menu" style="{{ $useTall ? "overflow-x:auto; height:400px;" : "" }}">
                                 <li style="margin: 10px">
                                     <center>
-                                        <li><a href="{{ route('reminders.index') }}"><i class="fa fa-plus-square-o"></i> New Reminder</a></li>
+                                        <li><a href="{{ route('reminders.index') }}"><i class="fa fa-plus-square-o"></i> {{ __('New Reminder') }}</a></li>
                                     </center>
                                 </li>
 
                                 @if (isset($maintenance_reminders) && $maintenance_reminders->count() > 0)
                                     <div class="clearfix"></div>
                                     <li role="separator" class="divider"></li>
-                                    <li><a href="{{ route('maintenance_schedules.index') }}"><strong style="color:gray">Maintenance Due ({{ $maintenance_reminders->where('status', 'overdue')->count() }} overdue)</strong></a></li>
+                                    <li><a href="{{ route('maintenance_schedules.index') }}"><strong style="color:gray">{{ __('Maintenance Due (') }}{{ $maintenance_reminders->where('status', 'overdue')->count() }} overdue)</strong></a></li>
                                     @foreach ($maintenance_reminders->take(15) as $mr)
                                         <li>
                                             <a href="{{ route('maintenance_schedules.index') }}">
@@ -333,7 +345,7 @@
                                 @if (isset($recruitment_reminders) && $recruitment_reminders->count() > 0)
                                     <div class="clearfix"></div>
                                     <li role="separator" class="divider"></li>
-                                    <li><a href="{{ route('recruitment-reminders.index') }}"><strong style="color:gray">Recruitment Reminders ({{ $recruitment_reminders->filter(fn ($r) => $r->daysLeft() < 0)->count() }} overdue)</strong></a></li>
+                                    <li><a href="{{ route('recruitment-reminders.index') }}"><strong style="color:gray">{{ __('Recruitment Reminders (') }}{{ $recruitment_reminders->filter(fn ($r) => $r->daysLeft() < 0)->count() }} overdue)</strong></a></li>
                                     @foreach ($recruitment_reminders->take(15) as $rr)
                                         @php $rrDays = $rr->daysLeft(); @endphp
                                         <li>
@@ -352,7 +364,7 @@
                                 @if (isset($trip_location_alerts) && $trip_location_alerts->count() > 0)
                                     <div class="clearfix"></div>
                                     <li role="separator" class="divider"></li>
-                                    <li><a href="{{ route('trips.index') }}"><strong style="color:gray">Trip Location Alerts (24h)</strong></a></li>
+                                    <li><a href="{{ route('trips.index') }}"><strong style="color:gray">{{ __('Trip Location Alerts (24h)') }}</strong></a></li>
                                     @foreach ($trip_location_alerts as $alert)
                                         <li>
                                             <a href="{{ route('trips.show', $alert->trip_id) }}">
@@ -362,7 +374,7 @@
                                                 @if ($alert->status_to)
                                                     <span class="label label-info">&rarr; {{ $alert->status_to }}</span>
                                                 @endif
-                                                <small class="text-muted">(Trip {{ $alert->trip?->trip_number ?? $alert->trip_id }}, {{ $alert->arrived_at?->diffForHumans() }})</small>
+                                                <small class="text-muted">{{ __('(Trip') }} {{ $alert->trip?->trip_number ?? $alert->trip_id }}, {{ $alert->arrived_at?->diffForHumans() }})</small>
                                             </a>
                                         </li>
                                     @endforeach
@@ -371,7 +383,7 @@
                                 @if (isset($document_handovers) && $document_handovers->count() > 0)
                                     <div class="clearfix"></div>
                                     <li role="separator" class="divider"></li>
-                                    <li><a href="{{ route('documents.custody.mine') }}"><strong style="color:gray">Documents to sign for</strong></a></li>
+                                    <li><a href="{{ route('documents.custody.mine') }}"><strong style="color:gray">{{ __('Documents to sign for') }}</strong></a></li>
                                     @foreach ($document_handovers as $handover)
                                         <li>
                                             <a href="{{ route('documents.custody', ['document' => $handover->document_id, 'action' => 'receive']) }}">
@@ -387,7 +399,7 @@
                                     <div class="clearfix"></div>
                                     <li role="separator" class="divider"></li>
 
-                                    <li><a href="#"><strong style="color:gray">Valid Reminders</strong></a></li>
+                                    <li><a href="#"><strong style="color:gray">{{ __('Valid Reminders') }}</strong></a></li>
 
                                     @foreach ($reminders as $reminder)
                                         <li>
@@ -418,7 +430,7 @@
                                 @if ($expired_reminders && $expired_reminders->count() > 0)
                                     <li role="separator" class="divider"></li>
 
-                                    <li><a href="#"><strong style="color:gray">Expired Reminders</strong></a></li>
+                                    <li><a href="#"><strong style="color:gray">{{ __('Expired Reminders') }}</strong></a></li>
 
                                     @foreach ($expired_reminders as $reminder)
                                         <li>
@@ -449,7 +461,7 @@
                                 @if ($mileage_reminders && $mileage_reminders->count() > 0)
                                     <li role="separator" class="divider"></li>
 
-                                    <li><a href="#"><strong style="color: gray">Workshop / Service Due</strong></a></li>
+                                    <li><a href="#"><strong style="color: gray">{{ __('Workshop / Service Due') }}</strong></a></li>
 
                                     @foreach ($mileage_reminders as $asset)
                                         @php
@@ -487,7 +499,7 @@
                                                 {{ $asset->asset_label }}
                                                 &mdash; {{ $urgency }}
                                                 <small style="color: gray">
-                                                    (current: {{ number_format($asset->mileage) }} km &bull; service at {{ number_format($asset->next_service) }} km)
+                                                    {{ __('(current:') }} {{ number_format($asset->mileage) }} km &bull; service at {{ number_format($asset->next_service) }} km)
                                                 </small>
                                             </a>
                                         </li>
@@ -497,7 +509,7 @@
                                 @if (isset($freight_reminders) && $freight_reminders->count() > 0)
                                     <li role="separator" class="divider"></li>
 
-                                    <li><a href="{{ route('freight.jobs.index') }}"><strong style="color: gray">Freight Operations</strong></a></li>
+                                    <li><a href="{{ route('freight.jobs.index') }}"><strong style="color: gray">{{ __('Freight Operations') }}</strong></a></li>
 
                                     @foreach ($freight_reminders->take(15) as $freight_reminder)
                                         @php
@@ -516,6 +528,41 @@
                                         <li><a href="{{ route('freight.jobs.index') }}"><small>+ {{ $freight_reminders->count() - 15 }} more freight reminders &rarr;</small></a></li>
                                     @endif
                                 @endif
+                            </ul>
+                        </li>
+                    @endif
+
+                    {{-- Language switcher (App\Support\Localization) --}}
+                    @if ($user)
+                        @php
+                            $lxCurrent = \App\Support\Localization::current();
+                            $lxOwn = \App\Support\Localization::userChoice();
+                            $lxCompany = \App\Support\Localization::currentCompanyLocale() ?? \App\Support\Localization::systemDefault();
+                        @endphp
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" title="{{ __('Language') }}">
+                                <i class="fa fa-globe"></i> {{ strtoupper($lxCurrent) }} <span class="caret"></span>
+                            </a>
+                            <ul class="dropdown-menu" style="max-height:400px; overflow-y:auto;">
+                                <li class="dropdown-header">{{ __('Language') }}</li>
+                                <li>
+                                    <a href="{{ route('language.switch', 'default') }}">
+                                        <i class="fa fa-check" style="width:14px; visibility:{{ $lxOwn ? 'hidden' : 'visible' }};"></i>
+                                        {{ __('Company default') }} ({{ \App\Support\Localization::nativeName($lxCompany) }})
+                                    </a>
+                                </li>
+                                <li role="separator" class="divider"></li>
+                                @foreach (\App\Support\Localization::supported() as $lxCode => $lxLang)
+                                    <li>
+                                        <a href="{{ route('language.switch', $lxCode) }}" lang="{{ $lxCode }}">
+                                            <i class="fa fa-check" style="width:14px; visibility:{{ $lxOwn === $lxCode ? 'visible' : 'hidden' }};"></i>
+                                            {{ $lxLang['native'] }}
+                                            @if ($lxLang['native'] !== $lxLang['name'])
+                                                <small class="text-muted">{{ $lxLang['name'] }}</small>
+                                            @endif
+                                        </a>
+                                    </li>
+                                @endforeach
                             </ul>
                         </li>
                     @endif
@@ -541,7 +588,7 @@
                                 </li>
 
                                 @if (in_array('Super Admin', $role_names) && $company)
-                                    <li><a href="{{ route('company-profile', $company->id) }}"><i class="fa fa-cog"></i>Business Settings</a></li>
+                                    <li><a href="{{ route('company-profile', $company->id) }}"><i class="fa fa-cog"></i>{{ __('Business Settings') }}</a></li>
                                 @endif
 
                                 <li role="separator" class="divider"></li>
@@ -557,10 +604,10 @@
                                 </li>
 
                                 @if ($employee)
-                                    <li><a href="{{ route('profile', $user->id) }}"><i class="fa fa-cog"></i>Profile Settings</a></li>
+                                    <li><a href="{{ route('profile', $user->id) }}"><i class="fa fa-cog"></i>{{ __('Profile Settings') }}</a></li>
                                 @endif
 
-                                <li><a href="{{ route('logout') }}" class="color-danger"><i class="fa fa-sign-out"></i> Logout</a></li>
+                                <li><a href="{{ route('logout') }}" class="color-danger"><i class="fa fa-sign-out"></i> {{ __('Logout') }}</a></li>
                             </ul>
                         </li>
                     @endif

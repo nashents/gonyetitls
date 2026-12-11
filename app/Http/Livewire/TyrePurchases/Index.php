@@ -270,7 +270,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Vendor Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Vendor Created Successfully!!")
         ]);
 
       
@@ -565,7 +565,7 @@ class Index extends Component
           
           $this->dispatchBrowserEvent('alert',[
               'type'=>'success',
-              'message'=>"Purchase Order Created Successfully!!"
+              'message'=>\App\Support\Localization::msg("Purchase Order Created Successfully!!")
           ]);
     }
 
@@ -743,7 +743,7 @@ class Index extends Component
           $this->dispatchBrowserEvent('hide-purchaseEditModal');
           $this->dispatchBrowserEvent('alert',[
               'type'=>'success',
-              'message'=>"Purchase Order Updated Successfully!!"
+              'message'=>\App\Support\Localization::msg("Purchase Order Updated Successfully!!")
           ]);
         }
     }
@@ -788,7 +788,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item Deleted Successfully!!")
         ]);
       
 

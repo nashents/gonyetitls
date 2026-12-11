@@ -22,31 +22,31 @@
             <div class="ca-header">
                 <div class="ca-icon"><i class="fa fa-key"></i></div>
                 <div>
-                    <h4>Credentials Access</h4>
+                    <h4>{{ __('Credentials Access') }}</h4>
                     <p>
-                        Choose who can see employee PINs and use <strong>Send via Email</strong>, <strong>Send via WhatsApp</strong>
-                        and <strong>Bulk Send Credentials</strong> on Employees and Drivers.
+                        {{ __('Choose who can see employee PINs and use') }} <strong>{{ __('Send via Email') }}</strong>, <strong>{{ __('Send via WhatsApp') }}</strong>
+                        {{ __('and') }} <strong>{{ __('Bulk Send Credentials') }}</strong> on Employees and Drivers.
                         Every send is logged, and the email shows a "Shared by" line.
                     </p>
                 </div>
             </div>
 
             <div class="ca-body">
-                <span class="ca-label">Allowed to share ({{ $selected_users->count() }})</span>
+                <span class="ca-label">{{ __('Allowed to share (') }}{{ $selected_users->count() }})</span>
                 <div class="ca-chips">
                     @forelse ($selected_users as $selected)
                         <span class="ca-chip" wire:key="ca-chip-{{ $selected->id }}">
                             {{ ucfirst($selected->name) }} {{ ucfirst($selected->surname) }}
-                            <a wire:click.prevent="removeSharer({{ $selected->id }})" title="Remove"><i class="fa fa-times"></i></a>
+                            <a wire:click.prevent="removeSharer({{ $selected->id }})" title="{{ __('Remove') }}"><i class="fa fa-times"></i></a>
                         </span>
                     @empty
-                        <small class="text-muted">Nobody selected yet.</small>
+                        <small class="text-muted">{{ __('Nobody selected yet.') }}</small>
                     @endforelse
                 </div>
 
-                <span class="ca-label">Add people</span>
+                <span class="ca-label">{{ __('Add people') }}</span>
                 <div class="form-group" style="margin-bottom: 8px;">
-                    <input type="text" class="form-control" wire:model.debounce.300ms="search" placeholder="Search by name or username">
+                    <input type="text" class="form-control" wire:model.debounce.300ms="search" placeholder="{{ __('Search by name or username') }}">
                 </div>
                 <div class="ca-list">
                     @forelse ($users as $user)
@@ -59,13 +59,13 @@
                             @endif
                         </label>
                     @empty
-                        <small class="text-muted">No users found.</small>
+                        <small class="text-muted">{{ __('No users found.') }}</small>
                     @endforelse
                 </div>
             </div>
 
             <div class="ca-footer">
-                <button type="submit" class="btn btn-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save Access</button>
+                <button type="submit" class="btn btn-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save Access') }}</button>
             </div>
         </div>
     </form>

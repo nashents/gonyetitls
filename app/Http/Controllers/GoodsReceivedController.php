@@ -130,7 +130,7 @@ class GoodsReceivedController extends Controller
             }
         }
         $goodsReceived->delete();
-        Session::flash('success','Goods Received Voucher Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Goods Received Voucher Deleted Successfully'));
         return redirect()->back();
     }
 }

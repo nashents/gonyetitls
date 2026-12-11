@@ -82,7 +82,7 @@ class TrailerTypeController extends Controller
     public function destroy(TrailerType $trailerType)
     {
         $trailerType->delete();
-        Session::flash('success','Trailer Type Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Trailer Type Deleted Successfully!!'));
         return redirect()->back();
     }
 }

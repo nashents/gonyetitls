@@ -6,19 +6,19 @@
         <br>
         <table id="injuriesTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
             <thead >
-                <th class="th-sm">Name
+                <th class="th-sm">{{ __('Name') }}
                 </th>
-                <th class="th-sm">Taken To
+                <th class="th-sm">{{ __('Taken To') }}
                 </th>
-                <th class="th-sm">Body Part
+                <th class="th-sm">{{ __('Body Part') }}
                 </th>
-                <th class="th-sm">Days Lost
+                <th class="th-sm">{{ __('Days Lost') }}
                 </th>
-                <th class="th-sm">Nature of Injury
+                <th class="th-sm">{{ __('Nature of Injury') }}
                 </th>
-                <th class="th-sm">Object Inflicting Harm
+                <th class="th-sm">{{ __('Object Inflicting Harm') }}
                 </th>
-                <th class="th-sm">Actions
+                <th class="th-sm">{{ __('Actions') }}
                 </th>
               </tr>
             </thead>

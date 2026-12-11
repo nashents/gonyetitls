@@ -82,7 +82,7 @@ class HorseModelController extends Controller
     public function destroy(HorseModel $horseModel)
     {
         $horseModel->delete();
-        Session::flash('success','Horse Model Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Horse Model Deleted Successfully!!'));
         return redirect()->back();
     }
 }

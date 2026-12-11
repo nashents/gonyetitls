@@ -38,7 +38,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Group Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Group Created Successfully!!")
         ]);
 
         }
@@ -46,7 +46,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating group!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating group!!")
         ]);
     }
     }
@@ -70,7 +70,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Group Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Group Updated Successfully!!")
         ]);
 
         }
@@ -78,7 +78,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while updating group!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while updating group!!")
         ]);
     }
     }

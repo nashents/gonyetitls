@@ -83,7 +83,7 @@ class ChecklistSubCategoryController extends Controller
     public function destroy(ChecklistSubCategory $checklistSubCategory)
     {
         $checklistSubCategory->delete();
-        Session::flash('success','Inspection Group Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Inspection Group Deleted Successfully!!'));
         return redirect()->back();
     }
 }

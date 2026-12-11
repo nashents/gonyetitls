@@ -46,7 +46,7 @@ class FixTripExpenseDates extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Updated {$this->updatedCount} trip expense(s) and {$this->updatedBillCount} linked bill(s) to match their trip's start date.",
+            'message' => \App\Support\Localization::msg('Updated :p1 trip expense(s) and :p2 linked bill(s) to match their trip\'s start date.', ['p1' => $this->updatedCount, 'p2' => $this->updatedBillCount]),
         ]);
 
         $this->loadPreview();

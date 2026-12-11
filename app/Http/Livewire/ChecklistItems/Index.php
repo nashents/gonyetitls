@@ -50,7 +50,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Inspection Item Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Inspection Item Created Successfully!!")
         ]);
 
 
@@ -88,7 +88,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Inspection Item Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Inspection Item Updated Successfully!!")
             ]);
 
             }
@@ -96,7 +96,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-checklist_itemEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating inspection item!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating inspection item!!")
             ]);
           }
         }

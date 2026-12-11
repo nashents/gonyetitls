@@ -19,10 +19,10 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-                                        <li><a href="{{route('freight.jobs.index')}}"><i class="fa fa-list"></i> Freight Jobs</a></li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+                                        <li><a href="{{route('freight.jobs.index')}}"><i class="fa fa-list"></i> {{ __('Freight Jobs') }}</a></li>
                                         <li><a href="{{route('freight.jobs.show', $job->id)}}">{{ $job->job_number }}</a></li>
-            							<li class="active"> <i class="fas fa-edit"></i> Edit</li>
+            							<li class="active"> <i class="fas fa-edit"></i> {{ __('Edit') }}</li>
             						</ul>
                                 </div>
                                 <!-- /.col-md-6 -->

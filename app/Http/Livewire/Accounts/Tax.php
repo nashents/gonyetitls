@@ -90,7 +90,7 @@ class Tax extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Account Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Account Created Successfully!!")
         ]);
 
     }
@@ -123,7 +123,7 @@ class Tax extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Account Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Account Updated Successfully!!")
         ]);
 
     }

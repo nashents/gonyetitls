@@ -208,7 +208,7 @@ class Manage extends Component
             $this->dispatchBrowserEvent('hide-allocationEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Allocation Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Allocation Updated Successfully!!")
             ]);
 
 

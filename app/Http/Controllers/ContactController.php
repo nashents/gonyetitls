@@ -83,7 +83,7 @@ class ContactController extends Controller
     public function destroy(Contact $contact)
     {
         $contact->delete();
-        Session::flash('success','Contact Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Contact Deleted Successfully!!'));
         return redirect()->back();
     }
 }

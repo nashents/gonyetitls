@@ -30,7 +30,7 @@ class Deleted extends Component
        
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Purchase Order Restored Successfully!!"
+            'message'=>\App\Support\Localization::msg("Purchase Order Restored Successfully!!")
         ]);
     
     }

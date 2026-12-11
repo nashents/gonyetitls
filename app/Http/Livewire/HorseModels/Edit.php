@@ -74,7 +74,7 @@ class Edit extends Component
 
         $horse_model->update();
 
-        Session::flash('success', 'Horse Model Mechanical Details Updated Successfully');
+        Session::flash('success', \App\Support\Localization::msg('Horse Model Mechanical Details Updated Successfully'));
         return redirect()->route('horse_makes.index');
     }
 

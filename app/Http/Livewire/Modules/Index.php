@@ -240,7 +240,7 @@ public $inputs = [];
         ]);
 
         $this->refreshLists();
-        $this->dispatchBrowserEvent('toast', ['type' => 'success', 'message' => 'Module Group added.']);
+        $this->dispatchBrowserEvent('toast', ['type' => 'success', 'message' => \App\Support\Localization::msg('Module Group added.')]);
         $this->dispatchBrowserEvent('close-modal', ['id' => 'moduleGroupModal']);
         $this->resetGroupForm();
     }
@@ -280,7 +280,7 @@ public $inputs = [];
         ]);
 
         $this->refreshLists();
-        $this->dispatchBrowserEvent('toast', ['type' => 'success', 'message' => 'Module added.']);
+        $this->dispatchBrowserEvent('toast', ['type' => 'success', 'message' => \App\Support\Localization::msg('Module added.')]);
         $this->dispatchBrowserEvent('close-modal', ['id' => 'moduleModal']);
         $this->resetModuleForm();
     }
@@ -318,7 +318,7 @@ public $inputs = [];
         ]);
 
         $this->refreshLists();
-        $this->dispatchBrowserEvent('toast', ['type' => 'success', 'message' => 'Submodule added.']);
+        $this->dispatchBrowserEvent('toast', ['type' => 'success', 'message' => \App\Support\Localization::msg('Submodule added.')]);
         $this->dispatchBrowserEvent('close-modal', ['id' => 'submoduleModal']);
         $this->resetSubmoduleForm();
     }

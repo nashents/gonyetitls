@@ -78,7 +78,7 @@ class ForgotPassword extends Component
                 $this->sendResetEmail($this->email, $tokenData->token, $this->user, $company);
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Pin reset email successfully sent to your email"
+                    'message'=>\App\Support\Localization::msg("Pin reset email successfully sent to your email")
                 ]);
             }
             // else {

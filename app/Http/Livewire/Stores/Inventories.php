@@ -71,7 +71,7 @@ class Inventories extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item Transfered Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item Transfered Successfully!!")
         ]);
         return redirect()->route('transfers.index');
     }

@@ -21,15 +21,15 @@
                             <table class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Vendor
+                                    <th class="th-sm">{{ __('Vendor') }}
                                     </th>
-                                    <th class="th-sm">Total
+                                    <th class="th-sm">{{ __('Total') }}
                                     </th>
-                                    <th class="th-sm">0-30 Days
+                                    <th class="th-sm">{{ __('0-30 Days') }}
                                     </th>
-                                    <th class="th-sm">31-60 Days
+                                    <th class="th-sm">{{ __('31-60 Days') }}
                                     </th>
-                                    <th class="th-sm">61-90 Days
+                                    <th class="th-sm">{{ __('61-90 Days') }}
                                     </th>
                                     <th class="th-sm">>90 Days
                                     </th>
@@ -107,7 +107,7 @@
                                   <tr>
                                     <td colspan="8">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Creditors Information Found ....
+                                            {{ __('No Creditors Information Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -118,7 +118,7 @@
                                 <tr>
                                     <td colspan="8">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Creditors Information Found ....
+                                            {{ __('No Creditors Information Found ....') }}
                                         </div>
                                        
                                     </td>

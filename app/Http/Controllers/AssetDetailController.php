@@ -83,7 +83,7 @@ class AssetDetailController extends Controller
     public function destroy(AssetDetail $assetDetail)
     {
         $assetDetail->delete();
-        Session::flash('success','Serial deleted successfully');
+        Session::flash('success',\App\Support\Localization::msg('Serial deleted successfully'));
         return redirect()->back();
     }
 }

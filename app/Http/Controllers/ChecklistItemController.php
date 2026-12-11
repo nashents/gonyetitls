@@ -83,7 +83,7 @@ class ChecklistItemController extends Controller
     public function destroy(ChecklistItem $checklistItem)
     {
         $checklistItem->delete();
-        Session::flash('success','Inspection Item Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Inspection Item Deleted Successfully!!'));
         return redirect()->back();
     }
 }

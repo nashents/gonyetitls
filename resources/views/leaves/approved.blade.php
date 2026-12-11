@@ -30,9 +30,9 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-                                           <li><a href="{{route('leaves.manage')}}"><i class="fa fa-list"></i> All Leave Applications</a></li>
-            							<li class="active"> <i class="fa fa-check"></i>Approved Leave Applications</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+                                           <li><a href="{{route('leaves.manage')}}"><i class="fa fa-list"></i> {{ __('All Leave Applications') }}</a></li>
+            							<li class="active"> <i class="fa fa-check"></i>{{ __('Approved Leave Applications') }}</li>
             						</ul>
                                 </div>
 

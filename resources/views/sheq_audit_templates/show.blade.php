@@ -30,8 +30,8 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li><a href="{{route('sheq_audit_templates.index')}}"><i class="fa fa-list-alt"></i> Audit Checklist Templates</a></li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li><a href="{{route('sheq_audit_templates.index')}}"><i class="fa fa-list-alt"></i> {{ __('Audit Checklist Templates') }}</a></li>
             							<li class="active">{{$sheq_audit_template->name}}</li>
             						</ul>
                                 </div>

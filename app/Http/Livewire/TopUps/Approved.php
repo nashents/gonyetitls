@@ -115,7 +115,7 @@ class Approved extends Component
         $this->dispatchBrowserEvent('hide-authorizationModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Fuel Top Up Approved Successfully"
+            'message'=>\App\Support\Localization::msg("Fuel Top Up Approved Successfully")
         ]);
         return redirect()->route('top_ups.approved');
         
@@ -123,7 +123,7 @@ class Approved extends Component
         $this->dispatchBrowserEvent('hide-authorizationModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Fuel Top Rejected Successfully"
+            'message'=>\App\Support\Localization::msg("Fuel Top Rejected Successfully")
         ]);
         return redirect()->route('top_ups.rejected');
     }

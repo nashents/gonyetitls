@@ -136,7 +136,7 @@ class Origins extends Component
 
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'success',
-                'message' => 'Loading point(s) added successfully.',
+                'message' => \App\Support\Localization::msg('Loading point(s) added successfully.'),
             ]);
         });
     }
@@ -215,7 +215,7 @@ class Origins extends Component
 
             $this->dispatchBrowserEvent('alert', [
                 'type'    => 'success',
-                'message' => 'Loading point updated successfully.',
+                'message' => \App\Support\Localization::msg('Loading point updated successfully.'),
             ]);
         });
     }
@@ -233,7 +233,7 @@ class Origins extends Component
         $this->dispatchBrowserEvent('hide-deleteModal');
         $this->dispatchBrowserEvent('alert', [
             'type'    => 'success',
-            'message' => 'Loading Point Deleted Successfully!!',
+            'message' => \App\Support\Localization::msg('Loading Point Deleted Successfully!!'),
         ]);
 
     }
@@ -258,14 +258,14 @@ class Origins extends Component
             $this->destinations = Destination::with('country')->where('status',1)->orderBy('city')->get()->sortBy('country.name');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Destinations Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Destinations Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "loading_points"){
             $this->loading_points =loadingPoint::where('status',1)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"loading Points Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("loading Points Refreshed Successfully!!.")
             ]);
         }
 

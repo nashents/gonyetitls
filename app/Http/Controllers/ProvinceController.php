@@ -83,7 +83,7 @@ class ProvinceController extends Controller
     public function destroy(Province $province)
     {
         $province->delete();
-        Session::flash('success','Province Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Province Deleted Successfully!!'));
         return redirect()->back();
     }
 }

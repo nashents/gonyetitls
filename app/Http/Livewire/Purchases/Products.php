@@ -144,7 +144,7 @@ class Products extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Product(s) Added Successfully!!"
+                'message'=>\App\Support\Localization::msg("Product(s) Added Successfully!!")
             ]);
 
         // }catch(\Exception $e){
@@ -195,7 +195,7 @@ class Products extends Component
                     $this->resetInputFields();
                     $this->dispatchBrowserEvent('alert',[
                         'type'=>'success',
-                        'message'=>"Product Updated Successfully!!"
+                        'message'=>\App\Support\Localization::msg("Product Updated Successfully!!")
                     ]);
         
 
@@ -203,7 +203,7 @@ class Products extends Component
                     // Set Flash Message
                     $this->dispatchBrowserEvent('alert',[
                         'type'=>'error',
-                        'message'=>"Something went wrong while updating document(s)!!"
+                        'message'=>\App\Support\Localization::msg("Something went wrong while updating document(s)!!")
                     ]);
                 }
 

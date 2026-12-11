@@ -7,7 +7,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Freight Rate Cards</h5>
+                                <h5>{{ __('Freight Rate Cards') }}</h5>
                                 <small style="color: green">Buying rates (paid to suppliers) and Selling rates (billed to customers). A blank field means "any". On a freight job's Costing, a cost/charge line is priced from the most specific active card matching its charge type and supplier/customer, plus the job's service type, mode, origin, destination, cargo and container type.</small>
                             </div>
                         </div>
@@ -16,7 +16,7 @@
                                 <div class="row">
                                     <div class="col-md-2">
                                         <div class="form-group">
-                                            <label>Direction</label>
+                                            <label>{{ __('Direction') }}</label>
                                             <select class="form-control" wire:model="direction">
                                                 @foreach ($directions as $code => $label)
                                                     <option value="{{ $code }}">{{ $label }}</option>
@@ -27,50 +27,50 @@
                                     @if ($direction === 'buy')
                                         <div class="col-md-3">
                                             <div class="form-group">
-                                                <label>Vendor</label>
+                                                <label>{{ __('Vendor') }}</label>
                                                 <select class="form-control" wire:model="vendor_id">
-                                                    <option value="">Any</option>
+                                                    <option value="">{{ __('Any') }}</option>
                                                     @foreach ($vendors as $vendor)
                                                         <option value="{{ $vendor->id }}">{{ $vendor->name }}</option>
                                                     @endforeach
                                                 </select>
-                                                <small><a href="{{ route('vendors.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Vendor</a></small>
+                                                <small><a href="{{ route('vendors.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Vendor') }}</a></small>
                                                 <a href="#" wire:click.prevent="refresh('vendors')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                             </div>
                                         </div>
                                     @else
                                         <div class="col-md-3">
                                             <div class="form-group">
-                                                <label>Customer</label>
+                                                <label>{{ __('Customer') }}</label>
                                                 <select class="form-control" wire:model="customer_id">
-                                                    <option value="">Any</option>
+                                                    <option value="">{{ __('Any') }}</option>
                                                     @foreach ($customers as $customer)
                                                         <option value="{{ $customer->id }}">{{ $customer->name }}</option>
                                                     @endforeach
                                                 </select>
-                                                <small><a href="{{ route('customers.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Customer</a></small>
+                                                <small><a href="{{ route('customers.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Customer') }}</a></small>
                                                 <a href="#" wire:click.prevent="refresh('customers')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                             </div>
                                         </div>
                                     @endif
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Charge Type</label>
+                                            <label>{{ __('Charge Type') }}</label>
                                             <select class="form-control" wire:model="charge_type_id">
-                                                <option value="">Any</option>
+                                                <option value="">{{ __('Any') }}</option>
                                                 @foreach ($chargeTypes as $type)
                                                     <option value="{{ $type->id }}">{{ $type->name }}</option>
                                                 @endforeach
                                             </select>
-                                            <small><a href="{{ route('freight.settings.charge-types') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Charge Type</a></small>
+                                            <small><a href="{{ route('freight.settings.charge-types') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Charge Type') }}</a></small>
                                             <a href="#" wire:click.prevent="refresh('charge_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                         </div>
                                     </div>
                                     <div class="col-md-2">
                                         <div class="form-group">
-                                            <label>Mode</label>
+                                            <label>{{ __('Mode') }}</label>
                                             <select class="form-control" wire:model="mode">
-                                                <option value="">Any</option>
+                                                <option value="">{{ __('Any') }}</option>
                                                 @foreach ($modes as $code => $label)
                                                     <option value="{{ $code }}">{{ $label }}</option>
                                                 @endforeach
@@ -79,9 +79,9 @@
                                     </div>
                                     <div class="col-md-2">
                                         <div class="form-group">
-                                            <label>Container Type</label>
+                                            <label>{{ __('Container Type') }}</label>
                                             <select class="form-control" wire:model="container_type">
-                                                <option value="">Any</option>
+                                                <option value="">{{ __('Any') }}</option>
                                                 @foreach ($containerTypes as $type)
                                                     <option value="{{ $type }}">{{ $type }}</option>
                                                 @endforeach
@@ -95,53 +95,53 @@
                                 <div class="row">
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Origin</label>
+                                            <label>{{ __('Origin') }}</label>
                                             <select class="form-control" wire:model="origin_id">
-                                                <option value="">Any</option>
+                                                <option value="">{{ __('Any') }}</option>
                                                 @foreach ($destinations as $destination)
                                                     <option value="{{ $destination->id }}">{{ $destination->country ? $destination->country->name : '' }} {{ $destination->city }}</option>
                                                 @endforeach
                                             </select>
-                                            <small><a href="{{ route('destinations.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Destination</a></small>
+                                            <small><a href="{{ route('destinations.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Destination') }}</a></small>
                                             <a href="#" wire:click.prevent="refresh('destinations')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Destination</label>
+                                            <label>{{ __('Destination') }}</label>
                                             <select class="form-control" wire:model="destination_id">
-                                                <option value="">Any</option>
+                                                <option value="">{{ __('Any') }}</option>
                                                 @foreach ($destinations as $destination)
                                                     <option value="{{ $destination->id }}">{{ $destination->country ? $destination->country->name : '' }} {{ $destination->city }}</option>
                                                 @endforeach
                                             </select>
-                                            <small><a href="{{ route('destinations.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Destination</a></small>
+                                            <small><a href="{{ route('destinations.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Destination') }}</a></small>
                                             <a href="#" wire:click.prevent="refresh('destinations')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Commodity</label>
+                                            <label>{{ __('Commodity') }}</label>
                                             <select class="form-control" wire:model="cargo_id">
-                                                <option value="">Any</option>
+                                                <option value="">{{ __('Any') }}</option>
                                                 @foreach ($cargos as $cargo)
                                                     <option value="{{ $cargo->id }}">{{ $cargo->name }}</option>
                                                 @endforeach
                                             </select>
-                                            <small><a href="{{ route('cargos.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Cargo</a></small>
+                                            <small><a href="{{ route('cargos.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Cargo') }}</a></small>
                                             <a href="#" wire:click.prevent="refresh('cargos')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Currency</label>
+                                            <label>{{ __('Currency') }}</label>
                                             <select class="form-control" wire:model="currency_id">
-                                                <option value="">Select</option>
+                                                <option value="">{{ __('Select') }}</option>
                                                 @foreach ($currencies as $currency)
-                                                    <option value="{{ $currency->id }}">{{ $currency->name }}</option>
+                                                    <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>
                                                 @endforeach
                                             </select>
-                                            <small><a href="{{ route('currencies.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Currency</a></small>
+                                            <small><a href="{{ route('currencies.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Currency') }}</a></small>
                                             <a href="#" wire:click.prevent="refresh('currencies')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                         </div>
                                     </div>
@@ -149,9 +149,9 @@
                                 <div class="row">
                                     <div class="col-md-2">
                                         <div class="form-group">
-                                            <label>Rate Basis</label>
+                                            <label>{{ __('Rate Basis') }}</label>
                                             <select class="form-control" wire:model="rate_basis">
-                                                <option value="">Select</option>
+                                                <option value="">{{ __('Select') }}</option>
                                                 @foreach ($rateBases as $code => $label)
                                                     <option value="{{ $code }}">{{ $label }}</option>
                                                 @endforeach
@@ -160,16 +160,16 @@
                                     </div>
                                     <div class="col-md-2">
                                         <div class="form-group">
-                                            <label>Rate</label>
+                                            <label>{{ __('Rate') }}</label>
                                             <input type="number" step="any" class="form-control" wire:model="rate">
                                         </div>
                                     </div>
                                     @if ($direction === 'sell')
                                         <div class="col-md-2">
                                             <div class="form-group">
-                                                <label>Markup Type</label>
+                                                <label>{{ __('Markup Type') }}</label>
                                                 <select class="form-control" wire:model="markup_type">
-                                                    <option value="">None</option>
+                                                    <option value="">{{ __('None') }}</option>
                                                     @foreach ($markupTypes as $code => $label)
                                                         <option value="{{ $code }}">{{ $label }}</option>
                                                     @endforeach
@@ -178,20 +178,20 @@
                                         </div>
                                         <div class="col-md-2">
                                             <div class="form-group">
-                                                <label>Markup Value</label>
+                                                <label>{{ __('Markup Value') }}</label>
                                                 <input type="number" step="any" class="form-control" wire:model="markup_value">
                                             </div>
                                         </div>
                                     @endif
                                     <div class="col-md-2">
                                         <div class="form-group">
-                                            <label>Effective From</label>
+                                            <label>{{ __('Effective From') }}</label>
                                             <input type="date" class="form-control" wire:model="effective_from">
                                         </div>
                                     </div>
                                     <div class="col-md-2">
                                         <div class="form-group">
-                                            <label>Effective To</label>
+                                            <label>{{ __('Effective To') }}</label>
                                             <input type="date" class="form-control" wire:model="effective_to">
                                         </div>
                                     </div>
@@ -199,26 +199,26 @@
                                 <div class="row">
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label>Freight Service Type</label>
+                                            <label>{{ __('Freight Service Type') }}</label>
                                             <select class="form-control" wire:model="freight_service_type_id">
-                                                <option value="">Any</option>
+                                                <option value="">{{ __('Any') }}</option>
                                                 @foreach ($serviceTypes as $serviceType)
                                                     <option value="{{ $serviceType->id }}">{{ $serviceType->name }}</option>
                                                 @endforeach
                                             </select>
-                                            <small><a href="{{ route('freight.settings.service-types') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Service Type</a></small>
+                                            <small><a href="{{ route('freight.settings.service-types') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Service Type') }}</a></small>
                                             <a href="#" wire:click.prevent="refresh('service_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                         </div>
                                     </div>
                                     <div class="col-md-7">
                                         <div class="form-group">
-                                            <label>Notes</label>
+                                            <label>{{ __('Notes') }}</label>
                                             <input type="text" class="form-control" wire:model="notes">
                                         </div>
                                     </div>
                                     <div class="col-md-2">
                                         <label>&nbsp;</label>
-                                        <button type="submit" class="btn btn-primary btn-block"><i class="fa fa-save"></i> Save</button>
+                                        <button type="submit" class="btn btn-primary btn-block"><i class="fa fa-save"></i> {{ __('Save') }}</button>
                                     </div>
                                 </div>
                             </form>
@@ -226,7 +226,7 @@
                             <table class="table table-striped table-bordered">
                                 <thead>
                                     <tr>
-                                        <th>Direction</th><th>Party</th><th>Charge Type</th><th>Service Type</th><th>Mode</th><th>Route</th><th>Rate</th><th>Active</th><th></th>
+                                        <th>{{ __('Direction') }}</th><th>{{ __('Party') }}</th><th>{{ __('Charge Type') }}</th><th>{{ __('Service Type') }}</th><th>{{ __('Mode') }}</th><th>{{ __('Route') }}</th><th>{{ __('Rate') }}</th><th>{{ __('Active') }}</th><th></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -246,7 +246,7 @@
                                             </td>
                                         </tr>
                                     @empty
-                                        <tr><td colspan="9" class="text-center">No rate cards configured yet.</td></tr>
+                                        <tr><td colspan="9" class="text-center">{{ __('No rate cards configured yet.') }}</td></tr>
                                     @endforelse
                                 </tbody>
                             </table>

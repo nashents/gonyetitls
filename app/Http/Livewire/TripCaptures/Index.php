@@ -324,7 +324,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-captureModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Trip captured. An admin will review it and create the trip.',
+            'message' => \App\Support\Localization::msg('Trip captured. An admin will review it and create the trip.'),
         ]);
     }
 
@@ -335,7 +335,7 @@ class Index extends Component
         abort_unless($this->isDriver() && (int) $capture->driver_id === (int) $this->driverId() && $capture->isPending(), 403);
 
         $capture->delete();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Capture withdrawn.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Capture withdrawn.')]);
     }
 
     public function view($id)
@@ -362,7 +362,7 @@ class Index extends Component
         $capture = DriverTripCapture::findOrFail($this->rejecting_id);
         if (! $capture->isPending()) {
             $this->dispatchBrowserEvent('hide-captureRejectModal');
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'This capture was already reviewed.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('This capture was already reviewed.')]);
             return;
         }
 
@@ -375,7 +375,7 @@ class Index extends Component
 
         $this->rejecting_id = null;
         $this->dispatchBrowserEvent('hide-captureRejectModal');
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Capture rejected.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Capture rejected.')]);
     }
 
     private function findVisible($id): DriverTripCapture

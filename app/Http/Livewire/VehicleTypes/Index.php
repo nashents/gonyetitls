@@ -40,14 +40,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Vehicle Type Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Vehicle Type Created Successfully!!")
         ]);
         }
         catch(\Exception $e){
         $this->dispatchBrowserEvent('hide-vehicle_typeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating vehicle type!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating vehicle type!!")
         ]);
     }
 
@@ -78,14 +78,14 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Vehicle Type Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Vehicle Type Updated Successfully!!")
             ]);
             }
             catch(\Exception $e){
             $this->dispatchBrowserEvent('hide-vehicle_typeEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while updating vehicle type!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while updating vehicle type!!")
             ]);
         }
         }

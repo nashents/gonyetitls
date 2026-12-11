@@ -17,7 +17,7 @@
                                     <div class="panel">
                                         <div class="panel-heading">
                                             <div class="panel-title">
-                                                <h5>Trial Balance</h5>
+                                                <h5>{{ __('Trial Balance') }}</h5>
                                             </div>
                                         </div>
                                         <div class="panel-body">
@@ -27,7 +27,7 @@
                                                 <div class="col-lg-2">
                                                     <div class="input-group">
                                                         <span class="input-group-addon">
-                                                  From
+                                                  {{ __('From') }}
                                                   </span>
                                                   <input type="date" wire:model.debounce.500ms="date_from" class="form-control" aria-label="...">
                                                     </div>
@@ -36,7 +36,7 @@
                                                 <div class="col-lg-2" style="margin-left: 10px">
                                                     <div class="input-group">
                                                         <span class="input-group-addon">
-                                                  To
+                                                  {{ __('To') }}
                                                   </span>
                                                   <input type="date" wire:model.debounce.500ms="date_to" class="form-control" aria-label="...">
                                                     </div>
@@ -45,15 +45,15 @@
                                                 <div class="col-lg-3" style="margin-left: 10px">
                                                     <div class="input-group">
                                                         <span class="input-group-addon">
-                                                  Search
+                                                  {{ __('Search') }}
                                                   </span>
-                                                  <input type="text" wire:model.debounce.500ms="search" class="form-control" placeholder="Search account..." aria-label="...">
+                                                  <input type="text" wire:model.debounce.500ms="search" class="form-control" placeholder="{{ __('Search account...') }}" aria-label="...">
                                                     </div>
                                                     <!-- /input-group -->
                                                 </div>
                                                 <div class="col-lg-3" style="margin-left: 10px; margin-top: 8px;">
                                                     <label style="font-weight: normal;">
-                                                        <input type="checkbox" wire:model="hide_zero_balances"> Hide zero balances
+                                                        <input type="checkbox" wire:model="hide_zero_balances"> {{ __('Hide zero balances') }}
                                                     </label>
                                                 </div>
                                                 </form>
@@ -65,13 +65,13 @@
                                             <div class="row hidden-print">
                                                 <div class="col-md-12 text-center">
                                                     <a href="{{ route('reports.trial_balance.print', ['date_from' => $date_from, 'date_to' => $date_to, 'search' => $search, 'hide_zero' => $hide_zero_balances ? '1' : '0']) }}" target="_blank" class="btn btn-default btn-wide btn-rounded">
-                                                        <i class="fa fa-print"></i> Print
+                                                        <i class="fa fa-print"></i> {{ __('Print') }}
                                                     </a>
                                                     <a href="{{ route('reports.trial_balance.pdf', ['date_from' => $date_from, 'date_to' => $date_to, 'search' => $search, 'hide_zero' => $hide_zero_balances ? '1' : '0']) }}" target="_blank" class="btn btn-default btn-wide btn-rounded">
-                                                        <i class="fa fa-file-pdf-o"></i> Export PDF
+                                                        <i class="fa fa-file-pdf-o"></i> {{ __('Export PDF') }}
                                                     </a>
                                                     <a href="{{ route('reports.trial_balance.excel', ['date_from' => $date_from, 'date_to' => $date_to, 'search' => $search, 'hide_zero' => $hide_zero_balances ? '1' : '0']) }}" class="btn btn-default btn-wide btn-rounded">
-                                                        <i class="fa fa-file-excel-o"></i> Export Excel
+                                                        <i class="fa fa-file-excel-o"></i> {{ __('Export Excel') }}
                                                     </a>
                                                 </div>
                                             </div>
@@ -80,16 +80,16 @@
                                                 <div class="col-md-12 text-center">
                                                     @if ($isBalanced)
                                                         <span class="badge badge-success px-3 py-2">
-                                                            <i class="fas fa-check-circle"></i> Trial Balance is Balanced
+                                                            <i class="fas fa-check-circle"></i> {{ __('Trial Balance is Balanced') }}
                                                         </span>
                                                     @else
                                                         <span class="badge badge-danger px-3 py-2">
                                                             <i class="fas fa-exclamation-triangle"></i>
-                                                            Out of Balance by {{ number_format(abs($totals['debit'] - $totals['credit']), 2) }}
+                                                            {{ __('Out of Balance by') }} {{ number_format(abs($totals['debit'] - $totals['credit']), 2) }}
                                                         </span>
                                                         <br><br>
                                                         <button type="button" class="btn btn-sm btn-default hidden-print" wire:click="diagnoseImbalance" wire:loading.attr="disabled">
-                                                            <i class="fa fa-search"></i> Diagnose Why
+                                                            <i class="fa fa-search"></i> {{ __('Diagnose Why') }}
                                                         </button>
                                                     @endif
                                                 </div>
@@ -100,7 +100,7 @@
                                                     <div class="col-md-10 col-md-offset-1">
                                                         <div class="panel" style="border: 1px solid #ddd;">
                                                             <div class="panel-heading">
-                                                                <div class="panel-title">Imbalance Diagnosis</div>
+                                                                <div class="panel-title">{{ __('Imbalance Diagnosis') }}</div>
                                                             </div>
                                                             <div class="panel-body">
                                                                 @if (count($imbalanceDiagnosis) === 0)
@@ -109,12 +109,12 @@
                                                                     <table class="table table-sm table-bordered">
                                                                         <thead>
                                                                             <tr>
-                                                                                <th>Journal #</th>
-                                                                                <th>Reference</th>
-                                                                                <th>Date</th>
-                                                                                <th>Source</th>
-                                                                                <th class="text-right">Off by</th>
-                                                                                <th>Status</th>
+                                                                                <th>{{ __('Journal #') }}</th>
+                                                                                <th>{{ __('Reference') }}</th>
+                                                                                <th>{{ __('Date') }}</th>
+                                                                                <th>{{ __('Source') }}</th>
+                                                                                <th class="text-right">{{ __('Off by') }}</th>
+                                                                                <th>{{ __('Status') }}</th>
                                                                             </tr>
                                                                         </thead>
                                                                         <tbody>
@@ -127,9 +127,9 @@
                                                                                     <td class="text-right">{{ number_format(abs($row['diff']), 2) }}</td>
                                                                                     <td>
                                                                                         @if ($row['fixable'])
-                                                                                            <span class="badge badge-warning">Auto-fixable</span>
+                                                                                            <span class="badge badge-warning">{{ __('Auto-fixable') }}</span>
                                                                                         @else
-                                                                                            <span class="badge badge-secondary">Needs manual review</span>
+                                                                                            <span class="badge badge-secondary">{{ __('Needs manual review') }}</span>
                                                                                         @endif
                                                                                     </td>
                                                                                 </tr>
@@ -140,7 +140,7 @@
                                                                     @if (collect($imbalanceDiagnosis)->contains('fixable', true))
                                                                         <button type="button" class="btn btn-sm bg-danger" wire:click="repairImbalance" wire:loading.attr="disabled"
                                                                             onclick="return confirm('Reverse and repost every auto-fixable entry listed above, using each document\'s current figures? This posts real correcting journal entries.')">
-                                                                            <i class="fa fa-wrench"></i> Fix Auto-Fixable Entries
+                                                                            <i class="fa fa-wrench"></i> {{ __('Fix Auto-Fixable Entries') }}
                                                                         </button>
                                                                     @endif
                                                                 @endif
@@ -155,26 +155,26 @@
                                                     <div class="col-md-10 col-md-offset-1">
                                                         <div class="panel" style="border: 1px solid #ddd;">
                                                             <div class="panel-heading">
-                                                                <div class="panel-title">Repair Summary</div>
+                                                                <div class="panel-title">{{ __('Repair Summary') }}</div>
                                                             </div>
                                                             <div class="panel-body">
                                                                 <p>
-                                                                    Before: debit {{ number_format($repairSummary['before']['debit'], 2) }} / credit {{ number_format($repairSummary['before']['credit'], 2) }}
+                                                                    {{ __('Before: debit') }} {{ number_format($repairSummary['before']['debit'], 2) }} / credit {{ number_format($repairSummary['before']['credit'], 2) }}
                                                                     (off by {{ number_format(abs($repairSummary['before']['diff']), 2) }})<br>
-                                                                    After: debit {{ number_format($repairSummary['after']['debit'], 2) }} / credit {{ number_format($repairSummary['after']['credit'], 2) }}
+                                                                    {{ __('After: debit') }} {{ number_format($repairSummary['after']['debit'], 2) }} / credit {{ number_format($repairSummary['after']['credit'], 2) }}
                                                                     (off by {{ number_format(abs($repairSummary['after']['diff']), 2) }})
                                                                 </p>
 
                                                                 @if (count($repairSummary['fixed']) > 0)
-                                                                    <strong>Fixed ({{ count($repairSummary['fixed']) }}):</strong>
+                                                                    <strong>{{ __('Fixed (') }}{{ count($repairSummary['fixed']) }}):</strong>
                                                                     <table class="table table-sm table-bordered">
                                                                         <thead>
                                                                             <tr>
-                                                                                <th>Type</th>
-                                                                                <th>Reference</th>
-                                                                                <th>Old Journal #</th>
-                                                                                <th>New Journal #</th>
-                                                                                <th class="text-right">Amount corrected</th>
+                                                                                <th>{{ __('Type') }}</th>
+                                                                                <th>{{ __('Reference') }}</th>
+                                                                                <th>{{ __('Old Journal #') }}</th>
+                                                                                <th>{{ __('New Journal #') }}</th>
+                                                                                <th class="text-right">{{ __('Amount corrected') }}</th>
                                                                             </tr>
                                                                         </thead>
                                                                         <tbody>
@@ -192,13 +192,13 @@
                                                                 @endif
 
                                                                 @if (count($repairSummary['skipped']) > 0)
-                                                                    <strong>Needs manual review ({{ count($repairSummary['skipped']) }}):</strong>
+                                                                    <strong>{{ __('Needs manual review (') }}{{ count($repairSummary['skipped']) }}):</strong>
                                                                     <table class="table table-sm table-bordered">
                                                                         <thead>
                                                                             <tr>
-                                                                                <th>Journal #</th>
-                                                                                <th>Reference</th>
-                                                                                <th class="text-right">Off by</th>
+                                                                                <th>{{ __('Journal #') }}</th>
+                                                                                <th>{{ __('Reference') }}</th>
+                                                                                <th class="text-right">{{ __('Off by') }}</th>
                                                                                 <th>Why it wasn't auto-fixed</th>
                                                                             </tr>
                                                                         </thead>
@@ -234,11 +234,11 @@
                                         <div class="panel-heading">
                                             <div class="panel-title" >
                                                 <div class="col-xs-5 p-n">
-                                                   <strong>ACCOUNTS</strong>
+                                                   <strong>{{ __('ACCOUNTS') }}</strong>
                                                 </div>
                                                 <div class="col-xs-6 p-n">
-                                                    <p style="font-size: 15px;"><strong><span style="float: right" >From: {{$date_from}}</span></strong></p>
-                                                    <p style="font-size: 15px;"><strong><span style="float: right" >To: {{$date_to}}</span></strong></p>
+                                                    <p style="font-size: 15px;"><strong><span style="float: right" >{{ __('From:') }} {{$date_from}}</span></strong></p>
+                                                    <p style="font-size: 15px;"><strong><span style="float: right" >{{ __('To:') }} {{$date_to}}</span></strong></p>
                                                 </div>
 
                                             </div>
@@ -253,11 +253,11 @@
                                             <table class="table table-bordered table-striped">
                                                 <thead>
                                                     <tr>
-                                                        <th style="width: 40%">Account</th>
-                                                        <th style="width: 20%">Type</th>
-                                                        <th style="width: 15%" class="text-right">Debit</th>
-                                                        <th style="width: 15%" class="text-right">Credit</th>
-                                                        <th style="width: 10%" class="text-right">Balance</th>
+                                                        <th style="width: 40%">{{ __('Account') }}</th>
+                                                        <th style="width: 20%">{{ __('Type') }}</th>
+                                                        <th style="width: 15%" class="text-right">{{ __('Debit') }}</th>
+                                                        <th style="width: 15%" class="text-right">{{ __('Credit') }}</th>
+                                                        <th style="width: 10%" class="text-right">{{ __('Balance') }}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -319,7 +319,7 @@
                                                     @empty
                                                         <tr>
                                                             <td colspan="5" class="text-center text-muted">
-                                                                No journal entries found for the selected period.
+                                                                {{ __('No journal entries found for the selected period.') }}
                                                             </td>
                                                         </tr>
                                                     @endforelse
@@ -328,7 +328,7 @@
                                                 {{-- Grand Totals --}}
                                                 <tfoot>
                                                     <tr style="border-top: 3px double #333333;">
-                                                        <td colspan="2" style="font-weight: bold; text-transform: uppercase;">Grand Total</td>
+                                                        <td colspan="2" style="font-weight: bold; text-transform: uppercase;">{{ __('Grand Total') }}</td>
                                                         <td class="text-right" style="font-weight: bold;">
                                                             {{ number_format($totals['debit'], 2) }}
                                                         </td>

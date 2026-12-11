@@ -18,23 +18,23 @@
                             <table id="fuelsTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                     <tr>
-                                        <th class="th-sm">Order#
+                                        <th class="th-sm">{{ __('Order#') }}
                                         </th>
-                                        <th class="th-sm">Date
+                                        <th class="th-sm">{{ __('Date') }}
                                         </th>
-                                        <th class="th-sm">Category
+                                        <th class="th-sm">{{ __('Category') }}
                                         </th>
-                                        <th class="th-sm">Station
+                                        <th class="th-sm">{{ __('Station') }}
                                         </th>
-                                        <th class="th-sm">FillUp
+                                        <th class="th-sm">{{ __('FillUp') }}
                                         </th>
-                                        <th class="th-sm">Quantity
+                                        <th class="th-sm">{{ __('Quantity') }}
                                         </th>
-                                        <th class="th-sm">Authorization
+                                        <th class="th-sm">{{ __('Authorization') }}
                                         </th>
-                                        <th class="th-sm">Deleted By
+                                        <th class="th-sm">{{ __('Deleted By') }}
                                         </th>
-                                        <th class="th-sm">Action
+                                        <th class="th-sm">{{ __('Action') }}
                                         </th>
                                       </tr>
                                 </thead>
@@ -68,7 +68,7 @@
                                                   <span class="caret"></span>
                                               </button>
                                               <ul class="dropdown-menu">
-                                                  <li><a href="#" wire:click.prevent="showRestore({{$fuel->id}})" ><i class="fa fa-refresh color-default"></i>Restore</a></li>
+                                                  <li><a href="#" wire:click.prevent="showRestore({{$fuel->id}})" ><i class="fa fa-refresh color-default"></i>{{ __('Restore') }}</a></li>
                                               </ul>
                                           </div>
                                           @include('fuels.delete')
@@ -101,7 +101,7 @@
                                                   <span class="caret"></span>
                                               </button>
                                               <ul class="dropdown-menu">
-                                                <li><a href="#" wire:click.prevent="showRestore({{$fuel->id}})" ><i class="fa fa-refresh color-default"></i>Restore</a></li>
+                                                <li><a href="#" wire:click.prevent="showRestore({{$fuel->id}})" ><i class="fa fa-refresh color-default"></i>{{ __('Restore') }}</a></li>
                                               </ul>
                                           </div>
                                           @include('fuels.delete')
@@ -136,13 +136,13 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                   <center> <strong>Are you sure you want to restore this Fuel Order?</strong> </center>
+                   <center> <strong>{{ __('Are you sure you want to restore this Fuel Order?') }}</strong> </center>
                 </div>
                 <form wire:submit.prevent="update()">
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i> Restore</button>
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i> {{ __('Restore') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

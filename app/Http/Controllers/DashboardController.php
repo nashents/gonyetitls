@@ -44,7 +44,9 @@ class DashboardController extends Controller
     public function thirdParty(){
        
 
-        return view('dashboard.third_party')->with('trips',$trips);
+        // $trips was never defined here, so every third-party login crashed.
+        // The view does not use it.
+        return view('dashboard.third_party');
     }
 
 

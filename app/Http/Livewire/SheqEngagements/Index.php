@@ -86,7 +86,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Leadership Engagement Recorded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Leadership Engagement Recorded Successfully!!")
         ]);
     }
 
@@ -124,7 +124,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Leadership Engagement Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Leadership Engagement Updated Successfully!!")
         ]);
     }
 
@@ -134,7 +134,7 @@ class Index extends Component
         $engagement->update();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Leadership Engagement Closed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Leadership Engagement Closed Successfully!!")
         ]);
     }
 
@@ -151,7 +151,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_engagementDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Leadership Engagement Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Leadership Engagement Deleted Successfully!!")
         ]);
     }
 

@@ -61,7 +61,7 @@ class QuotationController extends Controller
         return redirect()->back();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Email Sent Successfully!!"
+            'message'=>\App\Support\Localization::msg("Email Sent Successfully!!")
         ]);
     }
 
@@ -148,7 +148,7 @@ class QuotationController extends Controller
             }
         }
         $quotation->delete();
-        Session::flash('success','Quotation Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Quotation Deleted Successfully'));
         return redirect()->back();
 
     }

@@ -179,7 +179,7 @@ class Add extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Checklist Completed Successfully!!"
+                'message'=>\App\Support\Localization::msg("Checklist Completed Successfully!!")
             ]);
 
             return redirect(route('gate_passes.show',$this->gate_pass_id));
@@ -189,7 +189,7 @@ class Add extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating checklist!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating checklist!!")
         ]);
     }
     }

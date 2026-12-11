@@ -119,7 +119,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Exchange Rate Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Exchange Rate Created Successfully!!")
             ]);
 
     }
@@ -162,7 +162,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Exchange Rate Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Exchange Rate Updated Successfully!!")
         ]);
     }
     public function render()

@@ -89,16 +89,16 @@ class AddShipment extends Component
     {
         if ($category === 'locations') {
             $this->locations = Location::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Locations Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Locations Refreshed Successfully!!.')]);
         } elseif ($category === 'cargos') {
             $this->cargos = Cargo::selectable()->orderBy('name','asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Cargo Types Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Cargo Types Refreshed Successfully!!.')]);
         } elseif ($category === 'loading_points') {
             $this->loading_points = LoadingPoint::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Loading Points Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Loading Points Refreshed Successfully!!.')]);
         } elseif ($category === 'offloading_points') {
             $this->offloading_points = OffloadingPoint::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Offloading Points Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Offloading Points Refreshed Successfully!!.')]);
         }
     }
 
@@ -153,7 +153,7 @@ class AddShipment extends Component
     public function store(FreightJobService $service)
     {
         if ($number = $this->consolidationNumber()) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => "This job is part of consolidation {$number} - it keeps a single shipment."]);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('This job is part of consolidation :p1 - it keeps a single shipment.', ['p1' => $number])]);
             return;
         }
 
@@ -188,7 +188,7 @@ class AddShipment extends Component
         $this->addPartyRow();
 
         $this->dispatchBrowserEvent('hide-addShipmentModal-' . $this->job->id);
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Shipment added to job successfully!']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Shipment added to job successfully!')]);
         $this->emitUp('shipmentAdded');
     }
 

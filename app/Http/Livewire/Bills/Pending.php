@@ -99,14 +99,14 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-bulkyAuthorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Bulk Bill(s) Approved Successfully"
+                    'message'=>\App\Support\Localization::msg("Bulk Bill(s) Approved Successfully")
                 ]);
                 return $this->redirectOrStay('bills.approved');
          }else {
             $this->dispatchBrowserEvent('hide-bulkyAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bulk Bill(s) Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Bulk Bill(s) Rejected Successfully")
             ]);
             return $this->redirectOrStay('bills.rejected');
          }
@@ -229,7 +229,7 @@ class Pending extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bill Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Bill Approved Successfully")
             ]);
             return $this->redirectOrStay('bills.approved');
 
@@ -237,7 +237,7 @@ class Pending extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bill Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Bill Rejected Successfully")
             ]);
             return $this->redirectOrStay('bills.rejected');
         }

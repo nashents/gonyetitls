@@ -315,7 +315,7 @@ class Edit extends Component
 
                 DB::commit();
 
-                Session::flash('success','Salary Updated Successfully!!');
+                Session::flash('success',\App\Support\Localization::msg('Salary Updated Successfully!!'));
                 return redirect()->route('salaries.index');
         } catch (\Exception $e) {
             DB::rollBack();

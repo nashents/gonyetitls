@@ -103,7 +103,7 @@ class CustomerController extends Controller
             }
         }
         $customer->delete();
-        Session::flash('success','Customer Successfully Deleted!!');
+        Session::flash('success',\App\Support\Localization::msg('Customer Successfully Deleted!!'));
         return redirect()->route('customers.index');
     }
 }

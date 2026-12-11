@@ -8,8 +8,8 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Port & Demurrage/Detention Exposure</h5>
-                                <small style="color: green">All currently open (unstopped) container exposure, fleet-wide.</small>
+                                <h5>{{ __('Port & Demurrage/Detention Exposure') }}</h5>
+                                <small style="color: green">{{ __('All currently open (unstopped) container exposure, fleet-wide.') }}</small>
                             </div>
                         </div>
                         <div class="panel-body">
@@ -18,9 +18,9 @@
                                 <form wire:submit.prevent="generateStatement()">
                                 <div class="col-lg-3">
                                     <div class="input-group">
-                                        <span class="input-group-addon">Shipping Line</span>
+                                        <span class="input-group-addon">{{ __('Shipping Line') }}</span>
                                         <select class="form-control" wire:model="shipping_line_id">
-                                            <option value="">All</option>
+                                            <option value="">{{ __('All') }}</option>
                                             @foreach ($this->shippingLines as $line)
                                                 <option value="{{ $line->id }}">{{ $line->name }}</option>
                                             @endforeach
@@ -34,18 +34,18 @@
                             <div class="row hidden-print">
                                 <div class="col-md-12 text-center">
                                     <div class="btn-group">
-                                        <button wire:click.prevent="set_report('summary')" class="btn btn-default {{$summary == "summary" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button">Summary</button>
-                                        <button wire:click.prevent="set_report('details')" class="btn btn-default {{$details == "details" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button">Details</button>
+                                        <button wire:click.prevent="set_report('summary')" class="btn btn-default {{$summary == "summary" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button">{{ __('Summary') }}</button>
+                                        <button wire:click.prevent="set_report('details')" class="btn btn-default {{$details == "details" ? 'border-primary' : ""}} btn-wide btn-rounded" type="button">{{ __('Details') }}</button>
                                     </div>
                                     <div class="btn-group" style="margin-left: 25px">
                                         <a href="{{ route('freight.reports.port_exposure.print', ['shipping_line_id' => $shipping_line_id, 'view' => $this->viewMode()]) }}" target="_blank" class="btn btn-default btn-wide btn-rounded">
-                                            <i class="fa fa-print"></i> Print
+                                            <i class="fa fa-print"></i> {{ __('Print') }}
                                         </a>
                                         <a href="{{ route('freight.reports.port_exposure.pdf', ['shipping_line_id' => $shipping_line_id, 'view' => $this->viewMode()]) }}" target="_blank" class="btn btn-default btn-wide btn-rounded">
-                                            <i class="fa fa-file-pdf-o"></i> Export PDF
+                                            <i class="fa fa-file-pdf-o"></i> {{ __('Export PDF') }}
                                         </a>
                                         <a href="{{ route('freight.reports.port_exposure.excel', ['shipping_line_id' => $shipping_line_id, 'view' => $this->viewMode()]) }}" class="btn btn-default btn-wide btn-rounded">
-                                            <i class="fa fa-file-excel-o"></i> Export Excel
+                                            <i class="fa fa-file-excel-o"></i> {{ __('Export Excel') }}
                                         </a>
                                     </div>
                                 </div>
@@ -70,11 +70,11 @@
                                     @endif
                                     <div class="row text-center mt-20">
                                         <div class="col-md-6">
-                                            <h5>Total Estimated Exposure</h5><br>
+                                            <h5>{{ __('Total Estimated Exposure') }}</h5><br>
                                             <h4 style="margin-top:-15px">{{$default_currency?->name}} {{$default_currency?->symbol}}{{$this->fmt($grand_totals['total'] ?? 0)}}</h4>
                                         </div>
                                         <div class="col-md-6">
-                                            <h5>Total Actual Charged</h5><br>
+                                            <h5>{{ __('Total Actual Charged') }}</h5><br>
                                             <h4 style="margin-top:-15px">{{$default_currency?->name}} {{$default_currency?->symbol}}{{$this->fmt($grand_totals['actual_total'] ?? 0)}}</h4>
                                         </div>
                                     </div>
@@ -90,7 +90,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <div class="col-xs-5 p-n"><strong>SHIPPING LINES</strong></div>
+                                <div class="col-xs-5 p-n"><strong>{{ __('SHIPPING LINES') }}</strong></div>
                             </div>
                         </div>
                         <hr style="width:100%;" size="3" color="black">
@@ -98,11 +98,11 @@
                             <table class="table table-bordered table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Shipping Line</th>
+                                        <th>{{ __('Shipping Line') }}</th>
                                         @foreach (\App\Models\ContainerChargeExposure::chargeTypes(true) as $label)
                                         <th class="text-right">{{$label}}</th>
                                         @endforeach
-                                        <th class="text-right">Total</th>
+                                        <th class="text-right">{{ __('Total') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -120,7 +120,7 @@
                                         @endforeach
                                     @endif
                                     <tr style="background-color: #D3D3D3">
-                                        <td><strong>Total</strong></td>
+                                        <td><strong>{{ __('Total') }}</strong></td>
                                         @foreach (\App\Models\ContainerChargeExposure::chargeTypes(true) as $label)
                                         <td class="text-right"><strong>{{$default_currency?->name}} {{$default_currency?->symbol}}{{$this->fmt($grand_totals['buckets'][$label] ?? 0)}}</strong></td>
                                         @endforeach
@@ -139,7 +139,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <div class="col-xs-8 p-n"><strong>OPEN CONTAINER EXPOSURES</strong> <small class="text-muted">({{ $containerRows->total() }})</small></div>
+                                <div class="col-xs-8 p-n"><strong>{{ __('OPEN CONTAINER EXPOSURES') }}</strong> <small class="text-muted">({{ $containerRows->total() }})</small></div>
                             </div>
                         </div>
                         <hr style="width:100%;" size="3" color="black">
@@ -148,14 +148,14 @@
                             <table class="table table-bordered table-striped table-sm">
                                 <thead>
                                     <tr>
-                                        <th>Container #</th>
-                                        <th>Shipping Line</th>
-                                        <th>Charge Type</th>
-                                        <th>Status</th>
-                                        <th>Last Free Day</th>
-                                        <th class="text-right">Chargeable Days</th>
-                                        <th class="text-right">Estimated</th>
-                                        <th class="text-right">Actual Charged</th>
+                                        <th>{{ __('Container #') }}</th>
+                                        <th>{{ __('Shipping Line') }}</th>
+                                        <th>{{ __('Charge Type') }}</th>
+                                        <th>{{ __('Status') }}</th>
+                                        <th>{{ __('Last Free Day') }}</th>
+                                        <th class="text-right">{{ __('Chargeable Days') }}</th>
+                                        <th class="text-right">{{ __('Estimated') }}</th>
+                                        <th class="text-right">{{ __('Actual Charged') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -174,7 +174,7 @@
                                             <td class="text-right">{{$default_currency?->name}} {{$default_currency?->symbol}}{{ $this->fmt($exposureRow['actual_charge']) }}</td>
                                         </tr>
                                     @empty
-                                        <tr><td colspan="8" class="text-center text-muted">No open container exposures.</td></tr>
+                                        <tr><td colspan="8" class="text-center text-muted">{{ __('No open container exposures.') }}</td></tr>
                                     @endforelse
                                 </tbody>
                             </table>

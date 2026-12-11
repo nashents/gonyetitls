@@ -78,7 +78,7 @@ class LoginController extends Controller
         $credentials = $request->only('username', 'password');
 
         if (! Auth::attempt($credentials)) {
-            Session::flash('error', 'Failed to authenticate user.');
+            Session::flash('error', \App\Support\Localization::msg('Failed to authenticate user.'));
             return back()->withInput($request->only('username'));
         }
 
@@ -89,7 +89,7 @@ class LoginController extends Controller
         // 3) Account active check
         if ($user->active !== 1) {
             Auth::logout();
-            Session::flash('error', 'Failed to login. User account suspended.');
+            Session::flash('error', \App\Support\Localization::msg('Failed to login. User account suspended.'));
             return back();
         }
 
@@ -114,25 +114,25 @@ class LoginController extends Controller
         // 4) Category routing
         switch ($user->category) {
             case 'company':
-                Session::flash('success', "Welcome to your company dashboard {$displayName}");
+                Session::flash('success', \App\Support\Localization::msg('Welcome to your company dashboard :p1', ['p1' => $displayName]));
                 return $this->staffHome();
 
             case 'agent':
             case 'customer':
             case 'broker':
-                Session::flash('success', "Welcome to your company dashboard {$displayName}");
+                Session::flash('success', \App\Support\Localization::msg('Welcome to your company dashboard :p1', ['p1' => $displayName]));
                 return redirect()->route('dashboard.third_parties');
 
             case 'transporter':
                 $transporter = $user->transporter;
 
                 if ($transporter && $transporter->authorization === "approved") {
-                    Session::flash('success', "Welcome to your company dashboard {$displayName}");
+                    Session::flash('success', \App\Support\Localization::msg('Welcome to your company dashboard :p1', ['p1' => $displayName]));
                     return redirect()->route('dashboard.third_parties');
                 }
 
                 Auth::logout();
-                Session::flash('error', 'Failed to login. Account pending authorization.');
+                Session::flash('error', \App\Support\Localization::msg('Failed to login. Account pending authorization.'));
                 return back();
 
             case 'employee':
@@ -146,13 +146,13 @@ class LoginController extends Controller
 
                 if ((! $company || $company->status !== 1) && ! $user->is_admin()) {
                     Auth::logout();
-                    Session::flash('error', 'Failed to login. Company account suspended.');
+                    Session::flash('error', \App\Support\Localization::msg('Failed to login. Company account suspended.'));
                     return back();
                 }
 
                 if ($roles->isEmpty() || $ranks->isEmpty() || $departments->isEmpty()) {
                     Auth::logout();
-                    Session::flash('error', 'Failed to login. User Role | Rank | Department is not defined.');
+                    Session::flash('error', \App\Support\Localization::msg('Failed to login. User Role | Rank | Department is not defined.'));
                     return back();
                 }
 
@@ -167,12 +167,12 @@ class LoginController extends Controller
                     Session::put('login_location_pending', true);
                 }
 
-                Session::flash('success', "Welcome to your admin dashboard {$displayName}");
+                Session::flash('success', \App\Support\Localization::msg('Welcome to your admin dashboard :p1', ['p1' => $displayName]));
                 return $this->staffHome();
 
             default:
                 Auth::logout();
-                Session::flash('error', 'Failed to login. User category is not recognized.');
+                Session::flash('error', \App\Support\Localization::msg('Failed to login. User category is not recognized.'));
                 return back();
         }
     }
@@ -276,10 +276,10 @@ class LoginController extends Controller
         ->where('email', $request->email)->first();
 
         if ($this->sendResetEmail($request->email, $tokenData->token)) {
-            Session::flash('success','A reset link has been sent to your email address.');
+            Session::flash('success',\App\Support\Localization::msg('A reset link has been sent to your email address.'));
             return redirect()->back();
         } else {
-            Session::flash('success','A reset link has been sent to your email address.');
+            Session::flash('success',\App\Support\Localization::msg('A reset link has been sent to your email address.'));
             return redirect()->back();
         }
 
@@ -304,7 +304,7 @@ class LoginController extends Controller
         // End the session itself so it no longer counts as an open login.
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        Session::flash('success','Logout Successful');
+        Session::flash('success',\App\Support\Localization::msg('Logout Successful'));
         return redirect('/');
     }
 }

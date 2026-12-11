@@ -84,7 +84,7 @@ class CashFlowController extends Controller
     {
         $cashFlow = CashFlow::find($id);
         $cashFlow->delete();
-        Session::flash('success','Transaction Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Transaction Deleted Successfully!!'));
         return redirect()->back();
     }
 }

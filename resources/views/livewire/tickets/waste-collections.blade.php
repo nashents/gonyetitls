@@ -4,7 +4,7 @@
          @if (isset($employee_ids) || $ticket->booking->vendor)
                 @if ((in_array($employee->id, $employee_ids)) || ($user->id == $ticket->booking->user_id && $ticket->booking->vendor) )
                  <div class="mb-10 mt-5">        
-                <a href="#" data-toggle="modal" data-target="#waste_collectionModal"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Waste Collection</a>
+                <a href="#" data-toggle="modal" data-target="#waste_collectionModal"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Waste Collection') }}</a>
                     
                         </div>
                     @endif
@@ -13,19 +13,19 @@
                     <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead >
                             <tr>
-                            <th class="th-sm">Collection#
+                            <th class="th-sm">{{ __('Collection#') }}
                             </th>
-                            <th class="th-sm">CreatedBy
+                            <th class="th-sm">{{ __('CreatedBy') }}
                             </th>
-                            <th class="th-sm">CreatedOn
+                            <th class="th-sm">{{ __('CreatedOn') }}
                             </th>
-                            <th class="th-sm">Items
+                            <th class="th-sm">{{ __('Items') }}
                             </th>
                             <th class="th-sm">Auth
                             </th>
                             @if (isset($employee_ids) || $ticket->booking->vendor)
                             @if ((in_array($employee->id, $employee_ids)) || ($user->id == $ticket->booking->user_id && $ticket->booking->vendor) )
-                                <th class="th-sm">Actions
+                                <th class="th-sm">{{ __('Actions') }}
                                 </th>
                             @endif
                             @endif
@@ -60,9 +60,9 @@
                                         <span class="caret"></span>
                                     </button>
                                     <ul class="dropdown-menu">
-                                        <li><a href="{{route('waste_collections.show', $waste_collection->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
+                                        <li><a href="{{route('waste_collections.show', $waste_collection->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                                         @if ($waste_collection->user_id == Auth::user()->id && $waste_collection->authorization == 'pending')
-                                            <li><a href="#" wire:click.prevent="waste_collection_edit({{$waste_collection->id}})"><i class="fa fa-edit color-success"></i> Edit</a></li>
+                                            <li><a href="#" wire:click.prevent="waste_collection_edit({{$waste_collection->id}})"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
                                             {{-- <li><a href="#" wire:click.prevent="delete({{$waste_collection->id}})" ><i class="fa fa-trash color-danger"></i>Delete</a></li> --}}
                                         @endif
                                             
@@ -76,7 +76,7 @@
                             <tr>
                             <td colspan="11">
                                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                    No Waste Collections Found ....
+                                    {{ __('No Waste Collections Found ....') }}
                                 </div>
                             </td>
                             </tr> 
@@ -101,33 +101,33 @@
         <div class="modal-dialog mw-100 w-70" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Waste Collection <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Waste Collection') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="waste_collection_store()" >
                     <div class="modal-body">
                          <div class="form-group">
-                            <label for="bin_number">Waste Type<span class="required" style="color: red">*</span></label>
+                            <label for="bin_number">{{ __('Waste Type') }}<span class="required" style="color: red">*</span></label>
                             <select  class="form-control" wire:model.debounce.300ms="waste_type_id.0">
-                                <option value="">Select Option</option>
+                                <option value="">{{ __('Select Option') }}</option>
                                 @foreach ($waste_types as $waste_type)
                                     <option value="{{$waste_type->id}}">{{$waste_type->name ? "Type: ".$waste_type->name : ""}} {{$waste_type->category ? "Category: ".$waste_type->category : ""}} {{$waste_type->general_composition ? "Composition: ".$waste_type->general_composition : ""}} {{$waste_type->generation_area ? "Area: ".$waste_type->generation_area: ""}}</option>
                                 @endforeach
                             </select>
-                            <small><a href="{{ route('waste_types.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Waste Type</a></small> <a href="#" wire:click.prevent="refresh('waste_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                            <small><a href="{{ route('waste_types.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Waste Type') }}</a></small> <a href="#" wire:click.prevent="refresh('waste_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                             @error('waste_type_id.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>  
                         <div class="row">
                             <div class="col-md-8">
                                 <div class="form-group">
-                                    <label for="name">Additional Information</label>
+                                    <label for="name">{{ __('Additional Information') }}</label>
                                     <textarea class="form-control" wire:model.debounce.300ms="description.0" cols="30" rows="2"></textarea>
                                     @error('description.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                    <label for="name">Collection Date<span class="required" style="color: red">*</span></label>
-                                    <input type="date" class="form-control" wire:model.debounce.300ms="date.0" placeholder="Enter Date" required>
+                                    <label for="name">{{ __('Collection Date') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="date" class="form-control" wire:model.debounce.300ms="date.0" placeholder="{{ __('Enter Date') }}" required>
                                     @error('date.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
@@ -135,16 +135,16 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="name">Qty<span class="required" style="color: red">*</span></label>
-                                    <input type="number" step="any" class="form-control" wire:model.debounce.300ms="qty.0" placeholder="Enter Qty" required>
+                                    <label for="name">{{ __('Qty') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="number" step="any" class="form-control" wire:model.debounce.300ms="qty.0" placeholder="{{ __('Enter Qty') }}" required>
                                     @error('qty.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="name">Unit of measure<span class="required" style="color: red">*</span></label>
+                                    <label for="name">{{ __('Unit of measure') }}<span class="required" style="color: red">*</span></label>
                                    <select class="form-control" wire:model.debounce.300ms="unit_of_measure.0" required>
-                                        <option value="">Select Option</option>
+                                        <option value="">{{ __('Select Option') }}</option>
                                         @foreach ($unit_of_measures as $unit_of_measure)
                                              <option value="{{$unit_of_measure->name}}">{{$unit_of_measure->name}} ({{$unit_of_measure->abbreviation}})</option>
                                          @endforeach
@@ -154,49 +154,49 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="name">Waste Recepticles</label>
+                                    <label for="name">{{ __('Waste Recepticles') }}</label>
                                     <select class="form-control" wire:model.debounce.300ms="waste_receptacle_id.0" >
-                                        <option value="">Select Option</option>
+                                        <option value="">{{ __('Select Option') }}</option>
                                         @foreach ($waste_receptacles as $waste_receptacle)
                                              <option value="{{$waste_receptacle->id}}">{{$waste_receptacle->name}}</option>
                                         @endforeach
                                     </select>
-                                     <small><a href="{{ route('waste_receptacles.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Waste Receptacle</a></small> <a href="#" wire:click.prevent="refresh('waste_receptacles')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                                     <small><a href="{{ route('waste_receptacles.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Waste Receptacle') }}</a></small> <a href="#" wire:click.prevent="refresh('waste_receptacles')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                     @error('waste_receptacle_id.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="name">Collected From<span class="required" style="color: red">*</span></label>
-                                   <input type="text" class="form-control" wire:model.debounce.300ms="collected_from.0" placeholder="Enter Collection Point" required>
+                                    <label for="name">{{ __('Collected From') }}<span class="required" style="color: red">*</span></label>
+                                   <input type="text" class="form-control" wire:model.debounce.300ms="collected_from.0" placeholder="{{ __('Enter Collection Point') }}" required>
                                     @error('collected_from.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                         </div>
                     @foreach ($inputs as $key => $value)
                         <div class="form-group">
-                            <label for="bin_number">Waste Type<span class="required" style="color: red">*</span></label>
+                            <label for="bin_number">{{ __('Waste Type') }}<span class="required" style="color: red">*</span></label>
                             <select  class="form-control" wire:model.debounce.300ms="waste_type_id.{{$value}}" required>
-                                <option value="">Select Option</option>
+                                <option value="">{{ __('Select Option') }}</option>
                                 @foreach ($waste_types as $waste_type)
                                     <option value="{{$waste_type->id}}">{{$waste_type->name ? "Type: ".$waste_type->name : ""}} {{$waste_type->category ? "Category: ".$waste_type->category : ""}} {{$waste_type->general_composition ? "Composition: ".$waste_type->general_composition : ""}} {{$waste_type->generation_area ? "Area: ".$waste_type->generation_area: ""}}</option>
                                 @endforeach
                             </select>
-                            <small><a href="{{ route('waste_types.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Waste Type</a></small> <a href="#" wire:click.prevent="refresh('waste_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                            <small><a href="{{ route('waste_types.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Waste Type') }}</a></small> <a href="#" wire:click.prevent="refresh('waste_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                             @error('waste_type_id.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="row">
                             <div class="col-md-8">
                                 <div class="form-group">
-                                    <label for="name">Additional Information</label>
+                                    <label for="name">{{ __('Additional Information') }}</label>
                                     <textarea class="form-control" wire:model.debounce.300ms="description.{{$value}}" cols="30" rows="2"></textarea>
                                     @error('description.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="name">Collection Date<span class="required" style="color: red">*</span></label>
-                                    <input type="date" class="form-control" wire:model.debounce.300ms="date.{{$value}}" placeholder="Enter Date" required>
+                                    <label for="name">{{ __('Collection Date') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="date" class="form-control" wire:model.debounce.300ms="date.{{$value}}" placeholder="{{ __('Enter Date') }}" required>
                                     @error('date.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
@@ -204,16 +204,16 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="name">Qty<span class="required" style="color: red">*</span></label>
-                                    <input type="number" step="any" class="form-control" wire:model.debounce.300ms="qty.{{$value}}" placeholder="Enter Qty" required>
+                                    <label for="name">{{ __('Qty') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="number" step="any" class="form-control" wire:model.debounce.300ms="qty.{{$value}}" placeholder="{{ __('Enter Qty') }}" required>
                                     @error('qty.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="name">Unit of measure<span class="required" style="color: red">*</span></label>
+                                    <label for="name">{{ __('Unit of measure') }}<span class="required" style="color: red">*</span></label>
                                     <select class="form-control" wire:model.debounce.300ms="unit_of_measure.{{$value}}" required>
-                                        <option value="">Select Option</option>
+                                        <option value="">{{ __('Select Option') }}</option>
                                         @foreach ($unit_of_measures as $unit_of_measure)
                                             <option value="{{$unit_of_measure->name}}">{{$unit_of_measure->name}} ({{$unit_of_measure->abbreviation}})</option>
                                         @endforeach
@@ -223,21 +223,21 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="name">Waste Recepticle</label>
+                                    <label for="name">{{ __('Waste Recepticle') }}</label>
                                     <select class="form-control" wire:model.debounce.300ms="waste_receptacle_id.{{$value}}" >
-                                        <option value="">Select Option</option>
+                                        <option value="">{{ __('Select Option') }}</option>
                                         @foreach ($waste_receptacles as $waste_receptacle)
                                              <option value="{{$waste_receptacle->id}}">{{$waste_receptacle->name}}</option>
                                         @endforeach
                                     </select>
-                                     <small><a href="{{ route('waste_receptacles.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Waste Receptacle</a></small> <a href="#" wire:click.prevent="refresh('waste_receptacles')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                                     <small><a href="{{ route('waste_receptacles.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Waste Receptacle') }}</a></small> <a href="#" wire:click.prevent="refresh('waste_receptacles')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                     @error('waste_receptacle_id.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                              <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="name">Collected From<span class="required" style="color: red">*</span></label>
-                                   <input type="text" class="form-control" wire:model.debounce.300ms="collected_from.{{$value}}" placeholder="Enter Collection Point" required>
+                                    <label for="name">{{ __('Collected From') }}<span class="required" style="color: red">*</span></label>
+                                   <input type="text" class="form-control" wire:model.debounce.300ms="collected_from.{{$value}}" placeholder="{{ __('Enter Collection Point') }}" required>
                                     @error('collected_from.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
@@ -252,7 +252,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> Collection Item</button>
+                                <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> {{ __('Collection Item') }}</button>
                             </div>
                         </div>
                     </div>
@@ -260,8 +260,8 @@
                      </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>
@@ -274,35 +274,35 @@
         <div class="modal-dialog mw-100 w-70" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Waste Collection <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Waste Collection') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="waste_collection_update()" >
                     <div class="modal-body">
                     @if ($waste_collection_items)
                          @foreach ($waste_collection_items as $key => $value)
                               <div class="form-group">
-                            <label for="bin_number">Waste Type<span class="required" style="color: red">*</span></label>
+                            <label for="bin_number">{{ __('Waste Type') }}<span class="required" style="color: red">*</span></label>
                             <select  class="form-control" wire:model.debounce.300ms="current_waste_type_id.{{$key}}">
-                                <option value="">Select Option</option>
+                                <option value="">{{ __('Select Option') }}</option>
                                 @foreach ($waste_types as $waste_type)
                                     <option value="{{$waste_type->id}}">{{$waste_type->name ? "Type: ".$waste_type->name : ""}} {{$waste_type->category ? "Category: ".$waste_type->category : ""}} {{$waste_type->general_composition ? "Composition: ".$waste_type->general_composition : ""}} {{$waste_type->generation_area ? "Area: ".$waste_type->generation_area: ""}}</option>
                                 @endforeach
                             </select>
-                            <small><a href="{{ route('waste_types.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Waste Type</a></small> <a href="#" wire:click.prevent="refresh('waste_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                            <small><a href="{{ route('waste_types.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Waste Type') }}</a></small> <a href="#" wire:click.prevent="refresh('waste_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                             @error('current_waste_type_id.'.$key) <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>  
                         <div class="row">
                             <div class="col-md-8">
                                 <div class="form-group">
-                                    <label for="name">Additional Information</label>
+                                    <label for="name">{{ __('Additional Information') }}</label>
                                     <textarea class="form-control" wire:model.debounce.300ms="current_description.{{$key}}" cols="30" rows="2"></textarea>
                                     @error('current_description.'.$key) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                    <label for="name">Collection Date<span class="required" style="color: red">*</span></label>
-                                    <input type="date" class="form-control" wire:model.debounce.300ms="current_date.{{$key}}" placeholder="Enter Date" required>
+                                    <label for="name">{{ __('Collection Date') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="date" class="form-control" wire:model.debounce.300ms="current_date.{{$key}}" placeholder="{{ __('Enter Date') }}" required>
                                     @error('current_date.'.$key) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
@@ -310,23 +310,23 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="name">Qty<span class="required" style="color: red">*</span></label>
-                                    <input type="number" step="any" class="form-control" wire:model.debounce.300ms="current_qty.{{$key}}" placeholder="Enter Qty" required>
+                                    <label for="name">{{ __('Qty') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="number" step="any" class="form-control" wire:model.debounce.300ms="current_qty.{{$key}}" placeholder="{{ __('Enter Qty') }}" required>
                                     @error('current_qty.'.$key) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="name">Balance<span class="required" style="color: red">*</span></label>
-                                    <input type="number" step="any" class="form-control" wire:model.debounce.300ms="current_balance.{{$key}}" placeholder="Enter Balance" required>
+                                    <label for="name">{{ __('Balance') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="number" step="any" class="form-control" wire:model.debounce.300ms="current_balance.{{$key}}" placeholder="{{ __('Enter Balance') }}" required>
                                     @error('current_balance.'.$key) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="name">Unit of measure<span class="required" style="color: red">*</span></label>
+                                    <label for="name">{{ __('Unit of measure') }}<span class="required" style="color: red">*</span></label>
                                     <select class="form-control" wire:model.debounce.300ms="current_unit_of_measure.{{$key}}" >
-                                        <option value="">Select Option</option>
+                                        <option value="">{{ __('Select Option') }}</option>
                                         @foreach ($unit_of_measures as $unit_of_measure)
                                             <option value="{{$unit_of_measure->name}}">{{$unit_of_measure->name}} ({{$unit_of_measure->abbreviation}})</option>
                                         @endforeach
@@ -336,21 +336,21 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="name">Waste Recepticle</label>
+                                    <label for="name">{{ __('Waste Recepticle') }}</label>
                                     <select class="form-control" wire:model.debounce.300ms="current_waste_receptacle_id.{{$key}}" >
-                                        <option value="">Select Option</option>
+                                        <option value="">{{ __('Select Option') }}</option>
                                         @foreach ($waste_receptacles as $waste_receptacle)
                                              <option value="{{$waste_receptacle->id}}">{{$waste_receptacle->name}}</option>
                                         @endforeach
                                     </select>
-                                     <small><a href="{{ route('waste_receptacles.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Waste Receptacle</a></small> <a href="#" wire:click.prevent="refresh('waste_receptacles')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                                     <small><a href="{{ route('waste_receptacles.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Waste Receptacle') }}</a></small> <a href="#" wire:click.prevent="refresh('waste_receptacles')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                     @error('current_waste_receptacle_id.'.$key) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-3">
                                <div class="form-group">
-                                    <label for="name">Collected From<span class="required" style="color: red">*</span></label>
-                                   <input type="text" class="form-control" wire:model.debounce.300ms="current_collected_from.{{$key}}" placeholder="Enter Collection Point" required>
+                                    <label for="name">{{ __('Collected From') }}<span class="required" style="color: red">*</span></label>
+                                   <input type="text" class="form-control" wire:model.debounce.300ms="current_collected_from.{{$key}}" placeholder="{{ __('Enter Collection Point') }}" required>
                                     @error('current_collected_from.'.$key) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
@@ -361,28 +361,28 @@
                        
                     @foreach ($inputs as $key => $value)
                         <div class="form-group">
-                            <label for="bin_number">Waste Type<span class="required" style="color: red">*</span></label>
+                            <label for="bin_number">{{ __('Waste Type') }}<span class="required" style="color: red">*</span></label>
                             <select  class="form-control" wire:model.debounce.300ms="waste_type_id.{{$value}}" required>
-                                <option value="">Select Option</option>
+                                <option value="">{{ __('Select Option') }}</option>
                                 @foreach ($waste_types as $waste_type)
                                     <option value="{{$waste_type->id}}">{{$waste_type->name ? "Type: ".$waste_type->name : ""}} {{$waste_type->category ? "Category: ".$waste_type->category : ""}} {{$waste_type->general_composition ? "Composition: ".$waste_type->general_composition : ""}} {{$waste_type->generation_area ? "Area: ".$waste_type->generation_area: ""}}</option>
                                 @endforeach
                             </select>
-                            <small><a href="{{ route('waste_types.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Waste Type</a></small> <a href="#" wire:click.prevent="refresh('waste_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                            <small><a href="{{ route('waste_types.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Waste Type') }}</a></small> <a href="#" wire:click.prevent="refresh('waste_types')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                             @error('waste_type_id.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="row">
                             <div class="col-md-8">
                                 <div class="form-group">
-                                    <label for="name">Additional Information</label>
+                                    <label for="name">{{ __('Additional Information') }}</label>
                                     <textarea class="form-control" wire:model.debounce.300ms="description.{{$value}}" cols="30" rows="2"></textarea>
                                     @error('description.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="name">Collection Date<span class="required" style="color: red">*</span></label>
-                                    <input type="date" class="form-control" wire:model.debounce.300ms="date.{{$value}}" placeholder="Enter Date" required>
+                                    <label for="name">{{ __('Collection Date') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="date" class="form-control" wire:model.debounce.300ms="date.{{$value}}" placeholder="{{ __('Enter Date') }}" required>
                                     @error('date.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
@@ -390,16 +390,16 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="name">Qty<span class="required" style="color: red">*</span></label>
-                                    <input type="number" step="any" class="form-control" wire:model.debounce.300ms="qty.{{$value}}" placeholder="Enter Qty" required>
+                                    <label for="name">{{ __('Qty') }}<span class="required" style="color: red">*</span></label>
+                                    <input type="number" step="any" class="form-control" wire:model.debounce.300ms="qty.{{$value}}" placeholder="{{ __('Enter Qty') }}" required>
                                     @error('qty.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="name">Unit of measure<span class="required" style="color: red">*</span></label>
+                                    <label for="name">{{ __('Unit of measure') }}<span class="required" style="color: red">*</span></label>
                                     <select class="form-control" wire:model.debounce.300ms="unit_of_measure.{{$value}}" required>
-                                        <option value="">Select Option</option>
+                                        <option value="">{{ __('Select Option') }}</option>
                                         @foreach ($unit_of_measures as $unit_of_measure)
                                             <option value="{{$unit_of_measure->name}}">{{$unit_of_measure->name}} ({{$unit_of_measure->abbreviation}})</option>
                                         @endforeach
@@ -409,21 +409,21 @@
                             </div>
                             <div class="col-md-3">
                               <div class="form-group">
-                                    <label for="name">Waste Recepticle</label>
+                                    <label for="name">{{ __('Waste Recepticle') }}</label>
                                     <select class="form-control" wire:model.debounce.300ms="waste_receptacle_id.{{$value}}" >
-                                        <option value="">Select Option</option>
+                                        <option value="">{{ __('Select Option') }}</option>
                                         @foreach ($waste_receptacles as $waste_receptacle)
                                              <option value="{{$waste_receptacle->id}}">{{$waste_receptacle->name}}</option>
                                         @endforeach
                                     </select>
-                                     <small><a href="{{ route('waste_receptacles.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Waste Receptacle</a></small> <a href="#" wire:click.prevent="refresh('waste_receptacles')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+                                     <small><a href="{{ route('waste_receptacles.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Waste Receptacle') }}</a></small> <a href="#" wire:click.prevent="refresh('waste_receptacles')" style="float: right"><i class="fa fa-refresh" aria-hidden="true"></i></a>
                                     @error('waste_receptacle_id.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                              <div class="col-md-4">
                                <div class="form-group">
-                                    <label for="name">Collected From<span class="required" style="color: red">*</span></label>
-                                   <input type="text" class="form-control" wire:model.debounce.300ms="collected_from.{{$key}}" placeholder="Enter Collection Point" required>
+                                    <label for="name">{{ __('Collected From') }}<span class="required" style="color: red">*</span></label>
+                                   <input type="text" class="form-control" wire:model.debounce.300ms="collected_from.{{$key}}" placeholder="{{ __('Enter Collection Point') }}" required>
                                     @error('collected_from.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
@@ -438,7 +438,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> Collection Item</button>
+                                <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> {{ __('Collection Item') }}</button>
                             </div>
                         </div>
                     </div>
@@ -446,8 +446,8 @@
                      </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>
@@ -460,13 +460,13 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                <center> <strong>Are you sure you want to delete this Waste Collection Record?</strong> </center> 
+                <center> <strong>{{ __('Are you sure you want to delete this Waste Collection Record?') }}</strong> </center> 
                 </div>
                 <form wire:submit.prevent="destroy()" >
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>Delete</button>
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>{{ __('Delete') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

@@ -32,7 +32,7 @@ class Items extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'error',
-            'message' => "Only an admin can delete all inventory items.",
+            'message' => \App\Support\Localization::msg("Only an admin can delete all inventory items."),
         ]);
 
         return true;
@@ -59,7 +59,7 @@ class Items extends Component
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"All Inventory Items Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("All Inventory Items Deleted Successfully!!")
         ]);
     }
     public function render()

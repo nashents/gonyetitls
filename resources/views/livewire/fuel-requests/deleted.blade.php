@@ -22,23 +22,23 @@
                                 <thead>
                                   <tr>
 
-                                    <th class="th-sm">Request #
+                                    <th class="th-sm">{{ __('Request #') }}
                                     </th>
-                                    <th class="th-sm">Type
+                                    <th class="th-sm">{{ __('Type') }}
                                     </th>
-                                    <th class="th-sm">Emp #
+                                    <th class="th-sm">{{ __('Emp #') }}
                                     </th>
-                                    <th class="th-sm">Employee
+                                    <th class="th-sm">{{ __('Employee') }}
                                     </th>
-                                    <th class="th-sm">Fuel Type
+                                    <th class="th-sm">{{ __('Fuel Type') }}
                                     </th>
-                                    <th class="th-sm">Quantity
+                                    <th class="th-sm">{{ __('Quantity') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -68,7 +68,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#"  wire:click="decision({{$fuel_request->id}})" ><i class="fa fa-edit color-success"></i>Approve / Reject</a></li>
+                                                <li><a href="#"  wire:click="decision({{$fuel_request->id}})" ><i class="fa fa-edit color-success"></i>{{ __('Approve / Reject') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('fuel_requests.delete')

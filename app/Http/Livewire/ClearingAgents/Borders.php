@@ -59,7 +59,7 @@ class Borders extends Component
         $this->dispatchBrowserEvent('hide-removeBorderModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Border(s) Removed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Border(s) Removed Successfully!!")
         ]);
     }
 
@@ -75,14 +75,14 @@ class Borders extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Border(s) Added Successfully!!"
+                'message'=>\App\Support\Localization::msg("Border(s) Added Successfully!!")
             ]);
 
         }catch(\Exception $e){
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while uploading border(s)!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while uploading border(s)!!")
             ]);
         }
     }

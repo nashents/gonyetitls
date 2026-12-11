@@ -642,7 +642,7 @@ class DeliveryNotes extends Component
         $this->dispatchBrowserEvent('hide-statusModal');
         $this->dispatchBrowserEvent('alert', [
             'type'    => 'success',
-            'message' => 'Trip Status Updated Successfully!!',
+            'message' => \App\Support\Localization::msg('Trip Status Updated Successfully!!'),
         ]);
     }
 

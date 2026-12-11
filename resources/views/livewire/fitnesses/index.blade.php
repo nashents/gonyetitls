@@ -1,6 +1,6 @@
 <div>
     <x-loading/>
-    <a href="" data-toggle="modal" data-target="#fitnessModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Reminder</a>
+    <a href="" data-toggle="modal" data-target="#fitnessModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Reminder') }}</a>
     <a href="#" wire:click="exportRemindersExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
     <a href="#" wire:click="exportRemindersCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
     <a href="#" wire:click="exportRemindersPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
@@ -9,21 +9,21 @@
     <table  class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
         <thead >
             <tr>
-                <th class="th-sm">Item
+                <th class="th-sm">{{ __('Item') }}
                 </th>
-                <th class="th-sm">Issued
+                <th class="th-sm">{{ __('Issued') }}
                 </th>
-                <th class="th-sm">Expires
+                <th class="th-sm">{{ __('Expires') }}
                 </th>
-                <th><i class="fa fa-bell text-warning"></i> 1st</th>
-                <th><i class="fa fa-bell text-warning"></i> 2nd</th>
-                <th><i class="fa fa-bell text-warning"></i> 3rd</th>
-                <th  style="width: 10%"><i class="fa fa-bell text-danger"></i> 4th</th>
-                <th class="th-sm">Status
+                <th><i class="fa fa-bell text-warning"></i> {{ __('1st') }}</th>
+                <th><i class="fa fa-bell text-warning"></i> {{ __('2nd') }}</th>
+                <th><i class="fa fa-bell text-warning"></i> {{ __('3rd') }}</th>
+                <th  style="width: 10%"><i class="fa fa-bell text-danger"></i> {{ __('4th') }}</th>
+                <th class="th-sm">{{ __('Status') }}
                 </th>
-                <th class="th-sm">CC
+                <th class="th-sm">{{ __('CC') }}
                 </th>
-                <th class="th-sm">Action
+                <th class="th-sm">{{ __('Action') }}
                 </th>
             </tr>
         </thead>
@@ -34,8 +34,8 @@
                 <td>
                     {{$fitness->reminder_item ? $fitness->reminder_item->name : ""}} <br>
                     <small>
-                        <strong>CreatedBy: {{$fitness->user?->name}} {{$fitness->user?->surname}}</strong> <br>
-                        <strong>CreatedOn: {{$fitness->created_at}}</strong> 
+                        <strong>{{ __('CreatedBy:') }} {{$fitness->user?->name}} {{$fitness->user?->surname}}</strong> <br>
+                        <strong>{{ __('CreatedOn:') }} {{$fitness->created_at}}</strong> 
                     </small>
                 </td>
                 @php
@@ -86,9 +86,9 @@
                 <td>{{ $fmt($fitness->fourth_reminder_at) }}</td>
                 <td>
                     @if ($fitness->expires_at >= now()->toDateTimeString())
-                    <span class="badge bg-success">Valid</span>
+                    <span class="badge bg-success">{{ __('Valid') }}</span>
                     @else
-                    <span class="badge bg-danger">Expired</span>        
+                    <span class="badge bg-danger">{{ __('Expired') }}</span>        
                     @endif
                 </td>
                 <td>
@@ -101,9 +101,9 @@
                             <span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a href="{{route('fitnesses.show',$fitness->id)}}" ><i class="fa fa-eye color-default"></i> View</a></li>
-                            @if($fitness->document_id)<li><a href="#" wire:click="edit({{$fitness->id}})" title="Set from a document: update it on the document"><i class="fa fa-lock text-muted"></i> Edit on document</a></li>@else<li><a href="#" wire:click="edit({{$fitness->id}})"><i class="fa fa-edit color-success"></i> Edit</a></li>@endif
-                            <li><a href="#" data-toggle="modal" data-target="#fitnessDeleteModal{{$fitness->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                            <li><a href="{{route('fitnesses.show',$fitness->id)}}" ><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
+                            @if($fitness->document_id)<li><a href="#" wire:click="edit({{$fitness->id}})" title="{{ __('Set from a document: update it on the document') }}"><i class="fa fa-lock text-muted"></i> {{ __('Edit on document') }}</a></li>@else<li><a href="#" wire:click="edit({{$fitness->id}})"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>@endif
+                            <li><a href="#" data-toggle="modal" data-target="#fitnessDeleteModal{{$fitness->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                         </ul>
                         @include('fitnesses.delete')
                     </div>
@@ -113,7 +113,7 @@
                 <tr>
                     <td colspan="10">
                         <div style="text-align:center; color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                            No Reminders Found ....
+                            {{ __('No Reminders Found ....') }}
                         </div>
                     </td>
                 </tr>  
@@ -133,21 +133,21 @@
         <div class="modal-dialog mw-100 w-50" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Add Reminder <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Add Reminder') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                     <div class="row">
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="name">Reminder Item(s)<span class="required" style="color: red">*</span></label>
+                            <label for="name">{{ __('Reminder Item(s)') }}<span class="required" style="color: red">*</span></label>
                             <select wire:model.debounce.300ms="reminder_item_id.0" class="form-control" required>
-                                <option value="">Select Reminder</option>
+                                <option value="">{{ __('Select Reminder') }}</option>
                                @foreach ($reminder_items as $reminder_item)
                                    <option value="{{ $reminder_item->id }}">{{ $reminder_item->name }}</option>
                                @endforeach
                             </select>
-                            <small>  <a href="{{ route('reminder_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Reminder Item</a></small> 
+                            <small>  <a href="{{ route('reminder_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Reminder Item') }}</a></small> 
                             <a href="#" wire:click.prevent="refresh('reminder_items')" style="float: right">
                                 <i class="fa fa-refresh"></i>
                             </a>
@@ -157,14 +157,14 @@
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="number">Issued@<span class="required" style="color: red">*</span></label>
-                            <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="issued_at.0" placeholder="Issue Date" required>
+                            <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="issued_at.0" placeholder="{{ __('Issue Date') }}" required>
                             @error('issued_at.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="number">Expires@<span class="required" style="color: red">*</span></label>
-                            <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="expires_at.0" placeholder="Expiry Date" required>
+                            <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="expires_at.0" placeholder="{{ __('Expiry Date') }}" required>
                             @error('expires_at.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
@@ -173,9 +173,9 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="name">Reminder Item(s)<span class="required" style="color: red">*</span></label>
+                                    <label for="name">{{ __('Reminder Item(s)') }}<span class="required" style="color: red">*</span></label>
                                     <select wire:model.debounce.300ms="reminder_item_id.{{ $value }}" class="form-control" required>
-                                        <option value="">Select Reminder</option>
+                                        <option value="">{{ __('Select Reminder') }}</option>
                                        @foreach ($reminder_items as $reminder_item)
                                            <option value="{{ $reminder_item->id }}">{{ $reminder_item->name }}</option>
                                        @endforeach
@@ -186,14 +186,14 @@
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="number">Issued@<span class="required" style="color: red">*</span></label>
-                                    <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="issued_at.{{$value}}" placeholder="Issue Date" required>
+                                    <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="issued_at.{{$value}}" placeholder="{{ __('Issue Date') }}" required>
                                     @error('issued_at.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="number">Expires@<span class="required" style="color: red">*</span></label>
-                                    <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="expires_at.{{$value}}" placeholder="Expiry Date" required>
+                                    <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="expires_at.{{$value}}" placeholder="{{ __('Expiry Date') }}" required>
                                     @error('expires_at.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
@@ -208,7 +208,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> Reminder</button>
+                                    <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> {{ __('Reminder') }}</button>
                                 </div>
                             </div>
                         </div>
@@ -219,8 +219,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -232,21 +232,21 @@
         <div class="modal-dialog mw-100 w-50" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Edit Reminder <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> {{ __('Edit Reminder') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="name">Reminder Item(s)<span class="required" style="color: red">*</span></label>
+                                <label for="name">{{ __('Reminder Item(s)') }}<span class="required" style="color: red">*</span></label>
                                 <select wire:model.debounce.300ms="reminder_item_id" class="form-control" required>
-                                    <option value="">Select Reminder</option>
+                                    <option value="">{{ __('Select Reminder') }}</option>
                                 @foreach ($reminder_items as $reminder_item)
                                     <option value="{{ $reminder_item->id }}">{{ $reminder_item->name }}</option>
                                 @endforeach
                                 </select>
-                                 <small>  <a href="{{ route('reminder_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Reminder Item</a></small> 
+                                 <small>  <a href="{{ route('reminder_items.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Reminder Item') }}</a></small> 
                                 <a href="#" wire:click.prevent="refresh('reminder_items')" style="float: right">
                                     <i class="fa fa-refresh"></i>
                                 </a>
@@ -256,14 +256,14 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label for="number">Issued@<span class="required" style="color: red">*</span></label>
-                                <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="issued_at" placeholder="Issue Date" required>
+                                <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="issued_at" placeholder="{{ __('Issue Date') }}" required>
                                 @error('issued_at') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label for="number">Expires@<span class="required" style="color: red">*</span></label>
-                                <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="expires_at" placeholder="Expiry Date" required>
+                                <input type="datetime-local" class="form-control"  wire:model.debounce.300ms="expires_at" placeholder="{{ __('Expiry Date') }}" required>
                                 @error('expires_at') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -275,8 +275,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

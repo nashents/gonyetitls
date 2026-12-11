@@ -16,11 +16,11 @@
                                     <div class="col-lg-3">
                                         <div class="input-group">
                                             <span class="input-group-addon">
-                                                Filter By
+                                                {{ __('Filter By') }}
                                             </span>
                                             <select wire:model.debounce.300ms="bill_filter" class="form-control" aria-label="..." >
-                                                <option value="created_at">Bill Created At</option>
-                                                <option value="bill_date">Bill Date</option>
+                                                <option value="created_at">{{ __('Bill Created At') }}</option>
+                                                <option value="bill_date">{{ __('Bill Date') }}</option>
                                             </select>
                                         </div>
                                         <!-- /input-group -->
@@ -28,7 +28,7 @@
                                     <div class="col-lg-3" >
                                         <div class="input-group">
                                             <span class="input-group-addon">
-                                                From
+                                                {{ __('From') }}
                                             </span>
                                             <input type="date" wire:model.debounce.300ms="from"  class="form-control" aria-label="...">
                                         </div>
@@ -37,7 +37,7 @@
                                     <div class="col-lg-3" >
                                         <div class="input-group">
                                             <span class="input-group-addon">
-                                                To
+                                                {{ __('To') }}
                                             </span>
                                             <input type="date" wire:model.debounce.300ms="to"  class="form-control" aria-label="...">
                                         </div>
@@ -47,11 +47,11 @@
                                 <!-- /input-group -->
                                     <div class="col-lg-3">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Tax Status</span>
+                                            <span class="input-group-addon">{{ __('Tax Status') }}</span>
                                             <select wire:model.debounce.300ms="tax_status" class="form-control" aria-label="..." >
-                                            <option value="all">All Bills</option>
-                                            <option value="taxed">Taxed Bills</option>
-                                            <option value="non-taxed">Non Taxed Bills</option>
+                                            <option value="all">{{ __('All Bills') }}</option>
+                                            <option value="taxed">{{ __('Taxed Bills') }}</option>
+                                            <option value="non-taxed">{{ __('Non Taxed Bills') }}</option>
                                             </select>
                                         </div>
                                     </div>
@@ -59,9 +59,9 @@
                                 <div class="row">
                                     <div class="col-lg-3">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Transporters</span>
+                                            <span class="input-group-addon">{{ __('Transporters') }}</span>
                                             <select wire:model.debounce.300ms="transporter_id" class="form-control" aria-label="..." >
-                                            <option value="">Select Transporter</option>
+                                            <option value="">{{ __('Select Transporter') }}</option>
                                             @foreach ($transporters as $transporter)
                                                 <option value="{{$transporter->id}}">{{$transporter->name}}</option>
                                             @endforeach
@@ -70,9 +70,9 @@
                                     </div>
                                     <div class="col-lg-3">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Customers</span>
+                                            <span class="input-group-addon">{{ __('Customers') }}</span>
                                             <select wire:model.debounce.300ms="customer_id" class="form-control" aria-label="..." >
-                                            <option value="">Select Customer</option>
+                                            <option value="">{{ __('Select Customer') }}</option>
                                             @foreach ($customers as $customer)
                                                 <option value="{{$customer->id}}">{{$customer->name}}</option>
                                             @endforeach
@@ -81,9 +81,9 @@
                                     </div>
                                     <div class="col-lg-3">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Currencies</span>
+                                            <span class="input-group-addon">{{ __('Currencies') }}</span>
                                             <select wire:model.debounce.300ms="currency_id" class="form-control" aria-label="..." >
-                                                <option value="">Select Currency</option>
+                                                <option value="">{{ __('Select Currency') }}</option>
                                                 @foreach ($currencies as $currency)
                                                     <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>
                                                 @endforeach
@@ -92,9 +92,9 @@
                                     </div>
                                     <div class="col-lg-3">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Account Type</span>
+                                            <span class="input-group-addon">{{ __('Account Type') }}</span>
                                             <select wire:model="bill_account_type_id" class="form-control" aria-label="Account type">
-                                                <option value="">All Account Types</option>
+                                                <option value="">{{ __('All Account Types') }}</option>
                                                 @foreach ($billAccountTypes as $billAccountType)
                                                     <option value="{{ $billAccountType->id }}">{{ $billAccountType->name }}</option>
                                                 @endforeach
@@ -105,9 +105,9 @@
                                 <div class="row">
                                     <div class="col-lg-3">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Fleet Type</span>
+                                            <span class="input-group-addon">{{ __('Fleet Type') }}</span>
                                             <select wire:model="fleet_type" class="form-control" aria-label="Fleet type">
-                                                <option value="">All Fleet</option>
+                                                <option value="">{{ __('All Fleet') }}</option>
                                                 @foreach (\App\Http\Livewire\Bills\Index::FLEET_TYPES as $fleetKey => $fleetLabel)
                                                     <option value="{{ $fleetKey }}">{{ $fleetLabel }}</option>
                                                 @endforeach
@@ -117,7 +117,7 @@
                                     <div class="col-lg-3">
                                         <div class="input-group">
                                             <span class="input-group-addon">{{ \App\Http\Livewire\Bills\Index::FLEET_TYPES[$fleet_type] ?? 'Unit' }}</span>
-                                            <select wire:model="fleet_unit_id" class="form-control" aria-label="Fleet unit" @if (!$fleet_type) disabled title="Select a fleet type first" @endif>
+                                            <select wire:model="fleet_unit_id" class="form-control" aria-label="Fleet unit" @if (!$fleet_type) disabled title="{{ __('Select a fleet type first') }}" @endif>
                                                 <option value="">{{ $fleet_type ? 'All '.\Illuminate\Support\Str::plural(\App\Http\Livewire\Bills\Index::FLEET_TYPES[$fleet_type]) : 'Select fleet type first' }}</option>
                                                 @foreach ($this->fleetUnits as $fleetUnit)
                                                     <option value="{{ $fleetUnit['id'] }}">{{ $fleetUnit['label'] }}</option>
@@ -127,9 +127,9 @@
                                     </div>
                                     <div class="col-lg-3">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Expense Account</span>
+                                            <span class="input-group-addon">{{ __('Expense Account') }}</span>
                                             <select wire:model="bill_account_id" class="form-control" aria-label="Expense account">
-                                                <option value="">All Accounts</option>
+                                                <option value="">{{ __('All Accounts') }}</option>
                                                 @foreach ($billAccounts as $billAccount)
                                                     @if (!$bill_account_type_id || (int) $billAccount->account_type_id === (int) $bill_account_type_id)
                                                         <option value="{{ $billAccount->id }}">{{ trim($billAccount->name) }}</option>
@@ -140,9 +140,9 @@
                                     </div>
                                     <div class="col-lg-3">
                                         <div class="input-group">
-                                            <span class="input-group-addon">Trips</span>
+                                            <span class="input-group-addon">{{ __('Trips') }}</span>
                                             <select wire:model.debounce.300ms="trip_id" class="form-control" aria-label="..." >
-                                                <option value="">Select Trip</option>
+                                                <option value="">{{ __('Select Trip') }}</option>
                                                 @foreach ($trips as $trip)
                                                     <option value="{{ $trip->id }}">
                                                         {{ $trip->trip_number }}{{ $trip->trip_ref ? "/".$trip->trip_ref : "" }} | {{ $trip->start_date }}
@@ -162,7 +162,7 @@
                                 </div>
                                <div class="row">
                                     <div class="col-lg-12">
-                                        <a href="" data-toggle="modal" data-target="#billsImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>Import</a>
+                                        <a href="" data-toggle="modal" data-target="#billsImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>{{ __('Import') }}</a>
                                          <a href="#" wire:click="exportBillsExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                         <a href="#" wire:click="exportBillsCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                         <a href="#" wire:click="exportBillsPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
@@ -170,14 +170,14 @@
                                </div>
                             </div>
                             <div class="panel-title" style="margin-top:10px; margin-left:-1px">
-                                <a href="{{route('bills.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>Bill</a>
-                                <a href="#" type="button" data-toggle="modal" data-target="#paymentDrawdownModal" class="btn btn-default btn-rounded btn-wide"><i class="fa fa-credit-card"></i>Payment - Bill Matching</a>
-                                <a href="#" type="button" data-toggle="modal" data-target="#bulkBillPaymentsModal" class="btn btn-default btn-rounded btn-wide" title="Pay several bills from one account"><i class="fa fa-money"></i>Bulk Bill Payments</a>
+                                <a href="{{route('bills.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Bill') }}</a>
+                                <a href="#" type="button" data-toggle="modal" data-target="#paymentDrawdownModal" class="btn btn-default btn-rounded btn-wide"><i class="fa fa-credit-card"></i>{{ __('Payment - Bill Matching') }}</a>
+                                <a href="#" type="button" data-toggle="modal" data-target="#bulkBillPaymentsModal" class="btn btn-default btn-rounded btn-wide" title="{{ __('Pay several bills from one account') }}"><i class="fa fa-money"></i>{{ __('Bulk Bill Payments') }}</a>
                                 @if ($this->unpostedBillsCount > 0)
-                                    <a href="#" wire:click.prevent="bulkPostToLedger()" wire:loading.attr="disabled" onclick="return confirm('Post {{ $this->unpostedBillsCount }} approved bill(s) to the general ledger?')" class="btn btn-default border-danger btn-rounded btn-wide" title="Post every approved, unposted bill to the ledger"><i class="fa fa-book"></i> Bulk Post to Ledger ({{ $this->unpostedBillsCount }})</a>
+                                    <a href="#" wire:click.prevent="bulkPostToLedger()" wire:loading.attr="disabled" onclick="return confirm('Post {{ $this->unpostedBillsCount }} approved bill(s) to the general ledger?')" class="btn btn-default border-danger btn-rounded btn-wide" title="{{ __('Post every approved, unposted bill to the ledger') }}"><i class="fa fa-book"></i> {{ __('Bulk Post to Ledger (') }}{{ $this->unpostedBillsCount }})</a>
                                 @endif
                                 @if (Auth::user()->is_admin())
-                                    <a href="#" wire:click.prevent="fixForexAmounts()" wire:loading.attr="disabled" onclick="return confirm('Recalculate the FX amounts for every foreign-currency bill whose exchange rate/total are set but the converted amount is missing or out of date? This updates historical bills.')" class="btn btn-default btn-rounded btn-wide" title="Recalculate exchange_amount from exchange_rate and total for foreign-currency bills"><i class="fa fa-money"></i> Fix Forex Amounts</a>
+                                    <a href="#" wire:click.prevent="fixForexAmounts()" wire:loading.attr="disabled" onclick="return confirm('Recalculate the FX amounts for every foreign-currency bill whose exchange rate/total are set but the converted amount is missing or out of date? This updates historical bills.')" class="btn btn-default btn-rounded btn-wide" title="{{ __('Recalculate exchange_amount from exchange_rate and total for foreign-currency bills') }}"><i class="fa fa-money"></i> {{ __('Fix Forex Amounts') }}</a>
                                 @endif
                             </div>
 
@@ -186,16 +186,16 @@
                                 <div class="col-lg-2" >
                                     <div class="dropdown">
                                         <button class="btn btn-default border-primary btn-rounded btn-wide dropdown-toggle" type="button" id="menuBulkIndex" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-                                            <i class="fa fa-bars"></i> Bulk Actions
+                                            <i class="fa fa-bars"></i> {{ __('Bulk Actions') }}
                                             <span class="caret"></span>
                                         </button>
                                         <ul class="dropdown-menu bg-gray" aria-labelledby="menuBulkIndex">
-                                            <li><a href="#" wire:click="showBulkRequestEdit()"><i class="fa fa-unlock-alt"></i> Request Edit Authorization</a></li>
+                                            <li><a href="#" wire:click="showBulkRequestEdit()"><i class="fa fa-unlock-alt"></i> {{ __('Request Edit Authorization') }}</a></li>
                                         </ul>
                                     </div>
                                 </div>
                                 <div class="col-lg-3" style="margin-top: 5px; margin-left: -30px;">
-                                <span>selected {{ count($selectedRows) }} bill(s) to request edit on.</span>
+                                <span>{{ __('selected') }} {{ count($selectedRows) }} bill(s) to request edit on.</span>
                                 </div>
                             </div>
                             <br>
@@ -203,7 +203,7 @@
 
                             <div class="col-md-3" style="float: right; padding-right:0px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search bills...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search bills...') }}">
                                 </div>
                             </div>
 
@@ -214,33 +214,33 @@
                                     <th class="th-sm">
                                         <input type="checkbox" wire:model.debounce.300ms="selectPageRows">
                                     </th>
-                                    <th class="th-sm">Bill#
+                                    <th class="th-sm">{{ __('Bill#') }}
                                     </th>
-                                    <th class="th-sm">Narration
+                                    <th class="th-sm">{{ __('Narration') }}
                                     </th>
-                                    <th class="th-sm">Items
+                                    <th class="th-sm">{{ __('Items') }}
                                     </th>
-                                    <th class="th-sm">Date
+                                    <th class="th-sm">{{ __('Date') }}
                                     </th>
-                                    <th class="th-sm">Ccy
+                                    <th class="th-sm">{{ __('Ccy') }}
                                     </th>
-                                    <th class="th-sm">Subtotal
+                                    <th class="th-sm">{{ __('Subtotal') }}
                                     </th>
-                                    <th class="th-sm">Tax
+                                    <th class="th-sm">{{ __('Tax') }}
                                     </th>
-                                    <th class="th-sm">Total
+                                    <th class="th-sm">{{ __('Total') }}
                                     </th>
-                                    <th class="th-sm">Paid
+                                    <th class="th-sm">{{ __('Paid') }}
                                     </th>
-                                    <th class="th-sm">Due
+                                    <th class="th-sm">{{ __('Due') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
                                     <th class="th-sm">Auth
                                     </th>
-                                    <th class="th-sm">Ledger
+                                    <th class="th-sm">{{ __('Ledger') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -254,10 +254,10 @@
                                         <br>
                                         <small>
                                             @if ($bill->invoice_number)
-                                            <strong>Invoice#:</strong> {{$bill->invoice_number}} <br>
+                                            <strong>{{ __('Invoice#:') }}</strong> {{$bill->invoice_number}} <br>
                                             @endif
-                                            <strong>CreatedBy:</strong> {{$bill->user ? $bill->user->name : ""}} {{$bill->user ? $bill->user->surname : ""}} <br>
-                                            <strong>CreatedOn:</strong> {{$bill->created_at}}
+                                            <strong>{{ __('CreatedBy:') }}</strong> {{$bill->user ? $bill->user->name : ""}} {{$bill->user ? $bill->user->surname : ""}} <br>
+                                            <strong>{{ __('CreatedOn:') }}</strong> {{$bill->created_at}}
                                         </small>
                                     </td>
                                     <td>
@@ -390,7 +390,7 @@
                                                             2
                                                         ) }}
                                                     <br>
-                                                    <strong>Rate:</strong>
+                                                    <strong>{{ __('Rate:') }}</strong>
                                                     {{ is_numeric($bill->exchange_rate)
                                                         ? number_format((float) $bill->exchange_rate, 4)
                                                         : ($bill->exchange_rate ?: '-') }}
@@ -419,34 +419,34 @@
                                                 $user = App\Models\User::find($bill->authorized_by_id);
                                             @endphp
                                             <br>
-                                            <small style="background-color: orange"><strong >AuthBy: </strong> {{$user?->name}} {{$user?->surname}}</small>  
+                                            <small style="background-color: orange"><strong >{{ __('AuthBy:') }} </strong> {{$user?->name}} {{$user?->surname}}</small>  
                                         @endif
                                         @if ($bill->authorization_date)
                                             <br>
-                                            <small style="background-color: orange"><strong >Date: </strong> {{$bill->authorization_date}}</small>  
+                                            <small style="background-color: orange"><strong >{{ __('Date:') }} </strong> {{$bill->authorization_date}}</small>  
                                         @endif
                                         @if ($bill->comments)
                                             <br>
-                                            <small style="background-color: orange"><strong >Comments: </strong> {{$bill->comments}}</small>
+                                            <small style="background-color: orange"><strong >{{ __('Comments:') }} </strong> {{$bill->comments}}</small>
                                         @endif
                                     </td>
                                     <td>
                                         @if ($bill->journal_entry)
                                             @if ($bill->is_ledger_out_of_sync)
-                                                <span class="badge bg-warning" title="This bill's line-item accounts no longer match what's posted in journal {{ $bill->journal_entry->journal_number }}">Out of Sync</span>
+                                                <span class="badge bg-warning" title="This bill's line-item accounts no longer match what's posted in journal {{ $bill->journal_entry->journal_number }}">{{ __('Out of Sync') }}</span>
                                             @else
-                                                <span class="badge bg-success" title="Journal {{ $bill->journal_entry->journal_number }}">Posted</span>
+                                                <span class="badge bg-success" title="Journal {{ $bill->journal_entry->journal_number }}">{{ __('Posted') }}</span>
                                             @endif
                                             <br>
-                                            <a href="#" wire:click.prevent="resyncLedger({{ $bill->id }})" wire:loading.attr="disabled" onclick="return confirm('Reverse the existing journal entry and repost this bill using its current figures? Use this after correcting a mistake (e.g. exchange rate) on an already-posted bill.')" style="color:#337ab7" title="Reverse and repost using this bill's current figures"><i class="fa fa-refresh"></i> Resync to Ledger</a>
+                                            <a href="#" wire:click.prevent="resyncLedger({{ $bill->id }})" wire:loading.attr="disabled" onclick="return confirm('Reverse the existing journal entry and repost this bill using its current figures? Use this after correcting a mistake (e.g. exchange rate) on an already-posted bill.')" style="color:#337ab7" title="Reverse and repost using this bill's current figures"><i class="fa fa-refresh"></i> {{ __('Resync to Ledger') }}</a>
                                         @elseif ($bill->authorization == 'approved')
-                                            <span class="badge bg-danger">Not Posted</span>
+                                            <span class="badge bg-danger">{{ __('Not Posted') }}</span>
                                             <br>
-                                            <a href="#" wire:click.prevent="postToLedger({{ $bill->id }})" wire:loading.attr="disabled" style="color:#d9534f" title="Post to General Ledger"><i class="fa fa-book"></i> Post to Ledger</a>
+                                            <a href="#" wire:click.prevent="postToLedger({{ $bill->id }})" wire:loading.attr="disabled" style="color:#d9534f" title="{{ __('Post to General Ledger') }}"><i class="fa fa-book"></i> {{ __('Post to Ledger') }}</a>
                                         @elseif ($bill->category === \App\Services\Accounting\TransporterPaymentBillService::CATEGORY)
-                                            <span class="badge bg-warning" title="Transporter payment bills post to the ledger when the trip is Offloaded">Awaiting Offload</span>
+                                            <span class="badge bg-warning" title="{{ __('Transporter payment bills post to the ledger when the trip is Offloaded') }}">{{ __('Awaiting Offload') }}</span>
                                             <br>
-                                            <a href="#" wire:click.prevent="postToLedger({{ $bill->id }})" wire:loading.attr="disabled" style="color:#d9534f" title="Posts only if the trip is Offloaded"><i class="fa fa-book"></i> Post to Ledger</a>
+                                            <a href="#" wire:click.prevent="postToLedger({{ $bill->id }})" wire:loading.attr="disabled" style="color:#d9534f" title="{{ __('Posts only if the trip is Offloaded') }}"><i class="fa fa-book"></i> {{ __('Post to Ledger') }}</a>
                                         @else
                                             <span class="badge bg-secondary">N/A</span>
                                         @endif
@@ -458,15 +458,15 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('bills.show',$bill->id)}}"  ><i class="fas fa-eye color-default"></i>View</a></li>
+                                                <li><a href="{{route('bills.show',$bill->id)}}"  ><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                 @if ($bill->authorization == "approved")
-                                                     <li><a href="#" wire:click="showPayment({{$bill->id}})"  ><i class="fas fa-credit-card color-primary"></i> Record Payment</a></li>
+                                                     <li><a href="#" wire:click="showPayment({{$bill->id}})"  ><i class="fas fa-credit-card color-primary"></i> {{ __('Record Payment') }}</a></li>
                                                 @endif
                                                 {{-- @if (isset($bill->bill_for)) --}}
                                                     @if ($bill->payments->isEmpty() )
-                                                    <li><a href="{{route('bills.edit',$bill->id)}}"  ><i class="fas fa-edit color-success"></i> Edit</a></li>
+                                                    <li><a href="{{route('bills.edit',$bill->id)}}"  ><i class="fas fa-edit color-success"></i> {{ __('Edit') }}</a></li>
                                                     @endif
-                                                    <li><a href="#" wire:click.prevent="delete({{$bill->id}})"  ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                    <li><a href="#" wire:click.prevent="delete({{$bill->id}})"  ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                 {{-- @endif --}}
                                                 
                                             </ul>
@@ -478,7 +478,7 @@
                                   <tr>
                                     <td colspan="15">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Bills Found ....
+                                            {{ __('No Bills Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -513,21 +513,21 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="bulkEditAuthorizationRequestModalLabel"><i class="fa fa-unlock-alt"></i> Request Edit Authorization <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></h4>
+                    <h4 class="modal-title" id="bulkEditAuthorizationRequestModalLabel"><i class="fa fa-unlock-alt"></i> {{ __('Request Edit Authorization') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></h4>
                 </div>
                 <form wire:submit.prevent="submitBulkEditAuthorizationRequest()">
                     <div class="modal-body">
-                        <p>Requesting edit authorization on <strong>{{ count($selectedRows) }}</strong> bill(s). Only bills already approved/locked will be included; the rest are already editable.</p>
+                        <p>{{ __('Requesting edit authorization on') }} <strong>{{ count($selectedRows) }}</strong> bill(s). Only bills already approved/locked will be included; the rest are already editable.</p>
                         <div class="form-group">
-                            <label for="editAuthorizationReason">Reason<span class="required" style="color: red">*</span></label>
+                            <label for="editAuthorizationReason">{{ __('Reason') }}<span class="required" style="color: red">*</span></label>
                             <textarea class="form-control" wire:model.defer="editAuthorizationReason" placeholder="Why do you need to edit these approved bills?"></textarea>
                             @error('editAuthorizationReason') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Submit Request</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Submit Request') }}</button>
                         </div>
                     </div>
                 </form>
@@ -541,15 +541,15 @@
             <div class="modal-body">
                @if ($delete_block_reason)
                {{-- Raised from another document: deleting just the bill would leave the source hanging --}}
-               <center><strong>Bill {{$selected_bill?->bill_number}} can't be deleted on its own</strong></center>
+               <center><strong>{{ __('Bill') }} {{$selected_bill?->bill_number}} can't be deleted on its own</strong></center>
                <center><small>{{ $delete_block_reason }}</small></center>
                @else
-               <center> <strong>Are you sure you want to delete  Bill {{$selected_bill?->bill_number}}</strong> </center>
+               <center> <strong>{{ __('Are you sure you want to delete Bill') }} {{$selected_bill?->bill_number}}</strong> </center>
                @endif
                @if (! $delete_block_reason && $selected_bill && $selected_bill->payments->isNotEmpty())
                <center>
                    <small>
-                       This bill has existing payments totalling {{ number_format($selected_bill->payments->sum('amount'), 2) }}.
+                       {{ __('This bill has existing payments totalling') }} {{ number_format($selected_bill->payments->sum('amount'), 2) }}.
                        Deleting it will reverse those transactions and restore the affected account/wallet balances.
                    </small>
                </center>
@@ -559,9 +559,9 @@
                
             <div class="modal-footer no-border">
                 <div class="btn-group" role="group">
-                    <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
+                    <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
                     @unless ($delete_block_reason)
-                    <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>Delete</button>
+                    <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>{{ __('Delete') }}</button>
                     @endunless
                 </div>
                 <!-- /.btn-group -->
@@ -576,7 +576,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Record a manual payment <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Record a manual payment') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="recordPayment()" >
                 <div class="modal-body">
@@ -584,22 +584,22 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Date Of Payment<span class="required" style="color: red">*</span></label>
-                                <input type="date" class="form-control" wire:model.debounce.300ms="date" placeholder="Enter Date" required />
+                                <label for="name">{{ __('Date Of Payment') }}<span class="required" style="color: red">*</span></label>
+                                <input type="date" class="form-control" wire:model.debounce.300ms="date" placeholder="{{ __('Enter Date') }}" required />
                                 @error('date') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Method Of Payment<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Method Of Payment') }}<span class="required" style="color: red">*</span></label>
                                <select wire:model.debounce.300ms="mode_of_payment" class="form-control" required >
-                                   <option value="">Select Method Of Payment</option>
-                                   <option value="Cash">Cash</option>
-                                    <option value="Bank Payment">Bank Payment</option>
-                                    <option value="Credit Card">Credit Card</option>
-                                    <option value="Loan">Loan</option>
-                                    <option value="Paypal">Paypal</option>
-                                    <option value="Other">Other</option>   
+                                   <option value="">{{ __('Select Method Of Payment') }}</option>
+                                   <option value="Cash">{{ __('Cash') }}</option>
+                                    <option value="Bank Payment">{{ __('Bank Payment') }}</option>
+                                    <option value="Credit Card">{{ __('Credit Card') }}</option>
+                                    <option value="Loan">{{ __('Loan') }}</option>
+                                    <option value="Paypal">{{ __('Paypal') }}</option>
+                                    <option value="Other">{{ __('Other') }}</option>   
                                </select>
                                 @error('mode_of_payment') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
@@ -608,9 +608,9 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Payment Accounts<span class="required" style="color: red">*</span></label>
+                                <label for="country">{{ __('Payment Accounts') }}<span class="required" style="color: red">*</span></label>
                                <select wire:model.debounce.300ms="account_id" class="form-control" required>
-                                   <option value="">Select Payment Account</option>
+                                   <option value="">{{ __('Select Payment Account') }}</option>
                                    @foreach ($accounts as $account)
                                    @if ($bill_currency && $account->currency)
                                         @if ($account->currency->id == $bill_currency->id)
@@ -622,15 +622,15 @@
                                    @endforeach
                                </select>
                                 @error('account_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
-                                <small style="color: green">Any account into which you deposit and withdraw funds from.</small> <br>
-                                <small><a href="{{ route('accounts.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> New Account</a></small>
+                                <small style="color: green">{{ __('Any account into which you deposit and withdraw funds from.') }}</small> <br>
+                                <small><a href="{{ route('accounts.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Account') }}</a></small>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="vat">Currencies<span class="required" style="color: red">*</span></label>
+                                <label for="vat">{{ __('Currencies') }}<span class="required" style="color: red">*</span></label>
                                <select class="form-control" wire:model.debounce.300ms="selectedCurrency" required disabled>
-                                <option value="">Select Currency</option>
+                                <option value="">{{ __('Select Currency') }}</option>
                                 @foreach ($currencies as $currency)
                                 <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>                                              
                                 @endforeach
@@ -641,8 +641,8 @@
                                 @if (Auth::user()->employee->company)
                                     @if ($bill_currency->id != Auth::user()->employee->company->currency_id)
                                     <div class="form-group">
-                                        <label for="vendor">Conversion Rate<span class="required" style="color: red">*</span></label>
-                                        <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="exchange_rate"  placeholder="Exchange Rate" required>
+                                        <label for="vendor">{{ __('Conversion Rate') }}<span class="required" style="color: red">*</span></label>
+                                        <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="exchange_rate"  placeholder="{{ __('Exchange Rate') }}" required>
                                         @error('exchange_rate') <span class="text-danger error">{{ $message }}</span>@enderror
                                         <small>{{$exchange_amount ? "The converted amount is: ".$exchange_amount : ""}}</small>
                                     </div> 
@@ -657,15 +657,15 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Reference Code</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="reference_code" placeholder="Enter Reference / Approval code"  >
+                                <label for="name">{{ __('Reference Code') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="reference_code" placeholder="{{ __('Enter Reference / Approval code') }}"  >
                                 @error('reference_code') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Proof Of Payment</label>
-                                <input type="file" class="form-control" wire:model.debounce.300ms="pop" placeholder="Upload Pop" >
+                                <label for="name">{{ __('Proof Of Payment') }}</label>
+                                <input type="file" class="form-control" wire:model.debounce.300ms="pop" placeholder="{{ __('Upload Pop') }}" >
                                 @error('pop') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -673,9 +673,9 @@
                     </div>
                     @elseif ($mode_of_payment == "Loan")
                     <div class="form-group">
-                        <label for="country">Pending Loans</label>
+                        <label for="country">{{ __('Pending Loans') }}</label>
                         <select wire:model.debounce.300ms="selectedLoan" class="form-control"  >
-                            <option value="">Select Loan</option>
+                            <option value="">{{ __('Select Loan') }}</option>
                             @foreach ($loans as $loan)
                                 <option value="{{$loan->id}}">{{$loan->loan_number}} {{$loan->vendor ? $loan->vendor->name : ""}} {{$loan->currency ? $loan->currency->name : ""}} {{$loan->currency ? $loan->currency->symbol : ""}}{{number_format($loan->amount,2)}} {{$loan->interest ? '@ '.$loan->interest."%" : ""}} - {{$loan->currency ? $loan->currency->symbol : ""}}{{number_format($loan->total,2)}} | Balance: {{$loan->currency ? $loan->currency->symbol : ""}}{{number_format($loan->balance,2)}} | Installments: {{$loan->currency ? $loan->currency->symbol : ""}}{{number_format($loan->payment_per_month,2)}}</option>
                             @endforeach
@@ -686,9 +686,9 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="country">Denomination</label>
+                                <label for="country">{{ __('Denomination') }}</label>
                                <select wire:model.debounce.300ms="denomination.0" class="form-control"  >
-                                   <option value="">Select Denomination</option>
+                                   <option value="">{{ __('Select Denomination') }}</option>
                                    <option value="1">1</option>
                                    <option value="2">2</option>
                                    <option value="5">5</option>
@@ -702,8 +702,8 @@
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <label for="name">Quantity</label>
-                            <input type="number" step="any" class="form-control" wire:model.debounce.300ms="denomination_qty.0" placeholder="Enter Quantity"  >
+                            <label for="name">{{ __('Quantity') }}</label>
+                            <input type="number" step="any" class="form-control" wire:model.debounce.300ms="denomination_qty.0" placeholder="{{ __('Enter Quantity') }}"  >
                             @error('denomination_qty.0') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         </div>
@@ -714,7 +714,7 @@
                                 <div class="form-group">
                                     {{-- <label for="country">Denomination</label> --}}
                                    <select wire:model.debounce.300ms="denomination.{{ $value }}" class="form-control"  >
-                                       <option value="">Select Denomination</option>
+                                       <option value="">{{ __('Select Denomination') }}</option>
                                        <option value="1">1</option>
                                        <option value="2">2</option>
                                        <option value="5">5</option>
@@ -729,7 +729,7 @@
                             </div>
                             <div class="col-md-5">
                                 {{-- <label for="name">Quantity</label> --}}
-                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="denomination_qty.{{ $value }}" placeholder="Enter Quantity"  >
+                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="denomination_qty.{{ $value }}" placeholder="{{ __('Enter Quantity') }}"  >
                                 @error('denomination_qty.'.$value) <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                             <div class="col-md-1">
@@ -744,7 +744,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i>Denomination</button>
+                                    <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i>{{ __('Denomination') }}</button>
                                 </div>
                             </div>
                         </div>
@@ -757,22 +757,22 @@
                         @if ($mode_of_payment == "OTHER")
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Value<span class="required" style="color: red">*</span></label>
-                                <input type="number" step="any" {{ $amount > $bill_balance ? "disabled" : "" }} class="form-control" wire:model.debounce.300ms="amount" placeholder="Enter Value" required />
+                                <label for="name">{{ __('Value') }}<span class="required" style="color: red">*</span></label>
+                                <input type="number" step="any" {{ $amount > $bill_balance ? "disabled" : "" }} class="form-control" wire:model.debounce.300ms="amount" placeholder="{{ __('Enter Value') }}" required />
                                 @error('amount') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 @if ($amount > $bill_balance)
-                                    <small style="color: red">Amount should be less than or equal to bill balance.</small>   
+                                    <small style="color: red">{{ __('Amount should be less than or equal to bill balance.') }}</small>   
                                 @endif
                             </div>
                         </div>
                         @else   
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Amount<span class="required" style="color: red">*</span></label>
-                                <input type="number"  max="{{ $bill_balance }}" step="any" {{ $amount > $bill_balance ? "disabled" : "" }} class="form-control" wire:model.debounce.300ms="amount" placeholder="Enter Amount" required />
+                                <label for="name">{{ __('Amount') }}<span class="required" style="color: red">*</span></label>
+                                <input type="number"  max="{{ $bill_balance }}" step="any" {{ $amount > $bill_balance ? "disabled" : "" }} class="form-control" wire:model.debounce.300ms="amount" placeholder="{{ __('Enter Amount') }}" required />
                                 @error('amount') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 @if ($amount > $bill_balance)
-                                    <small style="color: red">Amount should be less than or equal to bill balance.</small>   
+                                    <small style="color: red">{{ __('Amount should be less than or equal to bill balance.') }}</small>   
                                 @endif
                             </div>
                         </div>
@@ -780,17 +780,17 @@
                        
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Balance<span class="required" style="color: red">*</span></label>
-                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="current_balance" placeholder="Current Balance" required disabled />
+                                <label for="name">{{ __('Balance') }}<span class="required" style="color: red">*</span></label>
+                                <input type="number" step="any" class="form-control" wire:model.debounce.300ms="current_balance" placeholder="{{ __('Current Balance') }}" required disabled />
                                 @error('current_balance') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 @if ($current_balance < 0)
-                                <small style="color: red">Bill balance can not be negative</small>
+                                <small style="color: red">{{ __('Bill balance can not be negative') }}</small>
                                 @endif
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="">Memo / Notes (Optional)</label>
+                        <label for="">{{ __('Memo / Notes (Optional)') }}</label>
                         <textarea class="form-control" wire:model.debounce.300ms="notes" cols="30" rows="5" placeholder="Write payment notes..."></textarea>
                         @error('notes') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
@@ -798,13 +798,13 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
                         @if ($current_balance >= 0)
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded" ><i class="fa fa-save" ></i>Save</button>      
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded" ><i class="fa fa-save" ></i>{{ __('Save') }}</button>      
                         @elseif ($amount > $bill_balance)
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded" disabled ><i class="fa fa-save" ></i>Save</button> 
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded" disabled ><i class="fa fa-save" ></i>{{ __('Save') }}</button> 
                         @else
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded" disabled ><i class="fa fa-save" ></i>Save</button> 
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded" disabled ><i class="fa fa-save" ></i>{{ __('Save') }}</button> 
                         @endif
                     </div>
                     <!-- /.btn-group -->
@@ -818,16 +818,16 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Payment - Bill Matching <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Payment - Bill Matching') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="drawdownPayments()" >
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="name">Vendors<span class="required" style="color: red">*</span></label>
+                                <label for="name">{{ __('Vendors') }}<span class="required" style="color: red">*</span></label>
                                <select  class="form-control" wire:model.debounce.300ms="selectedVendor" required>
-                                <option value="">Select Vendor</option>
+                                <option value="">{{ __('Select Vendor') }}</option>
                                     @foreach ($vendors as $vendor)
                                         <option value="{{ $vendor->id }}">{{ $vendor->name }}</option>
                                     @endforeach
@@ -837,9 +837,9 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="vat">Currencies<span class="required" style="color: red">*</span></label>
+                                <label for="vat">{{ __('Currencies') }}<span class="required" style="color: red">*</span></label>
                                <select class="form-control" wire:model.debounce.300ms="selectedCurrency" required>
-                                <option value="">Select Currency</option>
+                                <option value="">{{ __('Select Currency') }}</option>
                                 @foreach ($currencies as $currency)
                                 <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>                                              
                                 @endforeach
@@ -866,15 +866,15 @@
                         </blockquote>
 
                         <div class="form-group">
-                            <label>Apply Payments To Bills / Journals<span class="required" style="color: red">*</span></label>
+                            <label>{{ __('Apply Payments To Bills / Journals') }}<span class="required" style="color: red">*</span></label>
                             <br>
                             <small style="color: green">Each line applies one payment to one bill or credit journal (e.g. an opening balance). Add more lines to split a payment, or to put several payments on one bill.</small>
                             <table class="table table-bordered table-condensed" style="margin-bottom: 5px">
                                 <thead>
                                     <tr>
-                                        <th>Payment</th>
-                                        <th>Bill / Journal</th>
-                                        <th style="width: 150px">Amount</th>
+                                        <th>{{ __('Payment') }}</th>
+                                        <th>{{ __('Bill / Journal') }}</th>
+                                        <th style="width: 150px">{{ __('Amount') }}</th>
                                         <th style="width: 40px"></th>
                                     </tr>
                                 </thead>
@@ -883,7 +883,7 @@
                                     <tr wire:key="bill-allocation-{{ $line['key'] }}">
                                         <td>
                                             <select class="form-control" wire:model="allocations.{{ $index }}.payment_id">
-                                                <option value="">Select Payment</option>
+                                                <option value="">{{ __('Select Payment') }}</option>
                                                 @foreach ($prepayments as $prepayment)
                                                 <option value="{{ $prepayment->payment->id }}">{{ $prepayment->payment->payment_number }} | {{ $prepayment->payment->date }} | Available: {{ $drawdown_symbol }}{{ number_format($prepayment->available, 2) }}</option>
                                                 @endforeach
@@ -891,7 +891,7 @@
                                         </td>
                                         <td>
                                             <select class="form-control" wire:model="allocations.{{ $index }}.bill_id">
-                                                <option value="">Select Bill / Journal</option>
+                                                <option value="">{{ __('Select Bill / Journal') }}</option>
                                                 @if ($credit_journals->isNotEmpty())
                                                 <optgroup label="Bills">
                                                 @endif
@@ -909,7 +909,7 @@
                                             </select>
                                         </td>
                                         <td>
-                                            <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="allocations.{{ $index }}.amount" placeholder="Amount">
+                                            <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="allocations.{{ $index }}.amount" placeholder="{{ __('Amount') }}">
                                         </td>
                                         <td>
                                             @if (count($allocations) > 1)
@@ -920,21 +920,21 @@
                                     @endforeach
                                 </tbody>
                             </table>
-                            <button type="button" class="btn btn-success btn-rounded" wire:click.prevent="addAllocation()"><i class="fa fa-plus"></i>Line</button>
+                            <button type="button" class="btn btn-success btn-rounded" wire:click.prevent="addAllocation()"><i class="fa fa-plus"></i>{{ __('Line') }}</button>
                         </div>
 
                         <div class="form-group">
-                            <label>Payments</label>
+                            <label>{{ __('Payments') }}</label>
                             <div style="max-height: 200px; overflow-y: auto;">
                                 <table class="table table-bordered table-condensed" style="margin-bottom: 0">
                                     <thead>
                                         <tr>
-                                            <th>Payment#</th>
-                                            <th>Date</th>
-                                            <th class="text-right">Amount</th>
-                                            <th class="text-right">Available</th>
-                                            <th class="text-right">Applying Now</th>
-                                            <th class="text-right">Left After</th>
+                                            <th>{{ __('Payment#') }}</th>
+                                            <th>{{ __('Date') }}</th>
+                                            <th class="text-right">{{ __('Amount') }}</th>
+                                            <th class="text-right">{{ __('Available') }}</th>
+                                            <th class="text-right">{{ __('Applying Now') }}</th>
+                                            <th class="text-right">{{ __('Left After') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -953,7 +953,7 @@
                                         </tr>
                                         @empty
                                         <tr>
-                                            <td colspan="6" class="text-center">No payments with funds available for this vendor and currency.</td>
+                                            <td colspan="6" class="text-center">{{ __('No payments with funds available for this vendor and currency.') }}</td>
                                         </tr>
                                         @endforelse
                                     </tbody>
@@ -962,17 +962,17 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Bills / Journals</label>
+                            <label>{{ __('Bills / Journals') }}</label>
                             <div style="max-height: 200px; overflow-y: auto;">
                                 <table class="table table-bordered table-condensed" style="margin-bottom: 0">
                                     <thead>
                                         <tr>
-                                            <th>Bill# / Journal#</th>
-                                            <th>Date</th>
-                                            <th class="text-right">Total</th>
-                                            <th class="text-right">Balance</th>
-                                            <th class="text-right">Applying Now</th>
-                                            <th class="text-right">Balance After</th>
+                                            <th>{{ __('Bill# / Journal#') }}</th>
+                                            <th>{{ __('Date') }}</th>
+                                            <th class="text-right">{{ __('Total') }}</th>
+                                            <th class="text-right">{{ __('Balance') }}</th>
+                                            <th class="text-right">{{ __('Applying Now') }}</th>
+                                            <th class="text-right">{{ __('Balance After') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -996,7 +996,7 @@
                                             $left = round($journal->outstanding - $applying, 2);
                                         @endphp
                                         <tr wire:key="bill-journal-{{ $journal->id }}">
-                                            <td>{{ $journal->journal_number }} <small class="text-muted">(Credit Journal)</small></td>
+                                            <td>{{ $journal->journal_number }} <small class="text-muted">{{ __('(Credit Journal)') }}</small></td>
                                             <td>{{ $journal->date?->format('Y-m-d') }}</td>
                                             <td class="text-right">{{ $drawdown_symbol }}{{ number_format((float) $journal->amount, 2) }}</td>
                                             <td class="text-right">{{ $drawdown_symbol }}{{ number_format($journal->outstanding, 2) }}</td>
@@ -1006,7 +1006,7 @@
                                         @endforeach
                                         @if ($drawdown_bills->isEmpty() && $credit_journals->isEmpty())
                                         <tr>
-                                            <td colspan="6" class="text-center">No unpaid bills or open credit journals for this vendor and currency.</td>
+                                            <td colspan="6" class="text-center">{{ __('No unpaid bills or open credit journals for this vendor and currency.') }}</td>
                                         </tr>
                                         @endif
                                     </tbody>
@@ -1014,22 +1014,22 @@
                             </div>
                         </div>
 
-                        <strong>Total to be applied: {{ $drawdown_symbol }}{{ number_format($to_apply, 2) }}</strong>
+                        <strong>{{ __('Total to be applied:') }} {{ $drawdown_symbol }}{{ number_format($to_apply, 2) }}</strong>
                         @if ($over_allocated)
-                        <br><small style="color: red">The lines add up to more than a payment has available or a bill/journal has outstanding - see the figures in red.</small>
+                        <br><small style="color: red">{{ __('The lines add up to more than a payment has available or a bill/journal has outstanding - see the figures in red.') }}</small>
                         @elseif ($incomplete_line)
-                        <br><small style="color: red">Every line needs a payment, a bill or journal, and an amount.</small>
+                        <br><small style="color: red">{{ __('Every line needs a payment, a bill or journal, and an amount.') }}</small>
                         @endif
                     @endif
 
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
                         @if ($to_apply > 0 && !$over_allocated && !$incomplete_line)
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                         @else
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded" disabled><i class="fa fa-save"></i>Save</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded" disabled><i class="fa fa-save"></i>{{ __('Save') }}</button>
                         @endif
                        
                     </div>
@@ -1044,14 +1044,14 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>Import Bills <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>{{ __('Import Bills') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
             </div>
             <form wire:submit.prevent="importBills"  enctype="multipart/form-data">
             <div class="modal-body">
                 <div class="form-group">
-                    <label for="name">Upload Bill(s) Excel File<span class="required" style="color: red">*</span></label>
+                    <label for="name">{{ __('Upload Bill(s) Excel File') }}<span class="required" style="color: red">*</span></label>
                     @include('includes.import-template-link', ['template' => 'Bills Import File.xlsx'])
-                    <input type="file" class="form-control" wire:model.debounce.300ms="importFile" placeholder="Upload Bills File" required>
+                    <input type="file" class="form-control" wire:model.debounce.300ms="importFile" placeholder="{{ __('Upload Bills File') }}" required>
                     @if ($errors->has('importFile'))
                         <ul style="color:red; padding-left: 18px; margin-bottom: 0;">
                             @foreach ($errors->get('importFile') as $message)
@@ -1063,8 +1063,8 @@
             </div>
             <div class="modal-footer">
                 <div class="btn-group" role="group">
-                    <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                    <button type="submit"  class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Upload</button>
+                    <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                    <button type="submit"  class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Upload') }}</button>
                 </div>
                 <!-- /.btn-group -->
             </div>

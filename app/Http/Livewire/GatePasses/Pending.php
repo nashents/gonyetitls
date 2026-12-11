@@ -141,7 +141,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Gate Pass Approved Successfully"
+                    'message'=>\App\Support\Localization::msg("Gate Pass Approved Successfully")
                 ]);
                 return $this->redirectOrStay('gate_passes.approved',['department' => $this->department]);
 
@@ -149,7 +149,7 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Gate Pass Rejected Successfully"
+                    'message'=>\App\Support\Localization::msg("Gate Pass Rejected Successfully")
                 ]);
                 return $this->redirectOrStay('gate_passes.rejected',['department'=> $this->department]);
             }
@@ -201,14 +201,14 @@ class Pending extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Gate Pass Approved Successfully"
+                    'message'=>\App\Support\Localization::msg("Gate Pass Approved Successfully")
                 ]);
                 return $this->redirectOrStay('gate_passes.approved',['department'=> $this->department]);
             }else {
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Gate Pass Rejected Successfully"
+                    'message'=>\App\Support\Localization::msg("Gate Pass Rejected Successfully")
                 ]);
                 return $this->redirectOrStay('gate_passes.rejected',['department'=> $this->department]);
             }

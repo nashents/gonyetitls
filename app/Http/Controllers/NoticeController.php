@@ -82,7 +82,7 @@ class NoticeController extends Controller
     public function destroy(Notice $notice)
     {
         $notice->delete();
-        Session::flash('success','Notice Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Notice Deleted Successfully!!'));
         return redirect()->back();
     }
 }

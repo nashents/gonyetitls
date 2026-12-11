@@ -94,7 +94,7 @@ class StockController extends Controller
             }
         }
         $stock->delete();
-        Session::flash('success','Stock Session Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Stock Session Deleted Successfully!!'));
         return redirect()->back();
     }
 }

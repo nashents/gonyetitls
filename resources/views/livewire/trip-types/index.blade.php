@@ -11,7 +11,7 @@
                             </div>
                             <div class="panel-title">
                                 @if (Auth::user()->is_admin())
-                                <a href="" data-toggle="modal" data-target="#trip_typeModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Trip Type</a>
+                                <a href="" data-toggle="modal" data-target="#trip_typeModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Trip Type') }}</a>
                                 @endif
                                
                             </div>
@@ -21,9 +21,9 @@
                             <table id="trip_typesTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Name
+                                    <th class="th-sm">{{ __('Name') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -40,8 +40,8 @@
                                             </button>
                                             <ul class="dropdown-menu">
                                                 @if (Auth::user()->is_admin())
-                                                <li><a href="#" data-toggle="modal" data-target="#trip_typeEditModal" wire:click="edit({{$trip_type->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>      
-                                                <li><a href="#" data-toggle="modal" data-target="#trip_typeDeleteModal{{ $trip_type->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#trip_typeEditModal" wire:click="edit({{$trip_type->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>      
+                                                <li><a href="#" data-toggle="modal" data-target="#trip_typeDeleteModal{{ $trip_type->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                 @endif
                                             </ul>
                                         </div>
@@ -70,20 +70,20 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Add Trip Type <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Add Trip Type') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="title">Name</label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Trip Type" required >
+                        <label for="title">{{ __('Name') }}</label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Trip Type') }}" required >
                         @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Create</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Create') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -95,20 +95,20 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Edit Trip Type <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> {{ __('Edit Trip Type') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="title">Name</label>
+                        <label for="title">{{ __('Name') }}</label>
                         <input type="text" class="form-control" wire:model.debounce.300ms="name" required>
                         @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

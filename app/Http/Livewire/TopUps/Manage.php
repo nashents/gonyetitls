@@ -95,7 +95,7 @@ class Manage extends Component
         $this->dispatchBrowserEvent('hide-deleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Top Up Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Top Up Deleted Successfully!!")
         ]);
 
     }
@@ -146,7 +146,7 @@ class Manage extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Fuel Supplier Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Fuel Supplier Updated Successfully!!")
             ]);
             }
             catch(\Exception $e){

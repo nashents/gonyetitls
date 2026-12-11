@@ -83,7 +83,7 @@ class TransporterCargoController extends Controller
     public function destroy(TransporterCargo $transporterCargo)
     {
         $transporterCargo->delete();
-        Session::flash('success','Cargo Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Cargo Deleted Successfully!!'));
         return redirect()->back();
     }
 }

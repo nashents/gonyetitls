@@ -1,45 +1,50 @@
 <?php
 
-namespace App\Http\Livewire\Routes;
+namespace App\Http\Livewire\Corridors;
 
+use App\Models\Corridor;
 use Livewire\Component;
-use App\Models\Route;
-use App\Exports\TripsExport;
-use Maatwebsite\Excel\Excel;
 
+/**
+ * Trips for a corridor.
+ *
+ * This file used to declare App\Http\Livewire\Routes\Trips (a copy of the
+ * route trips component), which clashed with the real Routes\Trips class and
+ * crashed any request where Livewire loaded every component (for example the
+ * Accounts Receivable page). Trips are not linked to corridors, so the list is
+ * empty; the component only has to render without errors.
+ */
 class Trips extends Component
 {
-    public $routes; 
-    public $route_id; 
-    public $trips; 
-    public $trip_id;
-    public $search_id;
-    public $from;
-    public $to;
+    public $corridor_id;
 
-    public function exportTripsCSV(Excel $excel){
+    public function mount($id = null)
+    {
+        $this->corridor_id = $id;
+    }
 
-        return $excel->download(new TripsExport($this->search_id,$this->category,$this->from,$this->to), 'trips.csv', Excel::CSV);
+    public function exportTripsCSV()
+    {
+        return null;
     }
-    public function exportTripsPDF(Excel $excel){
 
-        return $excel->download(new TripsExport($this->search_id,$this->category,$this->from,$this->to), 'trips.pdf', Excel::DOMPDF);
+    public function exportTripsPDF()
+    {
+        return null;
     }
-    public function exportTripsExcel(Excel $excel){
-        return $excel->download(new TripsExport($this->search_id,$this->category,$this->from,$this->to), 'trips.xlsx');
+
+    public function exportTripsExcel()
+    {
+        return null;
     }
-    
-       public function mount($id){
-        $this->route = Route::find($id);
-        $this->search_id = $id;
-        $this->category = 'Route';
-        $this->trips = $this->route->trips;
-    }
-    
+
     public function render()
     {
-        return view('livewire.routes.trips',[
-            
+        $corridor = $this->corridor_id ? Corridor::find($this->corridor_id) : null;
+
+        return view('livewire.corridors.trips', [
+            'route' => $corridor ?? new Corridor(),
+            'trips' => collect(),
         ]);
     }
 }

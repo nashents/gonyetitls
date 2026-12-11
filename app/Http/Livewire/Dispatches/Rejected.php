@@ -53,7 +53,7 @@ class Rejected extends Component
         if ($dispatch->authorization !== 'rejected' || $dispatch->isReversed()) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'Only a plain rejected dispatch can be sent back to pending.',
+                'message' => \App\Support\Localization::msg('Only a plain rejected dispatch can be sent back to pending.'),
             ]);
             return;
         }
@@ -68,7 +68,7 @@ class Rejected extends Component
         $this->dispatchBrowserEvent('hide-reverseModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Dispatch sent back to Pending.',
+            'message' => \App\Support\Localization::msg('Dispatch sent back to Pending.'),
         ]);
     }
 

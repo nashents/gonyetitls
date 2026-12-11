@@ -30,8 +30,8 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li class="active"> <i class="fa fa-compass"></i> Context Issues (SWOT-PESTEL)</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li class="active"> <i class="fa fa-compass"></i> {{ __('Context Issues (SWOT-PESTEL)') }}</li>
             						</ul>
                                 </div>
                                 <!-- /.col-md-6 -->

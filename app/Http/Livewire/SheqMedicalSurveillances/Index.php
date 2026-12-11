@@ -65,7 +65,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Medical Surveillance Record Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Medical Surveillance Record Created Successfully!!")
         ]);
     }
 
@@ -105,7 +105,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Medical Surveillance Record Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Medical Surveillance Record Updated Successfully!!")
         ]);
     }
 
@@ -122,7 +122,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_medical_surveillanceDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Medical Surveillance Record Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Medical Surveillance Record Deleted Successfully!!")
         ]);
     }
 

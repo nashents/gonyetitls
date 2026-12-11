@@ -180,7 +180,7 @@ class Expenses extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Expense(s) Added to Route Successfully!!"
+            'message'=>\App\Support\Localization::msg("Expense(s) Added to Route Successfully!!")
         ]);
 
       
@@ -191,7 +191,7 @@ class Expenses extends Component
         if ($route_expense && $route_expense->source == 'fuel') {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"This is an auto-generated Fuel estimate. Edit the route's fuel fields instead."
+                'message'=>\App\Support\Localization::msg("This is an auto-generated Fuel estimate. Edit the route's fuel fields instead.")
             ]);
             return;
         }
@@ -231,7 +231,7 @@ class Expenses extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Route Expense Update Successfully!!"
+            'message'=>\App\Support\Localization::msg("Route Expense Update Successfully!!")
         ]);
 
         redirect(request()->header('Referer'));
@@ -242,7 +242,7 @@ class Expenses extends Component
         if ($route_expense && $route_expense->source == 'fuel') {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"This is an auto-generated Fuel estimate. Clear the route's fuel fields instead to remove it."
+                'message'=>\App\Support\Localization::msg("This is an auto-generated Fuel estimate. Clear the route's fuel fields instead to remove it.")
             ]);
             return;
         }
@@ -260,7 +260,7 @@ class Expenses extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Route Expense Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Route Expense Deleted Successfully!!")
         ]);
 
         redirect(request()->header('Referer'));

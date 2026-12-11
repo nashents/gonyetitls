@@ -150,7 +150,7 @@ class Manage extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Company Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Company Updated Successfully!!")
                 ]);
 
 
@@ -160,7 +160,7 @@ class Manage extends Component
                 $this->dispatchBrowserEvent('hide-companyEditModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something goes wrong while creating company!!"
+                    'message'=>\App\Support\Localization::msg("Something goes wrong while creating company!!")
                 ]);
               }
             }

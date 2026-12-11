@@ -307,7 +307,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item(s) Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item(s) Added Successfully!!")
         ]);
 
     //     }
@@ -485,7 +485,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item(s) Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item(s) Updated Successfully!!")
         ]);
     }
 

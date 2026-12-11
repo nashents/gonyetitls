@@ -14,35 +14,35 @@
                             <div class="row mb-10">
                                 <div class="col-md-7">
                                     <h5 style="margin-top: 0;">
-                                        <i class="fa fa-exclamation-triangle"></i> Incident/Defect Reports
+                                        <i class="fa fa-exclamation-triangle"></i> {{ __('Incident/Defect Reports') }}
                                         <span class="badge bg-{{ $openCount ? 'danger' : 'success' }}">{{ $openCount }} open</span>
                                     </h5>
                                     <small class="text-muted">Breakdowns, defects, accidents and other incidents reported by drivers, on trips and by fleet managers. The workshop books them in and they resolve when the booking is closed.</small>
                                 </div>
                                 <div class="col-md-5 text-right">
-                                    <button type="button" class="btn btn-default border-primary" wire:click="exportExcel" title="Exports the reports matching the current filters"><i class="fa fa-file-excel-o"></i> Excel</button>
-                                    <button type="button" class="btn btn-primary" wire:click="openAdd"><i class="fa fa-plus"></i> Report Incident/Defect</button>
+                                    <button type="button" class="btn btn-default border-primary" wire:click="exportExcel" title="{{ __('Exports the reports matching the current filters') }}"><i class="fa fa-file-excel-o"></i> Excel</button>
+                                    <button type="button" class="btn btn-primary" wire:click="openAdd"><i class="fa fa-plus"></i> {{ __('Report Incident/Defect') }}</button>
                                 </div>
                             </div>
 
                             <div class="row mb-10">
                                 <div class="col-md-3">
                                     <div class="input-group">
-                                        <span class="input-group-addon">Status</span>
+                                        <span class="input-group-addon">{{ __('Status') }}</span>
                                         <select wire:model="statusFilter" class="form-control">
-                                            <option value="active">Open + Booked In</option>
+                                            <option value="active">{{ __('Open + Booked In') }}</option>
                                             @foreach (\App\Models\Breakdown::STATUSES as $value => $label)
                                                 <option value="{{ $value }}">{{ $label }}</option>
                                             @endforeach
-                                            <option value="all">All</option>
+                                            <option value="all">{{ __('All') }}</option>
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="input-group">
-                                        <span class="input-group-addon">Category</span>
+                                        <span class="input-group-addon">{{ __('Category') }}</span>
                                         <select wire:model="categoryFilter" class="form-control">
-                                            <option value="">All</option>
+                                            <option value="">{{ __('All') }}</option>
                                             @foreach (\App\Models\Breakdown::CATEGORIES as $cat)
                                                 <option value="{{ $cat }}">{{ $cat }}</option>
                                             @endforeach
@@ -51,17 +51,17 @@
                                 </div>
                                 <div class="col-md-2">
                                     <div class="input-group">
-                                        <span class="input-group-addon">Unit</span>
+                                        <span class="input-group-addon">{{ __('Unit') }}</span>
                                         <select wire:model="unitFilter" class="form-control">
-                                            <option value="">All</option>
-                                            <option value="Horse">Horses</option>
-                                            <option value="Trailer">Trailers</option>
-                                            <option value="Vehicle">Vehicles</option>
+                                            <option value="">{{ __('All') }}</option>
+                                            <option value="Horse">{{ __('Horses') }}</option>
+                                            <option value="Trailer">{{ __('Trailers') }}</option>
+                                            <option value="Vehicle">{{ __('Vehicles') }}</option>
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search report #, reg / fleet #, driver, description, location...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search report #, reg / fleet #, driver, description, location...') }}">
                                 </div>
                             </div>
 
@@ -70,20 +70,20 @@
                                 <table class="table table-striped table-bordered table-sm" cellspacing="0" width="100%">
                                     <thead>
                                         <tr>
-                                            <th>Report #</th>
-                                            <th>Date</th>
-                                            <th>Category</th>
-                                            <th>Unit</th>
-                                            <th>Driver</th>
-                                            <th>Trip</th>
-                                            <th>Problem</th>
-                                            <th>Description</th>
-                                            <th>Location</th>
-                                            <th>Reported By</th>
-                                            <th>Status</th>
-                                            <th>Booking</th>
-                                            <th>Files</th>
-                                            <th class="th-sm">Actions</th>
+                                            <th>{{ __('Report #') }}</th>
+                                            <th>{{ __('Date') }}</th>
+                                            <th>{{ __('Category') }}</th>
+                                            <th>{{ __('Unit') }}</th>
+                                            <th>{{ __('Driver') }}</th>
+                                            <th>{{ __('Trip') }}</th>
+                                            <th>{{ __('Problem') }}</th>
+                                            <th>{{ __('Description') }}</th>
+                                            <th>{{ __('Location') }}</th>
+                                            <th>{{ __('Reported By') }}</th>
+                                            <th>{{ __('Status') }}</th>
+                                            <th>{{ __('Booking') }}</th>
+                                            <th>{{ __('Files') }}</th>
+                                            <th class="th-sm">{{ __('Actions') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -125,16 +125,16 @@
                                                         </button>
                                                         <ul class="dropdown-menu">
                                                             @if ($report->report_status === \App\Models\Breakdown::OPEN)
-                                                                <li><a href="#" wire:click.prevent="bookIn({{ $report->id }})"><i class="fa fa-wrench color-primary"></i> Book In</a></li>
+                                                                <li><a href="#" wire:click.prevent="bookIn({{ $report->id }})"><i class="fa fa-wrench color-primary"></i> {{ __('Book In') }}</a></li>
                                                             @endif
                                                             @if ($this->canChange($report))
-                                                                <li><a href="#" wire:click.prevent="edit({{ $report->id }})"><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                                <li><a href="#" wire:click.prevent="confirmClose({{ $report->id }}, 'resolved')"><i class="fa fa-check color-success"></i> Close (no booking needed)</a></li>
-                                                                <li><a href="#" wire:click.prevent="confirmClose({{ $report->id }}, 'cancelled')"><i class="fa fa-ban color-danger"></i> Cancel</a></li>
+                                                                <li><a href="#" wire:click.prevent="edit({{ $report->id }})"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                                <li><a href="#" wire:click.prevent="confirmClose({{ $report->id }}, 'resolved')"><i class="fa fa-check color-success"></i> {{ __('Close (no booking needed)') }}</a></li>
+                                                                <li><a href="#" wire:click.prevent="confirmClose({{ $report->id }}, 'cancelled')"><i class="fa fa-ban color-danger"></i> {{ __('Cancel') }}</a></li>
                                                             @endif
-                                                            <li><a href="#" wire:click.prevent="$emit('openReportAttachments', {{ $report->id }})"><i class="fa fa-camera color-primary"></i> Photos / Attachments ({{ $report->attachments_count }})</a></li>
+                                                            <li><a href="#" wire:click.prevent="$emit('openReportAttachments', {{ $report->id }})"><i class="fa fa-camera color-primary"></i> {{ __('Photos / Attachments (') }}{{ $report->attachments_count }})</a></li>
                                                             @if ($report->booking)
-                                                                <li><a href="{{ route('bookings.show', $report->booking->id) }}" target="_blank"><i class="fa fa-eye color-default"></i> View Booking</a></li>
+                                                                <li><a href="{{ route('bookings.show', $report->booking->id) }}" target="_blank"><i class="fa fa-eye color-default"></i> {{ __('View Booking') }}</a></li>
                                                             @endif
                                                         </ul>
                                                     </div>
@@ -142,7 +142,7 @@
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="14" class="text-center text-muted py-3">No reports found.</td>
+                                                <td colspan="14" class="text-center text-muted py-3">{{ __('No reports found.') }}</td>
                                             </tr>
                                         @endforelse
                                     </tbody>
@@ -171,7 +171,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Category<span class="required" style="color: red">*</span></label>
+                                    <label>{{ __('Category') }}<span class="required" style="color: red">*</span></label>
                                     <select wire:model="category" class="form-control" required>
                                         @foreach (\App\Models\Breakdown::CATEGORIES as $cat)
                                             <option value="{{ $cat }}">{{ $cat }}</option>
@@ -183,14 +183,14 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Unit Type<span class="required" style="color: red">*</span></label>
+                                    <label>{{ __('Unit Type') }}<span class="required" style="color: red">*</span></label>
                                     <div class="mb-10">
                                         <input type="radio" wire:model="unit_type" value="Horse" class="line-style"/>
-                                        <label class="radio-label">Horse</label>
+                                        <label class="radio-label">{{ __('Horse') }}</label>
                                         <input type="radio" wire:model="unit_type" value="Trailer" class="line-style"/>
-                                        <label class="radio-label">Trailer</label>
+                                        <label class="radio-label">{{ __('Trailer') }}</label>
                                         <input type="radio" wire:model="unit_type" value="Vehicle" class="line-style"/>
-                                        <label class="radio-label">Vehicle</label>
+                                        <label class="radio-label">{{ __('Vehicle') }}</label>
                                     </div>
                                     @error('unit_type') <span class="text-danger error">{{ $message }}</span>@enderror
                                 </div>
@@ -203,7 +203,7 @@
                                     <input type="text" wire:model.debounce.300ms="searchUnit" placeholder="Search {{ strtolower($unit_type) }}s..." class="form-control">
                                     @php $unitField = ['Horse' => 'horse_id', 'Trailer' => 'trailer_id', 'Vehicle' => 'vehicle_id'][$unit_type] ?? 'horse_id'; @endphp
                                     <select wire:model="{{ $unitField }}" class="form-control" size="5" required>
-                                        <option value="">Select {{ $unit_type }}</option>
+                                        <option value="">{{ __('Select') }} {{ $unit_type }}</option>
                                         @foreach ($units as $unit)
                                             <option value="{{ $unit->id }}">{{ $unit->identifier_label }}</option>
                                         @endforeach
@@ -213,10 +213,10 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Driver <small class="text-muted">(optional)</small></label>
-                                    <input type="text" wire:model.debounce.300ms="searchDriver" placeholder="Search drivers..." class="form-control">
+                                    <label>{{ __('Driver') }} <small class="text-muted">{{ __('(optional)') }}</small></label>
+                                    <input type="text" wire:model.debounce.300ms="searchDriver" placeholder="{{ __('Search drivers...') }}" class="form-control">
                                     <select wire:model.defer="driver_id" class="form-control" size="5">
-                                        <option value="">No driver</option>
+                                        <option value="">{{ __('No driver') }}</option>
                                         @foreach ($drivers as $driver)
                                             <option value="{{ $driver->id }}">{{ $driver->employee?->name }} {{ $driver->employee?->surname }}</option>
                                         @endforeach
@@ -228,9 +228,9 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Problem Category</label>
+                                    <label>{{ __('Problem Category') }}</label>
                                     <select wire:model.defer="problem_category_id" class="form-control">
-                                        <option value="">Select Problem Category</option>
+                                        <option value="">{{ __('Select Problem Category') }}</option>
                                         @foreach ($problem_categories as $pc)
                                             <option value="{{ $pc->id }}">{{ $pc->name }}</option>
                                         @endforeach
@@ -240,26 +240,26 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Date / Time<span class="required" style="color: red">*</span></label>
+                                    <label>{{ __('Date / Time') }}<span class="required" style="color: red">*</span></label>
                                     <input type="datetime-local" wire:model.defer="date" class="form-control" required>
                                     @error('date') <span class="text-danger error">{{ $message }}</span>@enderror
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Mileage</label>
-                                    <input type="number" step="any" min="0" wire:model.defer="mileage" class="form-control" placeholder="Current mileage">
+                                    <label>{{ __('Mileage') }}</label>
+                                    <input type="number" step="any" min="0" wire:model.defer="mileage" class="form-control" placeholder="{{ __('Current mileage') }}">
                                     @error('mileage') <span class="text-danger error">{{ $message }}</span>@enderror
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Location</label>
-                            <input type="text" wire:model.defer="location" class="form-control" placeholder="Where did it happen / where is the unit now?">
+                            <label>{{ __('Location') }}</label>
+                            <input type="text" wire:model.defer="location" class="form-control" placeholder="{{ __('Where did it happen / where is the unit now?') }}">
                             @error('location') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
                         <div class="form-group">
-                            <label>Description<span class="required" style="color: red">*</span></label>
+                            <label>{{ __('Description') }}<span class="required" style="color: red">*</span></label>
                             <textarea wire:model.defer="description" class="form-control" rows="4" placeholder="What happened or what is wrong, and anything the workshop should know..." required></textarea>
                             @error('description') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
@@ -267,7 +267,7 @@
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-default btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                            <button type="button" class="btn btn-default btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Close') }}</button>
                             <button type="submit" class="btn btn-primary btn-rounded" wire:loading.attr="disabled" wire:target="attachments,save"><i class="fa fa-save"></i> {{ $report_id ? 'Update' : 'Save Report' }}</button>
                         </div>
                     </div>
@@ -282,9 +282,9 @@
                 <div class="modal-header">
                     <h4 class="modal-title">
                         @if ($close_status === \App\Models\Breakdown::CANCELLED)
-                            <i class="fa fa-ban"></i> Cancel Report
+                            <i class="fa fa-ban"></i> {{ __('Cancel Report') }}
                         @else
-                            <i class="fa fa-check"></i> Close Report (no booking needed)
+                            <i class="fa fa-check"></i> {{ __('Close Report (no booking needed)') }}
                         @endif
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     </h4>
@@ -292,14 +292,14 @@
                 <form wire:submit.prevent="close">
                     <div class="modal-body">
                         <div class="form-group">
-                            <label>Comment<span class="required" style="color: red">*</span></label>
+                            <label>{{ __('Comment') }}<span class="required" style="color: red">*</span></label>
                             <textarea wire:model.defer="close_comment" class="form-control" rows="3" placeholder="{{ $close_status === \App\Models\Breakdown::CANCELLED ? 'e.g. Reported in error, duplicate...' : 'e.g. Fixed on the road, handled by insurance...' }}" required></textarea>
                             @error('close_comment') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-default btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> Back</button>
+                            <button type="button" class="btn btn-default btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i> {{ __('Back') }}</button>
                             <button type="submit" class="btn btn-{{ $close_status === \App\Models\Breakdown::CANCELLED ? 'danger' : 'success' }} btn-rounded">
                                 {{ $close_status === \App\Models\Breakdown::CANCELLED ? 'Cancel Report' : 'Close Report' }}
                             </button>

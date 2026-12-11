@@ -83,7 +83,7 @@ class VisitorController extends Controller
     public function destroy(Visitor $visitor)
     {
         $visitor->delete();
-        Session::flash('success','Visitor Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Visitor Deleted Successfully'));
         return redirect()->back();
     }
 }

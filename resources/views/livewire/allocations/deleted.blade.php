@@ -10,7 +10,7 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                <a href="" data-toggle="modal" data-target="#allocationModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Allocation</a>
+                                <a href="" data-toggle="modal" data-target="#allocationModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Allocation') }}</a>
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
@@ -18,29 +18,29 @@
                             <table id="allocationsTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Allocation #
+                                    <th class="th-sm">{{ __('Allocation #') }}
                                     </th>
-                                    <th class="th-sm">Allocation Type
+                                    <th class="th-sm">{{ __('Allocation Type') }}
                                     </th>
-                                    <th class="th-sm">Employee
+                                    <th class="th-sm">{{ __('Employee') }}
                                     </th>
-                                    <th class="th-sm">Vehicle
+                                    <th class="th-sm">{{ __('Vehicle') }}
                                     </th>
-                                    <th class="th-sm">Container
+                                    <th class="th-sm">{{ __('Container') }}
                                     </th>
-                                    <th class="th-sm">Fuel Type
+                                    <th class="th-sm">{{ __('Fuel Type') }}
                                     </th>
-                                    <th class="th-sm">Quantity(Litres)
+                                    <th class="th-sm">{{ __('Quantity(Litres)') }}
                                     </th>
-                                    <th class="th-sm">Rate
+                                    <th class="th-sm">{{ __('Rate') }}
                                     </th>
                                     <th class="th-sm">Amount($)
                                     </th>
-                                    <th class="th-sm">Balance(Litres)
+                                    <th class="th-sm">{{ __('Balance(Litres)') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -66,7 +66,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#"  wire:click="edit({{$allocation->id}})" ><i class="fa fa-refresh color-success"></i> Restore</a></li>
+                                                <li><a href="#"  wire:click="edit({{$allocation->id}})" ><i class="fa fa-refresh color-success"></i> {{ __('Restore') }}</a></li>
                                             </ul>
                                         </div>
 

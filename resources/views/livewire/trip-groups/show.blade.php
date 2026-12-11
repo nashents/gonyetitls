@@ -11,34 +11,34 @@
                             </div>
 
                             <div class="panel-title">
-                                <a href="" data-toggle="modal" data-target="#addTripsModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Trips</a>
+                                <a href="" data-toggle="modal" data-target="#addTripsModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Trips') }}</a>
                                 <a href="#" wire:click="exportTripsTrackingExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                             </div>
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
 
                             <table class="table  table-striped table-bordered table-sm table-responsive sortable" cellspacing="0" width="100%" style=" width:100%; height:100%;">
-                                <caption>Tracking Group Name: {{ $trip_group->name }}</caption>
+                                <caption>{{ __('Tracking Group Name:') }} {{ $trip_group->name }}</caption>
                                 <thead >
-                                    <th class="th-sm">Trip#
+                                    <th class="th-sm">{{ __('Trip#') }}
                                     </th>
-                                    <th class="th-sm">Customer
+                                    <th class="th-sm">{{ __('Customer') }}
                                     </th>
-                                    <th class="th-sm">Transporter
+                                    <th class="th-sm">{{ __('Transporter') }}
                                     </th>
-                                    <th class="th-sm">MOT
+                                    <th class="th-sm">{{ __('MOT') }}
                                     </th>
-                                    <th class="th-sm">Departure
+                                    <th class="th-sm">{{ __('Departure') }}
                                     </th>
-                                    <th class="th-sm">Offloaded
+                                    <th class="th-sm">{{ __('Offloaded') }}
                                     </th>
-                                    <th class="th-sm">From
+                                    <th class="th-sm">{{ __('From') }}
                                     </th>
-                                    <th class="th-sm">To
+                                    <th class="th-sm">{{ __('To') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Actions
+                                    <th class="th-sm">{{ __('Actions') }}
                                     </th>
 
                                   </tr>
@@ -124,8 +124,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
-                                                <li><a href="" wire:click="removeTrip({{$trip->id}})"><i class="fas fa-remove color-danger"></i>Remove</a></li>
+                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                <li><a href="" wire:click="removeTrip({{$trip->id}})"><i class="fas fa-remove color-danger"></i>{{ __('Remove') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('trips.delete')
@@ -202,8 +202,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
-                                                <li><a href="" wire:click="removeTrip({{$trip->id}})"><i class="fas fa-remove color-danger"></i>Remove</a></li>
+                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                <li><a href="" wire:click="removeTrip({{$trip->id}})"><i class="fas fa-remove color-danger"></i>{{ __('Remove') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('trips.delete')
@@ -280,8 +280,8 @@
                                             <span class="caret"></span>
                                         </button>
                                         <ul class="dropdown-menu">
-                                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
-                                            <li><a href="" wire:click="removeTrip({{$trip->id}})"><i class="fas fa-remove color-danger"></i>Remove</a></li>
+                                            <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                            <li><a href="" wire:click="removeTrip({{$trip->id}})"><i class="fas fa-remove color-danger"></i>{{ __('Remove') }}</a></li>
                                         </ul>
                                     </div>
                                     @include('trips.delete')
@@ -358,8 +358,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
-                                                <li><a href="" wire:click="removeTrip({{$trip->id}})"><i class="fas fa-remove color-danger"></i>Remove</a></li>
+                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                <li><a href="" wire:click="removeTrip({{$trip->id}})"><i class="fas fa-remove color-danger"></i>{{ __('Remove') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('trips.delete')
@@ -436,8 +436,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
-                                                <li><a href="" wire:click="removeTrip({{$trip->id}})"><i class="fas fa-remove color-danger"></i>Remove</a></li>
+                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                <li><a href="" wire:click="removeTrip({{$trip->id}})"><i class="fas fa-remove color-danger"></i>{{ __('Remove') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('trips.delete')
@@ -515,8 +515,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
-                                                <li><a href="" wire:click="removeTrip({{$trip->id}})"><i class="fas fa-remove color-danger"></i>Remove</a></li>
+                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                <li><a href="" wire:click="removeTrip({{$trip->id}})"><i class="fas fa-remove color-danger"></i>{{ __('Remove') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('trips.delete')
@@ -591,8 +591,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>View</a></li>
-                                                <li><a href="" wire:click="removeTrip({{$trip->id}})"><i class="fas fa-remove color-danger"></i>Remove</a></li>
+                                                <li><a href="{{route('trips.show', $trip->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                <li><a href="" wire:click="removeTrip({{$trip->id}})"><i class="fas fa-remove color-danger"></i>{{ __('Remove') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('trips.delete')
@@ -604,7 +604,7 @@
                                   <tr>
                                     <td colspan="12">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Trips Found ....
+                                            {{ __('No Trips Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -640,15 +640,15 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i>Add Trips to Tracking Group<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i>{{ __('Add Trips to Tracking Group') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="addTrips()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="comment">Current Trips<span class="required" style="color: red">*</span></label>
-                        <input type="text" wire:model.debounce.300ms="searchTrip" placeholder="Search trip" class="form-control">
+                        <label for="comment">{{ __('Current Trips') }}<span class="required" style="color: red">*</span></label>
+                        <input type="text" wire:model.debounce.300ms="searchTrip" placeholder="{{ __('Search trip') }}" class="form-control">
                         <select class="form-control" wire:model.debounce.300ms="selectedTrip.0" size="4" required>
-                            <option value="">Select Trip</option>
+                            <option value="">{{ __('Select Trip') }}</option>
                               @foreach ($current_trips as $trip)
                                   <option value="{{$trip->id}}">{{$trip->trip_number}} | {{$trip->horse ? $trip->horse->registration_number : ""}} | {{$trip->customer ? $trip->customer->name : ""}} | {{$trip->loading_point ? $trip->loading_point->name : ""}} - {{$trip->offloading_point ? $trip->offloading_point->name : ""}} </option>
                               @endforeach
@@ -660,9 +660,9 @@
                     <div class="row">
                         <div class="col-md-10">
                             <div class="form-group">
-                                <input type="text" wire:model.debounce.300ms="searchTrip" placeholder="Search trip" class="form-control">
+                                <input type="text" wire:model.debounce.300ms="searchTrip" placeholder="{{ __('Search trip') }}" class="form-control">
                                 <select class="form-control" wire:model.debounce.300ms="selectedTrip.{{ $value }}" size="4" required>
-                                    <option value="">Select Trip</option>
+                                    <option value="">{{ __('Select Trip') }}</option>
                                       @foreach ($current_trips as $trip)
                                           <option value="{{$trip->id}}">{{$trip->trip_number}} | {{$trip->horse ? $trip->horse->registration_number : ""}} | {{$trip->customer ? $trip->customer->name : ""}} | {{$trip->loading_point ? $trip->loading_point->name : ""}} - {{$trip->offloading_point ? $trip->offloading_point->name : ""}} </option>
                                       @endforeach
@@ -686,15 +686,15 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="form-group">
-                            <button class="btn btn-success btn-rounded btn-sm" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i>Trip</button>
+                            <button class="btn btn-success btn-rounded btn-sm" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i>{{ __('Trip') }}</button>
                         </div>
                     </div>
                 </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -707,22 +707,22 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-truck-loading"></i> Edit Trip Group <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-truck-loading"></i> {{ __('Edit Trip Group') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
 
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="Enter Name" required>
+                        <label for="name">{{ __('Name') }}</label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="name" placeholder="{{ __('Enter Name') }}" required>
                         @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                   
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

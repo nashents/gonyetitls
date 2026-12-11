@@ -89,7 +89,7 @@ class GroupController extends Controller
             }
         }
         $group->delete();
-        Session::flash('success','Group Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Group Deleted Successfully'));
         return redirect()->back();
     }
 }

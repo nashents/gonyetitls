@@ -271,35 +271,35 @@ class Edit extends Component
             $this->job_titles = JobTitle::orderBy('title','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Jop Titles Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Jop Titles Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "branches"){
             $this->branches = Branch::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Branches Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Branches Refreshed Successfully!!.")
             ]);
         }
          elseif($category == "grades"){
             $this->grades = Grade::orderBy('grade_name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Grades Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Grades Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "countries"){
             $this->countries = Country::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Countries Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Countries Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "provinces"){
             $this->provinces = Province::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Provinces Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Provinces Refreshed Successfully!!.")
             ]);
         }
       }
@@ -457,7 +457,7 @@ class Edit extends Component
         
         }
         
-          Session::flash('success','Employee updated successfully');
+          Session::flash('success',\App\Support\Localization::msg('Employee updated successfully'));
           return redirect()->route('employees.index');
 
           });

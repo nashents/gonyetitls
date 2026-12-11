@@ -72,13 +72,13 @@ class Show extends Component
           }
           $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Inpection Results Saved Successfully!!"
+            'message'=>\App\Support\Localization::msg("Inpection Results Saved Successfully!!")
         ]);
         return redirect(route('tickets.show',$this->inspection->ticket->id));
         }else {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Complete the form before you save!!"
+                'message'=>\App\Support\Localization::msg("Complete the form before you save!!")
             ]);
         }
     }

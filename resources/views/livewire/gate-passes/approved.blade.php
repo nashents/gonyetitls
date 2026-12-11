@@ -21,27 +21,27 @@
                                 <caption>{{ucfirst($department)}} Approved Gatepass</caption>
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">GatePass#
+                                    <th class="th-sm">{{ __('GatePass#') }}
                                     </th>
-                                    <th class="th-sm">Branch
+                                    <th class="th-sm">{{ __('Branch') }}
                                     </th>
-                                    <th class="th-sm">Trip
+                                    <th class="th-sm">{{ __('Trip') }}
                                     </th>
-                                    <th class="th-sm">Horse
+                                    <th class="th-sm">{{ __('Horse') }}
                                     </th>
-                                    <th class="th-sm">Driver
+                                    <th class="th-sm">{{ __('Driver') }}
                                     </th>
-                                    <th class="th-sm">Entry
+                                    <th class="th-sm">{{ __('Entry') }}
                                     </th>
-                                    <th class="th-sm">Exit
+                                    <th class="th-sm">{{ __('Exit') }}
                                     </th>
-                                    <th class="th-sm">Workshop
+                                    <th class="th-sm">{{ __('Workshop') }}
                                     </th>
-                                    <th class="th-sm">Logistics
+                                    <th class="th-sm">{{ __('Logistics') }}
                                     </th>
-                                    <th class="th-sm">Security
+                                    <th class="th-sm">{{ __('Security') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -79,8 +79,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{ route('gate_passes.show', $gate_pass->id) }}" ><i class="fa fa-eye color-default"></i> View</a></li>
-                                                <li><a href="#" wire:click="authorize({{$gate_pass->id}})"><i class="fas fa-gavel color-success"></i> Authorization</a></li>
+                                                <li><a href="{{ route('gate_passes.show', $gate_pass->id) }}" ><i class="fa fa-eye color-default"></i> {{ __('View') }}</a></li>
+                                                <li><a href="#" wire:click="authorize({{$gate_pass->id}})"><i class="fas fa-gavel color-success"></i> {{ __('Authorization') }}</a></li>
                                             </ul>
                                         </div>
                                         @include('gate_passes.delete')
@@ -116,29 +116,29 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> Authorize Transporter<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-gavel"></i> {{ __('Authorize Transporter') }}<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Authorize</label>
+                        <label for="name">{{ __('Authorize') }}</label>
                     <select class="form-control" wire:model.debounce.300ms="authorize" required>
-                        <option value="">Select Decision</option>
-                        <option value="approved">Approve</option>
-                        <option value="rejected">Reject</option>
+                        <option value="">{{ __('Select Decision') }}</option>
+                        <option value="approved">{{ __('Approve') }}</option>
+                        <option value="rejected">{{ __('Reject') }}</option>
                     </select>
                         @error('authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="reason">Comments</label>
+                        <label for="reason">{{ __('Comments') }}</label>
                        <textarea wire:model.debounce.300="comments" class="form-control" cols="30" rows="5"></textarea>
                         @error('comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

@@ -20,25 +20,25 @@
 
                                 <table id="driversTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
-                                        <th class="th-sm">Driver#
+                                        <th class="th-sm">{{ __('Driver#') }}
                                         </th>
-                                        <th class="th-sm">Transporter
+                                        <th class="th-sm">{{ __('Transporter') }}
                                         </th>
-                                        <th class="th-sm">Name
+                                        <th class="th-sm">{{ __('Name') }}
                                         </th>
-                                        <th class="th-sm">Surname
+                                        <th class="th-sm">{{ __('Surname') }}
                                         </th>
-                                        <th class="th-sm">Gender
+                                        <th class="th-sm">{{ __('Gender') }}
                                         </th>
-                                        <th class="th-sm">License#
+                                        <th class="th-sm">{{ __('License#') }}
                                         </th>
-                                        <th class="th-sm">Class
+                                        <th class="th-sm">{{ __('Class') }}
                                         </th>
-                                        <th class="th-sm">Experience
+                                        <th class="th-sm">{{ __('Experience') }}
                                         </th>
-                                        <th class="th-sm">Account
+                                        <th class="th-sm">{{ __('Account') }}
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
 
                                       </tr>
@@ -64,7 +64,7 @@
                                                     <span class="caret"></span>
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a href="#" wire:click="restore({{$driver->id}})"><i class="fas fa-undo color-default"></i> Restore</a></li>
+                                                    <li><a href="#" wire:click="restore({{$driver->id}})"><i class="fas fa-undo color-default"></i> {{ __('Restore') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('drivers.delete')
@@ -97,13 +97,13 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-danger">
                     <div class="modal-body">
-                       <center> <strong>Are you sure you want to restore this Driver?</strong> </center>
+                       <center> <strong>{{ __('Are you sure you want to restore this Driver?') }}</strong> </center>
                     </div>
                     <form wire:submit.prevent="update()">
                     <div class="modal-footer no-border">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i> Restore</button>
+                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fas fa-undo"></i> {{ __('Restore') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

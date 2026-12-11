@@ -90,7 +90,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Management Review Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Management Review Created Successfully!!")
         ]);
     }
 
@@ -146,7 +146,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Management Review Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Management Review Updated Successfully!!")
         ]);
     }
 
@@ -163,7 +163,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_management_reviewDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Management Review Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Management Review Deleted Successfully!!")
         ]);
     }
 

@@ -243,19 +243,19 @@ class Create extends Component
             $this->racks = Rack::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Racks Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Racks Refreshed Successfully!!.")
             ]);
         }elseif($category == "bins"){
             $this->bins = Bin::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bins Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Bins Refreshed Successfully!!.")
             ]);
         }elseif($category == "goods_receiveds"){
             $this->goods_receiveds = GoodsReceived::orderBy('id','desc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"GRVs Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("GRVs Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "products"){
@@ -268,14 +268,14 @@ class Create extends Component
             ->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Products Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Products Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "stores"){
             $this->stores = Store::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Stores Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Stores Refreshed Successfully!!.")
             ]);
         }
     }
@@ -380,7 +380,7 @@ class Create extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Store Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Store Created Successfully!!")
         ]);
     }
 
@@ -473,7 +473,7 @@ class Create extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Vendor Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Vendor Created Successfully!!")
         ]);
 
       
@@ -823,7 +823,7 @@ class Create extends Component
     
               }
             }
-            Session::flash('success','Inventory Item(s) Added Successfully!!');
+            Session::flash('success',\App\Support\Localization::msg('Inventory Item(s) Added Successfully!!'));
             return redirect(route('inventories.index'));
            
             
@@ -831,7 +831,7 @@ class Create extends Component
             }else {
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Select Product(s) to continue!!"
+                    'message'=>\App\Support\Localization::msg("Select Product(s) to continue!!")
                 ]);
             }
         });

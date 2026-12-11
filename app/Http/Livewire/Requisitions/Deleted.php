@@ -54,7 +54,7 @@ class Deleted extends Component
         $this->dispatchBrowserEvent('hide-requisitionRestoreModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Requisition {$requisition->requisition_number} Restored Successfully",
+            'message' => \App\Support\Localization::msg('Requisition :p1 Restored Successfully', ['p1' => $requisition->requisition_number]),
         ]);
         $this->requisition_id = null;
     }

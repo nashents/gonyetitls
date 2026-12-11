@@ -94,7 +94,7 @@ public function store(){
     $this->resetInputFields();
     $this->dispatchBrowserEvent('alert',[
         'type'=>'success',
-        'message'=>"Salary Item(s) Added Successfully!!"
+        'message'=>\App\Support\Localization::msg("Salary Item(s) Added Successfully!!")
     ]);
    
 }
@@ -134,7 +134,7 @@ public function store(){
         $this->dispatchBrowserEvent('hide-removeModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"salary detail Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("salary detail Deleted Successfully!!")
         ]);
 
    
@@ -170,7 +170,7 @@ public function store(){
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Salary Detail Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Salary Detail Updated Successfully!!")
         ]);
     }
 

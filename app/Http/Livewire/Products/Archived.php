@@ -22,7 +22,7 @@ class Archived extends Component
             $product->archive = 0;
             $product->status  = 1;
             $product->save();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Product restored.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Product restored.')]);
         }
     }
 

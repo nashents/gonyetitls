@@ -49,9 +49,9 @@
                                 @endforeach
                                 <div class="col-md-3 col-sm-6" style="padding-top:12px;">
                                     @if ($company)
-                                        <a href="{{ route('company-profile', $company->id) }}" class="btn btn-default btn-sm btn-rounded"><i class="fa fa-cog"></i> Edit Defaults</a>
+                                        <a href="{{ route('company-profile', $company->id) }}" class="btn btn-default btn-sm btn-rounded"><i class="fa fa-cog"></i> {{ __('Edit Defaults') }}</a>
                                     @endif
-                                    <button type="button" wire:click="export" class="btn btn-default btn-sm btn-rounded"><i class="fa fa-file-excel-o"></i> Export Excel</button>
+                                    <button type="button" wire:click="export" class="btn btn-default btn-sm btn-rounded"><i class="fa fa-file-excel-o"></i> {{ __('Export Excel') }}</button>
                                 </div>
                             </div>
 
@@ -65,23 +65,23 @@
                                     <input type="text" class="form-control" style="max-width:220px;" wire:model.debounce.300ms="search"
                                         placeholder="{{ $tab === 'rates' ? 'Search cargos...' : 'Search customers...' }}" />
                                     <select class="form-control" style="max-width:160px;" wire:model="cargoType">
-                                        <option value="">All cargo types</option>
+                                        <option value="">{{ __('All cargo types') }}</option>
                                         @foreach ($cargoTypes as $type)
                                             <option value="{{ $type }}">{{ $type }}</option>
                                         @endforeach
                                     </select>
                                     @if ($tab === 'allowances')
-                                        <input type="text" class="form-control" style="max-width:180px;" wire:model.debounce.300ms="cargoSearch" placeholder="Filter cargo columns..." />
+                                        <input type="text" class="form-control" style="max-width:180px;" wire:model.debounce.300ms="cargoSearch" placeholder="{{ __('Filter cargo columns...') }}" />
                                     @endif
                                     <label style="margin:0; font-weight:normal;">
-                                        <input type="checkbox" wire:model="gapsOnly"> Only rows with gaps
+                                        <input type="checkbox" wire:model="gapsOnly"> {{ __('Only rows with gaps') }}
                                     </label>
                                 </div>
                                 @if ($tab === 'allowances')
                                     <div>
-                                        <small class="text-muted">Enter as:</small>
+                                        <small class="text-muted">{{ __('Enter as:') }}</small>
                                         <label style="font-weight:normal; margin:0 6px;"><input type="radio" wire:model="unit" value="percent"> % (0.3)</label>
-                                        <label style="font-weight:normal; margin:0;"><input type="radio" wire:model="unit" value="fraction"> fraction (0.003)</label>
+                                        <label style="font-weight:normal; margin:0;"><input type="radio" wire:model="unit" value="fraction"> {{ __('fraction (0.003)') }}</label>
                                     </div>
                                 @endif
                             </div>
@@ -92,30 +92,30 @@
                                 <div class="lr-legend">
                                     <div>
                                         <div class="lr-order">
-                                            <span>A trip uses the first value set:</span>
-                                            <span class="lr-step">Customer + Cargo cell</span><span class="lr-arrow">&rarr;</span>
+                                            <span>{{ __('A trip uses the first value set:') }}</span>
+                                            <span class="lr-step">{{ __('Customer + Cargo cell') }}</span><span class="lr-arrow">&rarr;</span>
                                             <span class="lr-step">Customer's All cargos</span><span class="lr-arrow">&rarr;</span>
-                                            <span class="lr-step">Cargo default row</span><span class="lr-arrow">&rarr;</span>
-                                            <span class="lr-step">Business default</span>
+                                            <span class="lr-step">{{ __('Cargo default row') }}</span><span class="lr-arrow">&rarr;</span>
+                                            <span class="lr-step">{{ __('Business default') }}</span>
                                         </div>
                                         <div class="lr-keys" style="margin-top:6px;">
-                                            <span><span class="lr-swatch"></span>Blank: shows the inherited value in grey</span>
-                                            <span><span class="lr-swatch" style="background:#e8f4fd; border-color:#5bc0de;"></span>Set for this customer + cargo</span>
+                                            <span><span class="lr-swatch"></span>{{ __('Blank: shows the inherited value in grey') }}</span>
+                                            <span><span class="lr-swatch" style="background:#e8f4fd; border-color:#5bc0de;"></span>{{ __('Set for this customer + cargo') }}</span>
                                             <span><span class="lr-swatch" style="border-color:#d9534f;"></span>Nothing applies (loss can't be measured)</span>
                                         </div>
                                     </div>
                                     @if ($totalGaps)
                                         <span class="lr-status bad"><i class="fa fa-exclamation-triangle"></i> {{ $totalGaps }} gap(s) across {{ $customersWithGaps }} customer(s)</span>
                                     @else
-                                        <span class="lr-status ok"><i class="fa fa-check"></i> No gaps</span>
+                                        <span class="lr-status ok"><i class="fa fa-check"></i> {{ __('No gaps') }}</span>
                                     @endif
                                 </div>
                                 <div style="overflow:auto; max-height:70vh;">
                                     <table class="table table-bordered table-sm lr-matrix">
                                         <thead>
                                             <tr>
-                                                <th class="lr-sticky">Customer</th>
-                                                <th title="The customer's % for every cargo without its own agreement">All cargos</th>
+                                                <th class="lr-sticky">{{ __('Customer') }}</th>
+                                                <th title="The customer's % for every cargo without its own agreement">{{ __('All cargos') }}</th>
                                                 @foreach ($cargos as $cargo)
                                                     <th title="{{ $cargo->type }}">{{ $cargo->name }}</th>
                                                 @endforeach
@@ -123,8 +123,8 @@
                                         </thead>
                                         <tbody>
                                             <tr class="lr-defaults" wire:key="lr-defaults">
-                                                <th class="lr-sticky">Cargo default <small class="text-muted">(any customer)</small></th>
-                                                <td><small class="text-muted">Business: {{ $fmtPct($businessDefault) ?? 'not set' }}</small></td>
+                                                <th class="lr-sticky">{{ __('Cargo default') }} <small class="text-muted">{{ __('(any customer)') }}</small></th>
+                                                <td><small class="text-muted">{{ __('Business:') }} {{ $fmtPct($businessDefault) ?? 'not set' }}</small></td>
                                                 @foreach ($cargos as $cargo)
                                                     <td wire:key="lr-default-{{ $cargo->id }}">
                                                         <input type="number" step="any" min="0" class="form-control"
@@ -139,7 +139,7 @@
                                                     <th class="lr-sticky">
                                                         {{ $customer->name }}
                                                         @if ($m['gaps'])
-                                                            <span class="label label-danger" title="Cargos with no allowable loss">{{ $m['gaps'] }}</span>
+                                                            <span class="label label-danger" title="{{ __('Cargos with no allowable loss') }}">{{ $m['gaps'] }}</span>
                                                         @endif
                                                     </th>
                                                     <td class="{{ is_numeric($customer->allowable_loss_percentage) ? 'lr-set' : '' }}">
@@ -157,7 +157,7 @@
                                                     @endforeach
                                                 </tr>
                                             @empty
-                                                <tr><td colspan="{{ $cargos->count() + 2 }}" class="text-center text-muted">No customers to show.</td></tr>
+                                                <tr><td colspan="{{ $cargos->count() + 2 }}" class="text-center text-muted">{{ __('No customers to show.') }}</td></tr>
                                             @endforelse
                                         </tbody>
                                     </table>
@@ -170,11 +170,11 @@
                                 @endforeach
                                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
                                     {{ $customers->links() }}
-                                    <button type="button" class="btn btn-success btn-rounded" wire:click="saveAllowances"><i class="fa fa-save"></i> Save Allowances</button>
+                                    <button type="button" class="btn btn-success btn-rounded" wire:click="saveAllowances"><i class="fa fa-save"></i> {{ __('Save Allowances') }}</button>
                                 </div>
                             @else
                                 <p class="text-muted"><small>
-                                    The rate is per cargo and depends only on who carried it: <strong>Own Fleet</strong> = {{ $ownFleetName }} (the Default Transporter); every other transporter is a <strong>Subcontractor</strong> and they all share one rate.
+                                    {{ __('The rate is per cargo and depends only on who carried it:') }} <strong>{{ __('Own Fleet') }}</strong> = {{ $ownFleetName }} (the Default Transporter); every other transporter is a <strong>{{ __('Subcontractor') }}</strong> and they all share one rate.
                                     Blank = Business default (greyed). It is not customer-specific.
                                     @if ($rateGaps)
                                         <br><span class="label label-danger">{{ $rateGaps }} cargo(s) without a rate</span>
@@ -183,10 +183,10 @@
                                 <table class="table table-bordered table-striped table-sm">
                                     <thead>
                                         <tr>
-                                            <th>Cargo</th>
-                                            <th>Type</th>
-                                            <th>Own Fleet ({{ $ownFleetName }})</th>
-                                            <th>Subcontractors</th>
+                                            <th>{{ __('Cargo') }}</th>
+                                            <th>{{ __('Type') }}</th>
+                                            <th>{{ __('Own Fleet (') }}{{ $ownFleetName }})</th>
+                                            <th>{{ __('Subcontractors') }}</th>
                                             <th>Subbie &minus; Own</th>
                                         </tr>
                                     </thead>
@@ -213,12 +213,12 @@
                                                 </td>
                                             </tr>
                                         @empty
-                                            <tr><td colspan="5" class="text-center text-muted">No cargos to show.</td></tr>
+                                            <tr><td colspan="5" class="text-center text-muted">{{ __('No cargos to show.') }}</td></tr>
                                         @endforelse
                                     </tbody>
                                 </table>
                                 <div style="text-align:right;">
-                                    <button type="button" class="btn btn-success btn-rounded" wire:click="saveRates"><i class="fa fa-save"></i> Save Rates</button>
+                                    <button type="button" class="btn btn-success btn-rounded" wire:click="saveRates"><i class="fa fa-save"></i> {{ __('Save Rates') }}</button>
                                 </div>
                             @endif
                         </div>

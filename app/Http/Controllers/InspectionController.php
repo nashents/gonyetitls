@@ -97,7 +97,7 @@ class InspectionController extends Controller
     public function destroy(Inspection $inspection)
     {
         $inspection->delete();
-        Session::flash('success','Inspection Successfully Deleted');
+        Session::flash('success',\App\Support\Localization::msg('Inspection Successfully Deleted'));
         return redirect()->back();
     }
 }

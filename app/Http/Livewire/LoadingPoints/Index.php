@@ -109,14 +109,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Loading Point Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Loading Point Created Successfully!!")
         ]);
     }
     catch(\Exception $e){
     $this->dispatchBrowserEvent('hide-loadingPointModal');
     $this->dispatchBrowserEvent('alert',[
         'type'=>'error',
-        'message'=>"Something goes wrong while creating loading points!!"
+        'message'=>\App\Support\Localization::msg("Something goes wrong while creating loading points!!")
     ]);
 }
     }
@@ -176,7 +176,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Loading Point Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Loading Point Updated Successfully!!")
             ]);
 
         }
@@ -184,7 +184,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-loadingPointEditModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while updating loading points!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while updating loading points!!")
         ]);
     }
         }

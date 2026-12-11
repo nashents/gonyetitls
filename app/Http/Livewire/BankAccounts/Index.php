@@ -104,13 +104,13 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bank Account(s) Uploaded Successfully!!"
+                'message'=>\App\Support\Localization::msg("Bank Account(s) Uploaded Successfully!!")
             ]);
         }catch(\Exception $e){
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while creating bank account(s)!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while creating bank account(s)!!")
             ]);
         }
     }
@@ -149,7 +149,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Bank Account Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Bank Account Updated Successfully!!")
         ]);
     }
     public function render()

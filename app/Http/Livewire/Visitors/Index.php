@@ -56,7 +56,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Visitor Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Visitor Created Successfully!!")
         ]);
 
         }
@@ -64,7 +64,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating visitor!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating visitor!!")
         ]);
     }
     }
@@ -98,7 +98,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Visitor Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Visitor Updated Successfully!!")
         ]);
 
         }
@@ -106,7 +106,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while updating Visitor!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while updating Visitor!!")
         ]);
     }
     }

@@ -13,9 +13,9 @@ class JobShow extends Component
 
     public function mount($jobId)
     {
-        // Re-scoped by customer_id here too - defense in depth alongside
-        // the controller's abort_unless ownership check.
-        $this->job = FreightJob::where('customer_id', Auth::guard('customer')->id())
+        // Re-scoped to the signed-in customer here too - defense in depth
+        // alongside the controller's check.
+        $this->job = \App\Support\CustomerPortal::jobs()
             ->with([
                 'shipments.milestones' => function ($q) {
                     $q->where('is_customer_visible', true)

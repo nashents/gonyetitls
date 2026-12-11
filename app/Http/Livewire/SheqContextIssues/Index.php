@@ -73,7 +73,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Context Issue Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Context Issue Created Successfully!!")
         ]);
     }
 
@@ -109,7 +109,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Context Issue Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Context Issue Updated Successfully!!")
         ]);
     }
 
@@ -126,7 +126,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_context_issueDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Context Issue Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Context Issue Deleted Successfully!!")
         ]);
     }
 

@@ -53,12 +53,12 @@
                         </div>
                         <div class="panel-body p-20">
                             <div class="panel-title">
-                                <h5 class="mb-0">Asset Positions</h5>
+                                <h5 class="mb-0">{{ __('Asset Positions') }}</h5>
 
                                 @if (! $this->trackingEnabled && $this->isAdmin)
                                     <div class="alert alert-warning mt-10 mb-0">
-                                        No tracking provider is active for your company yet. Set up Cartrack, EzyTrack, FanTracker and/or Pinpoint under
-                                        <a href="{{ route('company_integrations.index') }}">Integrations</a> first - until then the map and Position/In area/24h/48h columns stay blank.
+                                        {{ __('No tracking provider is active for your company yet. Set up Cartrack, EzyTrack, FanTracker and/or Pinpoint under') }}
+                                        <a href="{{ route('company_integrations.index') }}">{{ __('Integrations') }}</a> {{ __('first - until then the map and Position/In area/24h/48h columns stay blank.') }}
                                     </div>
                                 @endif
                             </div>
@@ -68,7 +68,7 @@
                             <div class="row align-items-center mb-15">
                                 <div class="col-md-6">
                                     <div class="form-group mb-0">
-                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search truck, fleet #, trip, driver, customer, destination...">
+                                        <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search truck, fleet #, trip, driver, customer, destination...') }}">
                                     </div>
                                 </div>
                             </div>
@@ -107,7 +107,7 @@
                                         <tr>
                                             <th>#</th>
                                             <th wire:click="sortBy('registration_number')" class="sortable" style="cursor:pointer;">
-                                                Asset
+                                                {{ __('Asset') }}
                                                 @if ($sortField === 'registration_number')
                                                     <i class="fa fa-sort-{{ $sortDirection === 'asc' ? 'up' : 'down' }}"></i>
                                                 @else
@@ -115,36 +115,36 @@
                                                 @endif
                                             </th>
                                             <th wire:click="sortBy('fleet_number')" class="sortable" style="cursor:pointer;">
-                                                Fleet
+                                                {{ __('Fleet') }}
                                                 @if ($sortField === 'fleet_number')
                                                     <i class="fa fa-sort-{{ $sortDirection === 'asc' ? 'up' : 'down' }}"></i>
                                                 @else
                                                     <i class="fa fa-sort text-muted"></i>
                                                 @endif
                                             </th>
-                                            <th>Trip/Trip Ref</th>
-                                            <th>Trailer</th>
-                                            <th>Trailer #2</th>
-                                            <th>Trailer Type</th>
-                                            <th>Owner</th>
-                                            <th>Driver</th>
-                                            <th>Origin</th>
-                                            <th>Destination</th>
-                                            <th>Customer/Consignee</th>
-                                            <th>Cargo</th>
-                                            <th>TO Ref</th>
-                                            <th>Position</th>
-                                            <th>In area since</th>
-                                            <th>In area for</th>
+                                            <th>{{ __('Trip/Trip Ref') }}</th>
+                                            <th>{{ __('Trailer') }}</th>
+                                            <th>{{ __('Trailer #2') }}</th>
+                                            <th>{{ __('Trailer Type') }}</th>
+                                            <th>{{ __('Owner') }}</th>
+                                            <th>{{ __('Driver') }}</th>
+                                            <th>{{ __('Origin') }}</th>
+                                            <th>{{ __('Destination') }}</th>
+                                            <th>{{ __('Customer/Consignee') }}</th>
+                                            <th>{{ __('Cargo') }}</th>
+                                            <th>{{ __('TO Ref') }}</th>
+                                            <th>{{ __('Position') }}</th>
+                                            <th>{{ __('In area since') }}</th>
+                                            <th>{{ __('In area for') }}</th>
                                             <th>24h</th>
                                             <th>48h</th>
-                                            <th>Notes</th>
-                                            <th>Trip Status</th>
-                                            <th>POD</th>
-                                            <th>Route</th>
-                                            <th>Trip Date</th>
-                                            <th>Since Load</th>
-                                            <th>To Dest (km)</th>
+                                            <th>{{ __('Notes') }}</th>
+                                            <th>{{ __('Trip Status') }}</th>
+                                            <th>{{ __('POD') }}</th>
+                                            <th>{{ __('Route') }}</th>
+                                            <th>{{ __('Trip Date') }}</th>
+                                            <th>{{ __('Since Load') }}</th>
+                                            <th>{{ __('To Dest (km)') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -311,7 +311,7 @@
                                                 <td>{{ $stat ? $stat['distance_48h'] . ' km' : '-' }}</td>
                                                 <td class="wrap">
                                                     @if ($trip)
-                                                        <a href="#" wire:click.prevent="$emit('openTripNotes', {{ $trip->id }})" title="View/add trip notes" class="asset-positions-notes-link">
+                                                        <a href="#" wire:click.prevent="$emit('openTripNotes', {{ $trip->id }})" title="{{ __('View/add trip notes') }}" class="asset-positions-notes-link">
                                                             <i class="far fa-comment-dots"></i>
                                                             @if ($trip->latestNote)
                                                                 {{ $trip->latestNote->created_at->format('M jS y H:i') }} - <strong>{{ trim(optional($trip->latestNote->user)->name . ' ' . optional($trip->latestNote->user)->surname) }}</strong>
@@ -340,9 +340,9 @@
                                                 </td>
                                                 <td>
                                                     @if ($trip?->pod)
-                                                        <span class="badge badge-success" title="POD uploaded{{ $trip->pod->date ? ' - ' . $trip->pod->date : '' }}"><i class="fa fa-file-alt"></i> Uploaded</span>
+                                                        <span class="badge badge-success" title="POD uploaded{{ $trip->pod->date ? ' - ' . $trip->pod->date : '' }}"><i class="fa fa-file-alt"></i> {{ __('Uploaded') }}</span>
                                                     @elseif ($trip)
-                                                        <span class="badge badge-secondary" title="No POD uploaded yet"><i class="fa fa-file-alt"></i> Missing</span>
+                                                        <span class="badge badge-secondary" title="{{ __('No POD uploaded yet') }}"><i class="fa fa-file-alt"></i> {{ __('Missing') }}</span>
                                                     @else
                                                         &mdash;
                                                     @endif

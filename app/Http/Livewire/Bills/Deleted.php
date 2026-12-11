@@ -41,7 +41,7 @@ class Deleted extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Bill Restored Successfully!! Its account balances and journal entries have been reapplied.',
+            'message' => \App\Support\Localization::msg('Bill Restored Successfully!! Its account balances and journal entries have been reapplied.'),
         ]);
         $this->dispatchBrowserEvent('hide-billRestoreModal');
 

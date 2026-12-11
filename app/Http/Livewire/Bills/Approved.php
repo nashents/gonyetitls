@@ -199,7 +199,7 @@ class Approved extends Component
         $this->dispatchBrowserEvent('hide-billAuthorizationModal');
         $this->dispatchBrowserEvent('alert',[
          'type'=>'success',
-         'message'=>"bill Approved Successfully"
+         'message'=>\App\Support\Localization::msg("bill Approved Successfully")
           ]);
          return redirect()->route('bills.approved');
         }
@@ -207,7 +207,7 @@ class Approved extends Component
         $this->dispatchBrowserEvent('hide-billAuthorizationModal');
         $this->dispatchBrowserEvent('alert',[
          'type'=>'success',
-         'message'=>"bill Approved Successfully"
+         'message'=>\App\Support\Localization::msg("bill Approved Successfully")
           ]);
          return redirect()->route('bills.approved');
 
@@ -215,7 +215,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-billAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"bill Approved Already"
+                'message'=>\App\Support\Localization::msg("bill Approved Already")
                  ]);
                  return redirect()->route('bills.approved');
         }
@@ -223,7 +223,7 @@ class Approved extends Component
             $this->dispatchBrowserEvent('hide-billAuthorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"bill Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("bill Rejected Successfully")
                  ]);
                  return redirect()->route('bills.rejected');
         }
@@ -232,7 +232,7 @@ class Approved extends Component
         $this->dispatchBrowserEvent('hide-billAuthorizationModal');
         $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Trip needs to be authorized first!!"
+                'message'=>\App\Support\Localization::msg("Trip needs to be authorized first!!")
             ]);
 }
 
@@ -241,7 +241,7 @@ catch(\Exception $e){
     $this->dispatchBrowserEvent('hide-billEditModal');
     $this->dispatchBrowserEvent('alert',[
         'type'=>'error',
-        'message'=>"Something went wrong while trying to send email!!"
+        'message'=>\App\Support\Localization::msg("Something went wrong while trying to send email!!")
     ]);
     }
 

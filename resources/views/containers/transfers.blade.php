@@ -31,8 +31,8 @@ Fuel Transfers | @if (isset(Auth::user()->employee->company))
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
-            							<li class="active"> <i class="fa fa-list"></i> Fuel Transfers</li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
+            							<li class="active"> <i class="fa fa-list"></i> {{ __('Fuel Transfers') }}</li>
             						</ul>
                                 </div>
                             </div>

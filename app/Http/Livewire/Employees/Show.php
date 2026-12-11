@@ -87,7 +87,7 @@ class Show extends Component
             $user->update();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Email set as username successfully!!"
+                'message'=>\App\Support\Localization::msg("Email set as username successfully!!")
             ]);
         }elseif ($this->use_email_as_username == FALSE) {
             $user = $this->employee->user;
@@ -96,7 +96,7 @@ class Show extends Component
             $user->update();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Phonenumber set as username successfully!!"
+                'message'=>\App\Support\Localization::msg("Phonenumber set as username successfully!!")
             ]);
         }
     }
@@ -126,7 +126,7 @@ class Show extends Component
         if (! filled($this->department_id)) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'warning',
-                'message' => 'No department selected.'
+                'message' => \App\Support\Localization::msg('No department selected.')
             ]);
             return;
         }
@@ -142,7 +142,7 @@ class Show extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Department Removed Successfully!!'
+            'message' => \App\Support\Localization::msg('Department Removed Successfully!!')
         ]);
     }
 
@@ -152,7 +152,7 @@ class Show extends Component
         if (! $this->employee->departments()->where('departments.id', $id)->exists()) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'warning',
-                'message' => 'Department is not assigned to this employee.'
+                'message' => \App\Support\Localization::msg('Department is not assigned to this employee.')
             ]);
             return;
         }
@@ -161,7 +161,7 @@ class Show extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Default Department Updated Successfully!!'
+            'message' => \App\Support\Localization::msg('Default Department Updated Successfully!!')
         ]);
     }
 
@@ -179,7 +179,7 @@ class Show extends Component
         if (empty($ids)) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'warning',
-                'message' => 'Please select at least one department.'
+                'message' => \App\Support\Localization::msg('Please select at least one department.')
             ]);
             return;
         }
@@ -195,7 +195,7 @@ class Show extends Component
         $this->dispatchBrowserEvent('hide-departmentModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Department(s) Added Successfully!!'
+            'message' => \App\Support\Localization::msg('Department(s) Added Successfully!!')
         ]);
     }
 

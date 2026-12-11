@@ -58,7 +58,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Training Department Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Training Department Created Successfully!!")
         ]);
 
         }
@@ -66,7 +66,7 @@ class Index extends Component
         // Set Flash Message
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating training department!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating training department!!")
         ]);
     }
     }
@@ -95,7 +95,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Training Department Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Training Department Updated Successfully!!")
             ]);
 
 
@@ -105,7 +105,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('hide-training_departmentEditModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating training department!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating training department!!")
             ]);
           }
         }

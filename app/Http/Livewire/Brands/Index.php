@@ -93,7 +93,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Brand(s) Added Successfully!!"
+            'message'=>\App\Support\Localization::msg("Brand(s) Added Successfully!!")
         ]);
         return redirect(request()->header('Referer'));
     }
@@ -126,7 +126,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Brand Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Brand Updated Successfully!!")
         ]);
 
         }

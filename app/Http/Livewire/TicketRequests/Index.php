@@ -96,7 +96,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item(s) Requested Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item(s) Requested Successfully!!")
         ]);
 
    
@@ -134,7 +134,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Item(s) Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Item(s) Updated Successfully!!")
         ]);
         
     }
@@ -150,7 +150,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-deleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Request Item Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Request Item Deleted Successfully!!")
         ]);
     }
 

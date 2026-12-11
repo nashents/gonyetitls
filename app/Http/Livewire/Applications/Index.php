@@ -260,11 +260,11 @@ class Index extends Component
     // Checks stay locked while any qualification is Rejected, until it's updated to Verified.
     private function qualificationsGateBlocked($candidate){
         if (!$candidate || $candidate->qualifications()->count() == 0) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Add at least one qualification before recording checks.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Add at least one qualification before recording checks.')]);
             return true;
         }
         if ($candidate->qualifications()->whereRaw('LOWER(status) = ?', ['rejected'])->exists()) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'A rejected qualification is blocking checks. Update it to Verified first.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('A rejected qualification is blocking checks. Update it to Verified first.')]);
             return true;
         }
         return false;
@@ -273,13 +273,13 @@ class Index extends Component
     // Interviews stay locked unless every check result is Present, Pass or Available.
     private function checksGateBlocked($candidate){
         if (!$candidate || $candidate->checks()->count() == 0) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'Complete checks before scoring this candidate.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Complete checks before scoring this candidate.')]);
             return true;
         }
         $allowedResults = ['present', 'pass', 'available'];
         $hasBlockingResult = $candidate->checks->contains(fn ($check) => !in_array(strtolower((string) $check->result), $allowedResults));
         if ($hasBlockingResult) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'All checks must be Present, Pass or Available before scoring this candidate.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('All checks must be Present, Pass or Available before scoring this candidate.')]);
             return true;
         }
         return false;
@@ -289,19 +289,19 @@ class Index extends Component
 
         if($category == "checks"){
             $this->checks = Check::orderBy('name','asc')->get();
-            $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Checks Refreshed Successfully!!."]);
+            $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Checks Refreshed Successfully!!.")]);
         }
         elseif($category == "stages"){
             $this->stages = Stage::orderBy('name','asc')->get();
-            $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Stages Refreshed Successfully!!."]);
+            $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Stages Refreshed Successfully!!.")]);
         }
         elseif($category == "qualifications"){
             $this->qualifications = Qualification::orderBy('name','asc')->get();
-            $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Qualifications Refreshed Successfully!!."]);
+            $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Qualifications Refreshed Successfully!!.")]);
         }
         elseif($category == "criterions"){
             $this->criterions = Criterion::orderBy('name','asc')->get();
-            $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Criterions Refreshed Successfully!!."]);
+            $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Criterions Refreshed Successfully!!.")]);
         }
     }
 
@@ -332,7 +332,7 @@ class Index extends Component
 
         $this->resetInputFields();
         $this->dispatchBrowserEvent('hide-removeModal');
-        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Item Deleted Successfully!!"]);
+        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Item Deleted Successfully!!")]);
     }
 
     /* ----------------------- QUALIFICATIONS (step 1, always open) -------- */
@@ -391,7 +391,7 @@ class Index extends Component
 
                 $this->dispatchBrowserEvent('hide-qualificationModal');
                 $this->resetInputFields();
-                $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Recruitment Qualifications Added Successfully!!"]);
+                $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Recruitment Qualifications Added Successfully!!")]);
             }
         }
     }
@@ -448,7 +448,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('hide-qualificationEditModal');
         $this->resetInputFields();
-        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Recruitment Qualifications Updated Successfully!!"]);
+        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Recruitment Qualifications Updated Successfully!!")]);
     }
 
     /* ----------------------- CHECKS (step 2, needs qualifications) ------- */
@@ -495,7 +495,7 @@ class Index extends Component
 
                 $this->dispatchBrowserEvent('hide-checkModal');
                 $this->resetInputFields();
-                $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Recruitment Check Uploaded Successfully!!"]);
+                $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Recruitment Check Uploaded Successfully!!")]);
             }
         }
     }
@@ -546,7 +546,7 @@ class Index extends Component
 
             $this->dispatchBrowserEvent('hide-checkEditModal');
             $this->resetInputFields();
-            $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Recruitment Checks Updated Successfully!!"]);
+            $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Recruitment Checks Updated Successfully!!")]);
         }
     }
 
@@ -590,7 +590,7 @@ class Index extends Component
             }
                 $this->dispatchBrowserEvent('hide-stageModal');
                 $this->resetInputFields();
-                $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Recruitment Interview Scored Successfully!!"]);      
+                $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Recruitment Interview Scored Successfully!!")]);      
         }
 
     }
@@ -656,7 +656,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('hide-stageEditModal');
         $this->resetInputFields();
-        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Recruitment Stages Scores Updated Successfully!!"]);
+        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Recruitment Stages Scores Updated Successfully!!")]);
     }
 
     /* ----------------------- DECISIONS (step 4, needs passing scores) ---- */
@@ -734,7 +734,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('hide-decisionModal');
         $this->resetInputFields();
-        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Management Decision Saved Successfully!!"]);
+        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Management Decision Saved Successfully!!")]);
     }
 
     /* ===========================================================
@@ -968,7 +968,7 @@ class Index extends Component
 
             $this->dispatchBrowserEvent('hide-applicationModal');
             $this->resetInputFields();
-            $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Application Created Successfully!!"]);
+            $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Application Created Successfully!!")]);
         });
     }
 
@@ -1035,7 +1035,7 @@ class Index extends Component
 
             $this->dispatchBrowserEvent('hide-applicationEditModal');
             $this->resetInputFields();
-            $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Application Register Update Successfully!!"]);
+            $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Application Register Update Successfully!!")]);
         });
     }
 
@@ -1068,7 +1068,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('hide-statusModal');
         $this->resetInputFields();
-        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Status Updated Successfully!!"]);
+        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Status Updated Successfully!!")]);
     }
 
     public function delete($id){
@@ -1088,7 +1088,7 @@ class Index extends Component
         $application?->delete();
         $this->dispatchBrowserEvent('hide-deleteModal');
         $this->resetInputFields();
-        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>"Application Deleted Successfully!!"]);
+        $this->dispatchBrowserEvent('alert',['type'=>'success','message'=>\App\Support\Localization::msg("Application Deleted Successfully!!")]);
     }
 
     public function render()

@@ -22,17 +22,17 @@
                             <table id="driversTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Transporter
+                                    <th class="th-sm">{{ __('Transporter') }}
                                     </th>
-                                    <th class="th-sm">Driver
+                                    <th class="th-sm">{{ __('Driver') }}
                                     </th>
-                                    <th class="th-sm">Date of Employement
+                                    <th class="th-sm">{{ __('Date of Employement') }}
                                     </th>
-                                    <th class="th-sm">Total Years Employed 
+                                    <th class="th-sm">{{ __('Total Years Employed') }} 
                                     </th>
-                                    <th class="th-sm">End of Employement
+                                    <th class="th-sm">{{ __('End of Employement') }}
                                     </th>
-                                    <th class="th-sm">Years Worked
+                                    <th class="th-sm">{{ __('Years Worked') }}
                                     </th>
                                  
                                   </tr>
@@ -96,12 +96,12 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Update {{$driver->employee ? $driver->employee->name : ""}} Age <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Update') }} {{$driver->employee ? $driver->employee->name : ""}} Age <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="country">Year<span class="required" style="color: red">*</span></label>
+                        <label for="country">{{ __('Year') }}<span class="required" style="color: red">*</span></label>
                       <input type="date" wire:model.debounce.300ms="year" class="form-control" required>
                         @error('year') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
@@ -109,8 +109,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

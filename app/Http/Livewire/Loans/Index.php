@@ -157,7 +157,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Loan Application Submitted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Loan Application Submitted Successfully!!")
         ]);
 //     }
 //     catch(\Exception $e){
@@ -217,14 +217,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Loan Application Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Loan Application Updated Successfully!!")
         ]);
     }
     catch(\Exception $e){
     // Set Flash Message
     $this->dispatchBrowserEvent('alert',[
         'type'=>'error',
-        'message'=>"Something goes wrong while updating loan!!"
+        'message'=>\App\Support\Localization::msg("Something goes wrong while updating loan!!")
     ]);
 }
     }

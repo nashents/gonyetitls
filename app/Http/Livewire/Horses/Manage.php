@@ -39,7 +39,7 @@ class Manage extends Component
         $horse = Horse::find($id);
         $horse->status = 0 ;
         $horse->update();
-        Session::flash('success','Horse successfully deactivated');
+        Session::flash('success',\App\Support\Localization::msg('Horse successfully deactivated'));
         return redirect(route('horses.manage'));
     }
 
@@ -47,7 +47,7 @@ class Manage extends Component
         $horse = Horse::find($id);
         $horse->status = 1 ;
         $horse->update();
-        Session::flash('success','Horse successfully deactivated');
+        Session::flash('success',\App\Support\Localization::msg('Horse successfully deactivated'));
         return redirect(route('horses.manage'));
     }
 

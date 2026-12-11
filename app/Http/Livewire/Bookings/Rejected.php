@@ -252,7 +252,7 @@ class Rejected extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Booking Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Booking Approved Successfully")
             ]);
             return redirect()->route('bookings.approved');
 
@@ -261,7 +261,7 @@ class Rejected extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Booking Rejected Already"
+                'message'=>\App\Support\Localization::msg("Booking Rejected Already")
                  ]);
                  return redirect()->route('bookings.rejected');
         }

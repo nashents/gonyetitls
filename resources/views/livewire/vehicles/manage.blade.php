@@ -21,7 +21,7 @@
                                     <a href="{{route('vehicles.export.excel')}}"  class="btn btn-default"><i class="fa fa-download"></i>Excel</a>
                                     <a href="{{route('vehicles.export.csv')}}"  class="btn btn-default"><i class="fa fa-download"></i>CSV</a>
                                     <a href="{{route('vehicles.export.pdf')}}"  class="btn btn-default"><i class="fa fa-download"></i>PDF</a>
-                                    <a href="" data-toggle="modal" data-target="#vehiclesImportModal" class="btn btn-default"><i class="fa fa-upload"></i>Import</a>
+                                    <a href="" data-toggle="modal" data-target="#vehiclesImportModal" class="btn btn-default"><i class="fa fa-upload"></i>{{ __('Import') }}</a>
                                 </div>
 
                             </div>
@@ -30,25 +30,25 @@
                                 <table id="vehiclesTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                     <thead >
                                         <tr>
-                                            <th class="th-sm">Vehicle#
+                                            <th class="th-sm">{{ __('Vehicle#') }}
                                             </th>
-                                            <th class="th-sm">Transporter
+                                            <th class="th-sm">{{ __('Transporter') }}
                                             </th>
-                                            <th class="th-sm">Make
+                                            <th class="th-sm">{{ __('Make') }}
                                             </th>
-                                            <th class="th-sm">Model
+                                            <th class="th-sm">{{ __('Model') }}
                                             </th>
-                                            <th class="th-sm">VRN
+                                            <th class="th-sm">{{ __('VRN') }}
                                             </th>
-                                            <th class="th-sm">Chasis#
+                                            <th class="th-sm">{{ __('Chasis#') }}
                                             </th>
-                                            <th class="th-sm">Year
+                                            <th class="th-sm">{{ __('Year') }}
                                             </th>
-                                            <th class="th-sm">Availability
+                                            <th class="th-sm">{{ __('Availability') }}
                                             </th>
-                                            <th class="th-sm">Service
+                                            <th class="th-sm">{{ __('Service') }}
                                             </th>
-                                            <th class="th-sm">Actions
+                                            <th class="th-sm">{{ __('Actions') }}
                                             </th>
                                           </tr>
                                     </thead>
@@ -63,7 +63,7 @@
                                             <td>{{ucfirst($vehicle->registration_number)}}</td>
                                             <td>{{$vehicle->chasis_number}}</td>
                                             <td>{{$vehicle->year}}</td>
-                                            <td><span class="badge bg-{{$vehicle->status == 1 ? "success" : "danger"}}">{{$vehicle->status == 1 ? "Available" : "Unavailable"}}</span>@if($vehicle->deactivated_at) <span class="badge bg-secondary">Deactivated</span>@endif</td>
+                                            <td><span class="badge bg-{{$vehicle->status == 1 ? "success" : "danger"}}">{{$vehicle->status == 1 ? "Available" : "Unavailable"}}</span>@if($vehicle->deactivated_at) <span class="badge bg-secondary">{{ __('Deactivated') }}</span>@endif</td>
                                             <td><span class="badge bg-{{$vehicle->service == 0 ? "success" : "danger"}}">{{$vehicle->service == 0 ? "Fit for use" : "In Service"}}</span></td>
                                             <td class="w-10 line-height-35 table-dropdown">
                                                 <div class="dropdown">
@@ -72,13 +72,13 @@
                                                         <span class="caret"></span>
                                                     </button>
                                                     <ul class="dropdown-menu">
-                                                        <li><a href="{{route('vehicles.show', $vehicle->id)}}"><i class="fa fa-eye color-default"></i>View</a></li>
-                                                        <li><a href="{{route('vehicles.edit', $vehicle->id)}}"><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                        <li><a href="#" data-toggle="modal" data-target="#vehicleDeleteModal{{$vehicle->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                        <li><a href="{{route('vehicles.show', $vehicle->id)}}"><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
+                                                        <li><a href="{{route('vehicles.edit', $vehicle->id)}}"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                        <li><a href="#" data-toggle="modal" data-target="#vehicleDeleteModal{{$vehicle->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                         @if (is_null($vehicle->deactivated_at))
-                                                        <li><a href="{{route('vehicles.deactivate', $vehicle->id)}}"  ><i class="fa fa-toggle-off color-danger"></i>Deactivate</a></li>
+                                                        <li><a href="{{route('vehicles.deactivate', $vehicle->id)}}"  ><i class="fa fa-toggle-off color-danger"></i>{{ __('Deactivate') }}</a></li>
                                                         @else
-                                                        <li><a href="{{route('vehicles.activate', $vehicle->id)}}"  ><i class="fa fa-toggle-on color-success"></i>Activate</a></li>
+                                                        <li><a href="{{route('vehicles.activate', $vehicle->id)}}"  ><i class="fa fa-toggle-on color-success"></i>{{ __('Activate') }}</a></li>
                                                         @endif
     
                                                     </ul>
@@ -112,22 +112,22 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>Import Vehicles <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                        <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>{{ __('Import Vehicles') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                     </div>
                     <form action="{{route('vehicles.import')}}" method="POST" enctype="multipart/form-data">
                         {{ csrf_field() }}
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="name">Upload Vehicle(s) Excel File</label>
+                            <label for="name">{{ __('Upload Vehicle(s) Excel File') }}</label>
                             @include('includes.import-template-link', ['template' => 'Vehicles Import File.xlsx'])
-                            <input type="file" class="form-control" name="file" placeholder="Upload Vehicle File" >
+                            <input type="file" class="form-control" name="file" placeholder="{{ __('Upload Vehicle File') }}" >
                             @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; " class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Upload</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; " class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Upload') }}</button>
                         </div>
                         <!-- /.btn-group -->
                     </div>

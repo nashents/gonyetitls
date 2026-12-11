@@ -289,7 +289,7 @@ class Index extends Component
                 $this->dispatchBrowserEvent('hide-transferModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Fuel Transfered Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Fuel Transfered Successfully!!")
                 ]);
 
             }
@@ -322,7 +322,7 @@ class Index extends Component
             $this->vendors = Vendor::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Vendors Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Vendors Refreshed Successfully!!.")
             ]);
         }
     }
@@ -430,7 +430,7 @@ class Index extends Component
     
         $this->dispatchBrowserEvent('hide-top_upModal');
         $this->resetInputFields();
-        Session::flash('success','Fuel Top Up Created Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Fuel Top Up Created Successfully!!'));
         return redirect(route('top_ups.manage',$this->container_id));
 
         });
@@ -513,7 +513,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Fueling Station Synced to Vendor Successfully!!"
+            'message'=>\App\Support\Localization::msg("Fueling Station Synced to Vendor Successfully!!")
         ]);
     }
 
@@ -554,7 +554,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Fueling Station Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Fueling Station Created Successfully!!")
         ]);
 
               # code...
@@ -563,7 +563,7 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Fueling Station Name Exists!!"
+                    'message'=>\App\Support\Localization::msg("Fueling Station Name Exists!!")
                 ]);
             }
 
@@ -616,7 +616,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Fueling Station Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Fueling Station Updated Successfully!!")
             ]);
            
         }

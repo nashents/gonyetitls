@@ -34,7 +34,7 @@ class Approved extends Component
         if ($this->authorize == 'approved') {
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Recovery Approved Already"
+                'message'=>\App\Support\Localization::msg("Recovery Approved Already")
             ]);
             $this->dispatchBrowserEvent('hide-authorizationModal');
         }

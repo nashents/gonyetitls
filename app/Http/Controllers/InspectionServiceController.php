@@ -83,7 +83,7 @@ class InspectionServiceController extends Controller
     public function destroy(InspectionService $inspectionService)
     {
         $inspectionService->delete();
-        Session::flash('success','Inspection Item Removed from Checklist Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Inspection Item Removed from Checklist Successfully'));
         return redirect()->back();
     }
 }

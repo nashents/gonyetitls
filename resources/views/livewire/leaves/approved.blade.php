@@ -15,29 +15,29 @@
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                     <tr>
-                                         <th class="th-sm">Employee
+                                         <th class="th-sm">{{ __('Employee') }}
                                         </th>
-                                        <th class="th-sm">Type
+                                        <th class="th-sm">{{ __('Type') }}
                                         </th>
-                                        <th class="th-sm">CreatedOn
+                                        <th class="th-sm">{{ __('CreatedOn') }}
                                         </th>
-                                        <th class="th-sm">Start Date
+                                        <th class="th-sm">{{ __('Start Date') }}
                                         </th>
-                                        <th class="th-sm">End Date
+                                        <th class="th-sm">{{ __('End Date') }}
                                         </th>
-                                        <th class="th-sm">Duration
+                                        <th class="th-sm">{{ __('Duration') }}
                                         </th>
-                                        <th class="th-sm">Reason
+                                        <th class="th-sm">{{ __('Reason') }}
                                         </th>
-                                        <th class="th-sm">Flags
+                                        <th class="th-sm">{{ __('Flags') }}
                                         </th>
-                                        <th class="th-sm">HR Auth
+                                        <th class="th-sm">{{ __('HR Auth') }}
                                         </th>
-                                        <th class="th-sm">HOD Auth
+                                        <th class="th-sm">{{ __('HOD Auth') }}
                                         </th>
-                                        <th class="th-sm">Status
+                                        <th class="th-sm">{{ __('Status') }}
                                         </th>
-                                        <th class="th-sm">Actions
+                                        <th class="th-sm">{{ __('Actions') }}
                                         </th>
                                       </tr>
                                 </thead>
@@ -61,10 +61,10 @@
                                     <td>{{$leave->reason}}</td>
                                     <td>
                                         @if ($leave->is_backdated)
-                                            <span class="badge bg-danger">Backdated</span>
+                                            <span class="badge bg-danger">{{ __('Backdated') }}</span>
                                         @endif    
                                         @if ($leave->is_emergency)
-                                            <span class="badge bg-warning">Emergency</span>
+                                            <span class="badge bg-warning">{{ __('Emergency') }}</span>
                                         @endif    
                                     </td>
                                   <td><span class="badge bg-{{($leave->management_decision == 'approved') ? 'success' : (($leave->management_decision == 'rejected') ? 'danger' : 'warning') }}">{{($leave->management_decision == 'approved') ? 'approved' : (($leave->management_decision == 'rejected') ? 'rejected' : 'pending' )}}</span></td>
@@ -79,7 +79,7 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="{{route('leaves.show',$leave->id)}}"  ><i class="fa fa-eye color-default"></i>View</a></li>
+                                                <li><a href="{{route('leaves.show',$leave->id)}}"  ><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                                             </ul>
                                         </div>
                                 </td>
@@ -88,7 +88,7 @@
                                   <tr>
                                     <td colspan="10">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Approved Leave Applications Found ....
+                                            {{ __('No Approved Leave Applications Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -150,16 +150,16 @@
                 @endphp
                 @if (Auth::user()->employee->department_head)
                 <div class="panel-title">
-                    HOD Decision
+                    {{ __('HOD Decision') }}
                  </div>
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="name">Decision</label>
+                                <label for="name">{{ __('Decision') }}</label>
                               <select wire:model.debounce.300ms="decision" class="form-control" >
-                                <option value=""> Select Decision</option>
-                                <option value="approved">Approve</option>
-                                <option value="rejected">Reject</option>
+                                <option value=""> {{ __('Select Decision') }}</option>
+                                <option value="approved">{{ __('Approve') }}</option>
+                                <option value="rejected">{{ __('Reject') }}</option>
                               </select>
                                 @error('decision') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
@@ -168,7 +168,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="name">Reason</label>
+                                <label for="name">{{ __('Reason') }}</label>
                                <textarea wire:model.debounce.300ms="reason" class="form-control"  cols="30" rows="5"></textarea>
                                 @error('reason') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
@@ -177,16 +177,16 @@
                 @endif
                 @if ((in_array('Management',$rank_names)))
                 <div class="panel-title">
-                    Management Decision
+                    {{ __('Management Decision') }}
                  </div>
                  <div class="row">
                     <div class="col-md-12">
                         <div class="form-group">
-                            <label for="name">Decision</label>
+                            <label for="name">{{ __('Decision') }}</label>
                           <select wire:model.debounce.300ms="decision" class="form-control" >
-                            <option value=""> Select Decision</option>
-                            <option value="approved">Approve</option>
-                            <option value="rejected">Reject</option>
+                            <option value=""> {{ __('Select Decision') }}</option>
+                            <option value="approved">{{ __('Approve') }}</option>
+                            <option value="rejected">{{ __('Reject') }}</option>
                           </select>
                             @error('decision') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
@@ -195,7 +195,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="form-group">
-                            <label for="name">Reason</label>
+                            <label for="name">{{ __('Reason') }}</label>
                            <textarea wire:model.debounce.300ms="reason" class="form-control"  cols="30" rows="5"></textarea>
                             @error('reason') <span class="text-danger error">{{ $message }}</span>@enderror
                         </div>
@@ -205,8 +205,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

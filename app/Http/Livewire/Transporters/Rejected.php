@@ -48,14 +48,14 @@ class Rejected extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transporter Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Transporter Approved Successfully")
             ]);
             return redirect()->route('transporters.approved');
         }else {
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Transporter Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Transporter Rejected Successfully")
             ]);
             return redirect()->route('transporters.rejected');
         }
@@ -64,7 +64,7 @@ catch(\Exception $e){
     $this->dispatchBrowserEvent('hide-authorizationModal');
     $this->dispatchBrowserEvent('alert',[
         'type'=>'error',
-        'message'=>"Something went wrong while trying to authorize Transporter!!"
+        'message'=>\App\Support\Localization::msg("Something went wrong while trying to authorize Transporter!!")
     ]);
     }
 

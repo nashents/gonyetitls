@@ -67,7 +67,7 @@ class Show extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Invoice Uploaded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Invoice Uploaded Successfully!!")
         ]);
         }
     public function render()

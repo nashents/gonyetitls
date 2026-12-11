@@ -7,7 +7,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="bulkAuthLabel"><i class="fas fa-gavel"></i> Bulk Authorize {{ $label }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                <h4 class="modal-title" id="bulkAuthLabel"><i class="fas fa-gavel"></i> {{ __('Bulk Authorize') }} {{ $label }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
             </div>
             <form wire:submit.prevent="bulkAuthorize()">
                 <div class="modal-body">
@@ -16,16 +16,16 @@
                         <p class="text-muted">{{ $note }}</p>
                     @endif
                     <div class="form-group">
-                        <label for="bulk_authorize">Decision</label>
+                        <label for="bulk_authorize">{{ __('Decision') }}</label>
                         <select id="bulk_authorize" class="form-control" wire:model.defer="bulk_authorize">
-                            <option value="">Select Decision</option>
-                            <option value="approved">Approve</option>
-                            <option value="rejected">Reject</option>
+                            <option value="">{{ __('Select Decision') }}</option>
+                            <option value="approved">{{ __('Approve') }}</option>
+                            <option value="rejected">{{ __('Reject') }}</option>
                         </select>
                         @error('bulk_authorize') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="bulk_comments">Comment</label>
+                        <label for="bulk_comments">{{ __('Comment') }}</label>
                         <textarea id="bulk_comments" class="form-control" wire:model.defer="bulk_comments" cols="30" rows="3"></textarea>
                     </div>
                     <div class="form-group">
@@ -35,8 +35,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="bulkAuthorize"><i class="fa fa-gavel"></i>Authorize Selected</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded" wire:loading.attr="disabled" wire:target="bulkAuthorize"><i class="fa fa-gavel"></i>{{ __('Authorize Selected') }}</button>
                     </div>
                 </div>
             </form>

@@ -209,7 +209,7 @@ class Edit extends Component
         
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Product Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Product Updated Successfully!!")
         ]);
     }
 

@@ -82,7 +82,7 @@ class DestinationController extends Controller
     public function destroy(Destination $destination)
     {
         $destination->delete();
-        Session::flash('success','Destination successfully deleted');
+        Session::flash('success',\App\Support\Localization::msg('Destination successfully deleted'));
         return redirect()->back();
     }
 }

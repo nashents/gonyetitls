@@ -10,7 +10,7 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                Pending Edit Authorizations
+                                {{ __('Pending Edit Authorizations') }}
                             </div>
                         </div>
                         <div class="panel-body p-20" style="overflow-x:auto; width:100%; height:100%;">
@@ -20,16 +20,16 @@
                                 <div class="col-lg-2" >
                                     <div class="dropdown">
                                         <button class="btn btn-default border-primary btn-rounded btn-wide dropdown-toggle" type="button" id="menuBulkDecide" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-                                            <i class="fa fa-bars"></i> Bulk Actions
+                                            <i class="fa fa-bars"></i> {{ __('Bulk Actions') }}
                                             <span class="caret"></span>
                                         </button>
                                         <ul class="dropdown-menu bg-gray" aria-labelledby="menuBulkDecide">
-                                            <li><a href="#" wire:click="showBulkDecide()"><i class="fas fa-gavel"></i> Decide Selected</a></li>
+                                            <li><a href="#" wire:click="showBulkDecide()"><i class="fas fa-gavel"></i> {{ __('Decide Selected') }}</a></li>
                                         </ul>
                                     </div>
                                 </div>
                                 <div class="col-lg-3" style="margin-top: 5px; margin-left: -30px;">
-                                <span>selected {{ count($selectedRows) }} request(s) to decide on.</span>
+                                <span>{{ __('selected') }} {{ count($selectedRows) }} request(s) to decide on.</span>
                                 </div>
                             </div>
                             <br>
@@ -41,13 +41,13 @@
                                     <th class="th-sm">
                                         <input type="checkbox" wire:model.debounce.300ms="selectPageRows">
                                     </th>
-                                    <th class="th-sm">Module</th>
-                                    <th class="th-sm">Record</th>
-                                    <th class="th-sm">Batch</th>
-                                    <th class="th-sm">Requested By</th>
-                                    <th class="th-sm">Reason</th>
-                                    <th class="th-sm">Requested At</th>
-                                    <th class="th-sm">Action</th>
+                                    <th class="th-sm">{{ __('Module') }}</th>
+                                    <th class="th-sm">{{ __('Record') }}</th>
+                                    <th class="th-sm">{{ __('Batch') }}</th>
+                                    <th class="th-sm">{{ __('Requested By') }}</th>
+                                    <th class="th-sm">{{ __('Reason') }}</th>
+                                    <th class="th-sm">{{ __('Requested At') }}</th>
+                                    <th class="th-sm">{{ __('Action') }}</th>
                                   </tr>
                                 </thead>
                                 @if ($requests->count() > 0)
@@ -59,14 +59,14 @@
                                     <td>{{ $request->editable?->editAuthLabel() }}</td>
                                     <td>
                                         @if ($request->batch_uuid)
-                                            <span class="badge bg-info">Batch of {{ \App\Models\EditAuthorizationRequest::where('batch_uuid', $request->batch_uuid)->count() }}</span>
+                                            <span class="badge bg-info">{{ __('Batch of') }} {{ \App\Models\EditAuthorizationRequest::where('batch_uuid', $request->batch_uuid)->count() }}</span>
                                         @endif
                                     </td>
                                     <td>{{$request->requester?->name}} {{$request->requester?->surname}}</td>
                                     <td>{{$request->reason}}</td>
                                     <td>{{$request->created_at?->format('Y-m-d H:i')}}</td>
                                     <td class="w-10 line-height-35 table-dropdown">
-                                        <a href="#" class="btn btn-sm btn-default" wire:click="decide({{$request->id}})"><i class="fas fa-gavel color-success"></i> Decide</a>
+                                        <a href="#" class="btn btn-sm btn-default" wire:click="decide({{$request->id}})"><i class="fas fa-gavel color-success"></i> {{ __('Decide') }}</a>
                                     </td>
                                   </tr>
                                   @endforeach
@@ -93,34 +93,34 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="editAuthorizationDecisionModalLabel"><i class="fas fa-gavel"></i> Decide Edit Authorization Request <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></h4>
+                    <h4 class="modal-title" id="editAuthorizationDecisionModalLabel"><i class="fas fa-gavel"></i> {{ __('Decide Edit Authorization Request') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()">
                     <div class="modal-body">
                         @if ($editAuthorizationRequest)
                             <p><strong>{{ ucfirst($editAuthorizationRequest->module) }}:</strong> {{$editAuthorizationRequest->editable?->editAuthLabel()}}</p>
-                            <p><strong>Requested By:</strong> {{$editAuthorizationRequest->requester?->name}} {{$editAuthorizationRequest->requester?->surname}}</p>
-                            <p><strong>Reason:</strong> {{$editAuthorizationRequest->reason}}</p>
+                            <p><strong>{{ __('Requested By:') }}</strong> {{$editAuthorizationRequest->requester?->name}} {{$editAuthorizationRequest->requester?->surname}}</p>
+                            <p><strong>{{ __('Reason:') }}</strong> {{$editAuthorizationRequest->reason}}</p>
                         @endif
                         <div class="form-group">
-                            <label for="decision">Decision<span class="required" style="color: red">*</span></label>
+                            <label for="decision">{{ __('Decision') }}<span class="required" style="color: red">*</span></label>
                             <select class="form-control" wire:model.debounce.300ms="decision" required>
-                                <option value="">Select Decision</option>
-                                <option value="approved">Approve</option>
-                                <option value="rejected">Reject</option>
+                                <option value="">{{ __('Select Decision') }}</option>
+                                <option value="approved">{{ __('Approve') }}</option>
+                                <option value="rejected">{{ __('Reject') }}</option>
                             </select>
                             @error('decision') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="decision_comments">Comments</label>
+                            <label for="decision_comments">{{ __('Comments') }}</label>
                             <textarea wire:model.debounce.300ms="decision_comments" class="form-control" cols="30" rows="5"></textarea>
                             @error('decision_comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Submit Decision</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Submit Decision') }}</button>
                         </div>
                     </div>
                 </form>
@@ -132,30 +132,30 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="bulkEditAuthorizationDecisionModalLabel"><i class="fas fa-gavel"></i> Decide Selected Edit Authorization Requests <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></h4>
+                    <h4 class="modal-title" id="bulkEditAuthorizationDecisionModalLabel"><i class="fas fa-gavel"></i> {{ __('Decide Selected Edit Authorization Requests') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></h4>
                 </div>
                 <form wire:submit.prevent="bulkUpdate()">
                     <div class="modal-body">
-                        <p>Deciding on <strong>{{ count($selectedRows) }}</strong> request(s).</p>
+                        <p>{{ __('Deciding on') }} <strong>{{ count($selectedRows) }}</strong> {{ __('request(s).') }}</p>
                         <div class="form-group">
-                            <label for="decision">Decision<span class="required" style="color: red">*</span></label>
+                            <label for="decision">{{ __('Decision') }}<span class="required" style="color: red">*</span></label>
                             <select class="form-control" wire:model.debounce.300ms="decision" required>
-                                <option value="">Select Decision</option>
-                                <option value="approved">Approve</option>
-                                <option value="rejected">Reject</option>
+                                <option value="">{{ __('Select Decision') }}</option>
+                                <option value="approved">{{ __('Approve') }}</option>
+                                <option value="rejected">{{ __('Reject') }}</option>
                             </select>
                             @error('decision') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="decision_comments">Comments</label>
+                            <label for="decision_comments">{{ __('Comments') }}</label>
                             <textarea wire:model.debounce.300ms="decision_comments" class="form-control" cols="30" rows="5"></textarea>
                             @error('decision_comments') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Submit Decision</button>
+                            <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Submit Decision') }}</button>
                         </div>
                     </div>
                 </form>

@@ -116,7 +116,7 @@ class Index extends Component
         if($target === 'Cancelled' && $deal->trips()->where('trip_status', '!=', 'Cancelled')->exists()){
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'This deal has trips attached that are not Cancelled. Cancel those trips first.'
+                'message' => \App\Support\Localization::msg('This deal has trips attached that are not Cancelled. Cancel those trips first.')
             ]);
             return;
         }
@@ -146,7 +146,7 @@ class Index extends Component
         if($this->statusUpdateTarget === 'Cancelled' && $deal->trips()->where('trip_status', '!=', 'Cancelled')->exists()){
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'This deal has trips attached that are not Cancelled. Cancel those trips first.'
+                'message' => \App\Support\Localization::msg('This deal has trips attached that are not Cancelled. Cancel those trips first.')
             ]);
             return;
         }
@@ -188,7 +188,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => "Deal marked as {$targetLabel}!!"
+            'message' => \App\Support\Localization::msg('Deal marked as :p1!!', ['p1' => $targetLabel])
         ]);
     }
 
@@ -291,7 +291,7 @@ class Index extends Component
 
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'success',
-                'message' => 'Deal Created Successfully!!'
+                'message' => \App\Support\Localization::msg('Deal Created Successfully!!')
             ]);
      
     }
@@ -303,7 +303,7 @@ class Index extends Component
         if (!$deal) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'error',
-                'message' => 'Deal not found!!'
+                'message' => \App\Support\Localization::msg('Deal not found!!')
             ]);
             return;
         }
@@ -342,7 +342,7 @@ class Index extends Component
                 if (!$deal) {
                     $this->dispatchBrowserEvent('alert', [
                         'type' => 'error',
-                        'message' => 'Deal not found!!'
+                        'message' => \App\Support\Localization::msg('Deal not found!!')
                     ]);
                     return;
                 }
@@ -370,7 +370,7 @@ class Index extends Component
 
                 $this->dispatchBrowserEvent('alert', [
                     'type' => 'success',
-                    'message' => 'Deal Updated Successfully!!'
+                    'message' => \App\Support\Localization::msg('Deal Updated Successfully!!')
                 ]);
           
         }
@@ -388,7 +388,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-deleteModal');
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Deal Deleted Successfully!!'
+            'message' => \App\Support\Localization::msg('Deal Deleted Successfully!!')
         ]);
     }
 

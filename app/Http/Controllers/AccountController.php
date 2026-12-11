@@ -20,7 +20,9 @@ class AccountController extends Controller
     }
     public function accountsReceivable()
     {
-        return view('accounts.receivable');
+        // The old Accounts Receivable screen was an unfinished copy of Customer
+        // Statements (empty component, unbalanced Blade); use the working page.
+        return redirect()->route('customer_statements.index');
     }
     public function accountsPayable()
     {
@@ -99,7 +101,7 @@ class AccountController extends Controller
     public function destroy(Account $account)
     {
         if ($account->is_locked || $account->isProtectedControl()) {
-            Session::flash('error', 'This account is a core system account required by the application and cannot be deleted.');
+            Session::flash('error', \App\Support\Localization::msg('This account is a core system account required by the application and cannot be deleted.'));
             return redirect()->back();
         }
 
@@ -110,12 +112,12 @@ class AccountController extends Controller
             || \App\Models\JournalEntryLine::where('account_id', $account->id)->exists()
             || \App\Models\Payment::where('account_id', $account->id)->exists();
         if ($inUse) {
-            Session::flash('error', "Account {$account->name} has transactions (bills, payments or journal lines) and can't be deleted. Deactivate it instead.");
+            Session::flash('error', \App\Support\Localization::msg('Account :p1 has transactions (bills, payments or journal lines) and can\'t be deleted. Deactivate it instead.', ['p1' => $account->name]));
             return redirect()->back();
         }
 
         $account->delete();
-        Session::flash('success','Account Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Account Deleted Successfully'));
         return redirect()->back();
     }
 
@@ -127,7 +129,7 @@ class AccountController extends Controller
         }
         $account->status = 0;
         $account->update();
-        Session::flash('success', 'Account Deactivated Successfully');
+        Session::flash('success', \App\Support\Localization::msg('Account Deactivated Successfully'));
         return redirect()->back();
     }
 
@@ -139,7 +141,7 @@ class AccountController extends Controller
         }
         $account->status = 1;
         $account->update();
-        Session::flash('success', 'Account Activated Successfully');
+        Session::flash('success', \App\Support\Localization::msg('Account Activated Successfully'));
         return redirect()->back();
     }
 }

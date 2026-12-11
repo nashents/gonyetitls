@@ -166,10 +166,10 @@ class Index extends Component
         try {
             $entry = app(PayrollJournalService::class)->reclassifySplit($run);
             array_unshift($this->reclassResults, ['run_id' => $run->id, 'ok' => true, 'message' => "Posted {$entry->journal_number}."]);
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => "Run #{$run->id} reclassified - posted {$entry->journal_number}."]);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Run #:p1 reclassified - posted :p2.', ['p1' => $run->id, 'p2' => $entry->journal_number])]);
         } catch (\Throwable $e) {
             array_unshift($this->reclassResults, ['run_id' => $run->id, 'ok' => false, 'message' => $e->getMessage()]);
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => "Run #{$run->id}: {$e->getMessage()}"]);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('Run #:p1: :p2', ['p1' => $run->id, 'p2' => $e->getMessage()])]);
         }
 
         $this->loadReclassCandidates();
@@ -202,7 +202,7 @@ class Index extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type'    => $fixed > 0 ? 'success' : 'warning',
-            'message' => "Reclassified {$fixed} / {$attempted} payroll run(s).",
+            'message' => \App\Support\Localization::msg('Reclassified :p1 / :p2 payroll run(s).', ['p1' => $fixed, 'p2' => $attempted]),
         ]);
     }
 
@@ -435,7 +435,7 @@ class Index extends Component
         $this->originalSplitPayrollExpenses = $data['split_payroll_expenses_by_employee_type'];
         $this->loadAuditHistory();
 
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Payroll configuration saved.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Payroll configuration saved.')]);
     }
 
     // ── Frequency CRUD ───────────────────────────────────────────────────
@@ -484,7 +484,7 @@ class Index extends Component
 
         $this->loadFrequencies();
         $this->dispatchBrowserEvent('hide-freqModal');
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Frequency saved.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Frequency saved.')]);
     }
 
     public function toggleFrequency($id)

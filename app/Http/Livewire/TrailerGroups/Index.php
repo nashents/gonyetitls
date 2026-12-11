@@ -40,14 +40,14 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trailer Group Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trailer Group Created Successfully!!")
         ]);
         }
         catch(\Exception $e){
         $this->dispatchBrowserEvent('hide-trailer_groupModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'error',
-            'message'=>"Something goes wrong while creating trailer group!!"
+            'message'=>\App\Support\Localization::msg("Something goes wrong while creating trailer group!!")
         ]);
     }
 
@@ -80,14 +80,14 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Trailer Group Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Trailer Group Updated Successfully!!")
             ]);
             }
             catch(\Exception $e){
             $this->dispatchBrowserEvent('hide-trailer_groupModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something goes wrong while creating trailer group!!"
+                'message'=>\App\Support\Localization::msg("Something goes wrong while creating trailer group!!")
             ]);
         }
         }

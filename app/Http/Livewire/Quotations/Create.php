@@ -259,42 +259,42 @@ public function updatedSelectedCargo($id){
             $this->customers = Customer::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Customers Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Customers Refreshed Successfully!!.")
             ]);
         }
         elseif($category == "destinations"){
             $this->destinations = Destination::with('country')->get()->sortBy('city')->sortBy('country.name');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Destinations Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Destinations Refreshed Successfully!!.")
             ]);
         }
          elseif($category == 'loading_points'){
             $this->loading_points = LoadingPoint::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Loading Points Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Loading Points Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'offloading_points'){
             $this->offloading_points = OffloadingPoint::orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Offloading Points Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Offloading Points Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'cargos'){
             $this->cargos = Cargo::selectable($this->selectedCargo)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Cargos Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Cargos Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'products'){
             $this->products = Product::where('sell',True)->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Products Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Products Refreshed Successfully!!.")
             ]);
         }
         elseif($category == 'taxes'){
@@ -303,7 +303,7 @@ public function updatedSelectedCargo($id){
             })->orderBy('name','asc')->get();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Sales Taxes Refreshed Successfully!!."
+                'message'=>\App\Support\Localization::msg("Sales Taxes Refreshed Successfully!!.")
             ]);
         }
     }
@@ -496,13 +496,13 @@ public function quotationNumber(){
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Bank Account(s) Uploaded Successfully!!"
+                'message'=>\App\Support\Localization::msg("Bank Account(s) Uploaded Successfully!!")
             ]);
         }catch(\Exception $e){
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while creating bank account(s)!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while creating bank account(s)!!")
             ]);
         }
     }
@@ -528,7 +528,7 @@ public function quotationNumber(){
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Customer Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Customer Created Successfully!!")
             ]);
          
 
@@ -616,7 +616,7 @@ public function quotationNumber(){
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Item Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Item Created Successfully!!")
             ]);
     
             // }
@@ -651,7 +651,7 @@ public function quotationNumber(){
             $this->resetCostInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Cost Created Successfully!!"
+                'message'=>\App\Support\Localization::msg("Cost Created Successfully!!")
             ]);
         }
         public function showCost($key){
@@ -950,7 +950,7 @@ public function quotationNumber(){
        
        
 
-        Session::flash('success','Quotation Created Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Quotation Created Successfully!!'));
 
         $this->dispatchBrowserEvent('hide-quotationModal');
 

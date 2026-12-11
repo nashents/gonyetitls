@@ -93,7 +93,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-importModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Product(s) Imported Successfully!!"
+            'message'=>\App\Support\Localization::msg("Product(s) Imported Successfully!!")
         ]);
 
         return redirect(request()->header('Referer'));
@@ -207,7 +207,7 @@ class Index extends Component
             $product->archive = 1;
             $product->status  = 0;
             $product->save();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Product archived.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Product archived.')]);
         }
     }
 

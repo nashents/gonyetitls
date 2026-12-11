@@ -151,7 +151,7 @@ class DocumentController extends Controller
     public function destroy(Document $document)
     {
         $document->delete();
-        Session::flash('success','Document Deleted Successfully !!');
+        Session::flash('success',\App\Support\Localization::msg('Document Deleted Successfully !!'));
         return redirect()->back();
     }
 }

@@ -95,7 +95,7 @@ class PaymentController extends Controller
     {
 
 
-        Session::flash('success','Payment Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Payment Deleted Successfully'));
         return redirect()->back();
     }
 
@@ -165,7 +165,7 @@ class PaymentController extends Controller
             Mail::to($data['vendor']->email)->send(new SendRemittanceAdviceMail($data, $filePath));
         }
 
-        Session::flash('success', 'Remittance Advice Sent Successfully');
+        Session::flash('success', \App\Support\Localization::msg('Remittance Advice Sent Successfully'));
         return redirect()->back();
     }
 }

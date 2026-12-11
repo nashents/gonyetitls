@@ -92,7 +92,7 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Item Created Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Item Created Successfully!!")
                 ]);
         
             }
@@ -152,7 +152,7 @@ class Index extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Item Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Item Updated Successfully!!")
                 ]);
         
                 }
@@ -160,7 +160,7 @@ class Index extends Component
                     // Set Flash Message
                     $this->dispatchBrowserEvent('alert',[
                         'type'=>'error',
-                        'message'=>"Something went wrong while updating Item!!"
+                        'message'=>\App\Support\Localization::msg("Something went wrong while updating Item!!")
                     ]);
                  }
             }

@@ -191,7 +191,7 @@ class Manage extends Component
               $this->dispatchBrowserEvent('hide-purchaseEditModal');
               $this->dispatchBrowserEvent('alert',[
                   'type'=>'success',
-                  'message'=>"Purchase Order Updated Successfully!!"
+                  'message'=>\App\Support\Localization::msg("Purchase Order Updated Successfully!!")
               ]);
             }
     }

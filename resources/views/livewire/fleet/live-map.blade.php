@@ -7,7 +7,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                Live Fleet Locations
+                                {{ __('Live Fleet Locations') }}
                                 <span class="badge badge-info">{{ count($markers) }} vehicle(s) reporting</span>
                             </div>
                         </div>
@@ -15,36 +15,36 @@
                             @if (! $this->cartrackEnabled && ! $this->ezyTrackEnabled && ! $this->fanTrackerEnabled && ! $this->pinpointEnabled)
                                 @if ($this->isAdmin)
                                     <p class="text-muted">
-                                        No tracking provider is active for your company yet. Set up Cartrack, EzyTrack, FanTracker and/or Pinpoint under
-                                        <a href="{{ route('company_integrations.index') }}">Integrations</a> first.
+                                        {{ __('No tracking provider is active for your company yet. Set up Cartrack, EzyTrack, FanTracker and/or Pinpoint under') }}
+                                        <a href="{{ route('company_integrations.index') }}">{{ __('Integrations') }}</a> {{ __('first.') }}
                                     </p>
                                 @endif
                             @else
                                 @if ($apiError)
-                                    <p class="text-danger">Tracking request failed: {{ $apiError }}</p>
+                                    <p class="text-danger">{{ __('Tracking request failed:') }} {{ $apiError }}</p>
                                 @endif
                                 @if ($this->cartrackEnabled && empty($markers))
                                     <p class="text-muted">
-                                        No live positions yet. Run <code>php artisan cartrack:match-vehicles</code>
+                                        {{ __('No live positions yet. Run') }} <code>php artisan cartrack:match-vehicles</code>
                                         to link your fleet, then check back shortly.
                                     </p>
                                 @endif
                                 @if ($this->ezyTrackEnabled)
                                     <p class="text-muted">
-                                        EzyTrack devices show up once linked under
-                                        <a href="{{ route('fleet.ezytrack-device-mappings') }}">EzyTrack Device Mapping</a>.
+                                        {{ __('EzyTrack devices show up once linked under') }}
+                                        <a href="{{ route('fleet.ezytrack-device-mappings') }}">{{ __('EzyTrack Device Mapping') }}</a>.
                                     </p>
                                 @endif
                                 @if ($this->fanTrackerEnabled)
                                     <p class="text-muted">
-                                        FanTracker trackers show up once linked under
-                                        <a href="{{ route('fleet.fantracker-device-mappings') }}">FanTracker Device Mapping</a>.
+                                        {{ __('FanTracker trackers show up once linked under') }}
+                                        <a href="{{ route('fleet.fantracker-device-mappings') }}">{{ __('FanTracker Device Mapping') }}</a>.
                                     </p>
                                 @endif
                                 @if ($this->pinpointEnabled)
                                     <p class="text-muted">
-                                        Pinpoint trackers show up once linked under
-                                        <a href="{{ route('fleet.pinpoint-device-mappings') }}">Pinpoint Device Mapping</a>.
+                                        {{ __('Pinpoint trackers show up once linked under') }}
+                                        <a href="{{ route('fleet.pinpoint-device-mappings') }}">{{ __('Pinpoint Device Mapping') }}</a>.
                                     </p>
                                 @endif
                             @endif

@@ -116,7 +116,7 @@ class FuelRequestController extends Controller
     public function destroy(FuelRequest $fuelRequest)
     {
         $fuelRequest->delete();
-        Session::flash('success','Fuel Request deleted successfully');
+        Session::flash('success',\App\Support\Localization::msg('Fuel Request deleted successfully'));
         return redirect()->back();
     }
 }

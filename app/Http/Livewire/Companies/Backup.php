@@ -22,7 +22,7 @@ class Backup extends Component
         if ($pending) {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'warning',
-                'message' => 'A backup is already being prepared. Please wait for it to finish.',
+                'message' => \App\Support\Localization::msg('A backup is already being prepared. Please wait for it to finish.'),
             ]);
             return;
         }
@@ -32,7 +32,7 @@ class Backup extends Component
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => 'Backup queued. This can take a while for large datasets - you can leave this page and come back.',
+            'message' => \App\Support\Localization::msg('Backup queued. This can take a while for large datasets - you can leave this page and come back.'),
         ]);
     }
 

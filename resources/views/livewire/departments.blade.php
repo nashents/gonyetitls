@@ -10,7 +10,7 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                <a href="" data-toggle="modal" data-target="#departmentModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Department</a>
+                                <a href="" data-toggle="modal" data-target="#departmentModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Department') }}</a>
                             </div>
 
                         </div>
@@ -18,22 +18,21 @@
 
                             <div class="alert alert-info">
                                 <i class="fa fa-info-circle"></i>
-                                Departments marked <span class="label label-primary"><i class="fa fa-lock"></i> Core</span> are built into the system and cannot be renamed or deleted.
+                                {{ __('Departments marked') }} <span class="label label-primary"><i class="fa fa-lock"></i> {{ __('Core') }}</span> are built into the system and cannot be renamed or deleted.
                                 They control what an employee can view and access in the system. You can create and assign your own
-                                <span class="label label-default">Custom</span> departments, but every employee must also be assigned
-                                at least one <strong>Core</strong> department to be able to view their part of the system.
+                                <span class="label label-default">{{ __('Custom') }}</span> {{ __('departments, but every employee must also be assigned at least one') }} <strong>{{ __('Core') }}</strong> {{ __('department to be able to view their part of the system.') }}
                             </div>
 
                             <table id="departmentsTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Name
+                                    <th class="th-sm">{{ __('Name') }}
                                     </th>
-                                    <th class="th-sm">Dpt Code
+                                    <th class="th-sm">{{ __('Dpt Code') }}
                                     </th>
-                                    <th class="th-sm">Description
+                                    <th class="th-sm">{{ __('Description') }}
                                     </th>
-                                    <th class="th-sm">Actions
+                                    <th class="th-sm">{{ __('Actions') }}
                                     </th>
 
                                   </tr>
@@ -45,9 +44,9 @@
                                     <td>
                                         {{$department->name}}
                                         @if ($department->is_locked)
-                                            <span class="label label-primary" title="Core system department - seeded and locked. Assign employees to a core department so they can view the system."><i class="fa fa-lock"></i> Core</span>
+                                            <span class="label label-primary" title="{{ __('Core system department - seeded and locked. Assign employees to a core department so they can view the system.') }}"><i class="fa fa-lock"></i> {{ __('Core') }}</span>
                                         @else
-                                            <span class="label label-default" title="Custom department - does not grant system access on its own. Also assign a core department.">Custom</span>
+                                            <span class="label label-default" title="{{ __('Custom department - does not grant system access on its own. Also assign a core department.') }}">{{ __('Custom') }}</span>
                                         @endif
                                     </td>
                                     <td>{{$department->department_code}}</td>
@@ -61,8 +60,8 @@
                                             <ul class="dropdown-menu">
                                                 @if ($department->name == 'Information Technology' || $department->name == 'Human Resources' || $department->name == 'Finance' || $department->name == 'Transport & Logistics' || $department->name == 'Stores' || $department->name == 'Workshop' || $department->name == 'Security' || $department->name == 'HSEQ')
                                                 @else    
-                                                <li><a href="#" data-toggle="modal" data-target="#departmentEditModal" wire:click.prevent="edit({{$department->id}})"><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                    <li><a href="#" data-toggle="modal" data-target="#departmentDeleteModal{{$department->id}}"><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#departmentEditModal" wire:click.prevent="edit({{$department->id}})"><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                    <li><a href="#" data-toggle="modal" data-target="#departmentDeleteModal{{$department->id}}"><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                                 @endif
                                                
                                             </ul>
@@ -102,30 +101,30 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Add Department <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Add Department') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form >
                 <div class="modal-body">
                   <div class="form-group">
-                      <label for="name">Name<span class="required" style="color: red">*</span></label>
+                      <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
                       <input type="text" wire:model.debounce.300ms="name" class="form-control"  required>
                       @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                   </div>
                   <div class="form-group">
-                      <label for="code">Department Code</label>
+                      <label for="code">{{ __('Department Code') }}</label>
                       <input type="text" wire:model.debounce.300ms="department_code" class="form-control" >
                       @error('department_code') <span class="error" style="color:red">{{ $message }}</span> @enderror
                   </div>
                   <div class="form-group">
-                      <label for="description">Description</label>
+                      <label for="description">{{ __('Description') }}</label>
                       <textarea wire:model.debounce.300ms="description" class="form-control" cols="30" rows="5"></textarea>
                       @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                   </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button wire:click.prevent="store()" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Create</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button wire:click.prevent="store()" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Create') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -138,30 +137,30 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> Edit Department <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-edit"></i> {{ __('Edit Department') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form >
                 <div class="modal-body">
                   <div class="form-group">
-                      <label for="name">Name<span class="required" style="color: red">*</span></label>
+                      <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
                       <input type="text" wire:model.debounce.300ms="name" class="form-control" required >
                       @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                   </div>
                   <div class="form-group">
-                      <label for="code">Department Code</label>
+                      <label for="code">{{ __('Department Code') }}</label>
                       <input type="text" wire:model.debounce.300ms="department_code" class="form-control" >
                       @error('department_code') <span class="error" style="color:red">{{ $message }}</span> @enderror
                   </div>
                   <div class="form-group">
-                      <label for="description">Description</label>
+                      <label for="description">{{ __('Description') }}</label>
                       <textarea wire:model.debounce.300ms="description" class="form-control" cols="30" rows="5"></textarea>
                       @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                   </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button wire:click.prevent="update()" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button wire:click.prevent="update()" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

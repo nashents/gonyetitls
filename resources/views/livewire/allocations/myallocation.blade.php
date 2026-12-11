@@ -21,27 +21,27 @@
                             <table id="allocationsTable" class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Allocation#
+                                    <th class="th-sm">{{ __('Allocation#') }}
                                     </th>
-                                    <th class="th-sm">Type
+                                    <th class="th-sm">{{ __('Type') }}
                                     </th>
-                                    <th class="th-sm">Vehicle
+                                    <th class="th-sm">{{ __('Vehicle') }}
                                     </th>
-                                    <th class="th-sm">Station
+                                    <th class="th-sm">{{ __('Station') }}
                                     </th>
-                                    <th class="th-sm">Fuel Type
+                                    <th class="th-sm">{{ __('Fuel Type') }}
                                     </th>
-                                    <th class="th-sm">Quantity
+                                    <th class="th-sm">{{ __('Quantity') }}
                                     </th>
-                                    <th class="th-sm">Rate
+                                    <th class="th-sm">{{ __('Rate') }}
                                     </th>
-                                    <th class="th-sm">Total
+                                    <th class="th-sm">{{ __('Total') }}
                                     </th>
-                                    <th class="th-sm">Balance
+                                    <th class="th-sm">{{ __('Balance') }}
                                     </th>
-                                    <th class="th-sm">Expires
+                                    <th class="th-sm">{{ __('Expires') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
                                     @php
                                     $roles = Auth::user()->roles;
@@ -97,25 +97,25 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-building-o"></i> Edit Allocation <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-building-o"></i> {{ __('Edit Allocation') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
 
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="allocation_type">Allocation Type</label>
+                            <label for="allocation_type">{{ __('Allocation Type') }}</label>
                            <select wire:model.debounce.300ms="allocation_type" class="form-control" required>
-                               <option value="">Select Allocation Type</option>
-                                <option value="Directors">Directors</option>
-                                <option value="Management">Management</option>
-                                <option value="Employee">Employee</option>
+                               <option value="">{{ __('Select Allocation Type') }}</option>
+                                <option value="Directors">{{ __('Directors') }}</option>
+                                <option value="Management">{{ __('Management') }}</option>
+                                <option value="Employee">{{ __('Employee') }}</option>
                            </select>
                             @error('allocation_type') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="employee_id">Employee(s)</label>
+                            <label for="employee_id">{{ __('Employee(s)') }}</label>
                            <select wire:model.debounce.300ms="employee_id" class="form-control" >
-                               <option value="">Select Employee</option>
+                               <option value="">{{ __('Select Employee') }}</option>
                                @foreach ($employees as $employee)
                                 <option value="{{$employee->id}}">{{$employee->name}} {{$employee->surname}} ({{$employee->employee_number}})</option>
                                @endforeach
@@ -123,9 +123,9 @@
                             @error('employee_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="vehicle_id">Vehicle(s)</label>
+                            <label for="vehicle_id">{{ __('Vehicle(s)') }}</label>
                            <select wire:model.debounce.300ms="vehicle_id" class="form-control" required>
-                               <option value="">Select Vehicle</option>
+                               <option value="">{{ __('Select Vehicle') }}</option>
                                @foreach ($vehicles as $vehicle)
                                 <option value="{{$vehicle->id}}">{{$vehicle->make}} {{$vehicle->model}} ({{$vehicle->registration_number}})</option>
                                @endforeach
@@ -133,9 +133,9 @@
                             @error('vehicle_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="container_id">Container(s)</label>
+                            <label for="container_id">{{ __('Container(s)') }}</label>
                            <select wire:model.debounce.300ms="container_id" class="form-control" required>
-                               <option value="">Select Vehicle</option>
+                               <option value="">{{ __('Select Vehicle') }}</option>
                                @foreach ($containers as $container)
                                 <option value="{{$container->id}}">{{$container->name}} </option>
                                @endforeach
@@ -143,31 +143,31 @@
                             @error('container_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="fuel_type">Fuel Type</label>
+                            <label for="fuel_type">{{ __('Fuel Type') }}</label>
                            <select wire:model.debounce.300ms="fuel_type" class="form-control" required>
-                               <option value="">Select Fuel Type</option>
-                                <option value="Petrol">Petrol</option>
-                                <option value="Diesel">Diesel</option>
+                               <option value="">{{ __('Select Fuel Type') }}</option>
+                                <option value="Petrol">{{ __('Petrol') }}</option>
+                                <option value="Diesel">{{ __('Diesel') }}</option>
                            </select>
                             @error('fuel_type') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="quantity">Quantity </label>
-                            <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="quantity" placeholder="Enter Quantity" required>
+                            <label for="quantity">{{ __('Quantity') }} </label>
+                            <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="quantity" placeholder="{{ __('Enter Quantity') }}" required>
                             @error('quantity') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="rate">Rate</label>
-                            <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="rate" placeholder="Enter Rate" required>
+                            <label for="rate">{{ __('Rate') }}</label>
+                            <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="rate" placeholder="{{ __('Enter Rate') }}" required>
                             @error('rate') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="amount">Amount</label>
+                            <label for="amount">{{ __('Amount') }}</label>
                             <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="amount" disabled required>
                             @error('amount') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="balance">Balance</label>
+                            <label for="balance">{{ __('Balance') }}</label>
                             <input type="number" step="any" min="0" class="form-control" wire:model.debounce.300ms="balance" disabled required>
                             @error('balance') <span class="error" style="color:red">{{ $message }}</span> @enderror
                         </div>
@@ -175,8 +175,8 @@
                     </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

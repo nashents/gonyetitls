@@ -134,7 +134,7 @@ trait FreightJobFormOptions
 
         [$label, $reload] = $reloads[$category];
         $reload();
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => "{$label} Refreshed Successfully!!."]);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg(':p1 Refreshed Successfully!!.', ['p1' => $label])]);
     }
 
     /** Cargo type ids that must stay selectable even if deactivated (Edit overrides). */
@@ -155,6 +155,7 @@ trait FreightJobFormOptions
             'packages' => null,
             'gross_weight' => null,
             'cbm' => null,
+            'chargeable_weight' => null,
             'is_dangerous_goods' => false,
         ];
     }

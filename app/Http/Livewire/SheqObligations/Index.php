@@ -98,7 +98,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Compliance Obligation Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Compliance Obligation Created Successfully!!")
         ]);
     }
 
@@ -138,7 +138,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Compliance Obligation Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Compliance Obligation Updated Successfully!!")
         ]);
     }
 
@@ -166,7 +166,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Compliance Evaluation Recorded Successfully!!"
+            'message'=>\App\Support\Localization::msg("Compliance Evaluation Recorded Successfully!!")
         ]);
     }
 
@@ -183,7 +183,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_obligationDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Compliance Obligation Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Compliance Obligation Deleted Successfully!!")
         ]);
     }
 

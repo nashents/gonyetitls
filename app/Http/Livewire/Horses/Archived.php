@@ -31,7 +31,7 @@ class Archived extends Component
         $horse->status = 1 ;
         $horse->service = 0;
         $horse->update();
-        Session::flash('success','Horse Restored Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Horse Restored Successfully!!'));
         $this->dispatchBrowserEvent('hide-restoreModal');
         return redirect()->route('horses.index');
     }

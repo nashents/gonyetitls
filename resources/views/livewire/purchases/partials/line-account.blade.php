@@ -7,11 +7,11 @@
 @if ($this->lineNeedsAccount($productId))
     <div class="col-md-12">
         <div class="form-group" style="margin-bottom: 5px;">
-            <label>Expense Category<span class="required" style="color: red">*</span>
-                <small class="text-muted">- this product has no expense category set</small>
+            <label>{{ __('Expense Category') }}<span class="required" style="color: red">*</span>
+                <small class="text-muted">{{ __('- this product has no expense category set') }}</small>
             </label>
             <select wire:model.debounce.300ms="{{ $model }}" class="form-control" required>
-                <option value="">Select Category</option>
+                <option value="">{{ __('Select Category') }}</option>
                 @foreach ($expense_accounts as $account)
                     <option value="{{ $account->id }}">{{ $account->name }}</option>
                 @endforeach

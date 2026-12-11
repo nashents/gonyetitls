@@ -105,7 +105,7 @@ class Rejected extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Gate Pass Approved Successfully"
+                    'message'=>\App\Support\Localization::msg("Gate Pass Approved Successfully")
                 ]);
                 return redirect()->route('gate_passes.approved',['department' => $this->department]);
                 
@@ -113,7 +113,7 @@ class Rejected extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Gate Pass Rejected Successfully"
+                    'message'=>\App\Support\Localization::msg("Gate Pass Rejected Successfully")
                 ]);
                 return redirect()->route('gate_passes.rejected',['department'=> $this->department]);
             }
@@ -165,14 +165,14 @@ class Rejected extends Component
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Gate Pass Approved Successfully"
+                    'message'=>\App\Support\Localization::msg("Gate Pass Approved Successfully")
                 ]);
                 return redirect()->route('gate_passes.approved',['department'=> $this->department]);
             }else {
                 $this->dispatchBrowserEvent('hide-authorizationModal');
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Gate Pass Rejected Successfully"
+                    'message'=>\App\Support\Localization::msg("Gate Pass Rejected Successfully")
                 ]);
                 return redirect()->route('gate_passes.rejected',['department'=> $this->department]);
             }

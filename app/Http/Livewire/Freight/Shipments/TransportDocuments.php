@@ -168,10 +168,10 @@ class TransportDocuments extends Component
     {
         if ($category === 'vendors') {
             $this->vendors = Vendor::orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Vendors Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Vendors Refreshed Successfully!!.')]);
         } elseif ($category === 'shipping_lines') {
             $this->shippingLines = ShippingLine::where('is_active', true)->orderBy('name', 'asc')->get();
-            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Shipping Lines Refreshed Successfully!!.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Shipping Lines Refreshed Successfully!!.')]);
         }
     }
 

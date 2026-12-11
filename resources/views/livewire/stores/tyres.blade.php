@@ -2,29 +2,29 @@
     <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
         <thead>
           <tr>
-           <th class="th-sm">Tyre
+           <th class="th-sm">{{ __('Tyre') }}
             </th>
-            <th class="th-sm">Dimensions
+            <th class="th-sm">{{ __('Dimensions') }}
             </th>
-            <th class="th-sm">Location
+            <th class="th-sm">{{ __('Location') }}
             </th>
-              <th class="th-sm">Usage
+              <th class="th-sm">{{ __('Usage') }}
             </th>
-            <th class="th-sm">Health Status
+            <th class="th-sm">{{ __('Health Status') }}
             </th>
-            <th class="th-sm">Qty
+            <th class="th-sm">{{ __('Qty') }}
             </th>
-            <th class="th-sm">Ccy
+            <th class="th-sm">{{ __('Ccy') }}
             </th>
-            <th class="th-sm">Rate
+            <th class="th-sm">{{ __('Rate') }}
             </th>
-            <th class="th-sm">Tax
+            <th class="th-sm">{{ __('Tax') }}
             </th>
-            <th class="th-sm">Cost
+            <th class="th-sm">{{ __('Cost') }}
             </th>
-            <th class="th-sm">Total
+            <th class="th-sm">{{ __('Total') }}
             </th>                        
-            <th class="th-sm">Action
+            <th class="th-sm">{{ __('Action') }}
             </th>
           </tr>
         </thead>
@@ -40,7 +40,7 @@
                                 {{$tyre->product->brand ? $tyre->product->brand->name : ""}} {{$tyre->product ? $tyre->product->name : ""}}
                                 <br>
                             @endif
-                            <small><strong>Type: </strong>  
+                            <small><strong>{{ __('Type:') }} </strong>  
                                 @if ($tyre->type == "Diff")
                                       <span class="badge bg-primary">{{$tyre->type}}</span>
                                 @elseif($tyre->type == "Supersingle")
@@ -51,16 +51,16 @@
                                     <span class="badge bg-active">{{$tyre->type}}</span>
                                 @endif
                                 </small> <br>
-                                <small><strong>SN#:</strong> {{$tyre->serial_label}}</small>
+                                <small><strong>{{ __('SN#:') }}</strong> {{$tyre->serial_label}}</small>
                         </td>
                         <td>
                             {{$tyre->width}} / {{$tyre->aspect_ratio}} R {{$tyre->diameter}}
                             <br>
-                            <small><strong>Tread Depth(<i>mm</i>): </strong> {{ is_numeric($tyre->thread_depth) ? number_format((float)$tyre->thread_depth, 2) : ($tyre->thread_depth ?: "-") }}</small>
+                            <small><strong>{{ __('Tread Depth(') }}<i>{{ __('mm') }}</i>): </strong> {{ is_numeric($tyre->thread_depth) ? number_format((float)$tyre->thread_depth, 2) : ($tyre->thread_depth ?: "-") }}</small>
                             <br>
-                            <small><strong>Pressure(<i>psi</i>): </strong> {{ is_numeric($tyre->pressure_psi) ? number_format((float)$tyre->pressure_psi, 2) : ($tyre->pressure_psi ?: "-") }}</small>
+                            <small><strong>{{ __('Pressure(') }}<i>{{ __('psi') }}</i>): </strong> {{ is_numeric($tyre->pressure_psi) ? number_format((float)$tyre->pressure_psi, 2) : ($tyre->pressure_psi ?: "-") }}</small>
                             <br>
-                            <small><strong>Life Span(<i>kms</i>): </strong> {{ is_numeric($tyre->life_span) ? number_format((float)$tyre->life_span, 2) : ($tyre->life_span ?: "-") }}</small>
+                            <small><strong>{{ __('Life Span(') }}<i>{{ __('kms') }}</i>): </strong> {{ is_numeric($tyre->life_span) ? number_format((float)$tyre->life_span, 2) : ($tyre->life_span ?: "-") }}</small>
 
                         
                         </td>
@@ -80,24 +80,24 @@
                                 <small><strong>{{$assignment->axle}} {{$assignment->position}}</strong></small>
                             @else
                                 @if ($tyre->retread == 0)
-                                    <span class="badge bg-success">Instore</span>
+                                    <span class="badge bg-success">{{ __('Instore') }}</span>
                                     <br>
                                     {{$tyre->store ? $tyre->store->name : ""}}
                                 @else
-                                    <span class="badge bg-warning">Retread</span>
+                                    <span class="badge bg-warning">{{ __('Retread') }}</span>
                                 @endif  
                             @endif
                         </td>
                             <td>
-                                <small><strong>Acquisition: </strong> {{Carbon\Carbon::parse($tyre->purchase_date)->format('d M Y')}}</small><br>
-                                <small><strong>Age: </strong> {{ $tyre->age ?? '-' }}</small>
+                                <small><strong>{{ __('Acquisition:') }} </strong> {{Carbon\Carbon::parse($tyre->purchase_date)->format('d M Y')}}</small><br>
+                                <small><strong>{{ __('Age:') }} </strong> {{ $tyre->age ?? '-' }}</small>
                             @if ($assignment)
                                 <br>
-                                <small><strong>Fitted: </strong> {{ number_format($assignment->starting_odometer) }}</small> <br>
-                                <small><strong>Current: </strong> {{ $assignment->ending_odometer ? number_format($assignment->ending_odometer) : number_format($assignment->horse->mileage ?? 0) }}</small> <br>
-                                <small><strong>Travelled: </strong> {{ number_format($assignment->travelled_km ?? 0) }} km</small> <br>
-                                <small><strong>Life(Standard): </strong> {{ is_numeric($tyre->life_span) ? number_format((float)$tyre->life_span) : 0 }} km</small> <br>
-                                <small><strong>Remaining: </strong>
+                                <small><strong>{{ __('Fitted:') }} </strong> {{ number_format($assignment->starting_odometer) }}</small> <br>
+                                <small><strong>{{ __('Current:') }} </strong> {{ $assignment->ending_odometer ? number_format($assignment->ending_odometer) : number_format($assignment->horse->mileage ?? 0) }}</small> <br>
+                                <small><strong>{{ __('Travelled:') }} </strong> {{ number_format($assignment->travelled_km ?? 0) }} km</small> <br>
+                                <small><strong>{{ __('Life(Standard):') }} </strong> {{ is_numeric($tyre->life_span) ? number_format((float)$tyre->life_span) : 0 }} km</small> <br>
+                                <small><strong>{{ __('Remaining:') }} </strong>
                                     @php $rem = $assignment->remaining_km; $pct = $assignment->remaining_pct; @endphp
                                         {{ is_null($rem) ? '-' : number_format($rem) . ' km' }}
                                     @if(!is_null($pct))
@@ -123,18 +123,18 @@
                             @endphp 
                             
                             @if ($checklist_result)
-                                <small><strong>Tread Depth(<i>mm</i>):</strong>  <span class="badge bg-{{$this->badge($tyre->id,'depth')}}">{{$tread_depth_mm}}</span> </small> <br>
-                                <small><strong>Tyre Pressure(<i>psi</i>):</strong> <span class="badge bg-{{$this->badge($tyre->id,'pressure')}}">{{$pressure_psi}}</span> </small> <br>
-                                <small><strong>Valve: </strong> {{$valve_ok == 1 ? "Air Tight" : "Leaking"}}</small> <br>
-                                <small><strong>Sidewall Damage: </strong> {{$sidewall_damage}}</small> <br>
-                                <small><strong>Rim Condition: </strong> {{$rim_condition}}</small> <br>
-                                <small><strong>Wheelnuts Torqued:</strong> {{$wheel_nuts_torqued == 1 ? "Yes" : "No"}}</small> <br>
-                                <small><strong>Axle Match:</strong> {{$axle_match == 1 ? "Match" : "Not Matching"}}</small> <br>
-                                <small><strong>Overal Rating:</strong>  @for ($i = 1; $i <= 5; $i++)
+                                <small><strong>{{ __('Tread Depth(') }}<i>{{ __('mm') }}</i>):</strong>  <span class="badge bg-{{$this->badge($tyre->id,'depth')}}">{{$tread_depth_mm}}</span> </small> <br>
+                                <small><strong>{{ __('Tyre Pressure(') }}<i>{{ __('psi') }}</i>):</strong> <span class="badge bg-{{$this->badge($tyre->id,'pressure')}}">{{$pressure_psi}}</span> </small> <br>
+                                <small><strong>{{ __('Valve:') }} </strong> {{$valve_ok == 1 ? "Air Tight" : "Leaking"}}</small> <br>
+                                <small><strong>{{ __('Sidewall Damage:') }} </strong> {{$sidewall_damage}}</small> <br>
+                                <small><strong>{{ __('Rim Condition:') }} </strong> {{$rim_condition}}</small> <br>
+                                <small><strong>{{ __('Wheelnuts Torqued:') }}</strong> {{$wheel_nuts_torqued == 1 ? "Yes" : "No"}}</small> <br>
+                                <small><strong>{{ __('Axle Match:') }}</strong> {{$axle_match == 1 ? "Match" : "Not Matching"}}</small> <br>
+                                <small><strong>{{ __('Overal Rating:') }}</strong>  @for ($i = 1; $i <= 5; $i++)
                             <span style="color: {{ $i <= $rating ? '#FFD700' : '#ccc' }};">★</span>
                         @endfor</small> <br>
-                                <small><strong>Notes:</strong> {{Str::limit($notes,30,'...')}}</small> <br>
-                                <small><strong>Action:</strong> {{$action_required}}</small> <br>
+                                <small><strong>{{ __('Notes:') }}</strong> {{Str::limit($notes,30,'...')}}</small> <br>
+                                <small><strong>{{ __('Action:') }}</strong> {{$action_required}}</small> <br>
                             @endif
                             {{-- <span class="badge bg-{{$tyre->retread == 0 ? "success" : "warning"}}">{{$tyre->retread == 0 ? "Fit for use" : "Retread"}}</span> --}}
                         </td>
@@ -154,8 +154,8 @@
                             @if (Auth::user()->employee->company->currency_id != $tyre->currency_id)
                                 <br>
                                 <small>
-                                    <strong>Exc Rate:</strong> {{number_format(is_numeric($tyre->exchange_rate) ? (float)$tyre->exchange_rate : 0, 2)}} <br>
-                                    <strong>Exc Total:</strong> {{Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->name : ""}} {{Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->symbol : ""}}{{number_format(is_numeric($tyre->exchange_amount) ? (float)$tyre->exchange_amount : 0, 2)}}
+                                    <strong>{{ __('Exc Rate:') }}</strong> {{number_format(is_numeric($tyre->exchange_rate) ? (float)$tyre->exchange_rate : 0, 2)}} <br>
+                                    <strong>{{ __('Exc Total:') }}</strong> {{Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->name : ""}} {{Auth::user()->employee->company->currency ? Auth::user()->employee->company->currency->symbol : ""}}{{number_format(is_numeric($tyre->exchange_amount) ? (float)$tyre->exchange_amount : 0, 2)}}
                                 </small>
                             @endif
                         </td>
@@ -166,7 +166,7 @@
                         <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu">
-                        <li><a href="{{ route('tyres.show',$tyre->id) }}" ><i class="fa fa-eye color-default"></i>View</a></li>
+                        <li><a href="{{ route('tyres.show',$tyre->id) }}" ><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                       </ul>
                 </div>
         </td>
@@ -175,7 +175,7 @@
           <tr>
             <td colspan="10">
                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                    No tyres from store found ....
+                    {{ __('No tyres from store found ....') }}
                 </div>
                
             </td>

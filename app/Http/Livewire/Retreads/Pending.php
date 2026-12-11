@@ -124,14 +124,14 @@ class Pending extends Component
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Retread Approved Successfully"
+                'message'=>\App\Support\Localization::msg("Retread Approved Successfully")
             ]);
             return $this->redirectOrStay('retreads.approved');
         }else {
             $this->dispatchBrowserEvent('hide-authorizationModal');
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Retread Rejected Successfully"
+                'message'=>\App\Support\Localization::msg("Retread Rejected Successfully")
             ]);
             return $this->redirectOrStay('retreads.rejected');
         }

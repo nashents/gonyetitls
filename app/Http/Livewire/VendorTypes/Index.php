@@ -39,7 +39,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Vendor Type Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Vendor Type Created Successfully!!")
         ]);
         }catch(\Exception $e){
             // Set Flash Message
@@ -47,7 +47,7 @@ class Index extends Component
             $this->dispatchBrowserEvent('alert',[
 
                 'type'=>'error',
-                'message'=>"Something went wrong while creating vendor type!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while creating vendor type!!")
             ]);
         }
     }
@@ -77,7 +77,7 @@ class Index extends Component
             $this->resetInputFields();
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'success',
-                'message'=>"Vendor Type Updated Successfully!!"
+                'message'=>\App\Support\Localization::msg("Vendor Type Updated Successfully!!")
             ]);
 
             }catch(\Exception $e){
@@ -86,7 +86,7 @@ class Index extends Component
                 $this->dispatchBrowserEvent('alert',[
 
                     'type'=>'error',
-                    'message'=>"Something went wrong while updating vendor type!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while updating vendor type!!")
                 ]);
             }
         }

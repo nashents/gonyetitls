@@ -164,7 +164,7 @@ class Show extends Component
 
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Reminder Closed Successfully!!"
+            'message'=>\App\Support\Localization::msg("Reminder Closed Successfully!!")
         ]);
 
         return redirect(request()->header('Referer'));
@@ -315,7 +315,7 @@ class Show extends Component
 
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'success',
-                'message' => "Reminder Updated Successfully!!"
+                'message' => \App\Support\Localization::msg("Reminder Updated Successfully!!")
             ]);
          });
         }

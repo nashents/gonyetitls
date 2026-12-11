@@ -58,14 +58,14 @@ class Index extends Component
 
         $company = $this->company();
         if (!$company) {
-            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => 'No company found for your account.']);
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => \App\Support\Localization::msg('No company found for your account.')]);
             return;
         }
 
         $company->recruitment_pass_score = round((float) $this->recruitment_pass_score, 2);
         $company->save();
 
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => 'Human Resources Config saved.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Human Resources Config saved.')]);
     }
 
     public function render()

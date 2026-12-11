@@ -69,7 +69,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Emergency Scenario Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Emergency Scenario Created Successfully!!")
         ]);
     }
 
@@ -103,7 +103,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Emergency Scenario Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Emergency Scenario Updated Successfully!!")
         ]);
     }
 
@@ -120,7 +120,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_emergencyDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Emergency Scenario Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Emergency Scenario Deleted Successfully!!")
         ]);
     }
 

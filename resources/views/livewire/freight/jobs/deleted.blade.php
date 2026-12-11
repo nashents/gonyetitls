@@ -7,7 +7,7 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div class="panel-title">
-                                <h5>Deleted Freight Jobs</h5>
+                                <h5>{{ __('Deleted Freight Jobs') }}</h5>
                             </div>
                             <div>
                                 @include('includes.messages')
@@ -16,7 +16,7 @@
                         <div class="panel-body p-20">
                             <div class="row mb-20">
                                 <div class="col-md-4">
-                                    <input type="text" class="form-control" wire:model.debounce.300ms="search" placeholder="Search job #, customer ref, customer">
+                                    <input type="text" class="form-control" wire:model.debounce.300ms="search" placeholder="{{ __('Search job #, customer ref, customer') }}">
                                 </div>
                             </div>
 
@@ -24,15 +24,15 @@
                                 <table class="table table-striped table-bordered">
                                     <thead>
                                         <tr>
-                                            <th>Job #</th>
-                                            <th>Customer</th>
-                                            <th>Service</th>
+                                            <th>{{ __('Job #') }}</th>
+                                            <th>{{ __('Customer') }}</th>
+                                            <th>{{ __('Service') }}</th>
                                             <th>Origin &rarr; Destination</th>
-                                            <th>Status</th>
-                                            <th>Authorization</th>
-                                            <th>Created</th>
-                                            <th>Deleted On</th>
-                                            <th>Action</th>
+                                            <th>{{ __('Status') }}</th>
+                                            <th>{{ __('Authorization') }}</th>
+                                            <th>{{ __('Created') }}</th>
+                                            <th>{{ __('Deleted On') }}</th>
+                                            <th>{{ __('Action') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -61,7 +61,7 @@
                                                             <span class="caret"></span>
                                                         </button>
                                                         <ul class="dropdown-menu dropdown-menu-right">
-                                                            <li><a href="#" wire:click.prevent="restore({{ $job->id }})"><i class="fas fa-refresh color-success"></i> Restore</a></li>
+                                                            <li><a href="#" wire:click.prevent="restore({{ $job->id }})"><i class="fas fa-refresh color-success"></i> {{ __('Restore') }}</a></li>
                                                         </ul>
                                                     </div>
                                                 </td>
@@ -70,7 +70,7 @@
                                             <tr>
                                                 <td colspan="9">
                                                     <div style="text-align:center; color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                                        No Deleted Freight Jobs Found ....
+                                                        {{ __('No Deleted Freight Jobs Found ....') }}
                                                     </div>
                                                 </td>
                                             </tr>
@@ -92,14 +92,14 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                    <center><strong>Are you sure you want to restore Freight Job {{ $restoring_job_number }}?</strong></center>
-                    <center><small>Its shipments, cargo lines and parties deleted with it come back too.</small></center>
+                    <center><strong>{{ __('Are you sure you want to restore Freight Job') }} {{ $restoring_job_number }}?</strong></center>
+                    <center><small>{{ __('Its shipments, cargo lines and parties deleted with it come back too.') }}</small></center>
                 </div>
                 <form wire:submit.prevent="update()">
                     <div class="modal-footer no-border">
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                            <button type="submit" class="btn bg-black btn-wide btn-rounded"><i class="fas fa-undo"></i> Restore</button>
+                            <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                            <button type="submit" class="btn bg-black btn-wide btn-rounded"><i class="fas fa-undo"></i> {{ __('Restore') }}</button>
                         </div>
                     </div>
                 </form>

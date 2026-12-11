@@ -82,7 +82,7 @@ class LoadingPointController extends Controller
     public function destroy(LoadingPoint $loadingPoint)
     {
         $loadingPoint->delete();
-        Session::flash('success','Loading Point Deleted Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Loading Point Deleted Successfully!!'));
         return redirect()->back();
 
     }

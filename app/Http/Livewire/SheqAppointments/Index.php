@@ -80,7 +80,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Appointment Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Appointment Created Successfully!!")
         ]);
     }
 
@@ -118,7 +118,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Appointment Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Appointment Updated Successfully!!")
         ]);
     }
 
@@ -135,7 +135,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_appointmentDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Appointment Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Appointment Deleted Successfully!!")
         ]);
     }
 

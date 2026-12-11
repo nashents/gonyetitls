@@ -11,44 +11,44 @@
         <div class="user-info closed">
             <img src="{{ Auth::user()->profile_url }}" alt="{{Auth::user()->name}} {{Auth::user()->surname}}" class="img-circle profile-img" style="width: 90px; height:90px">
             <h6 class="title">{{Auth::user()->name}} {{Auth::user()->surname}}</h6>
-            <small class="info">Company</small>
+            <small class="info">{{ __('Company') }}</small>
         </div>
         <!-- /.user-info -->
 
         <div class="sidebar-nav">
             <ul class="side-nav color-gray">
                 <li class="nav-header">
-                    <span class="">Main Category</span>
+                    <span class="">{{ __('Main Category') }}</span>
                 </li>
                 <li>
-                    <a href="{{route('dashboard.index')}}"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span> </a>
+                    <a href="{{route('dashboard.index')}}"><i class="fas fa-tachometer-alt"></i> <span>{{ __('Dashboard') }}</span> </a>
                 </li>
                  <li class="nav-header">
-                    <span class="">Human Resource</span>
+                    <span class="">{{ __('Human Resource') }}</span>
                 </li>
                 <li class="has-children">
-                    <a href="#"><i class="fas fa-cog"></i> <span>Masters</span> <i class="fas fa-angle-right arrow"></i></a>
+                    <a href="#"><i class="fas fa-cog"></i> <span>{{ __('Masters') }}</span> <i class="fas fa-angle-right arrow"></i></a>
                     <ul class="child-nav">
                         <li class="{{ request()->routeIs('branches.index') ? 'active' : '' }}">
-                            <a href="{{route('branches.index')}}"><i class="fas fa-list"></i> <span>Branches</span> </a>
+                            <a href="{{route('branches.index')}}"><i class="fas fa-list"></i> <span>{{ __('Branches') }}</span> </a>
                         </li>
                         @if ($user->is_admin())
                             <li class="{{ request()->routeIs('departments.index') ? 'active' : '' }}">
-                                <a href="{{route('departments.index')}}"><i class="fas fa-list"></i> <span>Departments</span> </a>
+                                <a href="{{route('departments.index')}}"><i class="fas fa-list"></i> <span>{{ __('Departments') }}</span> </a>
                             </li>
                         @endif
                         <li class="{{ request()->routeIs('job_titles.index') ? 'active' : '' }}">
-                            <a href="{{route('job_titles.index')}}"><i class="fas fa-list"></i> <span>Job Titles</span> </a>
+                            <a href="{{route('job_titles.index')}}"><i class="fas fa-list"></i> <span>{{ __('Job Titles') }}</span> </a>
                         </li>
 
 
                     </ul>
                 </li>
                 <li class="has-children">
-                    <a href="#"><i class="fas fa-users"></i> <span>Employees</span> <i class="fas fa-angle-right arrow"></i></a>
+                    <a href="#"><i class="fas fa-users"></i> <span>{{ __('Employees') }}</span> <i class="fas fa-angle-right arrow"></i></a>
                     <ul class="child-nav">
-                        <li><a href="{{route('employees.create')}}" ><i class="fas fa-plus "></i> <span>Create Employee</span></a></li>
-                        <li><a href="{{route('employees.index')}}"><i class="fas fa-list "></i> <span>Manage Employees</span></a></li>
+                        <li><a href="{{route('employees.create')}}" ><i class="fas fa-plus "></i> <span>{{ __('Create Employee') }}</span></a></li>
+                        <li><a href="{{route('employees.index')}}"><i class="fas fa-list "></i> <span>{{ __('Manage Employees') }}</span></a></li>
                     </ul>
                 </li>
                 @php
@@ -56,7 +56,7 @@
                     $admin_company = App\Models\Company::where('type','admin')->get()->first();
                 @endphp
                         <li class="nav-header">
-                            <span class="">Business Settings</span>
+                            <span class="">{{ __('Business Settings') }}</span>
                         </li>
                         @if ($companies->count() >0)
                             @foreach ($companies as $company)
@@ -67,7 +67,7 @@
                         @endif
 
                         <li>
-                            <a href="{{route('logout')}}"><i class="fas fa-sign-out-alt" ></i> <span>Logout</span> </a>
+                            <a href="{{route('logout')}}"><i class="fas fa-sign-out-alt" ></i> <span>{{ __('Logout') }}</span> </a>
                         </li>
         </div>
         <!-- /.sidebar-nav -->

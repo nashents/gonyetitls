@@ -1,6 +1,6 @@
 @extends('layouts.customer_portal')
 
-@section('title', 'Freight Job')
+@section('title', 'Job ' . $jobNumber)
 
 @section('content')
     @livewire('portal.job-show', ['jobId' => $jobId])

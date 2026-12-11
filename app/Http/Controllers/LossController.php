@@ -83,7 +83,7 @@ class LossController extends Controller
     public function destroy(Loss $loss)
     {
         $loss->delete();
-        Session::flash('success','Loss Cause Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Loss Cause Deleted Successfully'));
         return redirect()->back();
         
     }

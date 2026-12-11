@@ -86,7 +86,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Change Request Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Change Request Created Successfully!!")
         ]);
     }
 
@@ -130,7 +130,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Change Request Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Change Request Updated Successfully!!")
         ]);
     }
 
@@ -141,7 +141,7 @@ class Index extends Component
         $change->update();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Change Request Approved Successfully!!"
+            'message'=>\App\Support\Localization::msg("Change Request Approved Successfully!!")
         ]);
     }
 
@@ -161,7 +161,7 @@ class Index extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Change Request Rejected!!"
+            'message'=>\App\Support\Localization::msg("Change Request Rejected!!")
         ]);
     }
 
@@ -178,7 +178,7 @@ class Index extends Component
         $this->dispatchBrowserEvent('hide-sheq_changeDeleteModal');
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Change Request Deleted Successfully!!"
+            'message'=>\App\Support\Localization::msg("Change Request Deleted Successfully!!")
         ]);
     }
 

@@ -262,7 +262,7 @@ class Trailers extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Trailer Created Successfully!!"
+            'message'=>\App\Support\Localization::msg("Trailer Created Successfully!!")
         ]);
         return redirect(request()->header('Referer'));
     }
@@ -317,7 +317,7 @@ class Trailers extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Trailer Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Trailer Updated Successfully!!")
                 ]);
                 return redirect(request()->header('Referer'));
 

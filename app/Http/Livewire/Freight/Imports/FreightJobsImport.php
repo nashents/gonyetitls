@@ -77,7 +77,7 @@ class FreightJobsImport extends Component
         $this->reset('file');
         $this->dispatchBrowserEvent('alert', [
             'type' => count($this->skippedRows) ? 'warning' : 'success',
-            'message' => "{$this->summary['rows_created']} freight job(s) imported, {$this->summary['rows_skipped']} row(s) skipped.",
+            'message' => \App\Support\Localization::msg(':p1 freight job(s) imported, :p2 row(s) skipped.', ['p1' => $this->summary['rows_created'], 'p2' => $this->summary['rows_skipped']]),
         ]);
     }
 

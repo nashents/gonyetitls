@@ -10,8 +10,8 @@
                                 @include('includes.messages')
                             </div>
                             <div class="panel-title">
-                                <a href="" data-toggle="modal" data-target="#locationModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Location</a>
-                                <a href="" data-toggle="modal" data-target="#locationsImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>Import</a>
+                                <a href="" data-toggle="modal" data-target="#locationModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Location') }}</a>
+                                <a href="" data-toggle="modal" data-target="#locationsImportModal" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-upload"></i>{{ __('Import') }}</a>
                                 <a href="#" wire:click="exportLocationsExcel()"  class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>Excel</a>
                                 <a href="#" wire:click="exportLocationsCSV()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>CSV</a>
                                 <a href="#" wire:click="exportLocationsPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>
@@ -20,23 +20,23 @@
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
                             <div class="col-md-5" style="float: right; padding-right:2px">
                                 <div class="form-group">
-                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="Search Locations...">
+                                    <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search Locations...') }}">
                                 </div>
                             </div>
                             <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                                 <thead>
                                   <tr>
-                                    <th class="th-sm">Name
+                                    <th class="th-sm">{{ __('Name') }}
                                     </th>
-                                    <th class="th-sm">Description
+                                    <th class="th-sm">{{ __('Description') }}
                                     </th>
-                                    <th class="th-sm">Latitude
+                                    <th class="th-sm">{{ __('Latitude') }}
                                     </th>
-                                    <th class="th-sm">Longitude
+                                    <th class="th-sm">{{ __('Longitude') }}
                                     </th>
-                                    <th class="th-sm">Status
+                                    <th class="th-sm">{{ __('Status') }}
                                     </th>
-                                    <th class="th-sm">Action
+                                    <th class="th-sm">{{ __('Action') }}
                                     </th>
                                   </tr>
                                 </thead>
@@ -62,8 +62,8 @@
                                                 <span class="caret"></span>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a href="#"  wire:click="edit({{$location->id}})" ><i class="fa fa-edit color-success"></i> Edit</a></li>
-                                                <li><a href="#" data-toggle="modal" data-target="#locationDeleteModal{{ $location->id }}" ><i class="fa fa-trash color-danger"></i>Delete</a></li>
+                                                <li><a href="#"  wire:click="edit({{$location->id}})" ><i class="fa fa-edit color-success"></i> {{ __('Edit') }}</a></li>
+                                                <li><a href="#" data-toggle="modal" data-target="#locationDeleteModal{{ $location->id }}" ><i class="fa fa-trash color-danger"></i>{{ __('Delete') }}</a></li>
                                             
                                             </ul>
                                         </div>
@@ -74,7 +74,7 @@
                                   <tr>
                                     <td colspan="8">
                                         <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                            No Locations Found ....
+                                            {{ __('No Locations Found ....') }}
                                         </div>
                                        
                                     </td>
@@ -110,22 +110,22 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>Import Worksite(s) <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-upload"></i>{{ __('Import Worksite(s)') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form action="{{route('locations.import')}}" method="POST" enctype="multipart/form-data">
                     {{ csrf_field() }}
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Upload Worksite(s) Excel File</label>
+                        <label for="name">{{ __('Upload Worksite(s) Excel File') }}</label>
                         @include('includes.import-template-link', ['template' => 'Worksites Import File.xlsx'])
-                        <input type="file" class="form-control" name="file" placeholder="Upload Worksites File" >
+                        <input type="file" class="form-control" name="file" placeholder="{{ __('Upload Worksites File') }}" >
                         @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button  onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; "  class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Upload</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button  onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; "  class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Upload') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -137,40 +137,40 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> Add Loading Point <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-plus"></i> {{ __('Add Loading Point') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="store()" >
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="name">Name<span class="required" style="color: red">*</span></label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="name" id="autocomplete" placeholder="Enter Name" required />
+                        <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="name" id="autocomplete" placeholder="{{ __('Enter Name') }}" required />
                         @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                      <div class="form-group">
-                        <label for="name">Description</label>
+                        <label for="name">{{ __('Description') }}</label>
                         <textarea class="form-control" wire:model.debounce.300ms="description" cols="30" rows="3"></textarea>
                         @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <center> <small style="color: red"><a href="https://www.google.com/maps" target="_blank">Click me to go on Google Maps</a></small></center>
+                        <center> <small style="color: red"><a href="https://www.google.com/maps" target="_blank">{{ __('Click me to go on Google Maps') }}</a></small></center>
                     </div>
                     <div class="form-group">
-                        <label for="description">Google Maps Location Pin</label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="location" placeholder="Paste Google Maps pin link (or type lat/long below)">
+                        <label for="description">{{ __('Google Maps Location Pin') }}</label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="location" placeholder="{{ __('Paste Google Maps pin link (or type lat/long below)') }}">
                         @error('location') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="description">Latitude</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="lat" placeholder="Enter Latitude">
+                                <label for="description">{{ __('Latitude') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="lat" placeholder="{{ __('Enter Latitude') }}">
                                 @error('lat') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="description">Longitude</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="long" placeholder="Enter Longitude">
+                                <label for="description">{{ __('Longitude') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="long" placeholder="{{ __('Enter Longitude') }}">
                                 @error('long') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -179,8 +179,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -192,41 +192,41 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Edit Loading Point <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Edit Loading Point') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
 
                 <div class="modal-body">
                   <div class="form-group">
-                        <label for="name">Name<span class="required" style="color: red">*</span></label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="name" id="autocomplete-edit" placeholder="Enter Name" required />
+                        <label for="name">{{ __('Name') }}<span class="required" style="color: red">*</span></label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="name" id="autocomplete-edit" placeholder="{{ __('Enter Name') }}" required />
                         @error('name') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                      <div class="form-group">
-                        <label for="name">Description</label>
+                        <label for="name">{{ __('Description') }}</label>
                         <textarea class="form-control" wire:model.debounce.300ms="description" cols="30" rows="3"></textarea>
                         @error('description') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <center> <small style="color: red"><a href="https://www.google.com/maps" target="_blank">Click me to go on Google Maps</a></small></center>
+                        <center> <small style="color: red"><a href="https://www.google.com/maps" target="_blank">{{ __('Click me to go on Google Maps') }}</a></small></center>
                     </div>
                     <div class="form-group">
-                        <label for="description">Google Maps Location Pin</label>
-                        <input type="text" class="form-control" wire:model.debounce.300ms="location" placeholder="Paste Google Maps pin link (or type lat/long below)" >
+                        <label for="description">{{ __('Google Maps Location Pin') }}</label>
+                        <input type="text" class="form-control" wire:model.debounce.300ms="location" placeholder="{{ __('Paste Google Maps pin link (or type lat/long below)') }}" >
                         @error('location') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="description">Latitude</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="lat" placeholder="Enter Latitude">
+                                <label for="description">{{ __('Latitude') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="lat" placeholder="{{ __('Enter Latitude') }}">
                                 @error('lat') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="description">Longitude</label>
-                                <input type="text" class="form-control" wire:model.debounce.300ms="long" placeholder="Enter Longitude">
+                                <label for="description">{{ __('Longitude') }}</label>
+                                <input type="text" class="form-control" wire:model.debounce.300ms="long" placeholder="{{ __('Enter Longitude') }}">
                                 @error('long') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -234,8 +234,8 @@
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>

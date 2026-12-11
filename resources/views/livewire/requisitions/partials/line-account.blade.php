@@ -5,11 +5,11 @@
 @if ($this->requisition_for == 'Other' && $this->lineNeedsAccount($productId))
     <div class="col-md-12">
         <div class="form-group" style="margin-bottom: 5px;">
-            <label>Expense Category<span class="required" style="color: red">*</span>
-                <small class="text-muted">- this item has no expense category on its product/service</small>
+            <label>{{ __('Expense Category') }}<span class="required" style="color: red">*</span>
+                <small class="text-muted">{{ __('- this item has no expense category on its product/service') }}</small>
             </label>
             <select wire:model.debounce.300ms="{{ $model }}" class="form-control" required>
-                <option value="">Select Category</option>
+                <option value="">{{ __('Select Category') }}</option>
                 @foreach ($expense_accounts as $account)
                     <option value="{{ $account->id }}">{{ $account->name }}</option>
                 @endforeach

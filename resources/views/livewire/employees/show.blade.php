@@ -20,7 +20,7 @@
                             <img src="{{asset('images/uploads/'.$employee->user->profile)}}" alt="{{$employee->name}} {{$employee->surname}}" class="img-responsive">
                             @if (in_array('Admin', $role_names) || in_array('Super Admin', $role_names))
                                 <div class="text-center">
-                                    <button type="button" class="btn btn-primary btn-xs btn-labeled mt-10" data-toggle="modal" data-target="#profilePictureModal">Update Profile<span class="btn-label btn-label-right"><i class="fa fa-pencil"></i></span></button>
+                                    <button type="button" class="btn btn-primary btn-xs btn-labeled mt-10" data-toggle="modal" data-target="#profilePictureModal">{{ __('Update Profile') }}<span class="btn-label btn-label-right"><i class="fa fa-pencil"></i></span></button>
                                 </div>
                             @endif 
                          
@@ -32,7 +32,7 @@
             <div class="panel border-primary no-border border-3-top">
                 <div class="panel-heading">
                     <div class="panel-title">
-                        <h5>Account Credentials</h5>
+                        <h5>{{ __('Account Credentials') }}</h5>
                     </div>
                 </div>
                 <div class="panel-body">
@@ -40,14 +40,14 @@
                         <table class="table table-striped">
                             <tbody>
                                 <tr>
-                                    <th>Username</th>
+                                    <th>{{ __('Username') }}</th>
                                     <td>
                                         <small class="color-success"><i class="fa fa-arrow-right"></i>{{$employee->user ? $employee->user->username : ""}}</small>
                                     </td>
                                 </tr>
                                 @if ($can_share_credentials)
                                 <tr>
-                                    <th>Pin</th>
+                                    <th>{{ __('Pin') }}</th>
                                     <td>
                                         <small class="color-success">
                                             <i class="fa fa-arrow-right"></i>
@@ -60,7 +60,7 @@
                                 @endif
 
                                 <tr>
-                                    <th>Use email <br> as username</th>
+                                    <th>{{ __('Use email') }} <br> {{ __('as username') }}</th>
                                     <td>
                                        
                                         <div class="mb-10">
@@ -72,7 +72,7 @@
                                 </tr>
                                 @if ($can_share_credentials && !empty($employee->email) && filter_var($employee->email, FILTER_VALIDATE_EMAIL))
                                     <tr>
-                                        <th>Share Credentials</th>
+                                        <th>{{ __('Share Credentials') }}</th>
                                         <td>
                                             <button type="button" wire:click.prevent="sendCredentials()" class="btn btn-default btn-rounded btn-wide"><i class="fa fa-send-o"></i>{{$employee->user->sent_credentials == False ? "Send" : "Resend"}}</button>
                                         </td>
@@ -80,7 +80,7 @@
                                 @endif
                                 @if ($can_share_credentials && $credential_shares->isNotEmpty())
                                     <tr>
-                                        <th>Shared History</th>
+                                        <th>{{ __('Shared History') }}</th>
                                         <td>
                                             @foreach ($credential_shares as $share)
                                                 <small wire:key="credential-share-{{ $share->id }}">
@@ -102,12 +102,12 @@
             <div class="panel border-primary no-border border-3-top">
                 <div class="panel-heading">
                     <div class="panel-title">
-                        <h5>Employee Tags</h5>
+                        <h5>{{ __('Employee Tags') }}</h5>
                     </div>
                 </div>
                 <div class="panel-body p-20">
-                    <span class="label label-success label-rounded label-bordered">user</span>
-                    <span class="label label-danger label-rounded label-bordered">tags</span>
+                    <span class="label label-success label-rounded label-bordered">{{ __('user') }}</span>
+                    <span class="label label-danger label-rounded label-bordered">{{ __('tags') }}</span>
                 </div>
             </div>
             <!-- /.panel -->
@@ -117,19 +117,19 @@
         <div class="col-md-9">
 
             <ul class="nav nav-tabs nav-justified" role="tablist">
-                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">Basic Info</a></li>
-                <li role="presentation"><a href="#history" aria-controls="history" role="tab" data-toggle="tab">History</a></li>
+                <li role="presentation" class="active"><a href="#basic" aria-controls="basic" role="tab" data-toggle="tab">{{ __('Basic Info') }}</a></li>
+                <li role="presentation"><a href="#history" aria-controls="history" role="tab" data-toggle="tab">{{ __('History') }}</a></li>
                 @if (isset($employee->driver))
-                <li role="presentation"><a href="#driver" aria-controls="driver" role="tab" data-toggle="tab">Driver Info</a></li>
-                <li role="presentation"><a href="#trips" aria-controls="trips" role="tab" data-toggle="tab">Trip(s)</a></li>
-                <li role="presentation"><a href="#allowances" aria-controls="allowances" role="tab" data-toggle="tab">Allowance(s)</a></li>
-                <li role="presentation"><a href="#recoveries" aria-controls="recoveries" role="tab" data-toggle="tab">Recoveries</a></li>
+                <li role="presentation"><a href="#driver" aria-controls="driver" role="tab" data-toggle="tab">{{ __('Driver Info') }}</a></li>
+                <li role="presentation"><a href="#trips" aria-controls="trips" role="tab" data-toggle="tab">{{ __('Trip(s)') }}</a></li>
+                <li role="presentation"><a href="#allowances" aria-controls="allowances" role="tab" data-toggle="tab">{{ __('Allowance(s)') }}</a></li>
+                <li role="presentation"><a href="#recoveries" aria-controls="recoveries" role="tab" data-toggle="tab">{{ __('Recoveries') }}</a></li>
                 @endif
-                <li role="presentation"><a href="#fitness" aria-controls="fitness" role="tab" data-toggle="tab">Reminders</a></li>
-                <li role="presentation"><a href="#departments" aria-controls="departments" role="tab" data-toggle="tab">Departments</a></li>
-                <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">Documents</a></li>
-                <li role="presentation"><a href="#dependants" aria-controls="dependants" role="tab" data-toggle="tab">Dependants</a></li>
-                <li role="presentation"><a href="#leaves" aria-controls="leaves" role="tab" data-toggle="tab">Leave Requests</a></li>
+                <li role="presentation"><a href="#fitness" aria-controls="fitness" role="tab" data-toggle="tab">{{ __('Reminders') }}</a></li>
+                <li role="presentation"><a href="#departments" aria-controls="departments" role="tab" data-toggle="tab">{{ __('Departments') }}</a></li>
+                <li role="presentation"><a href="#documents" aria-controls="documents" role="tab" data-toggle="tab">{{ __('Documents') }}</a></li>
+                <li role="presentation"><a href="#dependants" aria-controls="dependants" role="tab" data-toggle="tab">{{ __('Dependants') }}</a></li>
+                <li role="presentation"><a href="#leaves" aria-controls="leaves" role="tab" data-toggle="tab">{{ __('Leave Requests') }}</a></li>
 
             </ul>
             <div class="tab-content bg-white p-15">
@@ -139,27 +139,27 @@
                         <tbody class="text-center line-height-35 ">
 
                             <tr>
-                                <th class="w-10 text-center line-height-35">Emp#</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Emp#') }}</th>
                                 <td class="w-20 line-height-35">{{$employee->employee_number}} </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Name</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Name') }}</th>
                                 <td class="w-20 line-height-35">{{$employee->name}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Middle Name</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Middle Name') }}</th>
                                 <td class="w-20 line-height-35">{{$employee->middle_name}}</td>
                             </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Surname</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Surname') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->surname}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Gender</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Gender') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->gender}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">DOB</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('DOB') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->dob}}</td>
                                 </tr>
                                 <tr>
@@ -167,57 +167,57 @@
                                     <td class="w-20 line-height-35">{{$employee->email}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">ID #</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('ID #') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->idnumber}}</td>
                                 </tr>
                                 @if ($employee->customs_code)
                                     <tr>
-                                        <th class="w-10 text-center line-height-35">Customs Code</th>
+                                        <th class="w-10 text-center line-height-35">{{ __('Customs Code') }}</th>
                                         <td class="w-20 line-height-35">{{ $employee->customs_code }}</td>
                                     </tr>
                                 @endif
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Phonenumber</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Phonenumber') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->phonenumber}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Country</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Country') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->country}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Province</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Province') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->province}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">City</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('City') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->city}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Suburb</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Suburb') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->suburb}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Street Address</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Street Address') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->street_address}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Post</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Post') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->post}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Grade</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Grade') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->grade ? $employee->grade->grade_name : ""}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Department(s)</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Department(s)') }}</th>
                                     <td class="w-20 line-height-35">@foreach ($employee_departments as $department)
-                                        {{$department->name ? $department->name." " : ""}}@if ($department->pivot->is_default)<span class="label label-success" title="Payroll costs are reported against this department">Default</span>@endif
+                                        {{$department->name ? $department->name." " : ""}}@if ($department->pivot->is_default)<span class="label label-success" title="{{ __('Payroll costs are reported against this department') }}">{{ __('Default') }}</span>@endif
                                     @endforeach
                                 </td>
 
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Rank(s)</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Rank(s)') }}</th>
                                     <td class="w-20 line-height-35">@foreach ($employee->ranks as $rank)
                                         {{$rank->name}}
                                     @endforeach
@@ -225,12 +225,12 @@
 
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Branch</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Branch') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->branch ? $employee->branch->name : ""}}</td>
                                 </tr>
 
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Role(s)</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Role(s)') }}</th>
                                     <td class="w-20 line-height-35">@foreach ($employee->user?->roles ?? [] as $role)
                                         {{$role->name}}
                                     @endforeach
@@ -239,35 +239,35 @@
                                 </tr>
                               
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Contract Duration</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Contract Duration') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->duration ? $employee->duration."Month(s)" : ''}} </td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Expiration Date</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Expiration Date') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->expiration}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Next Of Kin</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Next Of Kin') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->next_of_kin}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Relationship</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Relationship') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->relationship}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Contact</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Contact') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->contact}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Employement Start Date</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Employement Start Date') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->start_date}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Employement End Date</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Employement End Date') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->end_date}}</td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Employement Duration</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Employement Duration') }}</th>
                                     @php
                                       if (preg_match($pattern, $employee->start_date) && preg_match($pattern, $employee->end_date) ){
                                         $start_date = Carbon\Carbon::parse($employee->start_date);
@@ -289,11 +289,11 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Leave Accrual Rate / Month</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Leave Accrual Rate / Month') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->accrual_rate ? $employee->accrual_rate." Day(s)" : ""}}
                                 </tr>
                                 <tr>
-                                    <th class="w-10 text-center line-height-35">Available Leave Days</th>
+                                    <th class="w-10 text-center line-height-35">{{ __('Available Leave Days') }}</th>
                                     <td class="w-20 line-height-35">{{$employee->leave_days ? $employee->leave_days." Day(s)" : ""}} 
                                 </tr>
                                 <tr>
@@ -306,19 +306,19 @@
                        <table   class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead>
                           <tr>
-                            <th class="th-sm" style="width: 20%;">Position
+                            <th class="th-sm" style="width: 20%;">{{ __('Position') }}
                             </th>
-                            <th class="th-sm">Prev Pos EndDate
+                            <th class="th-sm">{{ __('Prev Pos EndDate') }}
                             </th>
-                            <th class="th-sm">New Pos StartDate
+                            <th class="th-sm">{{ __('New Pos StartDate') }}
                             </th>
-                            <th class="th-sm">Reason
+                            <th class="th-sm">{{ __('Reason') }}
                             </th>
-                            <th class="th-sm">ChangedBy
+                            <th class="th-sm">{{ __('ChangedBy') }}
                             </th>
-                            <th class="th-sm">Remarks
+                            <th class="th-sm">{{ __('Remarks') }}
                             </th>
-                            <th class="th-sm">ChangedOn
+                            <th class="th-sm">{{ __('ChangedOn') }}
                             </th>
                           </tr>
                         </thead>
@@ -327,11 +327,11 @@
                             @forelse ($employee->employee_positions as $employee_position)
                           <tr>
                             <td>
-                                <strong>Job Title:</strong> {{$employee_position->job_title ? $employee_position->job_title->title : ""}} <br>
-                                <strong>Grade:</strong> {{$employee_position->grade ? $employee_position->grade->grade_code : ""}} <br>
-                                <strong>Dpt:</strong> {{$employee_position->department ? $employee_position->department->name : ""}} <br>
-                                <strong>Rank</strong> {{$employee_position->rank ? $employee_position->rank->name : ""}} <br>
-                                <strong>Branch</strong> {{$employee_position->branch ? $employee_position->branch->name : ""}} <br>
+                                <strong>{{ __('Job Title:') }}</strong> {{$employee_position->job_title ? $employee_position->job_title->title : ""}} <br>
+                                <strong>{{ __('Grade:') }}</strong> {{$employee_position->grade ? $employee_position->grade->grade_code : ""}} <br>
+                                <strong>{{ __('Dpt:') }}</strong> {{$employee_position->department ? $employee_position->department->name : ""}} <br>
+                                <strong>{{ __('Rank') }}</strong> {{$employee_position->rank ? $employee_position->rank->name : ""}} <br>
+                                <strong>{{ __('Branch') }}</strong> {{$employee_position->branch ? $employee_position->branch->name : ""}} <br>
                             </td>
                             <td>{{$employee_position->end_date}}</td>
                             <td>{{$employee_position->start_date}}</td>
@@ -349,7 +349,7 @@
                           <tr>
                             <td colspan="7">
                                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                    No Employeement History Found ....
+                                    {{ __('No Employeement History Found ....') }}
                                 </div>
                                
                             </td>
@@ -368,7 +368,7 @@
                         <tbody class="text-center line-height-35 ">
 
                             <tr>
-                                <th class="w-10 text-center line-height-35">Transporter</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Transporter') }}</th>
                                 <td class="w-20 line-height-35">
                                     @if ($employee->driver)
                                     {{$employee->driver->transporter ? $employee->driver->transporter->name : ""}}
@@ -376,27 +376,27 @@
                                    </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Experience</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Experience') }}</th>
                                 <td class="w-20 line-height-35">{{$employee->driver->experience}} </td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">License Class</th>
+                                <th class="w-10 text-center line-height-35">{{ __('License Class') }}</th>
                                 <td class="w-20 line-height-35">{{$employee->driver->class}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">License #</th>
+                                <th class="w-10 text-center line-height-35">{{ __('License #') }}</th>
                                 <td class="w-20 line-height-35">{{$employee->driver->license_number}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Passport #</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Passport #') }}</th>
                                 <td class="w-20 line-height-35">{{$employee->driver->passport_number}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Reference Name</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Reference Name') }}</th>
                                 <td class="w-20 line-height-35">{{$employee->driver->reference}}</td>
                             </tr>
                             <tr>
-                                <th class="w-10 text-center line-height-35">Reference Phonenumber</th>
+                                <th class="w-10 text-center line-height-35">{{ __('Reference Phonenumber') }}</th>
                                 <td class="w-20 line-height-35">{{$employee->driver->reference_phonenumber}}</td>
                             </tr>
                         </tbody>
@@ -411,15 +411,15 @@
                     <table   class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead>
                           <tr>
-                            <th class="th-sm">Trip
+                            <th class="th-sm">{{ __('Trip') }}
                             </th>
-                            <th class="th-sm">Date
+                            <th class="th-sm">{{ __('Date') }}
                             </th>
-                            <th class="th-sm">Allowance
+                            <th class="th-sm">{{ __('Allowance') }}
                             </th>
-                            <th class="th-sm">Currency
+                            <th class="th-sm">{{ __('Currency') }}
                             </th>
-                            <th class="th-sm">Amount
+                            <th class="th-sm">{{ __('Amount') }}
                             </th>
                             {{-- <th class="th-sm">Status
                             </th> --}}
@@ -431,7 +431,7 @@
                           <tr>
                             <td>
                                 @if ($driver_allowance->trip)
-                                {{$driver_allowance->trip ? $driver_allowance->trip->trip_number : ""}} <strong>From:</strong> {{$driver_allowance->trip->loading_point ? $driver_allowance->trip->loading_point->name : ""}} <strong>To:</strong> {{$driver_allowance->trip->offloading_point ? $driver_allowance->trip->offloading_point->name : ""}}
+                                {{$driver_allowance->trip ? $driver_allowance->trip->trip_number : ""}} <strong>{{ __('From:') }}</strong> {{$driver_allowance->trip->loading_point ? $driver_allowance->trip->loading_point->name : ""}} <strong>{{ __('To:') }}</strong> {{$driver_allowance->trip->offloading_point ? $driver_allowance->trip->offloading_point->name : ""}}
                                 @endif
                             </td>
                             <td>{{$driver_allowance->trip ? $driver_allowance->trip->start_date : ""}} </td>
@@ -448,7 +448,7 @@
                           <tr>
                             <td colspan="6">
                                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                    No allowance for driver found ....
+                                    {{ __('No allowance for driver found ....') }}
                                 </div>
                                
                             </td>
@@ -473,23 +473,23 @@
                     <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead>
                           <tr>
-                            <th class="th-sm">Recovery#
+                            <th class="th-sm">{{ __('Recovery#') }}
                             </th>
-                            <th class="th-sm">Date
+                            <th class="th-sm">{{ __('Date') }}
                             </th>
-                            <th class="th-sm">Trip
+                            <th class="th-sm">{{ __('Trip') }}
                             </th>
-                            <th class="th-sm">Deduction
+                            <th class="th-sm">{{ __('Deduction') }}
                             </th>
-                            <th class="th-sm">Currency
+                            <th class="th-sm">{{ __('Currency') }}
                             </th>
-                            <th class="th-sm">Amount
+                            <th class="th-sm">{{ __('Amount') }}
                             </th>
-                            <th class="th-sm">Balance
+                            <th class="th-sm">{{ __('Balance') }}
                             </th>
-                            <th class="th-sm">Payment
+                            <th class="th-sm">{{ __('Payment') }}
                             </th>
-                            <th class="th-sm">Action
+                            <th class="th-sm">{{ __('Action') }}
                             </th>
                           </tr>
                         </thead>
@@ -501,7 +501,7 @@
                             <td>{{$recovery->date}}</td>
                             <td>
                                 @if ($recovery->trip)
-                                {{$recovery->trip ? $recovery->trip->trip_number : ""}} <strong>From:</strong> {{$recovery->trip->loading_point ? $recovery->trip->loading_point->name : ""}} <strong>To:</strong> {{$recovery->trip->offloading_point ? $recovery->trip->offloading_point->name : ""}}        
+                                {{$recovery->trip ? $recovery->trip->trip_number : ""}} <strong>{{ __('From:') }}</strong> {{$recovery->trip->loading_point ? $recovery->trip->loading_point->name : ""}} <strong>{{ __('To:') }}</strong> {{$recovery->trip->offloading_point ? $recovery->trip->offloading_point->name : ""}}        
                                 @endif
                             </td>
                             <td>{{$recovery->deduction ? $recovery->deduction->name : ""}}</td>
@@ -524,7 +524,7 @@
                                         <span class="caret"></span>
                                     </button>
                                     <ul class="dropdown-menu">
-                                        <li><a href="{{route('recoveries.show',$recovery->id)}}"  ><i class="fa fa-eye color-default"></i>View</a></li>
+                                        <li><a href="{{route('recoveries.show',$recovery->id)}}"  ><i class="fa fa-eye color-default"></i>{{ __('View') }}</a></li>
                                     </ul>
                                 </div>
                                
@@ -534,7 +534,7 @@
                           <tr>
                             <td colspan="9">
                                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                    No recoveries for driver found ....
+                                    {{ __('No recoveries for driver found ....') }}
                                 </div>
                                
                             </td>
@@ -558,17 +558,17 @@
                     @livewire('fitnesses.index', ['id' => $employee->id, 'type' => "Employee"])
                </div>
                 <div role="tabpanel" class="tab-pane" id="departments">
-                    <a href="" data-toggle="modal" data-target="#departmentModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>Department</a>
+                    <a href="" data-toggle="modal" data-target="#departmentModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Department') }}</a>
                     <br>
                     <br>
                     <table id="departmentsTable" class="table  table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead>
                             <tr>
-                                <th class="th-sm">Name
+                                <th class="th-sm">{{ __('Name') }}
                                 </th> 
-                                <th class="th-sm">Code
+                                <th class="th-sm">{{ __('Code') }}
                                 </th> 
-                                <th class="th-sm">Actions
+                                <th class="th-sm">{{ __('Actions') }}
                                 </th> 
                             </tr>
                         </thead>
@@ -578,7 +578,7 @@
                                     <tr wire:key="{{ '294b34-556-' . ($loop->parent?->index ?? 'r') . '-' . $loop->index . '-' . ($department->id ?? '') }}">
                                         <td>{{$department->name}}
                                             @if ($department->pivot->is_default)
-                                                <span class="label label-success" title="Payroll costs are reported against this department">Default</span>
+                                                <span class="label label-success" title="{{ __('Payroll costs are reported against this department') }}">{{ __('Default') }}</span>
                                             @endif
                                         </td>
                                         <td>{{$department->department_code}}</td>
@@ -591,9 +591,9 @@
 
                                                 <ul class="dropdown-menu">
                                                     @unless ($department->pivot->is_default)
-                                                        <li><a href="#" wire:click.prevent="setDefaultDepartment({{ $department->id }})"><i class="fa fa-star color-success"></i>Set as Default</a></li>
+                                                        <li><a href="#" wire:click.prevent="setDefaultDepartment({{ $department->id }})"><i class="fa fa-star color-success"></i>{{ __('Set as Default') }}</a></li>
                                                     @endunless
-                                                    <li><a href="#" wire:click="showRemove({{ $department->id }})"><i class="fa fa-remove color-danger"></i>Remove</a></li>
+                                                    <li><a href="#" wire:click="showRemove({{ $department->id }})"><i class="fa fa-remove color-danger"></i>{{ __('Remove') }}</a></li>
                                                 </ul>
                                             </div>
                                             @include('employees.delete')
@@ -617,21 +617,21 @@
                     <table  class="table table-striped table-bordered table-sm table-responsive" cellspacing="0" width="100%">
                         <thead>
                           <tr>
-                            <th class="th-sm">CreatedBy
+                            <th class="th-sm">{{ __('CreatedBy') }}
                             </th>
-                            <th class="th-sm">Type
+                            <th class="th-sm">{{ __('Type') }}
                             </th>
-                            <th class="th-sm">Date Applied
+                            <th class="th-sm">{{ __('Date Applied') }}
                             </th>
-                            <th class="th-sm">Start Date
+                            <th class="th-sm">{{ __('Start Date') }}
                             </th>
-                            <th class="th-sm">End Date
+                            <th class="th-sm">{{ __('End Date') }}
                             </th>
-                            <th class="th-sm">Duration
+                            <th class="th-sm">{{ __('Duration') }}
                             </th>
-                            <th class="th-sm">Reason
+                            <th class="th-sm">{{ __('Reason') }}
                             </th>
-                            <th class="th-sm">Status
+                            <th class="th-sm">{{ __('Status') }}
                             </th>
                           </tr>
                         </thead>
@@ -673,7 +673,7 @@
                           <tr>
                             <td colspan="8">
                                 <div style="text-align:center; text-color:grey; padding-top:5px; padding-bottom:5px; font-size:17px">
-                                    No Leave Applications Found ....
+                                    {{ __('No Leave Applications Found ....') }}
                                 </div>
                                
                             </td>
@@ -695,7 +695,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="btn-group pull-right mt-10" >
-                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>Back</a>
+                           <a onclick="goBack()" class="btn bg-gray btn-wide btn-rounded"><i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
                         </div>
                     </div>
                     </div>
@@ -709,14 +709,14 @@
         <div class="modal-dialog" role="deparment">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> Add Department(s) <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fa fa-plus"></i> {{ __('Add Department(s)') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="addDepartments()" >
                 <div class="modal-body"> 
                     <div class="form-group">
-                        <label for="title">Departments<span class="required" style="color: red">*</span></label>
+                        <label for="title">{{ __('Departments') }}<span class="required" style="color: red">*</span></label>
                         <select wire:model.debounce.300ms="department_id.0" class="form-control" required>
-                            <option value="">Select Department</option>
+                            <option value="">{{ __('Select Department') }}</option>
                                 @foreach ($all_departments as $department)
                                     <option value="{{ $department->id }}">{{ $department->name }}</option>
                                 @endforeach
@@ -728,9 +728,9 @@
                         <div class="row">
                             <div class="col-md-10">
                                 <div class="form-group">
-                                    <label for="title">Departments<span class="required" style="color: red">*</span></label>
+                                    <label for="title">{{ __('Departments') }}<span class="required" style="color: red">*</span></label>
                                     <select wire:model.debounce.300ms="department_id.{{ $value }}" class="form-control" required>
-                                        <option value="">Select Department</option>
+                                        <option value="">{{ __('Select Department') }}</option>
                                             @foreach ($all_departments as $department)
                                                 <option value="{{ $department->id }}">{{ $department->name }}</option>
                                             @endforeach
@@ -749,15 +749,15 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> Department</button>
+                                    <button class="btn btn-success btn-rounded" style="float: right" wire:click.prevent="add({{$i}})"> <i class="fa fa-plus"></i> {{ __('Department') }}</button>
                                 </div>
                             </div>
                         </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>Save</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-save"></i>{{ __('Save') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -769,13 +769,13 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-danger">
                 <div class="modal-body">
-                   <center> <strong>Are you sure you want to remove this {{ $selected_department?->name }} Department?</strong> </center> 
+                   <center> <strong>{{ __('Are you sure you want to remove this') }} {{ $selected_department?->name }} Department?</strong> </center> 
                 </div>
                 <form wire:submit.prevent="removeDepartment()">
                 <div class="modal-footer no-border">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>Remove</button>
+                        <button type="button" class="btn bg-white btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-black btn-wide btn-rounded" ><i class="fa fa-trash"></i>{{ __('Remove') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -787,21 +787,21 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> Update Available Leave Days Cargo <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                    <h4 class="modal-title" id="modal4Label"><i class="fas fa-edit"></i> {{ __('Update Available Leave Days Cargo') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
                 </div>
                 <form wire:submit.prevent="update()" >
                 <div class="modal-body">
 
                     <div class="form-group">
-                        <label for="name">Available Leave Days</label>
-                        <input type="number" step="any" class="form-control" wire:model.debounce.300ms="leave_days" placeholder="Enter Leave Days" required >
+                        <label for="name">{{ __('Available Leave Days') }}</label>
+                        <input type="number" step="any" class="form-control" wire:model.debounce.300ms="leave_days" placeholder="{{ __('Enter Leave Days') }}" required >
                         @error('leave_days') <span class="error" style="color:red">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>Update</button>
+                        <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                        <button type="submit" class="btn bg-success btn-wide btn-rounded"><i class="fa fa-refresh"></i>{{ __('Update') }}</button>
                     </div>
                     <!-- /.btn-group -->
                 </div>
@@ -824,23 +824,23 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="modal4Label"><i class="fa fa-picture-o"></i>Upload your picture <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+                <h4 class="modal-title" id="modal4Label"><i class="fa fa-picture-o"></i>{{ __('Upload your picture') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
             </div>
             <form method="POST" action="{{route('postProfile', $employee->user->id)}}" enctype="multipart/form-data">
                 {{ csrf_field() }}
                 <input type="hidden" name="category" value="school">
             <div class="modal-body">
                 <div class="form-group">
-                    <label for="address">Profile Picture</label>
-                   <input type="file" name="file" placeholder="Upload profile image" class="form-control">
+                    <label for="address">{{ __('Profile Picture') }}</label>
+                   <input type="file" name="file" placeholder="{{ __('Upload profile image') }}" class="form-control">
                     @error('file') <span class="error" style="color:red">{{ $message }}</span> @enderror
                 </div>
             
             </div>
             <div class="modal-footer">
                 <div class="btn-group" role="group">
-                    <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>Close</button>
-                    <button onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; " class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>Upload</button>
+                    <button type="button" class="btn btn-gray btn-wide btn-rounded" data-dismiss="modal"><i class="fa fa-times"></i>{{ __('Close') }}</button>
+                    <button onClick="this.form.submit(); this.disabled=true; this.value='Sending…'; " class="btn bg-success btn-wide btn-rounded"><i class="fa fa-upload"></i>{{ __('Upload') }}</button>
                 </div>
                 <!-- /.btn-group -->
             </div>

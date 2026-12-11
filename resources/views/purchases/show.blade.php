@@ -29,16 +29,16 @@
                             <div class="row breadcrumb-div">
                                 <div class="col-md-6">
                                     <ul class="breadcrumb">
-            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> Home</a></li>
+            							<li><a href="{{route('dashboard.index')}}"><i class="fa fa-home"></i> {{ __('Home') }}</a></li>
                                         @if ($purchase->department =="asset")
-                                        <li><a href="{{route('purchases.index')}}"><i class="fa fa-list"></i>Purchase Orders</a></li>
+                                        <li><a href="{{route('purchases.index')}}"><i class="fa fa-list"></i>{{ __('Purchase Orders') }}</a></li>
                                         @elseif($purchase->department =="inventory")
-                                        <li><a href="{{route('inventory_purchases.index')}}"><i class="fa fa-list"></i>Purchase Orders</a></li>
+                                        <li><a href="{{route('inventory_purchases.index')}}"><i class="fa fa-list"></i>{{ __('Purchase Orders') }}</a></li>
                                         @elseif($purchase->department =="tyre")
-                                        <li><a href="{{route('tyre_purchases.index')}}"><i class="fa fa-list"></i>Purchase Orders</a></li>
+                                        <li><a href="{{route('tyre_purchases.index')}}"><i class="fa fa-list"></i>{{ __('Purchase Orders') }}</a></li>
                                         @endif
             						
-            							<li class="active"> <i class="fas fa-eye"></i> Purchase Order</li>
+            							<li class="active"> <i class="fas fa-eye"></i> {{ __('Purchase Order') }}</li>
             						</ul>
                                 </div>
                             </div>

@@ -86,7 +86,7 @@ class Locations extends Component
         $this->resetInputFields();
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
-            'message'=>"Location Updated Successfully!!"
+            'message'=>\App\Support\Localization::msg("Location Updated Successfully!!")
         ]);
                     
 
@@ -94,7 +94,7 @@ class Locations extends Component
             // Set Flash Message
             $this->dispatchBrowserEvent('alert',[
                 'type'=>'error',
-                'message'=>"Something went wrong while uploading location(s)!!"
+                'message'=>\App\Support\Localization::msg("Something went wrong while uploading location(s)!!")
             ]);
         }
     }
@@ -131,13 +131,13 @@ class Locations extends Component
                 $this->resetInputFields();
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'success',
-                    'message'=>"Location Updated Successfully!!"
+                    'message'=>\App\Support\Localization::msg("Location Updated Successfully!!")
                 ]);
             }catch(\Exception $e){
                 // Set Flash Message
                 $this->dispatchBrowserEvent('alert',[
                     'type'=>'error',
-                    'message'=>"Something went wrong while updating location(s)!!"
+                    'message'=>\App\Support\Localization::msg("Something went wrong while updating location(s)!!")
                 ]);
             }
 

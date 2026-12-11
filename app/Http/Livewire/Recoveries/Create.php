@@ -140,7 +140,7 @@ class Create extends Component
         $recovery->authorization = "pending";
         $recovery->save();
 
-        Session::flash('success','Recovery Created Successfully!!');
+        Session::flash('success',\App\Support\Localization::msg('Recovery Created Successfully!!'));
         return redirect()->route('recoveries.index');
 
     }

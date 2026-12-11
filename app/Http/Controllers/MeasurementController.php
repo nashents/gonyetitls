@@ -83,7 +83,7 @@ class MeasurementController extends Controller
     public function destroy(Measurement $measurement)
     {
         $measurement->delete();
-        Session::flash('success','Measurement Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Measurement Deleted Successfully'));
         return redirect()->back();
     }
 }

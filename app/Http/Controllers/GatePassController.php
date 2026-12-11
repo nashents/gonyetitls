@@ -97,7 +97,7 @@ class GatePassController extends Controller
     public function destroy(GatePass $gatePass)
     {
         $gatePass->delete();
-        Session::flash('success','Gate Pass Deleted Successfully');
+        Session::flash('success',\App\Support\Localization::msg('Gate Pass Deleted Successfully'));
         return redirect()->back();
     }
 }
