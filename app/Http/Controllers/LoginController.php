@@ -293,6 +293,12 @@ class LoginController extends Controller
     public function resetPassword($token, $id)
     {
         $user = User::find($id);
+
+        if (!\App\Http\Livewire\Authentication\ResetPassword::tokenIsValid($user, $token)) {
+            Session::flash('error', \App\Support\Localization::msg('This reset link is invalid or has expired. Please request a new one.'));
+            return redirect()->route('forgot-password');
+        }
+
         return view('authentication.reset-password')->with([
                 'token' => $token,
                 'user' => $user,

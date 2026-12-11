@@ -10,30 +10,28 @@
 @endsection
 @section('content')
 
-            <div class="">
+            <div class="login-bg">
                 <div class="row">
-                    <div class="col-lg-6">
-                        <section class="section">
-                            <div class="row mt-40">
-                                <div class="col-md-10 col-md-offset-1 pt-50">
-
-                                @livewire('authentication.forgot-password')
-                                    <!-- /.row -->
+                    <div class="col-md-4 col-md-offset-4">
+                        <div class="login-box">
+                            <div class="panel-heading">
+                                <div class="panel-title text-center">
+                                    <img src="{{asset('images/logo.png')}}" style="width:50%; height:50%" alt="Gonyeti ERP" >
+                                    <h4 style="margin-top: -3%">{{ __('Transport Management System') }}</h4>
                                 </div>
-                                <!-- /.col-md-12 -->
+                                @include('includes.messages')
                             </div>
-                            <!-- /.row -->
-                        </section>
 
-                    </div>
-                    <!-- /.col-lg-6 -->
+                            @livewire('authentication.forgot-password')
 
-                    <div class="col-lg-6 visible-lg-block">
-                        <img src="{{ asset('images/photo-1.jpg') }}" alt="Options - Admin Template" class="img-responsive">
+                            <hr>
+
+                            <p class="text-muted text-center mb-n"><small>{{ __('Copyright © Gonyeti ERP') }} {{date('Y')}}</small></p>
+                        </div>
+                        <!-- /.login-box -->
                     </div>
-                    <!-- /.col-lg-6 -->
                 </div>
                 <!-- /.row -->
             </div>
-            <!-- /. -->
+
 @endsection
