@@ -36,10 +36,11 @@
                                     <select class="form-control" wire:model="account_id" required>
                                         <option value="">{{ __('Select Paying Account') }}</option>
                                         @foreach ($accounts as $acc)
-                                            <option value="{{ $acc->id }}">{{ $acc->name }} {{ $acc->currency?->name }} ({{ $acc->currency?->symbol }}{{ number_format((float) $acc->balance, 2) }})</option>
+                                            <option value="{{ $acc->id }}">{{ $acc->picker_label }} ({{ $acc->currency?->symbol }}{{ number_format((float) $acc->balance, 2) }})</option>
                                         @endforeach
                                     </select>
-                                    @error('account_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                    @include('partials.account-sitting-balance', ['accounts' => $accounts, 'selected' => $account_id])
+                                @error('account_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                             <div class="col-md-2">

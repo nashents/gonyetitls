@@ -1440,6 +1440,7 @@ class Create extends Component
                 $invoice->user_id = Auth::user()->id;
                 $invoice->company_id = $this->company_id ?? Null;
                 $invoice->currency_id = $this->selectedCurrency ?? Null;
+                $invoice->exchange_rate = is_numeric($this->exchange_rate) && $this->exchange_rate > 0 ? $this->exchange_rate : null;
                 $invoice->fiscalize = $this->fiscalize_invoice;
                 $invoice->customer_id = $this->selectedCustomer ?? Null;
                 $invoice->transporter_id = $this->selectedTransporter ?? Null;

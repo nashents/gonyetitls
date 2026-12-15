@@ -205,7 +205,7 @@
     {{-- Create / Edit --}}
     @foreach (['saveModal' => ['store', 'Add'], 'updateModal' => ['update', 'Edit']] as $modalId => [$action, $verb])
         <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="{{ $modalId }}" tabindex="-1" role="dialog">
-            <div class="modal-dialog mw-100 w-70" role="document">
+            <div class="modal-dialog mw-100 w-90" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h4 class="modal-title"><i class="fas fa-{{ $action === 'store' ? 'plus' : 'edit' }}"></i> {{ $verb }} {{ $label }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
@@ -462,7 +462,7 @@
     @if ($isMaintenance)
         {{-- Bulk Scheduler: one or more preset jobs/components on all or picked horses, vehicles, trailers --}}
         <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="bulkTrackModal" tabindex="-1" role="dialog">
-            <div class="modal-dialog mw-100 w-70" role="document">
+            <div class="modal-dialog mw-100 w-90" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h4 class="modal-title"><i class="fa fa-th-list"></i> {{ __('Bulk Maintenance Scheduler') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
@@ -559,7 +559,7 @@
 
         {{-- Update a unit's hour meter / odometer --}}
         <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="readingModal" tabindex="-1" role="dialog">
-            <div class="modal-dialog {{ $reading_mode === 'fleet' ? 'modal-lg' : '' }}" role="document">
+            <div class="modal-dialog {{ $reading_mode === 'fleet' ? 'mw-100 w-80' : 'modal-lg' }}" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h4 class="modal-title"><i class="fa fa-tachometer"></i> {{ __('Update Hours / Km') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
@@ -674,7 +674,7 @@
 
     {{-- Mark done --}}
     <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="doneModal" tabindex="-1" role="dialog">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title"><i class="fa fa-check"></i> {{ __('Mark Done') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>

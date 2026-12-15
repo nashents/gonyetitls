@@ -678,6 +678,7 @@ public function quotationNumber(){
         $quotation->customer_id = $this->selectedCustomer;
         $quotation->custom_ref = $this->custom_ref;
         $quotation->currency_id = $this->selectedCurrency;
+        $quotation->exchange_rate = is_numeric($this->exchange_rate) && $this->exchange_rate > 0 ? $this->exchange_rate : null;
         $quotation->quotation_number = $this->quotation_number;
         $quotation->number = $this->number;
         $quotation->date = $this->date;

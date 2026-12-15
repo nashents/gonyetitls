@@ -103,7 +103,7 @@
 
     <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="{{ $kind }}MaintenanceItemModal" tabindex="-1" role="dialog">
         {{-- Job modal is wider: job type, details/checklist and job-type cover lists need the room. --}}
-        <div class="modal-dialog {{ $isJob ? 'mw-100 w-70' : '' }}" role="document">
+        <div class="modal-dialog {{ $isJob ? 'mw-100 w-90' : 'modal-lg' }}" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title"><i class="fas fa-plus"></i> {{ $item_id ? 'Edit' : 'Add' }} {{ $noun }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
@@ -248,7 +248,7 @@
     @if ($isJob)
         {{-- Job Tracker import --}}
         <div wire:ignore.self data-backdrop="static" data-keyboard="false" class="modal" id="jobMaintenanceItemImportModal" tabindex="-1" role="dialog">
-            <div class="modal-dialog mw-100 w-70" role="document">
+            <div class="modal-dialog mw-100 w-90" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h4 class="modal-title"><i class="fa fa-upload"></i> {{ __('Import Jobs') }} <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></h4>

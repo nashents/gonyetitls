@@ -140,7 +140,14 @@ class BaseCurrencyRate
             return;
         }
 
-        $predefined = self::predefinedRate($currencyId);
+        // Where the rate comes from, in order: the rate the user typed on the
+        // form doing this save (many forms save the header first and the rate
+        // only afterwards), then the parent document's rate (a record raised
+        // from an invoice/PO/bill in the same currency, e.g. at authorization),
+        // and only then a current rate under Settings > Exchange Rates.
+        $predefined = self::formRate($currencyId)
+            ?? self::parentRate($model, $currencyId)
+            ?? self::predefinedRate($currencyId);
 
         if (! is_numeric($predefined) || (float) $predefined <= 0) {
             $names = DB::table('currencies')->whereIn('id', [$currencyId, $base])->pluck('name', 'id');
@@ -170,6 +177,89 @@ class BaseCurrencyRate
                 $model->setAttribute($column, round((float) $attributes[$native] * (float) $predefined, 2));
             }
         }
+    }
+
+    /**
+     * The exchange rate entered on the Livewire form behind this request, when
+     * that form is in the same currency as the record. Read from the request
+     * payload (component data + this round trip's input updates), so it works
+     * for every form without each one having to set the rate before its first
+     * save.
+     */
+    private static function formRate($currencyId): ?float
+    {
+        $request = request();
+        if (! $request || ! $request->hasHeader('X-Livewire')) {
+            return null;
+        }
+
+        $data = (array) $request->input('serverMemo.data', []);
+        foreach ((array) $request->input('updates', []) as $update) {
+            if (($update['type'] ?? null) === 'syncInput' && isset($update['payload']['name'])) {
+                $data[$update['payload']['name']] = $update['payload']['value'] ?? null;
+            }
+        }
+
+        $rate = $data['exchange_rate'] ?? null;
+        if (! is_numeric($rate) || (float) $rate <= 0) {
+            return null;
+        }
+
+        // The form must be in the record's currency, else the rate is for something else.
+        foreach (['selectedCurrency', 'currency_id', 'selected_currency_id'] as $key) {
+            $formCurrency = $data[$key] ?? null;
+            if (is_array($formCurrency)) {
+                $formCurrency = $formCurrency['id'] ?? null;
+            }
+            if (is_numeric($formCurrency)) {
+                return (int) $formCurrency === (int) $currencyId ? (float) $rate : null;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * The rate of a parent document the record points at (invoice_id, bill_id,
+     * purchase_order_id, trip_id, ...) when that parent is in the same currency
+     * and carries a positive rate.
+     */
+    private static function parentRate(Model $model, $currencyId): ?float
+    {
+        foreach ($model->getAttributes() as $column => $value) {
+            if (! $value || ! is_numeric($value) || ! str_ends_with($column, '_id')
+                || in_array($column, ['currency_id', 'paid_currency_id', 'company_id', 'user_id'], true)) {
+                continue;
+            }
+
+            $table = \Illuminate\Support\Str::plural(substr($column, 0, -3));
+            if ($table === $model->getTable() || ! self::tableHasRate($table)) {
+                continue;
+            }
+
+            $parent = DB::table($table)->where('id', $value)->first(['currency_id', 'exchange_rate']);
+            if ($parent && (int) $parent->currency_id === (int) $currencyId
+                && is_numeric($parent->exchange_rate) && (float) $parent->exchange_rate > 0) {
+                return (float) $parent->exchange_rate;
+            }
+        }
+
+        return null;
+    }
+
+    /** table => has currency_id + exchange_rate, per request */
+    private static array $rateTables = [];
+
+    private static function tableHasRate(string $table): bool
+    {
+        if (! array_key_exists($table, self::$rateTables)) {
+            $schema = \Illuminate\Support\Facades\Schema::class;
+            self::$rateTables[$table] = $table !== 'exchange_rates'
+                && $schema::hasTable($table)
+                && $schema::hasColumns($table, ['currency_id', 'exchange_rate']);
+        }
+
+        return self::$rateTables[$table];
     }
 
     /** table => [column => true], per request */

@@ -399,6 +399,7 @@ class Create extends Component
         }
       
         $bill->currency_id = $this->selectedCurrency;
+        $bill->exchange_rate = is_numeric($this->exchange_rate) && $this->exchange_rate > 0 ? $this->exchange_rate : null;
         $bill->bill_number = $this->bill_number;
         $bill->bill_date = $this->bill_date;
         $bill->due_date = $this->due_date;

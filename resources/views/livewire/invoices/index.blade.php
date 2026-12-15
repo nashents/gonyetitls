@@ -11,8 +11,9 @@
                             </div> 
                         </div>
                         <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
+                            <style>.invoices-filters > [class*="col-"] { margin-bottom: 10px; }</style>
                             <div class="panel-title">
-                                <div class="row">
+                                <div class="row invoices-filters">
                                         <div class="col-lg-3">
                                             <div class="input-group">
                                                 <span class="input-group-addon">
@@ -45,7 +46,7 @@
                                             </div>
                                             <!-- /input-group -->
                                         </div>
-                                        @include('partials.auth-status-filter')
+                                        @include('partials.auth-status-filter', ['class' => 'col-lg-3'])
                                          <div class="col-lg-3">
                                         <div class="input-group">
                                             <span class="input-group-addon">{{ __('Transporters') }}</span>
@@ -57,9 +58,6 @@
                                             </select>
                                         </div>
                                     </div>
-                                      
-                                </div>
-                                <div class="row">
                                     <div class="col-lg-3">
                                         <div class="input-group">
                                             <span class="input-group-addon">{{ __('Customers') }}</span>
@@ -103,20 +101,27 @@
                                 </div>
                             </div>
 
-                            <div class="panel-title" style="margin-top:10px; margin-left:-1px">
+                            <div class="panel-title" style="margin-top:10px;">
                                 <a href="{{route('invoices.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Invoice') }}</a>
-                                @if (Auth::user()->is_admin())
-                                <a href="#" wire:click="showBulkInvoices()"  class="btn btn-default"><i class="fa fa-copy"></i>{{ __('Bulk Invoices') }}</a>
-                                <a href="#" wire:click="showBulkDeleteInvoices()"  class="btn btn-default border-danger"><i class="fa fa-trash"></i>{{ __('Bulk Delete Invoices') }}</a>
-                                @endif
-                                <a href="#" type="button" data-toggle="modal" data-target="#paymentDrawdownModal" class="btn btn-default btn-rounded btn-wide"><i class="fa fa-credit-card"></i>{{ __('Payment - Invoice Matching') }}</a>
-                                <a href="#" type="button" data-toggle="modal" data-target="#bulkInvoicePaymentsModal" class="btn btn-default btn-rounded btn-wide" title="{{ __('Record payments for several invoices into one account') }}"><i class="fa fa-money"></i>{{ __('Bulk Invoice Payments') }}</a>
-                                @if ($this->unpostedInvoicesCount > 0)
-                                    <a href="#" wire:click.prevent="bulkPostToLedger()" wire:loading.attr="disabled" onclick="return confirm('Post {{ $this->unpostedInvoicesCount }} approved invoice(s) to the general ledger?')" class="btn btn-default border-danger btn-rounded btn-wide" title="{{ __('Post every approved, unposted invoice to the ledger') }}"><i class="fa fa-book"></i> {{ __('Bulk Post to Ledger (') }}{{ $this->unpostedInvoicesCount }})</a>
-                                @endif
-                                @if (Auth::user()->is_admin())
-                                    <a href="#" wire:click.prevent="fixForexAmounts()" wire:loading.attr="disabled" onclick="return confirm('Recalculate the FX amounts for every foreign-currency invoice whose exchange rate/total are set but the converted amount is missing or out of date? This updates historical invoices.')" class="btn btn-default btn-rounded btn-wide" title="{{ __('Recalculate exchange_amount from exchange_rate and total for foreign-currency invoices') }}"><i class="fa fa-money"></i> {{ __('Fix Forex Amounts') }}</a>
-                                @endif
+                                <div class="btn-group" style="margin-left:4px;">
+                                    <button type="button" class="btn btn-default btn-rounded btn-wide dropdown-toggle" id="invoiceMoreActions" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <i class="fa fa-bars"></i> {{ __('More Actions') }} <span class="caret"></span>
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="invoiceMoreActions">
+                                        <li><a href="#" data-toggle="modal" data-target="#paymentDrawdownModal"><i class="fa fa-credit-card"></i> {{ __('Payment - Invoice Matching') }}</a></li>
+                                        <li><a href="#" data-toggle="modal" data-target="#bulkInvoicePaymentsModal" title="{{ __('Record payments for several invoices into one account') }}"><i class="fa fa-money"></i> {{ __('Bulk Invoice Payments') }}</a></li>
+                                        @if ($this->unpostedInvoicesCount > 0)
+                                            <li><a href="#" wire:click.prevent="bulkPostToLedger()" onclick="return confirm('Post {{ $this->unpostedInvoicesCount }} approved invoice(s) to the general ledger?')" title="{{ __('Post every approved, unposted invoice to the ledger') }}"><i class="fa fa-book"></i> {{ __('Bulk Post to Ledger (') }}{{ $this->unpostedInvoicesCount }})</a></li>
+                                        @endif
+                                        @if (Auth::user()->is_admin())
+                                            <li role="separator" class="divider"></li>
+                                            <li><a href="#" wire:click.prevent="showBulkInvoices()"><i class="fa fa-copy"></i> {{ __('Bulk Invoices') }}</a></li>
+                                            <li><a href="#" wire:click.prevent="fixForexAmounts()" onclick="return confirm('Recalculate the FX amounts for every foreign-currency invoice whose exchange rate/total are set but the converted amount is missing or out of date? This updates historical invoices.')" title="{{ __('Recalculate exchange_amount from exchange_rate and total for foreign-currency invoices') }}"><i class="fa fa-money"></i> {{ __('Fix Forex Amounts') }}</a></li>
+                                            <li role="separator" class="divider"></li>
+                                            <li><a href="#" wire:click.prevent="showBulkDeleteInvoices()" style="color:#d9534f;"><i class="fa fa-trash"></i> {{ __('Bulk Delete Invoices') }}</a></li>
+                                        @endif
+                                    </ul>
+                                </div>
                             </div>
                            
                             
@@ -583,10 +588,11 @@
                                    <option value="">{{ __('Select Receiving Account') }}</option>
                                  @foreach ($accounts as $account)
                                     @if ($payment_currency_id && $account->currency_id == $payment_currency_id)
-                                        <option value="{{ $account->id }}">{{ $account->name }} {{ $account->currency ? $account->currency->name : ""}}</option>
+                                        <option value="{{ $account->id }}">{{ $account->picker_label }}</option>
                                     @endif
                                  @endforeach
                                </select>
+                                @include('partials.account-sitting-balance', ['accounts' => $accounts, 'selected' => $account_id])
                                 @error('account_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 <small style="color: green">{{ __('Only accounts held in the selected payment currency are listed.') }}</small> <br>
                                 <small><a href="{{ route('accounts.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Account') }}</a></small> <a href="#" wire:click.prevent="refresh('accounts')" class="float-end"><i class="fa fa-refresh"></i></a>

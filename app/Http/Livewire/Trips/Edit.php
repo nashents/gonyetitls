@@ -2074,10 +2074,9 @@ class Edit extends Component
 
         $clearingAgentIds = array_values(array_filter((array) $this->clearing_agent_id));
         $trip->clearing_agents()->sync(ClearingAgent::whereIn('id', $clearingAgentIds)->pluck('id')->all());
-        if (!empty($this->truck_stop_id)) {
-            $trip->truck_stops()->detach();
-            $trip->truck_stops()->sync($this->truck_stop_id);
-        }
+        // Drop placeholder values like "Select Truck Stop" and ids that no longer exist.
+        $truckStopIds = array_values(array_filter((array) $this->truck_stop_id, 'is_numeric'));
+        $trip->truck_stops()->sync(TruckStop::whereIn('id', $truckStopIds)->pluck('id')->all());
     }
 
     private function resetAssetStatus($horse_id = null, $vehicle_id = null, $driver_id = null, $trailer_ids = [])

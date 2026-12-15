@@ -11,8 +11,9 @@
                             </div>
                         </div>
                          <div class="panel-body p-20"style="overflow-x:auto; width:100%; height:100%;">
+                            <style>.bills-filters > [class*="col-"] { margin-bottom: 10px; }</style>
                             <div class="panel-title">
-                                <div class="row">
+                                <div class="row bills-filters">
                                     <div class="col-lg-3">
                                         <div class="input-group">
                                             <span class="input-group-addon">
@@ -43,8 +44,7 @@
                                         </div>
                                         <!-- /input-group -->
                                     </div>
-                                    @include('partials.auth-status-filter')
-                                <!-- /input-group -->
+                                    @include('partials.auth-status-filter', ['class' => 'col-lg-3'])
                                     <div class="col-lg-3">
                                         <div class="input-group">
                                             <span class="input-group-addon">{{ __('Tax Status') }}</span>
@@ -55,8 +55,6 @@
                                             </select>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="row">
                                     <div class="col-lg-3">
                                         <div class="input-group">
                                             <span class="input-group-addon">{{ __('Transporters') }}</span>
@@ -101,8 +99,19 @@
                                             </select>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="row">
+                                    <div class="col-lg-3">
+                                        <div class="input-group">
+                                            <span class="input-group-addon">{{ __('Expense Account') }}</span>
+                                            <select wire:model="bill_account_id" class="form-control" aria-label="Expense account">
+                                                <option value="">{{ __('All Accounts') }}</option>
+                                                @foreach ($billAccounts as $billAccount)
+                                                    @if (!$bill_account_type_id || (int) $billAccount->account_type_id === (int) $bill_account_type_id)
+                                                        <option value="{{ $billAccount->id }}">{{ trim($billAccount->name) }}</option>
+                                                    @endif
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
                                     <div class="col-lg-3">
                                         <div class="input-group">
                                             <span class="input-group-addon">{{ __('Fleet Type') }}</span>
@@ -127,19 +136,6 @@
                                     </div>
                                     <div class="col-lg-3">
                                         <div class="input-group">
-                                            <span class="input-group-addon">{{ __('Expense Account') }}</span>
-                                            <select wire:model="bill_account_id" class="form-control" aria-label="Expense account">
-                                                <option value="">{{ __('All Accounts') }}</option>
-                                                @foreach ($billAccounts as $billAccount)
-                                                    @if (!$bill_account_type_id || (int) $billAccount->account_type_id === (int) $bill_account_type_id)
-                                                        <option value="{{ $billAccount->id }}">{{ trim($billAccount->name) }}</option>
-                                                    @endif
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3">
-                                        <div class="input-group">
                                             <span class="input-group-addon">{{ __('Trips') }}</span>
                                             <select wire:model.debounce.300ms="trip_id" class="form-control" aria-label="..." >
                                                 <option value="">{{ __('Select Trip') }}</option>
@@ -158,7 +154,6 @@
                                             </select>
                                         </div>
                                     </div>
-                                    
                                 </div>
                                <div class="row">
                                     <div class="col-lg-12">
@@ -169,16 +164,24 @@
                                     </div>
                                </div>
                             </div>
-                            <div class="panel-title" style="margin-top:10px; margin-left:-1px">
+                            <div class="panel-title" style="margin-top:10px;">
                                 <a href="{{route('bills.create')}}"  class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Bill') }}</a>
-                                <a href="#" type="button" data-toggle="modal" data-target="#paymentDrawdownModal" class="btn btn-default btn-rounded btn-wide"><i class="fa fa-credit-card"></i>{{ __('Payment - Bill Matching') }}</a>
-                                <a href="#" type="button" data-toggle="modal" data-target="#bulkBillPaymentsModal" class="btn btn-default btn-rounded btn-wide" title="{{ __('Pay several bills from one account') }}"><i class="fa fa-money"></i>{{ __('Bulk Bill Payments') }}</a>
-                                @if ($this->unpostedBillsCount > 0)
-                                    <a href="#" wire:click.prevent="bulkPostToLedger()" wire:loading.attr="disabled" onclick="return confirm('Post {{ $this->unpostedBillsCount }} approved bill(s) to the general ledger?')" class="btn btn-default border-danger btn-rounded btn-wide" title="{{ __('Post every approved, unposted bill to the ledger') }}"><i class="fa fa-book"></i> {{ __('Bulk Post to Ledger (') }}{{ $this->unpostedBillsCount }})</a>
-                                @endif
-                                @if (Auth::user()->is_admin())
-                                    <a href="#" wire:click.prevent="fixForexAmounts()" wire:loading.attr="disabled" onclick="return confirm('Recalculate the FX amounts for every foreign-currency bill whose exchange rate/total are set but the converted amount is missing or out of date? This updates historical bills.')" class="btn btn-default btn-rounded btn-wide" title="{{ __('Recalculate exchange_amount from exchange_rate and total for foreign-currency bills') }}"><i class="fa fa-money"></i> {{ __('Fix Forex Amounts') }}</a>
-                                @endif
+                                <div class="btn-group" style="margin-left:4px;">
+                                    <button type="button" class="btn btn-default btn-rounded btn-wide dropdown-toggle" id="billMoreActions" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <i class="fa fa-bars"></i> {{ __('More Actions') }} <span class="caret"></span>
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="billMoreActions">
+                                        <li><a href="#" data-toggle="modal" data-target="#paymentDrawdownModal"><i class="fa fa-credit-card"></i> {{ __('Payment - Bill Matching') }}</a></li>
+                                        <li><a href="#" data-toggle="modal" data-target="#bulkBillPaymentsModal" title="{{ __('Pay several bills from one account') }}"><i class="fa fa-money"></i> {{ __('Bulk Bill Payments') }}</a></li>
+                                        @if ($this->unpostedBillsCount > 0)
+                                            <li><a href="#" wire:click.prevent="bulkPostToLedger()" onclick="return confirm('Post {{ $this->unpostedBillsCount }} approved bill(s) to the general ledger?')" title="{{ __('Post every approved, unposted bill to the ledger') }}"><i class="fa fa-book"></i> {{ __('Bulk Post to Ledger (') }}{{ $this->unpostedBillsCount }})</a></li>
+                                        @endif
+                                        @if (Auth::user()->is_admin())
+                                            <li role="separator" class="divider"></li>
+                                            <li><a href="#" wire:click.prevent="fixForexAmounts()" onclick="return confirm('Recalculate the FX amounts for every foreign-currency bill whose exchange rate/total are set but the converted amount is missing or out of date? This updates historical bills.')" title="{{ __('Recalculate exchange_amount from exchange_rate and total for foreign-currency bills') }}"><i class="fa fa-money"></i> {{ __('Fix Forex Amounts') }}</a></li>
+                                        @endif
+                                    </ul>
+                                </div>
                             </div>
 
                             @if ($selectedRows)
@@ -614,13 +617,14 @@
                                    @foreach ($accounts as $account)
                                    @if ($bill_currency && $account->currency)
                                         @if ($account->currency->id == $bill_currency->id)
-                                        <option value="{{ $account->id }}">{{ $account->name }} {{ $account->currency ? $account->currency->name : ""}}</option>
+                                        <option value="{{ $account->id }}">{{ $account->picker_label }}</option>
                                         @endif     
                                    @else  
                                    select currency for bill
                                    @endif
                                    @endforeach
                                </select>
+                                @include('partials.account-sitting-balance', ['accounts' => $accounts, 'selected' => $account_id])
                                 @error('account_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 <small style="color: green">{{ __('Any account into which you deposit and withdraw funds from.') }}</small> <br>
                                 <small><a href="{{ route('accounts.index') }}" target="_blank"><i class="fa fa-plus-square-o"></i> {{ __('New Account') }}</a></small>

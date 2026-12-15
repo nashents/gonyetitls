@@ -56,7 +56,7 @@
                                         <!-- /input-group -->
                                     </div>
                                 </div>
-                                <div class="panel-title" style="margin-left:-15px;" >
+                                <div class="panel-title" style="margin-top:10px;">
                                     <div class="row">
                                         <div class="col-lg-3">
                                             <div class="input-group">
@@ -95,16 +95,14 @@
                                         <a href="#" wire:click="exportPaymentsPDF()" class="btn btn-default border-primary btn-rounded btn-wide"><i class="fa fa-download"></i>PDF</a>  --}}
                                     </div>
                                 </div>
-                                <div class="panel-title" style="margin-left:-15px;" >
+                                <div class="panel-title" style="margin-top:10px;">
                                     <div class="row">
-                                        <div class="col-lg-3">
+                                        <div class="col-lg-12">
                                             <a href="" data-toggle="modal" data-target="#paymentModal" class="btn btn-default"><i class="fa fa-plus-square-o"></i>{{ __('Record payment') }}</a>
-                                        </div>
                                         @if ($this->unpostedPaymentsCount > 0)
-                                            <div class="col-lg-4">
-                                                <a href="#" wire:click.prevent="bulkPostToLedger()" wire:loading.attr="disabled" onclick="return confirm('Post {{ $this->unpostedPaymentsCount }} payment(s) to the general ledger?')" class="btn btn-default border-danger btn-rounded btn-wide" title="{{ __('Post every unposted payment to the ledger') }}"><i class="fa fa-book"></i> {{ __('Bulk Post to Ledger (') }}{{ $this->unpostedPaymentsCount }})</a>
-                                            </div>
+                                                <a href="#" style="margin-left:8px;" wire:click.prevent="bulkPostToLedger()" wire:loading.attr="disabled" onclick="return confirm('Post {{ $this->unpostedPaymentsCount }} payment(s) to the general ledger?')" class="btn btn-default border-danger btn-rounded btn-wide" title="{{ __('Post every unposted payment to the ledger') }}"><i class="fa fa-book"></i> {{ __('Bulk Post to Ledger (') }}{{ $this->unpostedPaymentsCount }})</a>
                                         @endif
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -416,9 +414,10 @@
                                         <select wire:model.debounce.300ms="selectedAccount" class="form-control" required>
                                             <option value="">{{ __('Select Receiving Account') }}</option>
                                                 @foreach ($accounts as $account)
-                                                    <option value="{{ $account->id }}">{{ $account->name }} {{ $account->currency ? $account->currency->name : ""}}</option>    
+                                                    <option value="{{ $account->id }}">{{ $account->picker_label }}</option>    
                                                 @endforeach
                                         </select>
+                                        @include('partials.account-sitting-balance', ['accounts' => $accounts, 'selected' => $selectedAccount])
                                         @error('selectedAccount') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
                                  @elseif($source_destination == "Vendor")   
@@ -427,9 +426,10 @@
                                         <select wire:model.debounce.300ms="selectedAccount" class="form-control" required>
                                             <option value="">{{ __('Select Sending Account') }}</option>
                                                 @foreach ($accounts as $account)
-                                                    <option value="{{ $account->id }}">{{ $account->name }} {{ $account->currency ? $account->currency->name : ""}}</option>    
+                                                    <option value="{{ $account->id }}">{{ $account->picker_label }}</option>    
                                                 @endforeach
                                         </select>
+                                        @include('partials.account-sitting-balance', ['accounts' => $accounts, 'selected' => $selectedAccount])
                                         @error('selectedAccount') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                     </div>
                                 @endif

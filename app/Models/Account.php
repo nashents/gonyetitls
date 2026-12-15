@@ -127,6 +127,28 @@ class Account extends Model implements Auditable
         return $this->hasMany('App\Models\RequisitionItem');
     }
 
+    /**
+     * Account reference for pickers: account_reference, falling back to
+     * account_number. Empty when neither is set or it just repeats the name.
+     */
+    public function getPickerReferenceAttribute(): string
+    {
+        $ref = trim((string) ($this->account_reference ?: $this->account_number));
+
+        return ($ref === '' || strcasecmp($ref, trim((string) $this->name)) === 0) ? '' : $ref;
+    }
+
+    /** Dropdown label for receiving/paying account pickers: "Name (ref) CCY". */
+    public function getPickerLabelAttribute(): string
+    {
+        $label = trim((string) $this->name);
+        if ($this->picker_reference !== '') {
+            $label .= ' (' . $this->picker_reference . ')';
+        }
+
+        return trim($label . ' ' . ($this->currency ? $this->currency->name : ''));
+    }
+
     protected $fillable=[
         'bank_account_id',
         'account_type_id',

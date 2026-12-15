@@ -457,6 +457,7 @@ class Create extends Component
         $sale->user_id = Auth::user()->id;
         $sale->company_id = $this->company_id;
         $sale->currency_id = $this->selectedCurrency;
+        $sale->exchange_rate = is_numeric($this->exchange_rate) && $this->exchange_rate > 0 ? $this->exchange_rate : null;
         $sale->customer_id = $this->selectedCustomer;
         $sale->sale_number = $this->sale_number;
         $sale->account_id = $this->income_account_id;
@@ -469,6 +470,7 @@ class Create extends Component
         $invoice->sale_id = $sale->id;
         $invoice->bank_account_id = $this->bank_account_id;
         $invoice->currency_id = $this->selectedCurrency;
+        $invoice->exchange_rate = is_numeric($this->exchange_rate) && $this->exchange_rate > 0 ? $this->exchange_rate : null;
         $invoice->customer_id = $this->selectedCustomer;
         $invoice->invoice_number = $this->invoice_number;
         $invoice->account_id = $this->income_account_id;
