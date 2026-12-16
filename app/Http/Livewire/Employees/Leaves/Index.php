@@ -35,15 +35,24 @@ class Index extends Component
     public $leave_types ;
 
     public $enforce_accrual_rate = true;
-    public $enforce_leave_days = true;
     public $enforce_maximum_leave_days = true;
+    // Available leave days are a balance, not a default, so enforcing never copies the
+    // entitlement into them. Instead: 'none' (untouched), 'zero' (start afresh at 0) or
+    // 'remove_entitlement' (undo an earlier enforce that set the balance to the entitlement:
+    // subtract it, e.g. 31.83 - 30 = 1.83; records holding less than that are skipped).
+    public $enforce_available_days_action = 'none';
     // Enforce scope: 'all', 'admin' or 'drivers' (Employee::scopeOfStaffType), and one leave type or all.
     public $enforce_staff_type = 'all';
     // Optional branch, combinable with the staff type (e.g. admin employees of one branch).
     public $enforce_branch_id;
     public $enforce_leave_type_id;
+    // Optional: only the employees / drivers ticked in the picker (still within staff type + branch).
+    public $enforce_selected_only = false;
+    public $enforce_employee_ids = [];
+    public $enforce_employee_search;
     // Optional overrides (one leave type only); blank = use the leave type's default.
     public $enforce_accrual_rate_value;
+    // Days to subtract for 'remove_entitlement'; blank = the leave type's entitlement.
     public $enforce_leave_days_value;
     public $enforce_maximum_leave_days_value;
 
@@ -65,9 +74,68 @@ class Index extends Component
         $this->resetPage();
     }
 
+    /**
+     * Base query of employees the enforce run can touch: not archived, within the
+     * chosen staff type (drivers only for drivers-only HR users) and branch.
+     */
+    private function enforceEmployeeQuery()
+    {
+        return Employee::where('employees.archive', 0)
+            ->ofStaffType(HrAccess::staffType($this->enforce_staff_type))
+            ->filterBy(['branch_id' => $this->enforce_branch_id]);
+    }
+
+    /**
+     * Picker rows: the ticked employees first, then up to 50 matches for the search.
+     */
+    public function getEnforceEmployeeOptionsProperty()
+    {
+        if (!$this->enforce_selected_only) {
+            return collect();
+        }
+
+        $columns = ['employees.id', 'name', 'surname', 'employee_number', 'post'];
+        $selectedIds = array_map('intval', (array) $this->enforce_employee_ids);
+
+        $selected = $selectedIds
+            ? $this->enforceEmployeeQuery()->whereIn('employees.id', $selectedIds)->orderBy('name')->orderBy('surname')->get($columns)
+            : collect();
+
+        $matches = $this->enforceEmployeeQuery()
+            ->whereNotIn('employees.id', $selectedIds)
+            ->when(filled($this->enforce_employee_search), function ($q) {
+                $term = '%'.trim($this->enforce_employee_search).'%';
+                $q->where(function ($q) use ($term) {
+                    $q->where('employee_number', 'like', $term)
+                      ->orWhere(DB::raw("concat(name, ' ', surname)"), 'like', $term);
+                });
+            })
+            ->orderBy('name')->orderBy('surname')->orderBy('employees.id')
+            ->limit(50)
+            ->get($columns);
+
+        return $selected->concat($matches);
+    }
+
+    public function selectAllEnforceEmployees()
+    {
+        $ids = $this->enforceEmployeeOptions->pluck('id')->map(fn ($id) => (string) $id)->all();
+        $this->enforce_employee_ids = array_values(array_unique(array_merge(array_map('strval', (array) $this->enforce_employee_ids), $ids)));
+    }
+
+    public function clearEnforceEmployees()
+    {
+        $this->enforce_employee_ids = [];
+    }
+
     public function enforceLeaveTypeDefaults()
     {
-        if (!$this->enforce_accrual_rate && !$this->enforce_leave_days && !$this->enforce_maximum_leave_days) {
+        if (!in_array($this->enforce_available_days_action, ['none', 'zero', 'remove_entitlement'], true)) {
+            $this->enforce_available_days_action = 'none';
+        }
+        $availableAction = $this->enforce_available_days_action;
+
+        if (!$this->enforce_accrual_rate && !$this->enforce_maximum_leave_days && $availableAction === 'none') {
             $this->dispatchBrowserEvent('alert', [
                 'type' => 'danger',
                 'message' => \App\Support\Localization::msg('Select at least one field to enforce.')
@@ -79,8 +147,18 @@ class Index extends Component
             $this->enforce_staff_type = 'all';
         }
 
+        $selectedIds = array_values(array_filter(array_map('intval', (array) $this->enforce_employee_ids)));
+        if ($this->enforce_selected_only && empty($selectedIds)) {
+            $this->dispatchBrowserEvent('alert', [
+                'type' => 'danger',
+                'message' => \App\Support\Localization::msg('Select at least one employee or driver.')
+            ]);
+            return;
+        }
+
         // Overrides only make sense for a single leave type.
         $overrides = [];
+        $removeOverride = null;
         if (filled($this->enforce_leave_type_id)) {
             $this->validate([
                 'enforce_accrual_rate_value' => 'nullable|numeric|min:0',
@@ -89,93 +167,119 @@ class Index extends Component
             ]);
             $overrides = array_filter([
                 'acrual_rate' => $this->enforce_accrual_rate_value,
-                'available_leave_days' => $this->enforce_leave_days_value,
                 'maximum_leave_days' => $this->enforce_maximum_leave_days_value,
             ], 'filled');
+            $removeOverride = filled($this->enforce_leave_days_value) ? (float) $this->enforce_leave_days_value : null;
         }
 
-        $enforceAccrualRate = $this->enforce_accrual_rate;
-        $enforceLeaveDays = $this->enforce_leave_days;
-        $enforceMaximumLeaveDays = $this->enforce_maximum_leave_days;
+        $enforceAccrualRate = (bool) $this->enforce_accrual_rate;
+        $enforceMaximumLeaveDays = (bool) $this->enforce_maximum_leave_days;
         $staffType = HrAccess::staffType($this->enforce_staff_type);
         $branch = filled($this->enforce_branch_id) ? \App\Models\Branch::find($this->enforce_branch_id) : null;
-        $branchFilter = ['branch_id' => $branch?->id];
 
         $leaveTypes = LeaveType::where('active', true)
             ->when(filled($this->enforce_leave_type_id), fn ($q) => $q->where('id', $this->enforce_leave_type_id))
             ->get();
 
+        $employeeQuery = $this->enforceEmployeeQuery()
+            ->when($this->enforce_selected_only, fn ($q) => $q->whereIn('employees.id', $selectedIds))
+            ->select('employees.id');
+
         $enforced = 0;
+        $skipped = 0;
 
-        DB::transaction(function () use ($leaveTypes, &$enforced, $enforceAccrualRate, $enforceLeaveDays, $enforceMaximumLeaveDays, $staffType, $branchFilter, $overrides) {
-            Employee::where('archive', 0)
-                ->ofStaffType($staffType)
-                ->filterBy($branchFilter)
-                ->select('id')
-                ->chunkById(200, function ($employees) use ($leaveTypes, &$enforced, $enforceAccrualRate, $enforceLeaveDays, $enforceMaximumLeaveDays, $overrides) {
-                    foreach ($employees as $employee) {
-                        foreach ($leaveTypes as $leaveType) {
-                            $defaults = array_merge([
-                                'acrual_rate' => $leaveType->monthly_accrual_rate ?? 0,
-                                'available_leave_days' => $leaveType->entitlement ?? 0,
-                                'maximum_leave_days' => $leaveType->maximum_leave_days ?? 0,
-                            ], $overrides);
+        DB::transaction(function () use ($employeeQuery, $leaveTypes, &$enforced, &$skipped, $enforceAccrualRate, $enforceMaximumLeaveDays, $availableAction, $overrides, $removeOverride) {
+            $employeeQuery->chunkById(200, function ($employees) use ($leaveTypes, &$enforced, &$skipped, $enforceAccrualRate, $enforceMaximumLeaveDays, $availableAction, $overrides, $removeOverride) {
+                foreach ($employees as $employee) {
+                    foreach ($leaveTypes as $leaveType) {
+                        $defaults = array_merge([
+                            'acrual_rate' => $leaveType->monthly_accrual_rate ?? 0,
+                            'maximum_leave_days' => $leaveType->maximum_leave_days ?? 0,
+                        ], $overrides);
 
-                            $employeeLeave = EmployeeLeave::where('employee_id', $employee->id)
-                                ->where('leave_type_id', $leaveType->id)
-                                ->first();
+                        $values = array_intersect_key($defaults, array_filter([
+                            'acrual_rate' => $enforceAccrualRate,
+                            'maximum_leave_days' => $enforceMaximumLeaveDays,
+                        ]));
 
-                            if ($employeeLeave) {
-                                $values = array_intersect_key($defaults, array_filter([
-                                    'acrual_rate' => $enforceAccrualRate,
-                                    'available_leave_days' => $enforceLeaveDays,
-                                    'maximum_leave_days' => $enforceMaximumLeaveDays,
-                                ]));
+                        $employeeLeave = EmployeeLeave::where('employee_id', $employee->id)
+                            ->where('leave_type_id', $leaveType->id)
+                            ->first();
 
-                                $employeeLeave->update($values);
-                            } else {
-                                EmployeeLeave::create(array_merge($defaults, [
-                                    'employee_id' => $employee->id,
-                                    'leave_type_id' => $leaveType->id,
-                                ]));
+                        if ($employeeLeave) {
+                            $current = (float) ($employeeLeave->available_leave_days ?? 0);
+
+                            if ($availableAction === 'zero') {
+                                $values['available_leave_days'] = 0;
+                            } elseif ($availableAction === 'remove_entitlement') {
+                                $remove = $removeOverride ?? (float) ($leaveType->entitlement ?? 0);
+                                // Only balances that still carry the enforced entitlement; anything
+                                // lower was never inflated (or was already corrected), so leave it.
+                                if ($remove > 0 && $current >= $remove) {
+                                    $values['available_leave_days'] = round($current - $remove, 2);
+                                } elseif ($remove > 0) {
+                                    $skipped++;
+                                }
                             }
 
-                            $enforced++;
+                            if (empty($values)) {
+                                continue;
+                            }
 
-                            // Backward compatibility: keep the Employee table in sync, Annual Leave only
-                            if (strtolower($leaveType->name) === 'annual') {
-                                $employeeDefaults = [
-                                    'accrual_rate' => $defaults['acrual_rate'],
-                                    'leave_days' => $defaults['available_leave_days'],
-                                    'maximum_leave_days' => $defaults['maximum_leave_days'],
-                                ];
+                            $employeeLeave->update($values);
+                        } else {
+                            // New record: seeded like employee creation, except accruable types
+                            // start at 0 and build up through monthly accrual.
+                            $available = ($availableAction === 'zero' || $leaveType->is_accruable)
+                                ? 0
+                                : (float) ($leaveType->entitlement ?? 0);
 
-                                // New records are fully seeded from the leave type regardless of the checkboxes
-                                $employeeValues = $employeeLeave
-                                    ? array_intersect_key($employeeDefaults, array_filter([
-                                        'accrual_rate' => $enforceAccrualRate,
-                                        'leave_days' => $enforceLeaveDays,
-                                        'maximum_leave_days' => $enforceMaximumLeaveDays,
-                                    ]))
-                                    : $employeeDefaults;
+                            $values = array_merge($defaults, ['available_leave_days' => $available]);
 
-                                if (!empty($employeeValues)) {
-                                    Employee::where('id', $employee->id)->update($employeeValues);
-                                }
+                            EmployeeLeave::create(array_merge($values, [
+                                'employee_id' => $employee->id,
+                                'leave_type_id' => $leaveType->id,
+                            ]));
+                        }
+
+                        $enforced++;
+
+                        // Backward compatibility: keep the Employee table in sync, Annual Leave only
+                        if (strtolower($leaveType->name) === 'annual') {
+                            $employeeValues = array_filter([
+                                'accrual_rate' => $values['acrual_rate'] ?? null,
+                                'leave_days' => $values['available_leave_days'] ?? null,
+                                'maximum_leave_days' => $values['maximum_leave_days'] ?? null,
+                            ], fn ($v) => !is_null($v));
+
+                            if (!empty($employeeValues)) {
+                                Employee::where('id', $employee->id)->update($employeeValues);
                             }
                         }
                     }
-                });
+                }
+            });
         });
 
         $this->dispatchBrowserEvent('hide-enforceLeaveTypeDefaultsModal');
 
-        $scopeLabel = ['all' => 'all employees', 'admin' => 'admin employees', 'drivers' => 'drivers'][$staffType]
-            .($branch ? " in {$branch->name}" : '');
+        $scopeLabel = $this->enforce_selected_only
+            ? count($selectedIds).' selected employee(s)'
+            : ['all' => 'all employees', 'admin' => 'admin employees', 'drivers' => 'drivers'][$staffType]
+                .($branch ? " in {$branch->name}" : '');
+
+        $message = \App\Support\Localization::msg('Leave Type Defaults Enforced for :p1!! (:p2 record(s) updated)', ['p1' => $scopeLabel, 'p2' => $enforced]);
+        if ($skipped > 0) {
+            $message .= ' '.\App\Support\Localization::msg(':p1 record(s) had fewer available days than the amount to remove and were left unchanged.', ['p1' => $skipped]);
+        }
+
+        if ($this->enforce_selected_only) {
+            $this->enforce_employee_ids = [];
+        }
 
         $this->dispatchBrowserEvent('alert', [
             'type' => 'success',
-            'message' => \App\Support\Localization::msg('Leave Type Defaults Enforced for :p1!! (:p2 record(s) updated)', ['p1' => $scopeLabel, 'p2' => $enforced])
+            'message' => $message,
         ]);
     }
 

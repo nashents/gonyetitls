@@ -1,6 +1,5 @@
 @php
     $hasTracker = $this->cartrackEnabled || $this->ezyTrackEnabled || $this->fanTrackerEnabled || $this->pinpointEnabled;
-    $canSetUp = auth()->user()?->is_admin || auth()->user()?->roles?->pluck('name')->contains('Super Admin');
 @endphp
 <div @if ($hasTracker) wire:poll.{{ $pollSeconds }}s="$refresh" @endif>
     <div class="gd-panel-head">
@@ -30,11 +29,7 @@
                             Link your trackers (Cartrack, EzyTrack, FanTracker or Pinpoint) and every truck shows on this map with its latest position,
                             refreshed every {{ $pollSeconds }} seconds. Mileage then updates from the trackers automatically too.
                         </p>
-                        @if ($canSetUp)
-                            <a href="{{ route('company_integrations.index') }}" class="btn btn-primary btn-sm"><i class="fa fa-link"></i> {{ __('Link my fleet') }}</a>
-                        @else
-                            <small class="text-muted">{{ __('Ask your administrator to link your fleet trackers under Integrations.') }}</small>
-                        @endif
+                        <small class="text-muted">{{ __('Contact Gonyeti support to subscribe and have your fleet trackers linked.') }}</small>
                     </div>
                 </div>
             @endif

@@ -261,7 +261,7 @@
                     </div>
 
                     <div class="modal-body">
-                        <p>Choose which employees and field(s) to force-update on their leave records, using each leave type's current defaults (or the values you enter below). Unchecked fields are left untouched.</p>
+                        <p>{{ __('Choose which employees and field(s) to force-update on their leave records, using each leave type\'s current defaults (or the values you enter below). Unchecked fields are left untouched. Available leave days are a running balance and are never set to the entitlement.') }}</p>
 
                         <div class="row">
                             <div class="col-md-6">
@@ -300,7 +300,45 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>&nbsp;</label>
+                                    <div class="checkbox" style="margin-top:0;">
+                                        <label>
+                                            <input type="checkbox" wire:model="enforce_selected_only"> {{ __('Only selected employees / drivers') }}
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
+
+                        @if ($enforce_selected_only)
+                            <div wire:key="enforce-employee-picker" class="form-group">
+                                <div class="row">
+                                    <div class="col-md-7">
+                                        <input type="text" class="form-control" wire:model.debounce.400ms="enforce_employee_search" placeholder="{{ __('Search by name or employee number...') }}">
+                                    </div>
+                                    <div class="col-md-5 text-right">
+                                        <button type="button" class="btn btn-default btn-xs" wire:click="selectAllEnforceEmployees">{{ __('Tick all listed') }}</button>
+                                        <button type="button" class="btn btn-default btn-xs" wire:click="clearEnforceEmployees">{{ __('Clear') }}</button>
+                                    </div>
+                                </div>
+                                <div style="max-height:220px; overflow-y:auto; border:1px solid #ddd; border-radius:4px; padding:6px 10px; margin-top:8px;">
+                                    @forelse ($this->enforceEmployeeOptions as $option)
+                                        <div class="checkbox" style="margin:2px 0;" wire:key="enforce-emp-{{ $option->id }}">
+                                            <label>
+                                                <input type="checkbox" value="{{ $option->id }}" wire:model="enforce_employee_ids">
+                                                {{ $option->name }} {{ $option->surname }}
+                                                <small class="text-muted">{{ $option->employee_number }}{{ $option->post ? ' | '.$option->post : '' }}</small>
+                                            </label>
+                                        </div>
+                                    @empty
+                                        <p class="text-muted" style="margin:4px 0;">{{ __('No employees match.') }}</p>
+                                    @endforelse
+                                </div>
+                                <small class="text-muted">{{ count((array) $enforce_employee_ids) }} {{ __('selected') }}. {{ __('Up to 50 matches are listed; search to find others.') }}</small>
+                            </div>
+                        @endif
 
                         <div class="checkbox">
                             <label>
@@ -309,13 +347,30 @@
                         </div>
                         <div class="checkbox">
                             <label>
-                                <input type="checkbox" wire:model="enforce_leave_days"> {{ __('Entitlement (Available Leave Days)') }}
-                            </label>
-                        </div>
-                        <div class="checkbox">
-                            <label>
                                 <input type="checkbox" wire:model="enforce_maximum_leave_days"> {{ __('Maximum Leave Days') }}
                             </label>
+                        </div>
+
+                        <div class="form-group" style="margin-top:10px;">
+                            <label>{{ __('Available Leave Days') }}</label>
+                            <div class="radio" style="margin-top:0;">
+                                <label>
+                                    <input type="radio" value="none" wire:model="enforce_available_days_action"> {{ __('Leave untouched') }}
+                                </label>
+                            </div>
+                            <div class="radio">
+                                <label>
+                                    <input type="radio" value="zero" wire:model="enforce_available_days_action"> {{ __('Zero out (start afresh at 0)') }}
+                                </label>
+                            </div>
+                            <div class="radio">
+                                <label>
+                                    <input type="radio" value="remove_entitlement" wire:model="enforce_available_days_action"> {{ __('Remove the entitlement added by an earlier enforce (keeps accrued days, e.g. 31.83 - 30 = 1.83)') }}
+                                </label>
+                            </div>
+                            @if ($enforce_available_days_action === 'remove_entitlement')
+                                <small class="text-muted">{{ __('Subtracts each leave type\'s entitlement (or the amount entered below) from the balance. Records holding less than that amount are left unchanged.') }}</small>
+                            @endif
                         </div>
 
                         @if (filled($enforce_leave_type_id))
@@ -330,13 +385,15 @@
                                             @error('enforce_accrual_rate_value') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
+                                    @if ($enforce_available_days_action === 'remove_entitlement')
+                                    <div class="col-md-4" wire:key="enforce-remove-days">
                                         <div class="form-group">
-                                            <label for="enforce_leave_days_value">{{ __('Entitlement') }}</label>
-                                            <input type="number" step="0.01" min="0" id="enforce_leave_days_value" class="form-control" wire:model.defer="enforce_leave_days_value" placeholder="{{ __('Default') }}">
+                                            <label for="enforce_leave_days_value">{{ __('Days to Remove') }}</label>
+                                            <input type="number" step="0.01" min="0" id="enforce_leave_days_value" class="form-control" wire:model.defer="enforce_leave_days_value" placeholder="{{ __('Entitlement') }}">
                                             @error('enforce_leave_days_value') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
+                                    @endif
                                     <div class="col-md-4">
                                         <div class="form-group">
                                             <label for="enforce_maximum_leave_days_value">{{ __('Maximum Days') }}</label>
@@ -355,7 +412,7 @@
                                 <i class="fa fa-times"></i> {{ __('Close') }}
                             </button>
 
-                            <button type="button" wire:click="enforceLeaveTypeDefaults()" onclick="return confirm('This will force update the selected field(s) on the chosen employees\' leave records, overwriting any manual adjustments. Continue?')" class="btn btn-default border-danger btn-wide btn-rounded">
+                            <button type="button" wire:click="enforceLeaveTypeDefaults()" onclick="return confirm('This will force update the selected field(s) on the chosen employees\' leave records, overwriting any manual adjustments. Continue?')" wire:loading.attr="disabled" wire:target="enforceLeaveTypeDefaults" class="btn btn-default border-danger btn-wide btn-rounded">
                                 <i class="fa fa-refresh"></i> {{ __('Enforce Selected') }}
                             </button>
                         </div>
