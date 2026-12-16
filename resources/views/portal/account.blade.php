@@ -3,5 +3,5 @@
 @section('title', __($title))
 
 @section('content')
-    @livewire($component)
+    @livewire($component, $params ?? [])
 @endsection

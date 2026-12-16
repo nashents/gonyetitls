@@ -39,6 +39,17 @@
         </div>
     </div>
 
+    @php $awaitingReviews = ($sections['documents'] ?? false) ? CP::pendingDocumentReviews() : 0; @endphp
+    @if ($awaitingReviews)
+        <a href="{{ route('customer.documents', ['status' => 'awaiting']) }}" class="stat" style="margin-bottom:24px;border-color:var(--accent);">
+            <div class="s-ico ico-orange"><i class="fa-solid fa-file-pen"></i></div>
+            <div>
+                <div class="s-num">{{ $awaitingReviews }}</div>
+                <div class="s-lbl">{{ $awaitingReviews === 1 ? __('document is waiting for your review') : __('documents are waiting for your review') }}</div>
+            </div>
+        </a>
+    @endif
+
     @if ($sections['billing'] ?? false)
         @include('portal.partials.account-styles')
         <div class="section-head">

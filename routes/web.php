@@ -51,6 +51,12 @@ Route::group(['middleware' => 'auth:customer', 'prefix' => 'portal', 'as' => 'cu
     Route::get('/payments/{payment}/receipt', 'Portal\PortalDocumentController@receiptPdf')->name('payments.receipt');
     Route::get('/statement', 'Portal\PortalController@statement')->name('statement');
     Route::get('/statement/pdf', 'Portal\PortalDocumentController@statementPdf')->name('statement.pdf');
+
+    // Documents sent to the client for comments and review (document hand-overs)
+    Route::get('/documents', 'Portal\PortalController@documents')->name('documents');
+    Route::get('/documents/{movement}', 'Portal\PortalController@documentShow')->name('documents.show');
+    Route::get('/documents/{movement}/file/{which}', 'Portal\PortalDocumentController@reviewFile')
+        ->where('which', 'sent|response')->name('documents.file');
 });
 
 

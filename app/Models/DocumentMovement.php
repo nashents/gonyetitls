@@ -15,12 +15,49 @@ class DocumentMovement extends Model
 
     public const CONDITIONS = ['Good', 'Stamped / Endorsed', 'Damaged', 'Incomplete', 'Other'];
 
+    /** Client review outcomes (hand-overs to a customer through the Customer Portal). */
+    public const APPROVED = 'approved';
+    public const CHANGES_REQUESTED = 'changes_requested';
+
     protected $guarded = [];
 
     protected $casts = [
         'handed_over_at' => 'datetime',
         'received_at' => 'datetime',
+        'customer_viewed_at' => 'datetime',
+        'respond_by' => 'date',
     ];
+
+    public function toCustomer()
+    {
+        return $this->belongsTo(Customer::class, 'to_customer_id')->withoutGlobalScopes();
+    }
+
+    /** Sent to a client for review in the Customer Portal. */
+    public function isClientReview(): bool
+    {
+        return (bool) $this->to_customer_id;
+    }
+
+    /** The client answered from the portal themselves (not captured by staff on their behalf). */
+    public function respondedInPortal(): bool
+    {
+        return $this->isClientReview() && $this->review_decision && !$this->received_by;
+    }
+
+    public function reviewLabel(): ?string
+    {
+        return match ($this->review_decision) {
+            self::APPROVED => 'Approved',
+            self::CHANGES_REQUESTED => 'Changes requested',
+            default => null,
+        };
+    }
+
+    public function isOverdueForReview(): bool
+    {
+        return $this->isPending() && $this->respond_by && $this->respond_by->lt(now()->startOfDay());
+    }
 
     public function document()
     {
@@ -56,9 +93,14 @@ class DocumentMovement extends Model
 
     public function toLabel(): string
     {
-        return $this->to_user_id && $this->toUser
-            ? trim($this->toUser->name . ' ' . $this->toUser->surname)
-            : ($this->to_name ?: 'N/A');
+        if ($this->to_user_id && $this->toUser) {
+            return trim($this->toUser->name . ' ' . $this->toUser->surname);
+        }
+        if ($this->to_customer_id && $this->toCustomer) {
+            return $this->toCustomer->name;
+        }
+
+        return $this->to_name ?: 'N/A';
     }
 
     public function isPending(): bool

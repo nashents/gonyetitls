@@ -88,6 +88,15 @@
                             <i class="fa-solid fa-file-invoice-dollar"></i> {{ __('Statement') }}
                         </a>
                     @endif
+                    @if ($portalSections['documents'] ?? false)
+                        @php $portalAwaitingReviews = \App\Support\CustomerPortal::pendingDocumentReviews(); @endphp
+                        <a href="{{ route('customer.documents') }}" class="{{ request()->routeIs('customer.documents*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-file-pen"></i> {{ __('Documents') }}
+                            @if ($portalAwaitingReviews)
+                                <span style="background:var(--accent);color:#fff;border-radius:999px;font-size:11px;font-weight:600;padding:1px 7px;line-height:16px;">{{ $portalAwaitingReviews }}</span>
+                            @endif
+                        </a>
+                    @endif
                 </nav>
 
                 @include('includes.language-picker', ['lpStyle' => 'margin:0; white-space:nowrap;'])

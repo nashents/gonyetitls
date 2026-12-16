@@ -105,8 +105,10 @@ class GrvVsDispatchesExport implements FromArray, WithHeadings, ShouldAutoSize, 
             'Item Type: '.($types[$this->filters['item_type'] ?? 'all'] ?? 'All'),
             'Store: '.(filled($this->filters['store'] ?? null) ? $this->filters['store'] : 'All'),
         ];
-        if (filled($this->filters['search'] ?? null)) {
-            $filters[] = 'Product: '.$this->filters['search'];
+        if (filled($this->filters['product'] ?? null)) {
+            $filters[] = 'Product: '.$this->filters['product'];
+        } elseif (filled($this->filters['search'] ?? null)) {
+            $filters[] = 'Product search: '.$this->filters['search'];
         }
         $filters[] = 'View: '.($this->view === 'detail' ? 'Detail (every GRV and dispatch)' : 'Summary by product');
 

@@ -103,6 +103,29 @@ class CustomerPortal
             ->whereNull('deleted_at');
     }
 
+    /**
+     * Documents sent to this customer for comments and review (document
+     * hand-overs addressed to them). Withdrawn ones are deleted rows, so they
+     * simply disappear.
+     */
+    public static function documentReviews(?Customer $customer = null): Builder
+    {
+        $customer ??= self::customer();
+
+        if (! \Illuminate\Support\Facades\Schema::hasColumn('document_movements', 'to_customer_id')) {
+            return \App\Models\DocumentMovement::query()->whereRaw('1 = 0');
+        }
+
+        return \App\Models\DocumentMovement::query()
+            ->where('to_customer_id', $customer?->id ?? 0)
+            ->whereHas('document', fn ($q) => $q->withoutGlobalScope('company'));
+    }
+
+    public static function pendingDocumentReviews(?Customer $customer = null): int
+    {
+        return self::documentReviews($customer)->where('status', \App\Models\DocumentMovement::PENDING)->count();
+    }
+
     public static function isOverdue($invoice): bool
     {
         return in_array($invoice->status, ['Unpaid', 'Partial'], true)
@@ -153,12 +176,14 @@ class CustomerPortal
 
         $quotations = $customer && self::quotations($customer)->exists();
         $billing = $customer && (self::invoices($customer)->exists() || self::payments($customer)->exists());
+        $documents = $customer && self::documentReviews($customer)->exists();
 
         return self::$sections[$key] = [
             'jobs' => $jobs,
             'trips' => $trips,
             'quotations' => $quotations,
             'billing' => $billing,
+            'documents' => $documents,
         ];
     }
 

@@ -61,6 +61,22 @@ class PortalController extends Controller
         return view('portal.account', ['component' => 'portal.statement', 'title' => 'Account Statement']);
     }
 
+    public function documents()
+    {
+        return view('portal.account', ['component' => 'portal.documents', 'title' => 'Documents for Review']);
+    }
+
+    public function documentShow($movement)
+    {
+        $movement = CustomerPortal::documentReviews()->findOrFail((int) $movement);
+
+        return view('portal.account', [
+            'component' => 'portal.document-review',
+            'title' => 'Document Review',
+            'params' => ['movementId' => $movement->id],
+        ]);
+    }
+
     public function tripShow($trip)
     {
         $trip = CustomerPortal::trips()->findOrFail((int) $trip);

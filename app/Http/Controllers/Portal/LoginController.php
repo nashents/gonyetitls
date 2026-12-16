@@ -33,6 +33,15 @@ class LoginController extends Controller
             return back()->withInput($request->only('email'));
         }
 
+        // Honour a portal deep link (e.g. "Review document" in an email) that
+        // sent them here; anything outside /portal goes to the overview.
+        $intended = (string) $request->session()->pull('url.intended', '');
+        $path = '/' . ltrim((string) parse_url($intended, PHP_URL_PATH), '/');
+        if ($intended !== '' && parse_url($intended, PHP_URL_HOST) === $request->getHost()
+            && str_starts_with($path, '/portal/') && !str_starts_with($path, '/portal/log')) {
+            return redirect()->to($intended);
+        }
+
         return redirect()->route('customer.dashboard');
     }
 

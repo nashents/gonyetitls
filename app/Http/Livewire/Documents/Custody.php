@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Documents;
 
+use App\Models\Customer;
 use App\Models\Document;
 use App\Models\DocumentMovement;
 use App\Models\User;
@@ -26,6 +27,9 @@ class Custody extends Component
     public $recipient_type = 'user';
     public $to_user_id;
     public $to_name;
+    // Client review through the Customer Portal
+    public $to_customer_id;
+    public $respond_by;
     public $from_name;
     public $location;
     public $purpose;
@@ -79,6 +83,8 @@ class Custody extends Component
         $this->recipient_type = 'user';
         $this->to_user_id = null;
         $this->to_name = null;
+        $this->to_customer_id = null;
+        $this->respond_by = null;
         $this->from_name = null;
         $this->location = null;
         $this->purpose = null;
@@ -99,9 +105,11 @@ class Custody extends Component
     public function handOver($signature = null): void
     {
         $this->validate([
-            'recipient_type' => 'required|in:user,external',
+            'recipient_type' => 'required|in:user,external,customer',
             'to_user_id' => 'required_if:recipient_type,user|nullable|integer|exists:users,id',
             'to_name' => 'required_if:recipient_type,external|nullable|string|max:255',
+            'to_customer_id' => 'required_if:recipient_type,customer|nullable|integer',
+            'respond_by' => 'nullable|date|after_or_equal:today',
             'from_name' => 'nullable|string|max:255',
             'location' => 'nullable|string|max:255',
             'purpose' => 'nullable|string|max:255',
@@ -112,12 +120,15 @@ class Custody extends Component
         ], [
             'to_user_id.required_if' => 'Select the recipient.',
             'to_name.required_if' => 'Type the recipient\'s name.',
+            'to_customer_id.required_if' => 'Select the client.',
         ]);
 
         try {
             $movement = $this->service()->handOver($this->document(), Auth::user(), [
                 'to_user_id' => $this->recipient_type === 'user' ? $this->to_user_id : null,
                 'to_name' => $this->recipient_type === 'external' ? $this->to_name : null,
+                'to_customer_id' => $this->recipient_type === 'customer' ? $this->to_customer_id : null,
+                'respond_by' => $this->recipient_type === 'customer' ? $this->respond_by : null,
                 'from_name' => $this->from_name,
                 'location' => $this->location,
                 'purpose' => $this->purpose,
@@ -135,9 +146,12 @@ class Custody extends Component
 
         $this->resetForms();
         $this->dispatchBrowserEvent('custody-saved');
-        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => $movement->to_user_id
-            ? 'Hand-over recorded. ' . $movement->toLabel() . ' has been emailed to confirm receipt.'
-            : 'Hand-over recorded. Awaiting receipt.']);
+        $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => match (true) {
+            (bool) $movement->to_customer_id => 'Sent to ' . $movement->toLabel() . ' for review. They can open it in the Customer Portal'
+                . (optional($movement->toCustomer)->email ? ' and have been emailed a link.' : ' (no email on file, so let them know).'),
+            (bool) $movement->to_user_id => 'Hand-over recorded. ' . $movement->toLabel() . ' has been emailed to confirm receipt.',
+            default => 'Hand-over recorded. Awaiting receipt.',
+        }]);
     }
 
     public function receive($movementId, $signature = null): void
@@ -219,17 +233,24 @@ class Custody extends Component
 
         return view('livewire.documents.custody', [
             'document' => $document,
-            'movements' => $document->movements()->with(['fromUser', 'toUser', 'receiver', 'user'])->orderBy('id')->get(),
+            'movements' => $document->movements()->with(['fromUser', 'toUser', 'receiver', 'user', 'toCustomer'])->orderBy('id')->get(),
             'holder' => $holder,
             'pending' => $pending,
             'versions' => $service->versions($document),
             'canHandOver' => $service->canHandOver($user, $document),
             'canReceive' => $pending && $service->canReceive($user, $pending),
-            // Admin who isn't the recipient: allowed, but behind a deliberate toggle
-            'receiveOnBehalf' => $pending && $pending->to_user_id && $service->canReceive($user, $pending) && !$service->isRecipient($user, $pending),
+            // Admin who isn't the recipient, or anyone recording a client's
+            // answer (e.g. sent by email): allowed, but behind a deliberate toggle
+            'receiveOnBehalf' => $pending && ($pending->to_user_id || $pending->to_customer_id)
+                && $service->canReceive($user, $pending) && !$service->isRecipient($user, $pending),
             'isSender' => $pending && $service->isSender($user, $pending),
             'canCancel' => $pending && $service->canCancel($user, $pending),
             'conditions' => DocumentMovement::CONDITIONS,
+            // Clients who can sign in to the Customer Portal to answer a review.
+            'portalCustomers' => $user && !$pending && $document->category !== 'employee'
+                && \Illuminate\Support\Facades\Schema::hasColumn('document_movements', 'to_customer_id')
+                ? Customer::where('portal_enabled', true)->orderBy('name')->get(['id', 'name', 'email'])
+                : collect(),
             'users' => $user && !$pending
                 ? User::where('id', '!=', (int) $holder['user_id'])
                     ->where(fn ($q) => $q->whereNull('active')->orWhere('active', '!=', 0))

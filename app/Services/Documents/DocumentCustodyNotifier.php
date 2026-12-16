@@ -26,24 +26,43 @@ class DocumentCustodyNotifier
 {
     public function notify(DocumentMovement $movement, string $event): void
     {
-        $movement->loadMissing(['document', 'fromUser', 'toUser', 'user']);
+        $movement->loadMissing(['document', 'fromUser', 'toUser', 'user', 'toCustomer']);
         $actor = Auth::user();
-        $company = optional(optional($actor)->employee)->company ?? Company::first();
+        $company = optional(optional($actor)->employee)->company
+            ?? optional($movement->toCustomer)->company
+            ?? Company::first();
 
         // Build URLs now, while the request (and its host) is still available.
         $custodyUrl = route('documents.custody', $movement->document_id);
         $messages = [];
+        $clientAnswered = $movement->respondedInPortal();
 
         foreach ($this->recipients($movement, $event, $actor) as $user) {
-            [$headline, $url, $label] = match ($event) {
-                'handed_over' => ['Document handed over to you', $custodyUrl . '?action=receive', 'Confirm receipt'],
-                'received' => ['Document received', $custodyUrl, 'View custody log'],
-                'rejected' => ['Document hand-over rejected', $custodyUrl, 'View custody log'],
-                'cancelled' => ['Document hand-over cancelled', $custodyUrl, 'View document'],
+            [$headline, $url, $label] = match (true) {
+                $event === 'received' && $clientAnswered => ['Client approved the document', $custodyUrl, 'View review'],
+                $event === 'rejected' && $clientAnswered => ['Client requested changes', $custodyUrl, 'View comments'],
+                $event === 'handed_over' => ['Document handed over to you', $custodyUrl . '?action=receive', 'Confirm receipt'],
+                $event === 'received' => ['Document received', $custodyUrl, 'View custody log'],
+                $event === 'rejected' => ['Document hand-over rejected', $custodyUrl, 'View custody log'],
+                default => ['Document hand-over cancelled', $custodyUrl, 'View document'],
             };
 
             $messages[] = [$user->email, new DocumentCustodyMail(
                 $company, $movement, $event, $headline, $url, $label, trim($user->name . ' ' . $user->surname)
+            )];
+        }
+
+        // The client (Customer Portal) when a document is sent to them or withdrawn.
+        $client = $movement->toCustomer;
+        if ($client && in_array($event, ['handed_over', 'cancelled'], true)
+            && $client->email && filter_var($client->email, FILTER_VALIDATE_EMAIL)) {
+            $sent = $event === 'handed_over';
+            $messages[] = [$client->email, new DocumentCustodyMail(
+                $company, $movement, $sent ? 'client_review' : 'client_withdrawn',
+                $sent ? 'Document for your review' : 'Document review withdrawn',
+                $sent ? route('customer.documents.show', $movement->id) : route('customer.documents'),
+                $sent ? 'Review document' : 'View documents',
+                $client->contact_name ? trim($client->contact_name . ' ' . $client->contact_surname) : $client->name
             )];
         }
 

@@ -2,6 +2,7 @@
 
 namespace App\Services\Documents;
 
+use App\Models\Customer;
 use App\Models\Document;
 use App\Models\DocumentMovement;
 use App\Models\User;
@@ -171,9 +172,17 @@ class DocumentCustodyService
                 ]);
             }
 
-            if (empty($data['to_user_id']) && empty($data['to_name'])) {
+            if (empty($data['to_user_id']) && empty($data['to_name']) && empty($data['to_customer_id'])) {
                 throw ValidationException::withMessages(['to_user_id' => 'Select the recipient or type their name.']);
             }
+
+            $customer = null;
+            if (!empty($data['to_customer_id'])) {
+                $customer = $this->reviewCustomer($document, $data['to_customer_id']);
+                $data['to_user_id'] = null;
+                $data['to_name'] = $customer->name;
+            }
+
             $holder = $this->currentHolder($document);
 
             if (!empty($data['to_user_id']) && $holder['user_id'] && (int) $data['to_user_id'] === (int) $holder['user_id']) {
@@ -184,7 +193,12 @@ class DocumentCustodyService
             $fromUserId = $holder['user_id'] ?: null;
             $fromName = $fromUserId ? null : (($data['from_name'] ?? null) ?: $holder['name']);
 
-            return DocumentMovement::create([
+            $reviewColumns = $customer ? [
+                'to_customer_id' => $customer->id,
+                'respond_by' => ($data['respond_by'] ?? null) ?: null,
+            ] : [];
+
+            return DocumentMovement::create($reviewColumns + [
                 'document_id' => $document->id,
                 'status' => DocumentMovement::PENDING,
                 'from_user_id' => $fromUserId,
@@ -196,8 +210,8 @@ class DocumentCustodyService
                 'handover_signature' => $this->cleanSignature($data['signature'] ?? null),
                 'to_user_id' => ($data['to_user_id'] ?? null) ?: null,
                 'to_name' => !empty($data['to_user_id']) ? null : ($data['to_name'] ?? null),
-                'location' => $data['location'] ?? null,
-                'purpose' => $data['purpose'] ?? null,
+                'location' => ($data['location'] ?? null) ?: ($customer ? 'Customer Portal' : null),
+                'purpose' => ($data['purpose'] ?? null) ?: ($customer ? 'For comments and review' : null),
                 'user_id' => $actor->id,
             ]);
         });
@@ -228,7 +242,12 @@ class DocumentCustodyService
                 'receipt_file' => $receiptFile,
                 'receipt_signature' => $this->cleanSignature($data['signature'] ?? null),
                 'replaced_filename' => $newFile ? $document->filename : null,
-            ]);
+            ] + ($movement->to_customer_id
+                // Staff recording a client's approval on their behalf. Only
+                // written for client reviews, so instances that have not run
+                // the review migration keep working.
+                ? ['review_decision' => DocumentMovement::APPROVED]
+                : []));
 
             // The newest scan becomes the document's current file; earlier
             // files stay on the movement rows as the version history.
@@ -254,10 +273,110 @@ class DocumentCustodyService
                 'received_at' => now(),
                 'received_by' => $actor->id,
                 'receipt_notes' => $reason,
-            ]);
+            ] + ($movement->to_customer_id
+                // Staff recording a client's "changes requested" on their behalf.
+                ? ['review_decision' => DocumentMovement::CHANGES_REQUESTED]
+                : []));
 
             return $movement;
         });
+    }
+
+    /**
+     * A client can only be sent a document for review when they can sign in
+     * to the Customer Portal to answer it. Employee files never leave the
+     * company this way.
+     */
+    private function reviewCustomer(Document $document, $customerId): Customer
+    {
+        if ($document->category === 'employee') {
+            throw ValidationException::withMessages(['to_customer_id' => 'Employee documents cannot be sent to a client.']);
+        }
+
+        $customer = Customer::find($customerId);
+        if (!$customer) {
+            throw ValidationException::withMessages(['to_customer_id' => 'Select the client.']);
+        }
+        if (!$customer->portal_enabled) {
+            throw ValidationException::withMessages(['to_customer_id' => $customer->name . ' does not have Customer Portal access yet. Enable it (and send their PIN) under Customers first.']);
+        }
+
+        return $customer;
+    }
+
+    /** Pending review addressed to this client, answerable from the portal. */
+    public function canCustomerRespond(Customer $customer, DocumentMovement $movement): bool
+    {
+        return $movement->isPending() && (int) $movement->to_customer_id === (int) $customer->id;
+    }
+
+    /**
+     * The client's answer from the Customer Portal.
+     *
+     *  approved           hand-over completes (received); a file they attach
+     *                     becomes the document's latest version, like a
+     *                     receipt scan.
+     *  changes_requested  goes back to the sender (rejected, so custody stays
+     *                     with them); their comments and any marked-up file
+     *                     are kept on the movement for the sender to work
+     *                     from, but do not replace the document.
+     */
+    public function customerRespond(DocumentMovement $movement, Customer $customer, string $decision, ?string $comments, ?UploadedFile $file = null): DocumentMovement
+    {
+        return DB::transaction(function () use ($movement, $customer, $decision, $comments, $file) {
+            $movement = DocumentMovement::whereKey($movement->id)->lockForUpdate()->firstOrFail();
+
+            if (!$this->canCustomerRespond($customer, $movement)) {
+                throw ValidationException::withMessages(['decision' => 'This document is no longer awaiting your review.']);
+            }
+            if (!in_array($decision, [DocumentMovement::APPROVED, DocumentMovement::CHANGES_REQUESTED], true)) {
+                throw ValidationException::withMessages(['decision' => 'Choose to approve or to request changes.']);
+            }
+            if ($decision === DocumentMovement::CHANGES_REQUESTED && trim((string) $comments) === '' && !$file) {
+                throw ValidationException::withMessages(['comments' => 'Tell us what needs to change, or attach a marked-up copy.']);
+            }
+
+            $document = $movement->document;
+            $approved = $decision === DocumentMovement::APPROVED;
+            $storedFile = $file ? $this->storeScan($file, $document) : null;
+
+            $movement->update([
+                'status' => $approved ? DocumentMovement::RECEIVED : DocumentMovement::REJECTED,
+                'review_decision' => $decision,
+                'received_at' => now(),
+                'received_by' => null, // the client, not a staff user
+                'receipt_condition' => $approved ? 'Approved' : 'Changes requested',
+                'receipt_notes' => $comments,
+                'receipt_file' => $storedFile,
+                'replaced_filename' => $approved && $storedFile ? $document->filename : null,
+                'customer_viewed_at' => $movement->customer_viewed_at ?? now(),
+            ]);
+
+            if ($approved && $storedFile) {
+                $document->forceFill(['filename' => $storedFile])->save();
+            }
+
+            return $movement;
+        });
+    }
+
+    /**
+     * The file the client was sent: the hand-over scan if one was attached,
+     * else the document as it stood (the newest version before this one).
+     */
+    public function sentFile(DocumentMovement $movement): ?string
+    {
+        if ($movement->handover_file) {
+            return $movement->handover_file;
+        }
+
+        // A later approval with a file replaced documents.filename; the
+        // version that was sent is then the one this movement replaced.
+        if ($movement->replaced_filename) {
+            return $movement->replaced_filename;
+        }
+
+        return optional($movement->document)->filename;
     }
 
     public function cancel(DocumentMovement $movement, User $actor): void
@@ -289,7 +408,12 @@ class DocumentCustodyService
                 $versions[] = ['file' => $m->handover_file, 'label' => 'Handed over by ' . $m->fromLabel(), 'at' => $m->handed_over_at, 'by' => $m->fromLabel()];
             }
             if ($m->receipt_file) {
-                $versions[] = ['file' => $m->receipt_file, 'label' => 'Received by ' . $m->toLabel(), 'at' => $m->received_at, 'by' => $m->toLabel()];
+                $label = match ($m->review_decision) {
+                    DocumentMovement::APPROVED => 'Approved by ' . $m->toLabel(),
+                    DocumentMovement::CHANGES_REQUESTED => 'Marked-up copy from ' . $m->toLabel() . ' (changes requested)',
+                    default => 'Received by ' . $m->toLabel(),
+                };
+                $versions[] = ['file' => $m->receipt_file, 'label' => $label, 'at' => $m->received_at, 'by' => $m->toLabel()];
             }
         }
 

@@ -85,12 +85,28 @@
                 @if($pending->handover_notes)<br>{{ $pending->handover_notes }}@endif
             </p>
 
-            @if($receiveOnBehalf && !$show_on_behalf)
+            @if($receiveOnBehalf && !$show_on_behalf && $pending->to_customer_id)
+                {{-- Client review: answered in the Customer Portal --}}
+                <p><i class="fa fa-globe"></i> {{ __('Waiting for') }} <strong>{{ $pending->toLabel() }}</strong> {{ __('to review it in the Customer Portal.') }}
+                    @if($pending->respond_by) {{ __('Respond by') }} <strong class="{{ $pending->isOverdueForReview() ? 'text-danger' : '' }}">{{ $pending->respond_by->format('d M Y') }}</strong>. @endif
+                    @if($pending->customer_viewed_at)
+                        <br><small class="text-muted"><i class="fa fa-eye"></i> {{ __('Opened by the client on') }} {{ $pending->customer_viewed_at->format('d M Y H:i') }}</small>
+                    @else
+                        <br><small class="text-muted"><i class="fa fa-eye-slash"></i> {{ __('Not opened by the client yet.') }}</small>
+                    @endif
+                </p>
+                <a href="#" wire:click.prevent="$set('show_on_behalf', true)"><small><i class="fa fa-pencil"></i> {{ __('Record the client\'s response on their behalf (e.g. comments sent by email)') }}</small></a>
+            @elseif($receiveOnBehalf && !$show_on_behalf)
                 {{-- Admin who is not the recipient: hidden behind a deliberate step --}}
                 <p><i class="fa fa-info-circle"></i> {{ __('Waiting for') }} {{ $pending->toLabel() }} to confirm receipt.</p>
                 <a href="#" wire:click.prevent="$set('show_on_behalf', true)"><small><i class="fa fa-user-secret"></i> {{ __('Confirm or reject on') }} {{ $pending->toLabel() }}'s behalf (admin)</small></a>
             @elseif($canReceive)
-                @if(!$pending->to_user_id)
+                @if($pending->to_customer_id)
+                    <div class="alert alert-warning" style="padding:8px 12px">
+                        {{ __('You are recording') }} <strong>{{ $pending->toLabel() }}</strong>{{ __('\'s response on their behalf. Confirm = approved, Reject = changes requested (put their comments in the reason). The log will show it was captured by you.') }}
+                        <a href="#" wire:click.prevent="$set('show_on_behalf', false)">{{ __('Cancel') }}</a>
+                    </div>
+                @elseif(!$pending->to_user_id)
                     <div class="alert alert-info" style="padding:8px 12px">
                         {{ __('External recipient - capture their receipt on their behalf (e.g. upload the signed slip or have them sign below).') }}
                     </div>
@@ -179,11 +195,26 @@
                         <select class="form-control" wire:model="recipient_type">
                             <option value="user">{{ __('A system user') }}</option>
                             <option value="external">{{ __('External person / office') }}</option>
+                            @if($portalCustomers->isNotEmpty())
+                                <option value="customer">{{ __('Client, for review (Customer Portal)') }}</option>
+                            @endif
                         </select>
                     </div>
                 </div>
                 <div class="col-md-5">
-                    @if($recipient_type === 'user')
+                    @if($recipient_type === 'customer')
+                        <div class="form-group">
+                            <label>{{ __('Client') }} <span style="color:red">*</span></label>
+                            <select class="form-control" wire:model.defer="to_customer_id">
+                                <option value="">{{ __('Select client') }}</option>
+                                @foreach($portalCustomers as $c)
+                                    <option value="{{ $c->id }}">{{ $c->name }}@if(!$c->email) ({{ __('no email') }})@endif</option>
+                                @endforeach
+                            </select>
+                            <small class="text-muted">{{ __('They review it in the Customer Portal and approve it or send comments back. Only clients with portal access are listed.') }}</small>
+                            @error('to_customer_id') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+                    @elseif($recipient_type === 'user')
                         <div class="form-group">
                             <label>{{ __('Recipient') }} <span style="color:red">*</span></label>
                             <select class="form-control" wire:model.defer="to_user_id">
@@ -205,10 +236,18 @@
                     @endif
                 </div>
                 <div class="col-md-4">
-                    <div class="form-group">
-                        <label>{{ __('Location / desk') }}</label>
-                        <input type="text" class="form-control" wire:model.defer="location" placeholder="{{ __('e.g. Beitbridge border office') }}">
-                    </div>
+                    @if($recipient_type === 'customer')
+                        <div class="form-group">
+                            <label>{{ __('Respond by') }} <small class="text-muted">{{ __('(optional)') }}</small></label>
+                            <input type="date" class="form-control" wire:model.defer="respond_by" min="{{ now()->format('Y-m-d') }}">
+                            @error('respond_by') <span class="text-danger">{{ $message }}</span> @enderror
+                        </div>
+                    @else
+                        <div class="form-group">
+                            <label>{{ __('Location / desk') }}</label>
+                            <input type="text" class="form-control" wire:model.defer="location" placeholder="{{ __('e.g. Beitbridge border office') }}">
+                        </div>
+                    @endif
                 </div>
             </div>
             <div class="row">
@@ -253,8 +292,9 @@
                 </div>
                 <div class="col-md-6">
                     <div class="form-group">
-                        <label>{{ __('Notes') }}</label>
-                        <textarea class="form-control" rows="2" wire:model.defer="handover_notes"></textarea>
+                        <label>{{ $recipient_type === 'customer' ? __('Message to the client') : __('Notes') }}</label>
+                        <textarea class="form-control" rows="2" wire:model.defer="handover_notes"
+                                  @if($recipient_type === 'customer') placeholder="{{ __('Shown to the client in the portal and in their email, e.g. what to check') }}" @endif></textarea>
                     </div>
                 </div>
             </div>
@@ -304,10 +344,12 @@
                                 <strong>{{ $m->toLabel() }}</strong><br>
                                 @if($m->received_at)
                                     {{ $m->received_at->format('d M Y H:i') }}<br>
-                                    @if($m->status === 'received')Condition: {{ $m->receipt_condition ?: 'N/A' }}@endif
+                                    @if($m->to_customer_id)
+                                        @if($m->respondedInPortal())<small class="text-muted"><i class="fa fa-globe"></i> {{ __('Answered in the Customer Portal') }}</small>@endif
+                                    @elseif($m->status === 'received')Condition: {{ $m->receipt_condition ?: 'N/A' }}@endif
                                     @if($m->receipt_notes)<br><small>{{ $m->receipt_notes }}</small>@endif
                                     @if($m->receiver && $m->received_by != $m->to_user_id)<br><small class="text-muted">{{ __('Captured by') }} {{ trim($m->receiver->name.' '.$m->receiver->surname) }}</small>@endif
-                                    @if($m->receipt_file)<br><a href="{{ asset('myfiles/documents/'.$m->receipt_file) }}" target="_blank"><i class="fa fa-paperclip"></i> {{ __('Scan') }}</a>@endif
+                                    @if($m->receipt_file)<br><a href="{{ asset('myfiles/documents/'.$m->receipt_file) }}" target="_blank"><i class="fa fa-paperclip"></i> {{ $m->to_customer_id ? __('Client\'s marked-up copy') : __('Scan') }}</a>@endif
                                     @if($m->receipt_signature)<img class="sig" src="{{ $m->receipt_signature }}" alt="signature">@endif
                                 @else
                                     <span class="text-muted">-</span>
@@ -315,9 +357,13 @@
                             </td>
                             <td>{{ $m->location }}@if($m->purpose)<br><small>{{ $m->purpose }}</small>@endif</td>
                             <td>
-                                @if($m->status === 'received')<span class="badge bg-success">{{ __('Received') }}</span>
+                                @if($m->review_decision === 'approved')<span class="badge bg-success">{{ __('Approved by client') }}</span>
+                                @elseif($m->review_decision === 'changes_requested')<span class="badge bg-danger">{{ __('Changes requested') }}</span>
+                                @elseif($m->status === 'received')<span class="badge bg-success">{{ __('Received') }}</span>
                                 @elseif($m->status === 'rejected')<span class="badge bg-danger">{{ __('Rejected') }}</span>
+                                @elseif($m->to_customer_id)<span class="badge bg-warning">{{ __('With client for review') }}</span>
                                 @else<span class="badge bg-warning">{{ __('In transit') }}</span>@endif
+                                @if($m->to_customer_id && $m->customer_viewed_at)<br><small class="text-muted">{{ __('Opened') }} {{ $m->customer_viewed_at->format('d M Y H:i') }}</small>@endif
                             </td>
                         </tr>
                     @empty

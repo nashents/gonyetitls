@@ -54,9 +54,25 @@
                             </div>
                         </div>
                         <div class="col-md-2">
-                            <div class="form-group">
+                            <div class="form-group" style="position:relative;">
                                 <label>{{ __('Product') }}</label>
-                                <input type="text" class="form-control" wire:model.debounce.500ms="search" placeholder="{{ __('Name, brand or number') }}">
+                                @if ($this->selectedProductLabel)
+                                    <div class="form-control" style="height:auto; min-height:34px; background:#eef5ff; display:flex; align-items:center; justify-content:space-between;" title="{{ $this->selectedProductLabel }}">
+                                        <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ $this->selectedProductLabel }}</span>
+                                        <a href="#" wire:click.prevent="clearProduct" title="{{ __('Clear product') }}" style="margin-left:6px; color:#c62828;"><i class="fa fa-times"></i></a>
+                                    </div>
+                                @else
+                                    <input type="text" class="form-control" wire:model.debounce.400ms="search" placeholder="{{ __('Type to search...') }}" autocomplete="off">
+                                    @if ($this->productSuggestions->isNotEmpty())
+                                        <ul class="list-group" style="position:absolute; z-index:1000; left:0; right:0; max-height:260px; overflow-y:auto; box-shadow:0 4px 10px rgba(0,0,0,.15); margin:2px 0 0; min-width:280px;">
+                                            @foreach ($this->productSuggestions as $suggestion)
+                                                <li class="list-group-item" style="padding:6px 10px; cursor:pointer;" wire:key="grv-prod-{{ $suggestion['id'] }}" wire:click="selectProduct({{ $suggestion['id'] }})">{{ $suggestion['label'] }}</li>
+                                            @endforeach
+                                        </ul>
+                                    @elseif (mb_strlen(trim((string) $search)) >= 2)
+                                        <small class="text-muted">{{ __('No exact product match; filtering by the text.') }}</small>
+                                    @endif
+                                @endif
                             </div>
                         </div>
                         <div class="col-md-2">
@@ -128,7 +144,14 @@
                                     @forelse ($rows as $row)
                                         <tr>
                                             <td>{{ __($row['type_label']) }}</td>
-                                            <td>{{ $row['product'] }} @if ($row['uom'])<small class="text-muted">({{ $row['uom'] }})</small>@endif</td>
+                                            <td>
+                                                @if ($row['product_id'])
+                                                    <a href="#" wire:click.prevent="selectProduct({{ $row['product_id'] }}, true)" title="{{ __('Show the GRVs and dispatches of this product') }}">{{ $row['product'] }}</a>
+                                                @else
+                                                    {{ $row['product'] }}
+                                                @endif
+                                                @if ($row['uom'])<small class="text-muted">({{ $row['uom'] }})</small>@endif
+                                            </td>
                                             <td class="text-right">{{ $row['grv_count'] }}</td>
                                             <td class="text-right">{{ $fmt($row['received_qty']) }}</td>
                                             <td class="text-right">{{ $money($row['received_value']) }}</td>
@@ -189,7 +212,13 @@
                                                 <a href="{{ $isGrv ? route('goods_receiveds.preview', $row['doc_id']) : route('dispatches.preview', $row['doc_id']) }}" target="_blank" rel="noopener">{{ $row['doc_number'] }}</a>
                                             </td>
                                             <td>{{ __($row['type_label']) }}</td>
-                                            <td>{{ $row['product'] }}</td>
+                                            <td>
+                                                @if ($row['product_id'] && !$product_id)
+                                                    <a href="#" wire:click.prevent="selectProduct({{ $row['product_id'] }})" title="{{ __('Show only this product') }}">{{ $row['product'] }}</a>
+                                                @else
+                                                    {{ $row['product'] }}
+                                                @endif
+                                            </td>
                                             <td>{{ $row['stock_number'] }}</td>
                                             <td>{{ $row['store'] }}</td>
                                             <td>{{ $row['party'] }}</td>

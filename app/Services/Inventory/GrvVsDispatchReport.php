@@ -36,6 +36,8 @@ class GrvVsDispatchReport
         protected string $type = 'all',
         protected $storeId = null,
         protected ?string $search = null,
+        // One exact product (the picker on the page); applied on top of the search text.
+        protected $productId = null,
     ) {
         if ($this->type !== 'all' && !isset(self::TYPES[$this->type])) {
             $this->type = 'all';
@@ -73,6 +75,7 @@ class GrvVsDispatchReport
                 ->when($this->to, fn ($q) => $q->whereDate('g.date', '<=', $this->to))
                 ->when(filled($this->storeId), fn ($q) => $q->where('i.store_id', $this->storeId))
                 ->when(filled($this->search), fn ($q) => $this->searchProduct($q))
+                ->when(filled($this->productId), fn ($q) => $q->where('p.id', $this->productId))
                 ->selectRaw("i.id as item_id, i.product_id, g.id as doc_id, g.goods_received_number as doc_number, g.date,
                     i.{$numberColumn} as stock_number, p.name as product_name, b.name as brand_name, p.unit_of_measure as uom,
                     s.name as store_name, v.name as party,
@@ -134,6 +137,7 @@ class GrvVsDispatchReport
                 ->when($this->to, fn ($q) => $q->whereDate('d.date', '<=', $this->to))
                 ->when(filled($this->storeId), fn ($q) => $q->whereRaw('COALESCE(d.store_id, i.store_id) = ?', [$this->storeId]))
                 ->when(filled($this->search), fn ($q) => $this->searchProduct($q))
+                ->when(filled($this->productId), fn ($q) => $q->where('p.id', $this->productId))
                 ->selectRaw("di.id as line_id, p.id as product_id, d.id as doc_id, d.dispatch_number as doc_number, d.date,
                     COALESCE(d.authorization, 'pending') as status, d.department,
                     i.{$numberColumn} as stock_number, p.name as product_name, b.name as brand_name, p.unit_of_measure as uom,
@@ -236,6 +240,7 @@ class GrvVsDispatchReport
                 ->where(fn ($q) => $q->whereNull('disposed')->orWhere('disposed', 0))
                 ->where('balance', '>', 0)
                 ->when(filled($this->storeId), fn ($q) => $q->where('store_id', $this->storeId))
+                ->when(filled($this->productId), fn ($q) => $q->where('product_id', $this->productId))
                 ->selectRaw('product_id, SUM('.($key === 'tyre' ? '1' : 'balance').') as qty')
                 ->groupBy('product_id')
                 ->get()
