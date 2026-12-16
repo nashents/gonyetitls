@@ -101,6 +101,19 @@ class BillObserver
         );
 
         $this->refreshContainerActualCharges($bill);
+
+        // After the refresh above (it finds the containers through bill_id):
+        // freight cost lines on this bill become billable again.
+        // Guarded: not every instance has the freight tables, and this must
+        // never block an ordinary bill delete.
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('freight_costs')) {
+                \App\Models\FreightCost::where('bill_id', $bill->id)
+                    ->update(['bill_id' => null, 'accounting_status' => 'unposted']);
+            }
+        } catch (\Throwable $e) {
+            Log::error("Unlinking freight costs from bill {$bill->id} failed: " . $e->getMessage());
+        }
     }
 
     public function restored(Bill $bill)

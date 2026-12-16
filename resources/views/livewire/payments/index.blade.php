@@ -251,7 +251,10 @@
                                                    <li><a href="{{route('payments.show', $payment->id)}}"><i class="fas fa-eye color-default"></i>{{ __('View') }}</a></li>
                                                    @if ($payment->receipt)
                                                    <li><a href="{{route('receipts.preview',$payment->receipt->id)}}"  ><i class="fas fa-receipt color-primary"></i> {{ __('Receipt') }}</a></li>
-                                                   @endif    
+                                                   @endif
+                                                   @if ($payment->vendor_id)
+                                                   <li><a href="{{ route('remittance_advice.preview', ['payment' => $payment->id]) }}"><i class="fa fa-file-text color-info"></i> {{ __('Remittance Advice') }}</a></li>
+                                                   @endif
                                                    {{-- @if (Auth::user()->is_admin()) --}}
                                                         <li><a href="#" wire:click.prevent="delete({{$payment->id}})"><i class="fas fa-trash color-danger"></i>{{ __('Delete') }}</a></li> 
                                                    {{-- @endif --}}

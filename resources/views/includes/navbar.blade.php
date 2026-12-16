@@ -117,6 +117,10 @@
                                     <li><a href="{{ route('debtors.reports') }}"><i class="fa fa-plus-square-o"></i>{{ __('Debtors') }}</a></li>
                                 @endif
 
+                                @if (in_array('Stores', $department_names) || in_array('Super Admin', $role_names))
+                                    <li><a href="{{ route('reports.grv_vs_dispatches') }}"><i class="fa fa-plus-square-o"></i>{{ __('GRVs vs Dispatches') }}</a></li>
+                                @endif
+
                                 @if ((in_array('Transport & Logistics', $department_names) && in_array('Admin', $role_names)) || in_array('Super Admin', $role_names))
                                     @if (!Auth::user()->driver)
                                         <li><a href="{{ route('trips.reports') }}"><i class="fa fa-plus-square-o"></i>{{ __('Trips') }}</a></li>

@@ -129,6 +129,19 @@ class InvoiceObserver
             "Invoice {$invoice->invoice_number} deleted",
             $invoice->deleted_by_id
         );
+
+        // Freight charge lines it billed become invoiceable again
+        // ("Generate Invoices from Approved Charges" picks up invoice_id NULL).
+        // Guarded: not every instance has the freight tables, and this must
+        // never block an ordinary invoice delete.
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('freight_charges')) {
+                \App\Models\FreightCharge::where('invoice_id', $invoice->id)
+                    ->update(['invoice_id' => null, 'accounting_status' => 'unposted']);
+            }
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error("Unlinking freight charges from invoice {$invoice->id} failed: " . $e->getMessage());
+        }
     }
 
     /**

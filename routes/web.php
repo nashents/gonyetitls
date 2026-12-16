@@ -1048,6 +1048,7 @@ Route::get('/horses/{horse}/activate','HorseController@activate')->name('horses.
 Route::get('/horses/{horse}/deactivate','HorseController@deactivate')->name('horses.deactivate');
 
 Route::get('/fuel-consumption/report','ReportController@fuelConsumption')->name('reports.fuel_consumption');
+Route::get('/stores/grvs-vs-dispatches/report','ReportController@grvVsDispatches')->name('reports.grv_vs_dispatches');
 
 Route::get('horses/{selectedFilter?}/report/pdf/','HorseController@horsesReportPDF')->name('horses.report.pdf');
 Route::get('horses/{selectedFilter?}/report/print/','HorseController@horsesReportPrint')->name('horses.report.print');

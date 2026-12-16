@@ -28,6 +28,13 @@ class FreightChargeService
     {
         return DB::transaction(function () use ($charge, $data) {
             $data['exchange_amount'] = $this->computeExchangeAmount(array_merge($charge->toArray(), $data));
+
+            // On a live invoice the figures must keep matching the invoice line:
+            // only references, dates, links and notes may change.
+            if ($charge->blockingInvoice()) {
+                $data = array_diff_key($data, array_flip(FreightCharge::INVOICED_LOCKED_FIELDS));
+            }
+
             $charge->update($data);
 
             $this->costing->recalculateJobTotals($charge->freight_job);
@@ -38,6 +45,10 @@ class FreightChargeService
 
     public function delete(FreightCharge $charge): void
     {
+        if ($invoice = $charge->blockingInvoice()) {
+            throw new \DomainException("This charge is on invoice {$invoice->invoice_number}. Remove it from the invoice (or delete the invoice) first.");
+        }
+
         DB::transaction(function () use ($charge) {
             $job = $charge->freight_job;
             $charge->delete();

@@ -28,6 +28,13 @@ class FreightCostService
     {
         return DB::transaction(function () use ($cost, $data) {
             $data['exchange_amount'] = $this->computeExchangeAmount(array_merge($cost->toArray(), $data));
+
+            // On a live bill the figures must keep matching the bill line:
+            // only references, dates, links and notes may change.
+            if ($cost->blockingBill()) {
+                $data = array_diff_key($data, array_flip(FreightCost::BILLED_LOCKED_FIELDS));
+            }
+
             $cost->update($data);
 
             $this->costing->recalculateJobTotals($cost->freight_job);
@@ -38,6 +45,10 @@ class FreightCostService
 
     public function delete(FreightCost $cost): void
     {
+        if ($bill = $cost->blockingBill()) {
+            throw new \DomainException("This cost is on bill {$bill->bill_number}. Remove it from the bill (or delete the bill) first.");
+        }
+
         DB::transaction(function () use ($cost) {
             $job = $cost->freight_job;
             $cost->delete();

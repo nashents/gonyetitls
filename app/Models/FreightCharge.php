@@ -42,6 +42,23 @@ class FreightCharge extends Model implements Auditable
         return $this->invoice_id !== null;
     }
 
+    /**
+     * The invoice this line is on, while that invoice still exists (a deleted
+     * invoice frees the line). Removing the line then would leave the invoice
+     * billing a charge the job no longer has.
+     */
+    /** Columns that must match the invoice line: frozen while blockingInvoice() exists. */
+    const INVOICED_LOCKED_FIELDS = [
+        'customer_id', 'charge_type_id', 'freight_rate_card_id', 'currency_id', 'quantity',
+        'chargeable_days', 'rate', 'amount', 'exchange_rate', 'exchange_amount',
+        'tax_id', 'tax_rate', 'tax_amount',
+    ];
+
+    public function blockingInvoice(): ?Invoice
+    {
+        return $this->invoice_id ? $this->invoice : null;
+    }
+
     public function freight_job(){
         return $this->belongsTo('App\Models\FreightJob');
     }

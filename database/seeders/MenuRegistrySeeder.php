@@ -2301,6 +2301,16 @@ class MenuRegistrySeeder extends Seeder
         $upsertSub($m, ['name'=>'Approved Dispatches','slug'=>'approved-inventory-dispatches','icon'=>'fas fa-check','route_name'=>'inventory_dispatches.approved','sort_order'=>30,'badge_key'=>'inventory_dispatches_approved_count','visibility'=>$invDispatchVis]);
         $upsertSub($m, ['name'=>'Rejected Dispatches','slug'=>'rejected-inventory-dispatches','icon'=>'fas fa-ban','route_name'=>'inventory_dispatches.rejected','sort_order'=>40,'badge_key'=>'inventory_dispatches_rejected_count','visibility'=>$invDispatchVis]);
 
+        // GRVs vs Dispatches covers inventory, tyres and assets (item type filter on the page).
+        $m = $upsertModule($g, [
+            'name' => 'Stores Reports',
+            'slug' => 'stores-reports',
+            'icon' => 'fas fa-chart-bar',
+            'route_name' => 'reports.grv_vs_dispatches',
+            'sort_order' => 80,
+        ]);
+        $upsertSub($m, ['name'=>'GRVs vs Dispatches','slug'=>'grvs-vs-dispatches','icon'=>'fas fa-exchange-alt','route_name'=>'reports.grv_vs_dispatches','sort_order'=>10]);
+
         // ----------------------------
         // GROUP: Tyre Management (same visibility as Stores)
         // ----------------------------

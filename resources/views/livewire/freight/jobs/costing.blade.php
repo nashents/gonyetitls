@@ -110,7 +110,11 @@
                         @endunless
                         <a href="#" wire:click.prevent="toggleExpandCost({{ $cost->id }})" class="btn btn-xs btn-default" title="{{ __('Details') }}"><i class="fa fa-eye"></i></a>
                         <a href="#" wire:click.prevent="editCost({{ $cost->id }})" class="btn btn-xs btn-default" title="{{ __('Edit') }}"><i class="fa fa-edit"></i></a>
-                        <a href="#" wire:click.prevent="deleteCost({{ $cost->id }})" wire:confirm="Remove this cost line?" class="btn btn-xs btn-danger" title="{{ __('Delete') }}"><i class="fa fa-trash"></i></a>
+                        @if ($cost->bill)
+                            <span class="btn btn-xs btn-danger disabled" style="cursor: not-allowed;" title="{{ __('On bill') }} {{ $cost->bill->bill_number }}. {{ __('Remove it from the bill (or delete the bill) first.') }}"><i class="fa fa-lock"></i></span>
+                        @else
+                            <a href="#" wire:click.prevent="deleteCost({{ $cost->id }})" wire:confirm="Remove this cost line?" class="btn btn-xs btn-danger" title="{{ __('Delete') }}"><i class="fa fa-trash"></i></a>
+                        @endif
                     </td>
                 </tr>
                 @if ($expanded_cost_id == $cost->id)
@@ -172,7 +176,11 @@
                         @endunless
                         <a href="#" wire:click.prevent="toggleExpandCharge({{ $charge->id }})" class="btn btn-xs btn-default" title="{{ __('Details') }}"><i class="fa fa-eye"></i></a>
                         <a href="#" wire:click.prevent="editCharge({{ $charge->id }})" class="btn btn-xs btn-default" title="{{ __('Edit') }}"><i class="fa fa-edit"></i></a>
-                        <a href="#" wire:click.prevent="deleteCharge({{ $charge->id }})" wire:confirm="Remove this charge line?" class="btn btn-xs btn-danger" title="{{ __('Delete') }}"><i class="fa fa-trash"></i></a>
+                        @if ($charge->invoice)
+                            <span class="btn btn-xs btn-danger disabled" style="cursor: not-allowed;" title="{{ __('On invoice') }} {{ $charge->invoice->invoice_number }}. {{ __('Remove it from the invoice (or delete the invoice) first.') }}"><i class="fa fa-lock"></i></span>
+                        @else
+                            <a href="#" wire:click.prevent="deleteCharge({{ $charge->id }})" wire:confirm="Remove this charge line?" class="btn btn-xs btn-danger" title="{{ __('Delete') }}"><i class="fa fa-trash"></i></a>
+                        @endif
                     </td>
                 </tr>
                 @if ($expanded_charge_id == $charge->id)
@@ -200,11 +208,14 @@
                         <h4 class="modal-title">{{ $cost_id ? 'Edit' : 'Add' }} Freight Cost</h4>
                     </div>
                     <div class="modal-body">
+                        @if ($cost_locked_by)
+                            <div class="alert alert-warning"><i class="fa fa-lock"></i> {{ __('This cost is on bill') }} <strong>{{ $cost_locked_by }}</strong>. {{ __('Vendor, charge type, currency, quantity, rate, amount, exchange rate and tax are locked. Delete the bill to change them.') }}</div>
+                        @endif
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>{{ __('Charge Type') }}</label>
-                                    <select class="form-control" wire:model="cost_charge_type_id">
+                                    <select class="form-control" wire:model="cost_charge_type_id" @if($cost_locked_by) disabled @endif>
                                         <option value="">{{ __('Select') }}</option>
                                         @foreach ($chargeTypes as $type)
                                             <option value="{{ $type->id }}">{{ $type->name }}</option>
@@ -217,7 +228,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>{{ __('Supplier') }}</label>
-                                    <select class="form-control" wire:model="cost_vendor_id">
+                                    <select class="form-control" wire:model="cost_vendor_id" @if($cost_locked_by) disabled @endif>
                                         <option value="">{{ __('Select') }}</option>
                                         @foreach ($vendors as $vendor)
                                             <option value="{{ $vendor->id }}">{{ $vendor->name }}</option>
@@ -255,7 +266,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>{{ __('Currency') }}</label>
-                                    <select class="form-control" wire:model="cost_currency_id">
+                                    <select class="form-control" wire:model="cost_currency_id" @if($cost_locked_by) disabled @endif>
                                         <option value="">{{ __('Select') }}</option>
                                         @foreach ($currencies as $currency)
                                             <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>
@@ -270,25 +281,25 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>{{ __('Qty') }}</label>
-                                    <input type="number" step="any" class="form-control" wire:model="cost_quantity">
+                                    <input type="number" step="any" class="form-control" wire:model="cost_quantity" @if($cost_locked_by) disabled @endif>
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>{{ __('Chargeable Days') }}</label>
-                                    <input type="number" class="form-control" wire:model="cost_chargeable_days">
+                                    <input type="number" class="form-control" wire:model="cost_chargeable_days" @if($cost_locked_by) disabled @endif>
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>{{ __('Rate') }}</label>
-                                    <input type="number" step="any" class="form-control" wire:model="cost_rate">
+                                    <input type="number" step="any" class="form-control" wire:model="cost_rate" @if($cost_locked_by) disabled @endif>
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>{{ __('Amount') }} <span class="required text-danger">*</span></label>
-                                    <input type="number" step="any" class="form-control" wire:model="cost_amount" @if(is_numeric($cost_rate)) readonly title="{{ __('Rate x Qty x Chargeable Days - clear the Rate to type an amount') }}" @endif>
+                                    <input type="number" step="any" class="form-control" wire:model="cost_amount" @if($cost_locked_by) disabled @endif @if(is_numeric($cost_rate)) readonly title="{{ __('Rate x Qty x Chargeable Days - clear the Rate to type an amount') }}" @endif>
                                     @if(is_numeric($cost_rate))<small class="text-muted">{{ __('Rate x Qty x Days') }}</small>@endif
                                     @error('cost_amount') <span class="text-danger error">{{ $message }}</span> @enderror
                                 </div>
@@ -296,13 +307,13 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>{{ __('Exch. Rate') }}</label>
-                                    <input type="number" step="any" class="form-control" wire:model="cost_exchange_rate">
+                                    <input type="number" step="any" class="form-control" wire:model="cost_exchange_rate" @if($cost_locked_by) disabled @endif>
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>{{ __('Tax') }}</label>
-                                    <select class="form-control" wire:model="cost_tax_id">
+                                    <select class="form-control" wire:model="cost_tax_id" @if($cost_locked_by) disabled @endif>
                                         <option value="">{{ __('None') }}</option>
                                         @foreach ($taxes as $tax)
                                             <option value="{{ $tax->id }}">{{ $tax->name }}</option>
@@ -317,7 +328,7 @@
                             @if ($cost_rate_card_note)
                                 <small style="color: {{ $cost_rate_card_id ? 'green' : '#c77a00' }}"><i class="fa fa-tag"></i> {{ $cost_rate_card_note }}</small>
                             @endif
-                            @if ($cost_charge_type_id)
+                            @if ($cost_charge_type_id && !$cost_locked_by)
                                 <a href="#" wire:click.prevent="applyCostRateCard" class="btn btn-xs btn-default" style="margin-left: 6px;"><i class="fa fa-tag"></i> {{ __('Apply rate card') }}</a>
                             @endif
                         </p>
@@ -379,11 +390,14 @@
                         <h4 class="modal-title">{{ $charge_id ? 'Edit' : 'Add' }} Freight Charge</h4>
                     </div>
                     <div class="modal-body">
+                        @if ($charge_locked_by)
+                            <div class="alert alert-warning"><i class="fa fa-lock"></i> {{ __('This charge is on invoice') }} <strong>{{ $charge_locked_by }}</strong>. {{ __('Customer, charge type, currency, quantity, rate, amount, exchange rate and tax are locked. Delete the invoice to change them.') }}</div>
+                        @endif
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>{{ __('Charge Type') }}</label>
-                                    <select class="form-control" wire:model="charge_charge_type_id">
+                                    <select class="form-control" wire:model="charge_charge_type_id" @if($charge_locked_by) disabled @endif>
                                         <option value="">{{ __('Select') }}</option>
                                         @foreach ($chargeTypes as $type)
                                             <option value="{{ $type->id }}">{{ $type->name }}</option>
@@ -396,7 +410,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>{{ __('Customer') }}</label>
-                                    <select class="form-control" wire:model="charge_customer_id">
+                                    <select class="form-control" wire:model="charge_customer_id" @if($charge_locked_by) disabled @endif>
                                         <option value="">{{ __('Select') }}</option>
                                         @foreach ($customers as $customer)
                                             <option value="{{ $customer->id }}">{{ $customer->name }}</option>
@@ -434,7 +448,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>{{ __('Currency') }}</label>
-                                    <select class="form-control" wire:model="charge_currency_id">
+                                    <select class="form-control" wire:model="charge_currency_id" @if($charge_locked_by) disabled @endif>
                                         <option value="">{{ __('Select') }}</option>
                                         @foreach ($currencies as $currency)
                                             <option value="{{ $currency->id }}">{{ $currency->name }} ({{ $currency->symbol }}) {{ $currency->fullname }}</option>
@@ -449,25 +463,25 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>{{ __('Qty') }}</label>
-                                    <input type="number" step="any" class="form-control" wire:model="charge_quantity">
+                                    <input type="number" step="any" class="form-control" wire:model="charge_quantity" @if($charge_locked_by) disabled @endif>
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>{{ __('Chargeable Days') }}</label>
-                                    <input type="number" class="form-control" wire:model="charge_chargeable_days">
+                                    <input type="number" class="form-control" wire:model="charge_chargeable_days" @if($charge_locked_by) disabled @endif>
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>{{ __('Rate') }}</label>
-                                    <input type="number" step="any" class="form-control" wire:model="charge_rate">
+                                    <input type="number" step="any" class="form-control" wire:model="charge_rate" @if($charge_locked_by) disabled @endif>
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>{{ __('Amount') }} <span class="required text-danger">*</span></label>
-                                    <input type="number" step="any" class="form-control" wire:model="charge_amount" @if(is_numeric($charge_rate)) readonly title="{{ __('Rate x Qty x Chargeable Days - clear the Rate to type an amount') }}" @endif>
+                                    <input type="number" step="any" class="form-control" wire:model="charge_amount" @if($charge_locked_by) disabled @endif @if(is_numeric($charge_rate)) readonly title="{{ __('Rate x Qty x Chargeable Days - clear the Rate to type an amount') }}" @endif>
                                     @if(is_numeric($charge_rate))<small class="text-muted">{{ __('Rate x Qty x Days') }}</small>@endif
                                     @error('charge_amount') <span class="text-danger error">{{ $message }}</span> @enderror
                                 </div>
@@ -475,13 +489,13 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>{{ __('Exch. Rate') }}</label>
-                                    <input type="number" step="any" class="form-control" wire:model="charge_exchange_rate">
+                                    <input type="number" step="any" class="form-control" wire:model="charge_exchange_rate" @if($charge_locked_by) disabled @endif>
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>{{ __('Tax') }}</label>
-                                    <select class="form-control" wire:model="charge_tax_id">
+                                    <select class="form-control" wire:model="charge_tax_id" @if($charge_locked_by) disabled @endif>
                                         <option value="">{{ __('None') }}</option>
                                         @foreach ($taxes as $tax)
                                             <option value="{{ $tax->id }}">{{ $tax->name }}</option>
@@ -496,7 +510,7 @@
                             @if ($charge_rate_card_note)
                                 <small style="color: {{ $charge_rate_card_id ? 'green' : '#c77a00' }}"><i class="fa fa-tag"></i> {{ $charge_rate_card_note }}</small>
                             @endif
-                            @if ($charge_charge_type_id)
+                            @if ($charge_charge_type_id && !$charge_locked_by)
                                 <a href="#" wire:click.prevent="applyChargeRateCard" class="btn btn-xs btn-default" style="margin-left: 6px;"><i class="fa fa-tag"></i> {{ __('Apply rate card') }}</a>
                             @endif
                         </p>

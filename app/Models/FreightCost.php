@@ -52,6 +52,23 @@ class FreightCost extends Model implements Auditable
         return $this->bill_id !== null;
     }
 
+    /**
+     * The bill this line is on, while that bill still exists (a deleted bill
+     * frees the line). Removing the line then would leave the bill charging a
+     * cost the job no longer has.
+     */
+    /** Columns that must match the bill line: frozen while blockingBill() exists. */
+    const BILLED_LOCKED_FIELDS = [
+        'vendor_id', 'charge_type_id', 'freight_rate_card_id', 'currency_id', 'quantity',
+        'chargeable_days', 'rate', 'amount', 'exchange_rate', 'exchange_amount',
+        'tax_id', 'tax_rate', 'tax_amount',
+    ];
+
+    public function blockingBill(): ?Bill
+    {
+        return $this->bill_id ? $this->bill : null;
+    }
+
     public function freight_job(){
         return $this->belongsTo('App\Models\FreightJob');
     }

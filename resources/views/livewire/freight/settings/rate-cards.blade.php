@@ -167,7 +167,10 @@
                                     @if ($direction === 'sell')
                                         <div class="col-md-2">
                                             <div class="form-group">
-                                                <label>{{ __('Markup Type') }}</label>
+                                                <label>{{ __('Markup Type') }}
+                                                    <i class="fa fa-info-circle text-info" style="cursor: help;"
+                                                       title="{{ __('How the margin is added on top of the Rate when this card prices a job line. Percentage: Markup Value is a % of the Rate (Rate 1,000 + 15% = 1,150). Fixed: Markup Value is a flat amount added per unit, in the card currency (Rate 1,000 + 200 = 1,200). None: the Rate is charged as is.') }}"></i>
+                                                </label>
                                                 <select class="form-control" wire:model="markup_type">
                                                     <option value="">{{ __('None') }}</option>
                                                     @foreach ($markupTypes as $code => $label)
@@ -178,7 +181,10 @@
                                         </div>
                                         <div class="col-md-2">
                                             <div class="form-group">
-                                                <label>{{ __('Markup Value') }}</label>
+                                                <label>{{ __('Markup Value') }}
+                                                    <i class="fa fa-info-circle text-info" style="cursor: help;"
+                                                       title="{{ __('The percentage (e.g. 15 for 15%) or the fixed amount per unit, depending on Markup Type.') }}"></i>
+                                                </label>
                                                 <input type="number" step="any" class="form-control" wire:model="markup_value">
                                             </div>
                                         </div>

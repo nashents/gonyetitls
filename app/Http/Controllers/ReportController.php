@@ -131,6 +131,9 @@ class ReportController extends Controller
     public function fuelConsumption(){
         return view('reports.fuel_consumption');
     }
+    public function grvVsDispatches(){
+        return view('reports.grv_vs_dispatches');
+    }
     public function cashflow(){
         return view('reports.cashflows.index');
     }

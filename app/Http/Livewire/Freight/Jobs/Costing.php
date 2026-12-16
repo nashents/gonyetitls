@@ -60,6 +60,8 @@ class Costing extends Component
     public $cost_customer_billable = false;
     public $cost_notes;
     public $cost_status = 'received';
+    /** Bill number while the edited cost is on a live bill: its amounts are then read-only. */
+    public $cost_locked_by;
 
     public $dispute_reason;
 
@@ -81,6 +83,8 @@ class Costing extends Component
     public $charge_tax_id;
     public $charge_notes;
     public $charge_status = 'draft';
+    /** Invoice number while the edited charge is on a live invoice: its amounts are then read-only. */
+    public $charge_locked_by;
 
     // Rate card pricing (FreightRateCardMatcher)
     public $cost_rate_card_id;
@@ -224,6 +228,8 @@ class Costing extends Component
         $this->cost_rate_basis = $cost->freight_rate_card?->rate_basis;
         $this->cost_rate_card_note = $cost->freight_rate_card ? $this->rateCardNote($cost->freight_rate_card) : null;
         $this->cost_status = $cost->verification_status ?: 'received';
+        $bill = $cost->blockingBill();
+        $this->cost_locked_by = $bill ? ($bill->bill_number ?: '#' . $bill->id) : null;
         $this->dispute_reason = $cost->dispute_reason;
         $this->resetValidation();
 
@@ -263,6 +269,10 @@ class Costing extends Component
 
     private function applyRateCard(string $line, bool $explicit): void
     {
+        if ($this->{$line . '_locked_by'}) {
+            return;
+        }
+
         $matcher = app(FreightRateCardMatcher::class);
         $isCost = $line === 'cost';
 
@@ -395,7 +405,12 @@ class Costing extends Component
 
     public function deleteCost($id, FreightCostService $service)
     {
-        $service->delete(FreightCost::findOrFail($id));
+        try {
+            $service->delete(FreightCost::where('freight_job_id', $this->job->id)->findOrFail($id));
+        } catch (\DomainException $e) {
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => $e->getMessage()]);
+            return;
+        }
         $this->refreshJob();
         $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Freight cost removed.')]);
     }
@@ -431,7 +446,7 @@ class Costing extends Component
             'cost_currency_id', 'cost_quantity', 'cost_chargeable_days', 'cost_rate', 'cost_amount',
             'cost_tax_id', 'cost_recoverable', 'cost_customer_billable', 'cost_notes',
             'cost_rate_card_id', 'cost_rate_basis', 'cost_rate_card_note',
-            'cost_status', 'dispute_reason',
+            'cost_status', 'dispute_reason', 'cost_locked_by',
         ]);
         $this->cost_exchange_rate = 1;
         $this->resetValidation();
@@ -474,6 +489,8 @@ class Costing extends Component
         $this->charge_rate_basis = $charge->freight_rate_card?->rate_basis;
         $this->charge_rate_card_note = $charge->freight_rate_card ? $this->rateCardNote($charge->freight_rate_card) : null;
         $this->charge_status = $charge->status ?: 'draft';
+        $invoice = $charge->blockingInvoice();
+        $this->charge_locked_by = $invoice ? ($invoice->invoice_number ?: '#' . $invoice->id) : null;
         $this->resetValidation();
 
         $this->dispatchBrowserEvent('show-chargeModal-' . $this->job->id);
@@ -529,7 +546,12 @@ class Costing extends Component
 
     public function deleteCharge($id, FreightChargeService $service)
     {
-        $service->delete(FreightCharge::findOrFail($id));
+        try {
+            $service->delete(FreightCharge::where('freight_job_id', $this->job->id)->findOrFail($id));
+        } catch (\DomainException $e) {
+            $this->dispatchBrowserEvent('alert', ['type' => 'error', 'message' => $e->getMessage()]);
+            return;
+        }
         $this->refreshJob();
         $this->dispatchBrowserEvent('alert', ['type' => 'success', 'message' => \App\Support\Localization::msg('Freight charge removed.')]);
     }
@@ -560,7 +582,7 @@ class Costing extends Component
             'charge_currency_id', 'charge_quantity', 'charge_chargeable_days', 'charge_rate', 'charge_amount',
             'charge_tax_id', 'charge_notes',
             'charge_rate_card_id', 'charge_rate_basis', 'charge_rate_card_note',
-            'charge_status',
+            'charge_status', 'charge_locked_by',
         ]);
         $this->charge_exchange_rate = 1;
         $this->resetValidation();
