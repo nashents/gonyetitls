@@ -36,30 +36,42 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
+        // SCHEDULER TIMING RULE: one instance calls `schedule:run` only once a
+        // day at 00:00 Harare time, so jobs it must run are due at 00:00.
+        // Do not schedule shared jobs at odd times like 23:50.
+        //
+        // withoutOverlapping(120): a crashed run's lock expires after 2 hours,
+        // not the default 24, so a stale lock can't skip the next daily run.
+
         $schedule->command('reminder:send')
         ->timezone('Africa/Harare');
-      
+
+        // 10:30 is the time the client asked to receive these reports; do not
+        // move it. Only the instance whose cron reaches 10:30 sends them.
         $schedule->command('reports:send-daily')
         ->dailyAt('10:30')
         ->timezone('Africa/Harare')
-        ->withoutOverlapping()
+        ->withoutOverlapping(120)
         ->onOneServer();
 
-        // Runs just before the Jan 1 accrual so the new year's accrual builds on the carried-forward balance
+        // Must stay ABOVE employees:accrue-leave: both are due at 00:00 on
+        // 1 January and the scheduler runs due jobs in this order, so the new
+        // year's first accrual builds on the carried-forward balance.
         $schedule->command('employees:carry-forward-leave')
-        ->yearlyOn(12, 31, '23:50')
+        ->yearlyOn(1, 1, '00:00')
         ->timezone('Africa/Harare')
-        ->withoutOverlapping()
+        ->withoutOverlapping(120)
         ->onOneServer();
 
         $schedule->command('employees:accrue-leave')
         ->monthlyOn(1, '00:00')
-        ->timezone('Africa/Harare')        // your timezone
-        ->withoutOverlapping()
+        ->timezone('Africa/Harare')
+        ->withoutOverlapping(120)
         ->onOneServer();
 
         $schedule->command('holidays:generate ' . (now()->year + 1))
-            ->yearlyOn(12, 1, '00:10');
+            ->yearlyOn(12, 1, '00:00')
+            ->timezone('Africa/Harare');
 
         // Housekeeping only - the lock check itself compares unlocked_until to
         // now() directly (Trip::isTemporarilyUnlocked), so a trip already
@@ -71,7 +83,8 @@ class Kernel extends ConsoleKernel
         // run once a night regardless of the label.
         $schedule->command('trips:relock-expired')
         ->daily()
-        ->withoutOverlapping()
+        ->timezone('Africa/Harare')
+        ->withoutOverlapping(120)
         ->onOneServer();
 
         // Reminder only - does not touch any figures. Flags Advance invoices
@@ -79,7 +92,8 @@ class Kernel extends ConsoleKernel
         // still sitting in Customer Advances) past the configured aging window.
         $schedule->command('trips:flag-stale-advance-invoices')
         ->daily()
-        ->withoutOverlapping()
+        ->timezone('Africa/Harare')
+        ->withoutOverlapping(120)
         ->onOneServer();
 
         // Feeds the Asset Positions page's "in area since/for" and 24h/48h
@@ -87,14 +101,16 @@ class Kernel extends ConsoleKernel
         // single latest reading the tracking providers otherwise expose.
         $schedule->command('fleet:log-asset-positions')
         ->everyTenMinutes()
-        ->withoutOverlapping()
+        ->timezone('Africa/Harare')
+        ->withoutOverlapping(120)
         ->onOneServer();
 
         // Trip location alerts (also triggered by web traffic via the
         // CheckTripGeofences middleware, for installs without a cron).
         $schedule->command('trips:check-geofences')
         ->everyFiveMinutes()
-        ->withoutOverlapping()
+        ->timezone('Africa/Harare')
+        ->withoutOverlapping(120)
         ->onOneServer();
     }
 

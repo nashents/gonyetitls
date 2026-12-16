@@ -18,6 +18,10 @@ class LeaveType extends Model implements Auditable
     public function employee_leaves(){
         return $this->hasMany('App\Models\EmployeeLeave');
     }
+    protected $casts = [
+        'cut_excess_on_rollover' => 'boolean',
+    ];
+
     protected $fillable = [
         'user_id',
         'name',
@@ -32,6 +36,7 @@ class LeaveType extends Model implements Auditable
         'max_carry_forward_days',
         'max_consecutive_days',
         'maximum_leave_days',
+        'cut_excess_on_rollover',
         'requires_hod_approval',
         'requires_management_approval',
         'active',

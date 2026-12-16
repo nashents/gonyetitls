@@ -55,10 +55,16 @@ class AccrueEmployeeLeave extends Command
                             continue;
                         }
 
-                        $newBalance = (float) $employeeLeave->available_leave_days + $rate;
+                        $currentBalance = (float) $employeeLeave->available_leave_days;
+                        $newBalance = $currentBalance + $rate;
 
-                        if ($employeeLeave->maximum_leave_days > 0) {
-                            $newBalance = min($newBalance, $employeeLeave->maximum_leave_days);
+                        // The maximum stops accrual growing; it never takes days away
+                        // here. Cutting a balance already above the maximum is the
+                        // year-end rollover's job, and only when the leave type's
+                        // "cut excess" setting is on (employees:carry-forward-leave).
+                        $maximum = (float) $employeeLeave->maximum_leave_days;
+                        if ($maximum > 0) {
+                            $newBalance = max($currentBalance, min($newBalance, $maximum));
                         }
 
                         $employeeLeave->update([

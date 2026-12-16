@@ -48,6 +48,19 @@ class CarryForwardEmployeeLeave extends Command
                             ? min((float) $employeeLeave->available_leave_days, (float) $leaveType->max_carry_forward_days)
                             : 0;
 
+                        // "Cut days above the Maximum Leave Days on 1 January":
+                        // the employee's own maximum wins, else the leave type's.
+                        // Null (column not yet migrated) behaves as on, the old default.
+                        if ($leaveType->cut_excess_on_rollover !== false) {
+                            $maximum = (float) $employeeLeave->maximum_leave_days > 0
+                                ? (float) $employeeLeave->maximum_leave_days
+                                : (float) $leaveType->maximum_leave_days;
+
+                            if ($maximum > 0) {
+                                $carried = min($carried, $maximum);
+                            }
+                        }
+
                         $employeeLeave->update([
                             'opening_balance' => $carried,
                             'carried_forward_days' => $carried,

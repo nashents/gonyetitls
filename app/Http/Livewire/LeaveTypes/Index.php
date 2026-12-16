@@ -26,6 +26,7 @@ class Index extends Component
     public $max_carry_forward_days = 0;
     public $max_consecutive_days;
     public $maximum_leave_days = 0;
+    public $cut_excess_on_rollover = true;
 
     public $requires_hod_approval = true;
     public $requires_management_approval = true;
@@ -53,6 +54,7 @@ class Index extends Component
         $this->max_carry_forward_days = 0;
         $this->max_consecutive_days = '';
         $this->maximum_leave_days = 0;
+        $this->cut_excess_on_rollover = true;
         $this->requires_hod_approval = true;
         $this->requires_management_approval = true;
         $this->active = true;
@@ -82,6 +84,7 @@ class Index extends Component
             'requires_medical_report' => 'boolean',
             'requires_attachment' => 'boolean',
             'carry_forward_allowed' => 'boolean',
+            'cut_excess_on_rollover' => 'boolean',
             'requires_hod_approval' => 'boolean',
             'requires_management_approval' => 'boolean',
             'active' => 'boolean',
@@ -112,6 +115,7 @@ class Index extends Component
                 'max_carry_forward_days' => $this->max_carry_forward_days ?: 0,
                 'max_consecutive_days' => $this->max_consecutive_days ?: null,
                 'maximum_leave_days' => $this->maximum_leave_days ?: 0,
+                'cut_excess_on_rollover' => (bool) $this->cut_excess_on_rollover,
                 'requires_hod_approval' => $this->requires_hod_approval,
                 'requires_management_approval' => $this->requires_management_approval,
                 'active' => $this->active,
@@ -152,6 +156,7 @@ class Index extends Component
         $this->max_carry_forward_days = $leave_type->max_carry_forward_days;
         $this->max_consecutive_days = $leave_type->max_consecutive_days;
         $this->maximum_leave_days = $leave_type->maximum_leave_days;
+        $this->cut_excess_on_rollover = $leave_type->cut_excess_on_rollover ?? true;
 
         $this->requires_hod_approval = (bool) $leave_type->requires_hod_approval;
         $this->requires_management_approval = (bool) $leave_type->requires_management_approval;
@@ -190,6 +195,7 @@ class Index extends Component
                 'max_carry_forward_days' => $this->max_carry_forward_days ?: 0,
                 'max_consecutive_days' => $this->max_consecutive_days ?: null,
                 'maximum_leave_days' => $this->maximum_leave_days ?: 0,
+                'cut_excess_on_rollover' => (bool) $this->cut_excess_on_rollover,
                 'requires_hod_approval' => $this->requires_hod_approval,
                 'requires_management_approval' => $this->requires_management_approval,
                 'active' => $this->active,

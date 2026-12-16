@@ -62,6 +62,17 @@
                 <small class="text-muted">{{ __('Balance ceiling applied to employees on this leave type - accrual stops growing once this is reached.') }}</small>
             </div>
         </div>
+
+        <div class="col-md-8">
+            <div class="form-group">
+                <label style="margin-top:25px;">
+                    <input type="checkbox" wire:model="cut_excess_on_rollover">
+                    {{ __('Cut days above the Maximum Leave Days on 1 January') }}
+                </label>
+                <br>
+                <small class="text-muted">{{ __('Ticked: at the year-end rollover any balance above the maximum is cut back to it. Unticked: days already above the maximum are kept, accrual just stops adding more.') }}</small>
+            </div>
+        </div>
     </div>
 
     <hr>
