@@ -16,7 +16,9 @@ class CreateContainerStagesTable extends Migration
 {
     public function up()
     {
-        Schema::create('container_stages', function (Blueprint $table) {
+        // Guarded: an earlier failed run may have created the table before
+        // the seeder errored (MySQL DDL is not rolled back).
+        if (!Schema::hasTable('container_stages')) Schema::create('container_stages', function (Blueprint $table) {
             $table->id();
             $table->string('code')->unique();
             $table->string('name');

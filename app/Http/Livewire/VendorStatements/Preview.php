@@ -81,8 +81,10 @@ class Preview extends Component
 
         foreach ($currencyIds as $currencyId) {
             $activity = $service->activity((int) $this->selectedVendor, $currencyId, $from, $to, $this->party);
+            $opening = $service->openingBalance((int) $this->selectedVendor, $currencyId, $from, $this->party);
 
-            if ($activity->isEmpty()) {
+            // A balance brought forward still shows when nothing moved in the period.
+            if ($activity->isEmpty() && abs($opening) < 0.005) {
                 continue;
             }
 
@@ -93,7 +95,7 @@ class Preview extends Component
 
             $this->statementByCurrency[$currencyId] = [
                 'currency'        => Currency::find($currencyId),
-                'opening_balance' => $service->openingBalance((int) $this->selectedVendor, $currencyId, $from, $this->party),
+                'opening_balance' => $opening,
                 'closing_balance' => $service->closingBalance((int) $this->selectedVendor, $currencyId, $to, $this->party),
                 'total_billed'    => $totalBilled,
                 'total_paid'      => $totalPaid,

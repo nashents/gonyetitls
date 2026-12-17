@@ -75,6 +75,16 @@ class Transporter extends Model implements Auditable
                 $transporter->fleet_type = $transporter->default ? self::FLEET_OWN : self::FLEET_ONCE_OFF;
             }
         });
+
+        // Linking (or re-linking) a vendor brings the transporter's existing
+        // bills, payments and suppliers journals in step with it.
+        static::saved(function (Transporter $transporter) {
+            if ($transporter->wasChanged('vendor_id') || ($transporter->wasRecentlyCreated && $transporter->vendor_id)) {
+                $previous = $transporter->wasRecentlyCreated ? null : $transporter->getOriginal('vendor_id');
+                app(\App\Services\Accounting\TransporterVendorLinkService::class)
+                    ->backfill($transporter, $previous ? (int) $previous : null);
+            }
+        });
     }
 
     public function scopeOperational($query)
@@ -216,6 +226,14 @@ class Transporter extends Model implements Auditable
         return $this->belongsTo('App\Models\Customer');
     }
 
+    /**
+     * The vendor this transporter is paid as. Bills and outgoing payments
+     * carrying the transporter get this vendor too (TransporterVendorLinkService).
+     */
+    public function vendor(){
+        return $this->belongsTo('App\Models\Vendor');
+    }
+
     public function quotations(){
         return $this->hasMany('App\Models\Quotation');
     }
@@ -245,6 +263,7 @@ class Transporter extends Model implements Auditable
         'fleet_type',
         'custom_ref',
         'customer_id',
+        'vendor_id',
     ];
 
     protected $casts = [

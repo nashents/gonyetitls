@@ -8,6 +8,7 @@ use App\Models\Bill;
 use App\Models\BillPayment;
 use App\Models\Currency;
 use App\Models\SupplierJournal;
+use App\Models\Transporter;
 use App\Models\Vendor;
 use App\Services\Accounting\SupplierJournalService;
 use Illuminate\Support\Facades\Auth;
@@ -32,10 +33,14 @@ class Index extends Component
     public $type_filter;
     public $status_filter = 'posted';
     public $vendors;
+    public $transporters;
+    public $transporter_filter;
     public $currencies;
 
     // capture form
+    public $party = 'vendor'; // vendor | transporter
     public $vendor_id;
+    public $transporter_id;
     public $type = SupplierJournal::DEBIT;
     public $date;
     public $currency_id;
@@ -58,11 +63,12 @@ class Index extends Component
     // void modal
     public $void_reason;
 
-    protected $queryString = ['search', 'vendor_filter', 'type_filter', 'status_filter'];
+    protected $queryString = ['search', 'vendor_filter', 'transporter_filter', 'type_filter', 'status_filter'];
 
     public function mount()
     {
         $this->vendors = Vendor::orderBy('name')->get(['id', 'name']);
+        $this->transporters = Transporter::orderBy('name')->get(['id', 'name', 'vendor_id']);
         $this->currencies = Currency::orderBy('name')->get();
         $this->resetForm();
     }
@@ -84,8 +90,9 @@ class Index extends Component
 
     private function resetForm(): void
     {
-        $this->reset(['vendor_id', 'account_id', 'amount', 'reference', 'description', 'capture_bills', 'capture_allocations']);
+        $this->reset(['vendor_id', 'transporter_id', 'account_id', 'amount', 'reference', 'description', 'capture_bills', 'capture_allocations']);
         $this->type = SupplierJournal::DEBIT;
+        $this->party = 'vendor';
         $this->date = now()->toDateString();
         $this->currency_id = $this->baseCurrencyId();
         $this->exchange_rate = 1;
@@ -105,6 +112,33 @@ class Index extends Component
         $this->loadCaptureBills();
     }
 
+    public function updatedTransporterId()
+    {
+        $this->loadCaptureBills();
+    }
+
+    public function updatedParty()
+    {
+        $this->vendor_id = null;
+        $this->transporter_id = null;
+        $this->loadCaptureBills();
+    }
+
+    /** The vendor a transporter journal also carries: the transporter's linked vendor, if any. */
+    private function linkedVendorId($transporterId): ?int
+    {
+        $vendorId = optional($this->transporters->firstWhere('id', (int) $transporterId))->vendor_id;
+
+        return $vendorId ? (int) $vendorId : null;
+    }
+
+    private function captureParty(): array
+    {
+        return $this->party === 'transporter'
+            ? [$this->transporter_id ? $this->linkedVendorId($this->transporter_id) : null, $this->transporter_id ? (int) $this->transporter_id : null]
+            : [$this->vendor_id ? (int) $this->vendor_id : null, null];
+    }
+
     public function updatedCurrencyId()
     {
         $this->exchange_rate = $this->isForeignCurrency ? null : 1;
@@ -121,24 +155,18 @@ class Index extends Component
         $this->capture_allocations = [];
         $this->capture_bills = [];
 
-        if ($this->type !== SupplierJournal::DEBIT || !$this->vendor_id || !$this->currency_id) {
+        [$vendorId, $transporterId] = $this->captureParty();
+
+        if ($this->type !== SupplierJournal::DEBIT || (!$vendorId && !$transporterId) || !$this->currency_id) {
             return;
         }
 
-        $this->capture_bills = $this->openBillsQuery($this->vendor_id, $this->currency_id)
+        $this->capture_bills = SupplierJournal::openBillsFor($vendorId, $transporterId, $this->currency_id)
             ->orderBy('bill_date')
             ->orderBy('id')
             ->take(200)
             ->get(['id', 'bill_number', 'bill_date', 'total', 'balance'])
             ->toArray();
-    }
-
-    private function openBillsQuery($vendorId, $currencyId)
-    {
-        return Bill::where('vendor_id', $vendorId)
-            ->where('currency_id', $currencyId)
-            ->where('authorization', 'approved')
-            ->whereRaw('CAST(balance AS DECIMAL(20,2)) > 0');
     }
 
     public function getCaptureAllocatedProperty(): float
@@ -149,7 +177,9 @@ class Index extends Component
     public function store()
     {
         $this->validate([
-            'vendor_id'     => 'required|exists:vendors,id',
+            'party'          => 'required|in:vendor,transporter',
+            'vendor_id'      => $this->party === 'vendor' ? 'required|exists:vendors,id' : 'nullable',
+            'transporter_id' => $this->party === 'transporter' ? 'required|exists:transporters,id' : 'nullable',
             'type'          => 'required|in:debit,credit',
             'date'          => 'required|date',
             'currency_id'   => 'required|exists:currencies,id',
@@ -161,6 +191,7 @@ class Index extends Component
             'capture_allocations.*' => 'nullable|numeric|min:0',
         ], [], [
             'vendor_id'   => 'supplier',
+            'transporter_id' => 'transporter',
             'account_id'  => 'contra account',
             'currency_id' => 'currency',
             'capture_allocations.*' => 'allocation',
@@ -189,9 +220,12 @@ class Index extends Component
             }
         }
 
+        [$vendorId, $transporterId] = $this->captureParty();
+
         try {
             $journal = app(SupplierJournalService::class)->create([
-                'vendor_id'     => $this->vendor_id,
+                'vendor_id'      => $vendorId,
+                'transporter_id' => $transporterId,
                 'type'          => $this->type,
                 'date'          => $this->date,
                 'currency_id'   => $this->currency_id,
@@ -283,7 +317,7 @@ class Index extends Component
 
     private function loadJournal(): void
     {
-        $this->selected_journal = SupplierJournal::with(['vendor', 'currency', 'account', 'bill_payments.bill'])->find($this->journal_id);
+        $this->selected_journal = SupplierJournal::with(['vendor', 'transporter', 'currency', 'account', 'bill_payments.bill'])->find($this->journal_id);
 
         if (!$this->selected_journal) {
             $this->open_bills = [];
@@ -293,7 +327,7 @@ class Index extends Component
 
         $this->allocations = $this->selected_journal->bill_payments;
 
-        $this->open_bills = $this->openBillsQuery($this->selected_journal->vendor_id, $this->selected_journal->currency_id)
+        $this->open_bills = SupplierJournal::openBillsFor($this->selected_journal->vendor_id, $this->selected_journal->transporter_id, $this->selected_journal->currency_id)
             ->orderBy('bill_date', 'desc')
             ->take(200)
             ->get(['id', 'bill_number', 'bill_date', 'total', 'balance']);
@@ -335,11 +369,12 @@ class Index extends Component
         $allocated = '(select COALESCE(SUM(bp.amount+0),0) from bill_payments bp where bp.supplier_journal_id = supplier_journals.id and bp.deleted_at is null)';
 
         $journals = SupplierJournal::query()
-            ->with(['vendor', 'currency', 'account', 'user'])
+            ->with(['vendor', 'transporter', 'currency', 'account', 'user'])
             ->select('supplier_journals.*')
             ->selectRaw("{$allocated} as allocated_total")
             ->selectRaw('(select COALESCE(SUM(bp.amount+0),0) from bill_payments bp where bp.settled_supplier_journal_id = supplier_journals.id and bp.deleted_at is null) as settled_total')
             ->when($this->vendor_filter, fn ($q) => $q->where('vendor_id', $this->vendor_filter))
+            ->when($this->transporter_filter, fn ($q) => $q->where('transporter_id', $this->transporter_filter))
             ->when($this->type_filter, fn ($q) => $q->where('type', $this->type_filter))
             ->when($this->status_filter, fn ($q) => $q->where('status', $this->status_filter))
             ->when($this->search, function ($q) {
@@ -348,7 +383,8 @@ class Index extends Component
                     $q->where('journal_number', 'like', $term)
                         ->orWhere('reference', 'like', $term)
                         ->orWhere('description', 'like', $term)
-                        ->orWhereHas('vendor', fn ($v) => $v->where('name', 'like', $term));
+                        ->orWhereHas('vendor', fn ($v) => $v->where('name', 'like', $term))
+                        ->orWhereHas('transporter', fn ($t) => $t->where('name', 'like', $term));
                 });
             })
             ->orderBy('date', 'desc')

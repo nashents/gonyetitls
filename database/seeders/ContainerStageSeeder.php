@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * The system container lifecycle stages (spec section 23). Their codes are
@@ -32,19 +33,29 @@ class ContainerStageSeeder extends Seeder
     {
         $order = 10;
 
+        // job_status is added by a later migration (2026_11_25_000003), which
+        // backfills it. On a fresh install this seeder runs from the create
+        // migration before that column exists, so only write it when present.
+        $hasJobStatus = Schema::hasColumn('container_stages', 'job_status');
+
         foreach (self::STAGES as $code => [$name, $description]) {
             if (!DB::table('container_stages')->where('code', $code)->exists()) {
-                DB::table('container_stages')->insert([
+                $row = [
                     'code' => $code,
                     'name' => $name,
                     'description' => $description,
                     'sort_order' => $order,
                     'is_system' => true,
                     'is_active' => true,
-                    'job_status' => \App\Services\Freight\FreightJobStatusSync::DEFAULT_MAP[$code] ?? null,
                     'created_at' => now(),
                     'updated_at' => now(),
-                ]);
+                ];
+
+                if ($hasJobStatus) {
+                    $row['job_status'] = \App\Services\Freight\FreightJobStatusSync::DEFAULT_MAP[$code] ?? null;
+                }
+
+                DB::table('container_stages')->insert($row);
             }
 
             $order += 10;

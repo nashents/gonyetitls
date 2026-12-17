@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\Cargo;
 use App\Models\Contact;
 use App\Models\Customer;
+use App\Models\Vendor;
 use Livewire\Component;
 use App\Models\Corridor;
 use App\Models\Document;
@@ -44,6 +45,8 @@ class Index extends Component
     public $corridor_id;
     public $customers;
     public $customer_id;
+    public $vendors;
+    public $vendor_id;
     protected $transporters;
     public $contact_name;
     public $contact_surname;
@@ -165,6 +168,7 @@ class Index extends Component
         $this->corridors = Corridor::orderBy('name','asc')->get();
         $this->cargos = Cargo::selectable($this->cargo_id)->orderBy('name','asc')->get();
         $this->customers = Customer::orderBy('name','asc')->get();
+        $this->vendors = Vendor::orderBy('name','asc')->get(['id','name']);
 
     }
 
@@ -206,6 +210,57 @@ class Index extends Component
         $this->dispatchBrowserEvent('alert',[
             'type'=>'success',
             'message'=>\App\Support\Localization::msg("Transporter Linked to Customer Successfully!!")
+        ]);
+    }
+
+    /** Refresh the vendor picker list. */
+    public function refreshVendors()
+    {
+        $this->vendors = Vendor::orderBy('name','asc')->get(['id','name']);
+        $this->dispatchBrowserEvent('alert',[
+            'type'=>'success',
+            'message'=>\App\Support\Localization::msg("Vendor list refreshed!")
+        ]);
+    }
+
+    /**
+     * Link a transporter to the vendor it is paid as: a vendor of the same
+     * name, or a new vendor made from the transporter's details (not when
+     * Sage is on - vendors come from Sage there, so link one manually).
+     * Saving the link backfills the transporter's existing bills, payments
+     * and suppliers journals (Transporter::saved).
+     */
+    public function syncToVendor($id)
+    {
+        $transporter = Transporter::find($id);
+
+        if (! $transporter || $transporter->vendor_id || ! $transporter->name) {
+            return;
+        }
+
+        $service = app(\App\Services\Accounting\TransporterVendorLinkService::class);
+        $existing = $service->findOrCreateVendor($transporter, false);
+
+        if (! $existing && $this->sageEnabled) {
+            $this->dispatchBrowserEvent('alert',[
+                'type'=>'error',
+                'message'=>\App\Support\Localization::msg('No vendor named \':p1\' was found. Please link one manually.', ['p1' => $transporter->name])
+            ]);
+            return;
+        }
+
+        DB::transaction(function () use ($transporter, $service, $existing) {
+            $vendor = $existing ?: $service->findOrCreateVendor($transporter, true);
+            $transporter->vendor_id = $vendor->id;
+            $transporter->save();
+        });
+
+        $this->vendors = Vendor::orderBy('name','asc')->get(['id','name']);
+        $this->dispatchBrowserEvent('alert',[
+            'type'=>'success',
+            'message'=> $existing
+                ? \App\Support\Localization::msg("Transporter Linked to Vendor Successfully!!")
+                : \App\Support\Localization::msg("Vendor ':p1' created and linked to the transporter", ['p1' => $transporter->name])
         ]);
     }
 
@@ -261,6 +316,7 @@ class Index extends Component
         $this->cargo_id = [];
         $this->corridor_id = [];
         $this->customer_id = "";
+        $this->vendor_id = "";
         $this->title = [];
         $this->file = [];
         $this->expires_at = [];
@@ -330,6 +386,7 @@ class Index extends Component
         $transporter->email = $this->email;
         $transporter->custom_ref = $this->custom_ref;
         $transporter->customer_id = $this->customer_id ?: null;
+        $transporter->vendor_id = $this->vendor_id ?: null;
         $transporter->pin = $pin;
         $transporter->phonenumber = $this->phonenumber;
         $transporter->worknumber = $this->worknumber;
@@ -455,6 +512,7 @@ class Index extends Component
         $this->email = $transporter->email;
         $this->custom_ref = $transporter->custom_ref;
         $this->customer_id = $transporter->customer_id;
+        $this->vendor_id = $transporter->vendor_id;
         $this->phonenumber = $transporter->phonenumber;
         $this->worknumber = $transporter->worknumber;
         $this->country = $transporter->country;
@@ -484,6 +542,7 @@ class Index extends Component
             $transporter->worknumber = $this->worknumber;
             $transporter->custom_ref = $this->custom_ref;
             $transporter->customer_id = $this->customer_id ?: null;
+            $transporter->vendor_id = $this->vendor_id ?: null;
             $transporter->email = $this->email;
             $transporter->country = $this->country;
             $transporter->city = $this->city;
@@ -553,7 +612,7 @@ class Index extends Component
 
             $query = Transporter::query()
             ->where('archive', 0)
-            ->with('cargos','corridors','sageMapping','customer')
+            ->with('cargos','corridors','sageMapping','customer','vendor')
             ->withCount([
                 'drivers as drivers_count',
                 'horses as horses_count',

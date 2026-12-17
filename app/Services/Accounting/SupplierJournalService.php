@@ -71,13 +71,13 @@ class SupplierJournalService
             return $existing;
         }
 
-        $journal->loadMissing('vendor', 'account');
+        $journal->loadMissing('vendor', 'transporter', 'account');
 
         $apAccount = Account::where('name', 'Accounts Payable')->firstOrFail();
         $contra = $journal->account ?? Account::findOrFail($journal->account_id);
         $amount = round((float) $journal->amount, 2);
         $rate = $this->rate($journal->exchange_rate);
-        $vendorName = optional($journal->vendor)->name;
+        $vendorName = $journal->partyName();
         $isDebit = $journal->isDebit();
         $narration = $journal->description ?: ($isDebit ? 'Suppliers journal debit' : 'Suppliers journal credit');
 
@@ -100,6 +100,7 @@ class SupplierJournalService
             $entry->journal_entry_lines()->create([
                 'account_id'      => $apAccount->id,
                 'vendor_id'       => $journal->vendor_id,
+                'transporter_id'  => $journal->transporter_id,
                 'debit'           => $isDebit ? $amount : 0,
                 'credit'          => $isDebit ? 0 : $amount,
                 'exchange_debit'  => $isDebit ? $amount * $rate : 0,
@@ -113,6 +114,7 @@ class SupplierJournalService
             $entry->journal_entry_lines()->create([
                 'account_id'      => $contra->id,
                 'vendor_id'       => $journal->vendor_id,
+                'transporter_id'  => $journal->transporter_id,
                 'debit'           => $isDebit ? 0 : $amount,
                 'credit'          => $isDebit ? $amount : 0,
                 'exchange_debit'  => $isDebit ? 0 : $amount * $rate,
@@ -149,7 +151,7 @@ class SupplierJournalService
             foreach ($settlements as $settlement) {
                 $settlement->delete();
             }
-            if ($settlements->isNotEmpty()) {
+            if ($settlements->isNotEmpty() && $journal->vendor_id) {
                 app(VendorPrepaymentService::class)->syncWalletBalance((int) $journal->vendor_id, (int) $journal->currency_id);
             }
 
@@ -189,7 +191,7 @@ class SupplierJournalService
             throw new \RuntimeException("Only posted debit journals can be allocated to bills.");
         }
 
-        if ((int) $bill->vendor_id !== (int) $journal->vendor_id || (int) $bill->currency_id !== (int) $journal->currency_id) {
+        if ((int) $bill->currency_id !== (int) $journal->currency_id || $this->differentParty($journal, $bill)) {
             throw new \RuntimeException("Suppliers journal {$journal->journal_number} can only be applied to the same supplier's bills in the same currency.");
         }
 
@@ -254,6 +256,17 @@ class SupplierJournalService
     }
 
     // ── Helpers ──────────────────────────────────────────────────────────────
+
+    /** True when the bill belongs to someone other than the journal's party. */
+    private function differentParty(SupplierJournal $journal, Bill $bill): bool
+    {
+        if ($journal->transporter_id) {
+            return (int) $bill->transporter_id !== (int) $journal->transporter_id
+                || ($bill->vendor_id && (int) $bill->vendor_id !== (int) $journal->vendor_id);
+        }
+
+        return (int) $bill->vendor_id !== (int) $journal->vendor_id;
+    }
 
     private function rate($rate): float
     {

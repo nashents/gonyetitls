@@ -32,6 +32,9 @@
         @if (abs($t['other_bills']) > 0.009)
         <tr><td style="{{ $td }}">Add: other bills for the transporter</td><td style="{{ $td }} text-align:right;">{{ $money($s, $t['other_bills']) }}</td></tr>
         @endif
+        @if (abs($t['journals'] ?? 0) > 0.009)
+        <tr><td style="{{ $td }}">{{ ($t['journals'] ?? 0) >= 0 ? 'Add' : 'Less' }}: suppliers journals (adjustments)</td><td style="{{ $td }} text-align:right;">{{ $money($s, $t['journals']) }}</td></tr>
+        @endif
         <tr><td style="{{ $td }}">Less: payments made</td><td style="{{ $td }} text-align:right;">{{ $money($s, -$t['payments']) }}</td></tr>
         <tr style="font-weight:bold;"><td style="{{ $td }} background:#eef5fb;">Closing balance due to transporter ({{ date('j M Y', strtotime($to)) }})</td><td style="{{ $td }} text-align:right; background:#eef5fb;">{{ $money($s, $t['closing']) }}</td></tr>
         @if (abs($t['invoices_due']) > 0.009)
@@ -166,6 +169,23 @@
                         <td style="{{ $td }} text-align:right;">{{ $money($s, $b['total']) }}</td>
                         <td style="{{ $td }} text-align:right;">{{ $money($s, $b['paid']) }}</td>
                         <td style="{{ $td }} text-align:right;">{{ $money($s, $b['due']) }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
+
+    @if (isset($block['journals']) && $block['journals']->isNotEmpty())
+        <h5 style="margin:12px 0 4px;">Suppliers journals in the period</h5>
+        <table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:12px;">
+            <thead><tr><th {!! $th !!}>Date</th><th {!! $th !!}>Journal</th><th {!! $th !!}>Description</th><th {!! $th !!}>Amount</th></tr></thead>
+            <tbody>
+                @foreach ($block['journals'] as $j)
+                    <tr>
+                        <td style="{{ $td }} text-align:center;">{{ date('j M Y', strtotime($j['date'])) }}</td>
+                        <td style="{{ $td }}">{{ $j['number'] }}</td>
+                        <td style="{{ $td }}">{{ $j['description'] }}</td>
+                        <td style="{{ $td }} text-align:right;">{{ $money($s, $j['amount']) }}</td>
                     </tr>
                 @endforeach
             </tbody>

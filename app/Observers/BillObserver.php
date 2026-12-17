@@ -25,6 +25,15 @@ class BillObserver
     }
 
     /**
+     * A bill carrying a transporter that is linked to a vendor also
+     * carries that vendor (TransporterVendorLinkService).
+     */
+    public function saving(Bill $bill)
+    {
+        app(\App\Services\Accounting\TransporterVendorLinkService::class)->stampBill($bill);
+    }
+
+    /**
      * Handle the Bill "updated" event.
      *
      * @param  \App\Models\Bill  $bill

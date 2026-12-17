@@ -27,6 +27,7 @@ class SupplierJournal extends Model implements Auditable
         'user_id',
         'journal_number',
         'vendor_id',
+        'transporter_id',
         'currency_id',
         'exchange_rate',
         'type',
@@ -51,6 +52,43 @@ class SupplierJournal extends Model implements Auditable
     public function vendor()
     {
         return $this->belongsTo(Vendor::class);
+    }
+
+    /** Set when the journal is posted to a subcontracted transporter. */
+    public function transporter()
+    {
+        return $this->belongsTo(Transporter::class);
+    }
+
+    /** Name of the party the journal is posted to: transporter first, else vendor. */
+    public function partyName(): ?string
+    {
+        return $this->transporter_id
+            ? optional($this->transporter)->name
+            : optional($this->vendor)->name;
+    }
+
+    /**
+     * The open approved bills this journal may settle (same party, same
+     * currency). A transporter journal settles the transporter's own bills:
+     * those with no vendor or with the transporter's linked vendor, never a
+     * third party's bill raised "for" the transporter.
+     */
+    public static function openBillsFor(?int $vendorId, ?int $transporterId, $currencyId)
+    {
+        return Bill::query()
+            ->when($transporterId, function ($q) use ($transporterId, $vendorId) {
+                $q->where('transporter_id', $transporterId)
+                    ->where(function ($q) use ($vendorId) {
+                        $q->whereNull('vendor_id');
+                        if ($vendorId) {
+                            $q->orWhere('vendor_id', $vendorId);
+                        }
+                    });
+            }, fn ($q) => $q->where('vendor_id', $vendorId))
+            ->where('currency_id', $currencyId)
+            ->where('authorization', 'approved')
+            ->whereRaw('CAST(balance AS DECIMAL(20,2)) > 0');
     }
 
     public function currency()

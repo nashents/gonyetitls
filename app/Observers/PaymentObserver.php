@@ -11,6 +11,15 @@ use Illuminate\Support\Facades\Log;
 class PaymentObserver
 {
     /**
+     * An outgoing payment to a transporter that is linked to a vendor also
+     * carries that vendor (TransporterVendorLinkService).
+     */
+    public function saving(Payment $payment)
+    {
+        app(\App\Services\Accounting\TransporterVendorLinkService::class)->stampPayment($payment);
+    }
+
+    /**
      * Handle the Payment "created" event.
      *
      * @param  \App\Models\Payment  $payment

@@ -59,6 +59,26 @@ class AgedPayablesCalculator
     }
 
     /**
+     * Row key + label for a bill or suppliers journal: its vendor; failing
+     * that its transporter (a transporter not linked to a vendor); else the
+     * uncategorized row.
+     *
+     * @return array{0: int|string, 1: string}
+     */
+    private function party($document): array
+    {
+        if ($document->vendor_id) {
+            return [(int) $document->vendor_id, $document->vendor->name ?? 'Uncategorized Vendor'];
+        }
+
+        if (!empty($document->transporter_id)) {
+            return ['t' . $document->transporter_id, ($document->transporter->name ?? 'Transporter') . ' (Transporter)'];
+        }
+
+        return [0, 'Uncategorized Vendor'];
+    }
+
+    /**
      * @return array{
      *     0: array<int, array{label: string, buckets: array<string, float>, total: float}>,
      *     1: array{buckets: array<string, float>, total: float}
@@ -73,8 +93,8 @@ class AgedPayablesCalculator
         $bills = Bill::whereDate('bill_date', '<=', $this->asOfDate)
             ->where('authorization', 'approved')
             ->whereRaw('CAST(balance AS DECIMAL(18,2)) > 0')
-            ->with('vendor:id,name')
-            ->get(['id', 'vendor_id', 'currency_id', 'due_date', 'balance', 'exchange_rate']);
+            ->with(['vendor:id,name', 'transporter:id,name'])
+            ->get(['id', 'vendor_id', 'transporter_id', 'currency_id', 'due_date', 'balance', 'exchange_rate']);
 
         $rows = [];
         $grandTotals = array_fill_keys(self::BUCKETS, 0.0);
@@ -87,13 +107,13 @@ class AgedPayablesCalculator
                 continue;
             }
 
-            $vendorId = $bill->vendor_id ?? 0;
+            [$vendorId, $label] = $this->party($bill);
             // Positive = days past due, negative/zero = not yet due (Current).
             $daysOverdue = Carbon::parse($bill->due_date)->startOfDay()->diffInDays($asOf, false);
             $bucket = $this->bucketFor($daysOverdue);
 
             $rows[$vendorId] ??= [
-                'label' => $bill->vendor->name ?? 'Uncategorized Vendor',
+                'label' => $label,
                 'buckets' => array_fill_keys(self::BUCKETS, 0.0),
                 'total' => 0.0,
             ];
@@ -116,7 +136,7 @@ class AgedPayablesCalculator
 
         $journals = SupplierJournal::posted()
             ->whereDate('date', '<=', $this->asOfDate)
-            ->with('vendor:id,name')
+            ->with(['vendor:id,name', 'transporter:id,name'])
             ->select('supplier_journals.*')
             ->selectRaw("{$allocated} as allocated_total")
             ->selectRaw("{$settled} as settled_total")
@@ -133,12 +153,12 @@ class AgedPayablesCalculator
                 continue;
             }
 
-            $vendorId = $journal->vendor_id ?? 0;
+            [$vendorId, $label] = $this->party($journal);
             $daysOverdue = Carbon::parse($journal->date)->startOfDay()->diffInDays($asOf, false);
             $bucket = $this->bucketFor($daysOverdue);
 
             $rows[$vendorId] ??= [
-                'label' => $journal->vendor->name ?? 'Uncategorized Vendor',
+                'label' => $label,
                 'buckets' => array_fill_keys(self::BUCKETS, 0.0),
                 'total' => 0.0,
             ];

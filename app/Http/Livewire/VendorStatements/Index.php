@@ -126,8 +126,11 @@ class Index extends Component
 
         foreach ($currencyIds as $currencyId) {
             $activity = $service->activity((int) $this->selectedVendor, $currencyId, $this->from, $this->to, $this->party);
+            $opening = $service->openingBalance((int) $this->selectedVendor, $currencyId, $this->from, $this->party);
 
-            if ($activity->isEmpty()) {
+            // A balance brought forward (e.g. an opening balance journal) still
+            // shows even when nothing moved in the period.
+            if ($activity->isEmpty() && abs($opening) < 0.005) {
                 continue;
             }
 
@@ -135,7 +138,7 @@ class Index extends Component
 
             $this->statementByCurrency[$currencyId] = [
                 'currency'        => Currency::find($currencyId),
-                'opening_balance' => $service->openingBalance((int) $this->selectedVendor, $currencyId, $this->from, $this->party),
+                'opening_balance' => $opening,
                 'closing_balance' => $service->closingBalance((int) $this->selectedVendor, $currencyId, $this->to, $this->party),
                 'results'         => $activity,
             ];

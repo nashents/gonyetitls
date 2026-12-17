@@ -21,14 +21,22 @@
                         </div>
                         <div class="panel-body p-20" style="overflow-x:auto; width:100%; height:100%;">
                             <div class="row" style="margin-bottom: 10px">
-                                <div class="col-md-3">
+                                <div class="col-md-2">
                                     <input type="text" wire:model.debounce.300ms="search" class="form-control" placeholder="{{ __('Search journal#, ref, supplier...') }}">
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-2">
                                     <select wire:model="vendor_filter" class="form-control">
                                         <option value="">{{ __('All Suppliers') }}</option>
                                         @foreach ($vendors as $vendor)
                                             <option value="{{ $vendor->id }}">{{ $vendor->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <select wire:model="transporter_filter" class="form-control">
+                                        <option value="">{{ __('All Transporters') }}</option>
+                                        @foreach ($transporters as $transporter)
+                                            <option value="{{ $transporter->id }}">{{ $transporter->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -73,7 +81,13 @@
                                         <tr wire:key="sj-{{ $journal->id }}">
                                             <td>{{ $journal->journal_number }}</td>
                                             <td>{{ $journal->date ? $journal->date->format('Y-m-d') : '' }}</td>
-                                            <td>{{ $journal->vendor ? $journal->vendor->name : '' }}</td>
+                                            <td>
+                                                @if ($journal->transporter_id)
+                                                    {{ $journal->transporter ? $journal->transporter->name : '' }} <span class="badge bg-secondary">{{ __('Transporter') }}</span>
+                                                @else
+                                                    {{ $journal->vendor ? $journal->vendor->name : '' }}
+                                                @endif
+                                            </td>
                                             <td>
                                                 @if ($journal->isDebit())
                                                     <span class="badge bg-info">{{ __('Debit') }}</span>
@@ -149,6 +163,30 @@
                 <form wire:submit.prevent="store()">
                     <div class="modal-body">
                         <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label>{{ __('Journal For') }}</label><br>
+                                    <label class="radio-inline"><input type="radio" wire:model="party" value="vendor"> {{ __('Supplier') }}</label>
+                                    <label class="radio-inline" style="margin-left:15px"><input type="radio" wire:model="party" value="transporter"> {{ __('Transporter') }}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            @if ($party === 'transporter')
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>{{ __('Transporter') }}<span class="required" style="color: red">*</span></label>
+                                    <select wire:model="transporter_id" class="form-control" required>
+                                        <option value="">{{ __('Select Transporter') }}</option>
+                                        @foreach ($transporters as $transporter)
+                                            <option value="{{ $transporter->id }}">{{ $transporter->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    <small class="text-muted">{{ __('Shows on the transporter statement. If the transporter is linked to a vendor, the vendor statement shows it too.') }}</small>
+                                    @error('transporter_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                            @else
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>{{ __('Supplier') }}<span class="required" style="color: red">*</span></label>
@@ -161,6 +199,7 @@
                                     @error('vendor_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                                 </div>
                             </div>
+                            @endif
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label>{{ __('Type') }}<span class="required" style="color: red">*</span></label>
@@ -247,7 +286,7 @@
                             </div>
                         </div>
 
-                        @if ($type === 'debit' && $vendor_id && $currency_id)
+                        @if ($type === 'debit' && ($party === 'transporter' ? $transporter_id : $vendor_id) && $currency_id)
                             <h5>{{ __('Apply to open bills') }} <small class="text-muted">{{ __('(optional, and can also be done later)') }}</small></h5>
                             @error('capture_allocations') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             <table class="table table-sm table-bordered">
@@ -298,7 +337,7 @@
                     @if ($selected_journal && $selected_journal->isDebit())
                         @php $symbol = $selected_journal->currency ? $selected_journal->currency->symbol : ''; @endphp
                         <p>
-                            <strong>{{ $selected_journal->vendor ? $selected_journal->vendor->name : '' }}</strong>:
+                            <strong>{{ $selected_journal->partyName() }}</strong>:
                             {{ $symbol }}{{ number_format((float) $selected_journal->amount, 2) }} debit,
                             {{ $symbol }}{{ number_format($selected_journal->unallocatedAmount(), 2) }} still unapplied.
                         </p>

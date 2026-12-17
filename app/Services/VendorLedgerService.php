@@ -15,7 +15,8 @@ use Illuminate\Support\Collection;
  *
  * $party switches the counterparty: "vendor" (default) keys bills/payments
  * on vendor_id; "transporter" keys them on transporter_id (subcontracted
- * transporter bills/payments). Debit notes and supplier journals carry no
+ * transporter bills/payments). Suppliers journals key on the same column
+ * (a transporter journal carries transporter_id); debit notes carry no
  * transporter_id, so they only apply to vendors.
  */
 class VendorLedgerService
@@ -31,6 +32,14 @@ class VendorLedgerService
     public static function partyColumn(?string $party): string
     {
         return $party === self::PARTY_TRANSPORTER ? 'transporter_id' : 'vendor_id';
+    }
+
+    private static ?bool $journalsHaveTransporter = null;
+
+    /** Instances not yet migrated have no supplier_journals.transporter_id. */
+    public static function journalsHaveTransporter(): bool
+    {
+        return self::$journalsHaveTransporter ??= \Illuminate\Support\Facades\Schema::hasColumn('supplier_journals', 'transporter_id');
     }
 
     public function ledger(int $vendorId, int $currencyId, string $party = self::PARTY_VENDOR): Collection
@@ -110,7 +119,7 @@ class VendorLedgerService
                 DB::raw("CASE WHEN type = 'debit' THEN CAST(amount AS DECIMAL(20,2)) * -1 ELSE CAST(amount AS DECIMAL(20,2)) END as signed_amount"),
                 DB::raw("CASE WHEN type = 'debit' THEN 1 ELSE 0 END as type_priority"),
             ])
-            ->where('vendor_id', $vendorId)
+            ->where($column, $vendorId)
             ->where('currency_id', $currencyId)
             ->where('status', 'posted')
             ->whereNull('deleted_at');
@@ -142,9 +151,14 @@ class VendorLedgerService
             ->whereNull('bill_payments.deleted_at')
             ->whereNull('customer_fuel_supplies.deleted_at');
 
+        // Suppliers journals carry transporter_id too (transporter opening
+        // balances etc.); debit notes are vendor-only.
         $union = $bills->unionAll($payments)->unionAll($customerSettlements);
+        if ($party !== self::PARTY_TRANSPORTER || self::journalsHaveTransporter()) {
+            $union = $union->unionAll($supplierJournals);
+        }
         if ($party !== self::PARTY_TRANSPORTER) {
-            $union = $union->unionAll($debitNotes)->unionAll($supplierJournals);
+            $union = $union->unionAll($debitNotes);
         }
 
         $rows = DB::query()

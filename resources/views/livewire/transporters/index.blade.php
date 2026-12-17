@@ -95,6 +95,13 @@
                                         @else
                                             <a href="#" wire:click.prevent="syncToCustomer({{$transporter->id}})" class="badge bg-warning" title="{{ __('Click to link this transporter to a customer of the same name') }}"><i class="fa fa-refresh"></i> {{ __('Not Linked') }}</a>
                                         @endif
+                                        <br>
+                                        @if ($transporter->vendor_id)
+                                            <small>{{ __('Vendor:') }} {{ $transporter->vendor ? $transporter->vendor->name : 'Vendor #'.$transporter->vendor_id }}</small>
+                                            <span class="badge bg-success"><i class="fa fa-check"></i> {{ __('Linked') }}</span>
+                                        @else
+                                            <a href="#" wire:click.prevent="syncToVendor({{$transporter->id}})" class="badge bg-warning" title="{{ __('Click to link this transporter to a vendor of the same name (one is created if none exists)') }}"><i class="fa fa-refresh"></i> {{ __('Vendor Not Linked') }}</a>
+                                        @endif
                                     </td>
                                     <td style="white-space:nowrap;line-height:1.7;">
                                         @if ($transporter->email)
@@ -145,6 +152,9 @@
                                                 @endunless
                                                 @if (! $transporter->customer_id)
                                                 <li><a href="#" wire:click="syncToCustomer({{$transporter->id}})" ><i class="fa fa-refresh color-warning"></i> {{ __('Link to Customer') }}</a></li>
+                                                @endif
+                                                @if (! $transporter->vendor_id)
+                                                <li><a href="#" wire:click="syncToVendor({{$transporter->id}})" ><i class="fa fa-refresh color-warning"></i> {{ __('Link to Vendor') }}</a></li>
                                                 @endif
                                                 @if (Auth::user()->is_admin() && ! $transporter->default)
                                                 <li><a href="#" wire:click.prevent="setDefault({{$transporter->id}})"
@@ -255,6 +265,24 @@
                                 </select>
                                 <small class="text-muted">The Sage customer this transporter's job cards/invoices post to.</small>
                                 @error('customer_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                <label for="vendor_id">{{ __('Link Transporter to a Vendor') }}
+                                    <a href="#" wire:click.prevent="refreshVendors" title="{{ __('Refresh vendor list') }}"><i class="fa fa-refresh"></i></a>
+                                </label>
+                                <select wire:model.defer="vendor_id" class="form-control">
+                                    <option value="">{{ __('Select Vendor') }}</option>
+                                    @foreach ($vendors as $vendor)
+                                    <option value="{{ $vendor->id }}">{{ $vendor->name }}</option>
+                                    @endforeach
+                                </select>
+                                <small class="text-muted">{{ __('The vendor this transporter is paid as. Its bills and payments also carry this vendor, so they show on the vendor statement and in aged payables.') }}</small>
+                                @error('vendor_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                     </div>
@@ -604,6 +632,24 @@
                                 </select>
                                 <small class="text-muted">The Sage customer this transporter's job cards/invoices post to.</small>
                                 @error('customer_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                <label for="vendor_id">{{ __('Link Transporter to a Vendor') }}
+                                    <a href="#" wire:click.prevent="refreshVendors" title="{{ __('Refresh vendor list') }}"><i class="fa fa-refresh"></i></a>
+                                </label>
+                                <select wire:model.defer="vendor_id" class="form-control">
+                                    <option value="">{{ __('Select Vendor') }}</option>
+                                    @foreach ($vendors as $vendor)
+                                    <option value="{{ $vendor->id }}">{{ $vendor->name }}</option>
+                                    @endforeach
+                                </select>
+                                <small class="text-muted">{{ __('The vendor this transporter is paid as. Its bills and payments also carry this vendor, so they show on the vendor statement and in aged payables.') }}</small>
+                                @error('vendor_id') <span class="error" style="color:red">{{ $message }}</span> @enderror
                             </div>
                         </div>
                     </div>

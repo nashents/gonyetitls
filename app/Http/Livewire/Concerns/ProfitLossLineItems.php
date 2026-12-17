@@ -45,7 +45,14 @@ trait ProfitLossLineItems
     protected function transporterSettlement(int $transporterId, array $tripIds): array
     {
         $empty = ['rows' => [], 'gross' => 0.0, 'deductions' => 0.0, 'billed' => 0.0,
-                  'paid' => 0.0, 'owed' => 0.0, 'awaiting' => 0.0, 'awaiting_count' => 0];
+                  'paid' => 0.0, 'owed' => 0.0, 'awaiting' => 0.0, 'awaiting_count' => 0,
+                  'brought_forward' => 0.0, 'brought_forward_rows' => [], 'total_owed' => 0.0];
+
+        [$bfRows, $bf] = $this->transporterBroughtForward($transporterId, $tripIds);
+        $empty['brought_forward_rows'] = $bfRows;
+        $empty['brought_forward'] = $bf;
+        $empty['total_owed'] = $bf;
+
         if (empty($tripIds)) {
             return $empty;
         }
@@ -96,7 +103,91 @@ trait ProfitLossLineItems
             }
         }
 
+        $result['total_owed'] = round($result['brought_forward'] + $result['owed'], 2);
+
         return $result;
+    }
+
+    /**
+     * Still owed to the transporter today on items dated before the
+     * report's start: unpaid balances of their own approved bills (not for
+     * the report's trips, those are listed above) and suppliers journals
+     * posted to them (an opening balance credit less prepayments matched to
+     * it; a debit's unapplied part reduces it). Same "still owed now" basis
+     * as the Owed column, in the reporting currency.
+     *
+     * @return array{0: array<int, array>, 1: float}
+     */
+    protected function transporterBroughtForward(int $transporterId, array $tripIds): array
+    {
+        $from = $this->fromDt ? Carbon::parse($this->fromDt)->toDateString() : null;
+        if (!$from) {
+            return [[], 0.0];
+        }
+
+        $linkedVendorId = \App\Models\Transporter::whereKey($transporterId)->value('vendor_id');
+        $toBase = function ($currencyId, $rate, float $v): float {
+            $foreign = (int) $currencyId !== (int) $this->default_currency_id;
+            $rate = (float) ($rate ?: 0);
+
+            return $foreign ? ($rate > 0 ? round($v * $rate, 2) : 0.0) : round($v, 2);
+        };
+
+        $rows = [];
+
+        $bills = \App\Models\Bill::query()
+            ->where('transporter_id', $transporterId)
+            ->where(function ($q) use ($linkedVendorId) {
+                $q->whereNull('vendor_id');
+                if ($linkedVendorId) {
+                    $q->orWhere('vendor_id', $linkedVendorId);
+                }
+            })
+            ->where('authorization', 'approved')
+            ->whereDate('bill_date', '<', $from)
+            ->whereRaw('CAST(balance AS DECIMAL(20,2)) > 0')
+            ->when(!empty($tripIds), fn ($q) => $q->where(fn ($q) => $q->whereNull('trip_id')->orWhereNotIn('trip_id', $tripIds)))
+            ->with('currency:id,name,symbol')
+            ->orderBy('bill_date')
+            ->get(['id', 'bill_number', 'bill_date', 'currency_id', 'exchange_rate', 'balance']);
+
+        foreach ($bills as $bill) {
+            $rows[] = [
+                'date'      => Carbon::parse($bill->bill_date)->format('Y-m-d'),
+                'reference' => $bill->bill_number,
+                'type'      => 'Bill',
+                'currency'  => $this->currencyLabel($bill->currency, (float) $bill->balance),
+                'owed'      => $toBase($bill->currency_id, $bill->exchange_rate, (float) $bill->balance),
+            ];
+        }
+
+        if (\App\Services\VendorLedgerService::journalsHaveTransporter()) {
+            $journals = \App\Models\SupplierJournal::posted()
+                ->where('transporter_id', $transporterId)
+                ->whereDate('date', '<', $from)
+                ->with('currency:id,name,symbol')
+                ->orderBy('date')
+                ->get();
+
+            foreach ($journals as $journal) {
+                $open = $journal->isDebit() ? -$journal->unallocatedAmount() : $journal->outstandingAmount();
+                if (abs($open) < 0.005) {
+                    continue;
+                }
+
+                $rows[] = [
+                    'date'      => $journal->date->format('Y-m-d'),
+                    'reference' => $journal->journal_number . ($journal->reference ? ' (' . $journal->reference . ')' : ''),
+                    'type'      => $journal->isDebit() ? 'Suppliers journal (debit)' : 'Suppliers journal (credit)',
+                    'currency'  => $this->currencyLabel($journal->currency, $open),
+                    'owed'      => $toBase($journal->currency_id, $journal->exchange_rate, $open),
+                ];
+            }
+        }
+
+        usort($rows, fn ($a, $b) => strcmp($a['date'], $b['date']));
+
+        return [$rows, round(array_sum(array_column($rows, 'owed')), 2)];
     }
 
     protected function transporterDeductionItems(array $tripIds): array

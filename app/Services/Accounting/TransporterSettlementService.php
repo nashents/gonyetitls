@@ -67,7 +67,17 @@ class TransporterSettlementService
             ->get()
             ->filter(fn (Payment $p) => $this->inPeriod($p->date, $from, $to));
 
+        // Suppliers journals posted to the transporter (opening balances,
+        // corrections): credit raises what we owe them, debit reduces it.
+        $journals = VendorLedgerService::journalsHaveTransporter()
+            ? \App\Models\SupplierJournal::posted()
+                ->where('transporter_id', $transporter->id)
+                ->get()
+            : collect();
+        $periodJournals = $journals->filter(fn ($j) => $this->inPeriod($j->date, $from, $to));
+
         $currencyIds = collect()
+            ->merge($journals->pluck('currency_id'))
             ->merge($tripBills->pluck('currency_id'))
             ->merge($otherBills->pluck('currency_id'))
             ->merge($invoices->pluck('currency_id'))
@@ -110,6 +120,15 @@ class TransporterSettlementService
                 'notes'   => $p->notes,
             ])->values();
 
+            $journalRows = $periodJournals->where('currency_id', $currencyId)->sortBy('date')->map(fn ($j) => [
+                'journal'     => $j,
+                'number'      => $j->journal_number,
+                'date'        => substr((string) $j->date, 0, 10),
+                'description' => trim(($j->reference ? $j->reference.' - ' : '').(string) $j->description),
+                // Signed as it moves what we owe the transporter.
+                'amount'      => round($j->isDebit() ? -(float) $j->amount : (float) $j->amount, 2),
+            ])->values();
+
             $currencyInvoices = $invoices->where('currency_id', $currencyId);
             $invoiceRows = $currencyInvoices
                 ->filter(fn (Invoice $i) => $this->inPeriod($i->date, $from, $to) || (float) $i->balance > 0.009)
@@ -128,7 +147,7 @@ class TransporterSettlementService
             $closing = $this->ledger->closingBalance($transporter->id, $currencyId, $to, VendorLedgerService::PARTY_TRANSPORTER);
             $invoicesDue = round($currencyInvoices->sum(fn (Invoice $i) => max(0, (float) $i->balance)), 2);
 
-            if ($trips->isEmpty() && $inTransit->isEmpty() && $other->isEmpty() && $periodPayments->isEmpty()
+            if ($trips->isEmpty() && $inTransit->isEmpty() && $other->isEmpty() && $periodPayments->isEmpty() && $journalRows->isEmpty()
                 && $invoiceRows->isEmpty() && abs($opening) < 0.01 && abs($closing) < 0.01) {
                 continue;
             }
@@ -139,6 +158,7 @@ class TransporterSettlementService
                 'in_transit' => $inTransit,
                 'other'      => $other,
                 'payments'   => $periodPayments,
+                'journals'   => $journalRows,
                 'invoices'   => $invoiceRows,
                 'totals'     => [
                     'opening'          => $opening,
@@ -149,6 +169,7 @@ class TransporterSettlementService
                     'unrecovered'      => round($trips->sum('unrecovered'), 2),
                     'net_trip_bills'   => round($trips->sum('net'), 2),
                     'other_bills'      => round($other->sum('total'), 2),
+                    'journals'         => round($journalRows->sum('amount'), 2),
                     'payments'         => round($periodPayments->sum('amount'), 2),
                     'closing'          => $closing,
                     'invoices_due'     => $invoicesDue,
