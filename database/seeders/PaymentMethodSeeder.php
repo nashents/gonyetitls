@@ -15,10 +15,10 @@ class PaymentMethodSeeder extends Seeder
     public function run()
     {
         $payment_methods = [
-            ['user_id' => 3, 'name'=>'Bank transfer'],
-            ['user_id' => 3, 'name'=>'Cash'],
-            ['user_id' => 3, 'name'=>'IceCash'],
-            ['user_id' => 3, 'name'=>'Korridor'],
+            ['user_id' => \Database\Seeders\Support\SeedUser::id(), 'name'=>'Bank transfer'],
+            ['user_id' => \Database\Seeders\Support\SeedUser::id(), 'name'=>'Cash'],
+            ['user_id' => \Database\Seeders\Support\SeedUser::id(), 'name'=>'IceCash'],
+            ['user_id' => \Database\Seeders\Support\SeedUser::id(), 'name'=>'Korridor'],
         ];
 
         foreach ($payment_methods as $payment_method) {

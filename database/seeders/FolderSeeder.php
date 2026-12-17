@@ -18,7 +18,7 @@ class FolderSeeder extends Seeder
         foreach($folders as $folder){
             Folder::updateOrCreate(
                 ['title' => $folder],
-                ['user_id' => 3, 'title' => $folder, 'is_locked' => true]
+                ['user_id' => \Database\Seeders\Support\SeedUser::id(), 'title' => $folder, 'is_locked' => true]
             );
         }
     }

@@ -21,7 +21,7 @@ class ChecklistCategorySeeder extends Seeder
         foreach($checklist_categories as $checklist_category){
             ChecklistCategory::updateOrCreate(
                 ['name' => $checklist_category],
-                ['user_id' => 3, 'name' => $checklist_category, 'is_locked' => true]
+                ['user_id' => \Database\Seeders\Support\SeedUser::id(), 'name' => $checklist_category, 'is_locked' => true]
             );
         }
     }

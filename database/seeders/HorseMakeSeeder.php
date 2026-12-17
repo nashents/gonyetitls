@@ -17,7 +17,7 @@ class HorseMakeSeeder extends Seeder
         $horse_makes = ['Freightliner', 'Mercedes', 'Volvo', 'Shacman','Man', 'Iveco', 'Foton','Scania'];
         foreach($horse_makes as $horse_make){
             HorseMake::create([
-                'user_id' => 3,
+                'user_id' => \Database\Seeders\Support\SeedUser::id(),
                 'name' => $horse_make
             ]);
         }

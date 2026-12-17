@@ -19,8 +19,8 @@ class JobTitleSeeder extends Seeder
         $security = Department::where('name','Security')->get()->first();
         
         $titles = [
-            ['user_id' => '3','department_id' => $transport_logistics->id, 'title' => 'Driver'],
-            ['user_id' => '3','department_id' => $security->id, 'title' => 'Security Officer'],
+            ['user_id' => \Database\Seeders\Support\SeedUser::id(),'department_id' => $transport_logistics->id, 'title' => 'Driver'],
+            ['user_id' => \Database\Seeders\Support\SeedUser::id(),'department_id' => $security->id, 'title' => 'Security Officer'],
            ];
 
            JobTitle::insert($titles);
