@@ -117,6 +117,13 @@ class Pending extends Component
 
     public function update()
     {
+        // Saving with "Select Decision" left on stamped the authorizer with a blank
+        // decision: the dispatch left the pending list but still showed as pending.
+        if (! in_array($this->authorize, ['approved', 'rejected'], true)) {
+            $this->addError('authorize', 'Please select a decision.');
+            return;
+        }
+
         $dispatch = Dispatch::find($this->dispatch_id);
         if (!$dispatch) {
             throw new \Exception("Dispatch not found.");

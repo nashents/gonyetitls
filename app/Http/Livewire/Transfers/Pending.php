@@ -50,7 +50,7 @@ class Pending extends Component
       public function update(){
 
         $this->validate([
-            'authorize' => 'required',
+            'authorize' => 'required|in:approved,rejected',
         ]);
 
         return DB::transaction(function () {

@@ -164,7 +164,7 @@
                                             $user = App\Models\User::find($dispatch->authorized_by_id);
                                         @endphp
                                         <small>
-                                        @if ($user)
+                                        @if ($user && in_array($dispatch->authorization, ['approved', 'rejected'], true))
                                             <br>
                                           <strong>{{$dispatch->authorization == "approved" ? "ApprovedBy" : "RejectedBy"}}:</strong> {{$user->name}} {{$user->surname}}
                                         @endif

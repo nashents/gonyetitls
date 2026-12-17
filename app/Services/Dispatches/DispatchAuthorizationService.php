@@ -92,6 +92,10 @@ class DispatchAuthorizationService
 
     public function authorize(Dispatch $dispatch, string $decision, ?string $comments, int $userId, array $fitments = []): Dispatch
     {
+        if (! in_array($decision, ['approved', 'rejected'], true)) {
+            throw ValidationException::withMessages(['authorize' => 'Please select a decision.']);
+        }
+
         return DB::transaction(function () use ($dispatch, $decision, $comments, $userId, $fitments) {
             $dispatch = Dispatch::lockForUpdate()->find($dispatch->id);
 

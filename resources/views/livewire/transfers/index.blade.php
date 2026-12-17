@@ -151,7 +151,7 @@
                                                         $user = App\Models\User::find($transfer->authorized_by_id);
                                                     @endphp
                                                     <small>
-                                                    @if ($user)
+                                                    @if ($user && in_array($transfer->authorization, ['approved', 'rejected'], true))
                                                         <br>
                                                         <strong>{{$transfer->authorization == "approved" ? "ApprovedBy" : "RejectedBy"}}:</strong> {{$user->name}} {{$user->surname}}
                                                     @endif
