@@ -59,6 +59,16 @@ class AccountSeeder extends Seeder
 
     public function run()
     {
+        // Accounts hang off account types. When this seeder runs on its own
+        // (or before them, e.g. seeders run alphabetically) the types do
+        // not exist yet, so seed them first. Both seeders are idempotent.
+        if (!AccountType::where('name', 'Sales Taxes')->exists()) {
+            $this->call([AccountTypeGroupSeeder::class, AccountTypeSeeder::class]);
+        }
+
+        if (!Currency::where('name', 'USD')->exists()) {
+            $this->call(CurrencySeeder::class);
+        }
 
         $sales_taxes = \App\Models\AccountType::where('name', 'Sales Taxes')->first();
 

@@ -16,7 +16,8 @@ class AccountTypeGroupSeeder extends Seeder
     {
         $groups = ['Assets','Liabilities & Credit Cards', 'Income', 'Expenses', 'Equity'];
         foreach($groups as $group){
-            AccountTypeGroup::create([
+            // Idempotent: AccountSeeder may call this when run on its own.
+            AccountTypeGroup::firstOrCreate([
                 'name' => $group
             ]);
         }

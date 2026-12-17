@@ -19,6 +19,11 @@ class CurrencySeeder extends Seeder
             ['fullname'=>'Zimbabwean Gold','name'=>'ZWG','symbol' => 'ZWG'],
             ['fullname'=>'South African Rand','name'=>'ZAR', 'symbol' => 'R'],
         ];
-        Currency::insert($currencies);
+        // Idempotent: AccountSeeder may call this when run on its own.
+        foreach ($currencies as $currency) {
+            if (!Currency::where('name', $currency['name'])->exists()) {
+                Currency::insert($currency + ['created_at' => now(), 'updated_at' => now()]);
+            }
+        }
     }
 }
